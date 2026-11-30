@@ -187,7 +187,7 @@ export async function requirePermission(permission: string, branchId?: string) {
 
   if (branchId) {
     const branch = await db.branch.findFirst({
-      where: { id: branchId, organizationId: user.organizationId },
+      where: { id: branchId, organizationId: user.organizationId, ...(["pos.use", "kitchen.view", "service.manage"].includes(permission) ? { isActive: true } : {}) },
       select: { id: true },
     });
     if (!branch) redirect("/account/no-access");
