@@ -1310,3 +1310,22 @@ h2 { margin-bottom: 0; font-size: 24px; letter-spacing: -0.035em; }
 @media (max-width: 600px) {
   .inventory-page .ingredient-list { grid-template-columns: minmax(0, 1fr); }
 }
+.app-shell .tables-page { max-width: 1600px; padding-inline: clamp(18px, 3vw, 40px); }
+.tables-page .table-management-layout { grid-template-columns: minmax(0, 1fr); }
+.tables-page .table-list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.tables-page .table-management-item { min-width: 0; padding: 18px; gap: 12px; align-items: center; flex-wrap: wrap; }
+.tables-page .table-management-item strong { font-size: 28px; overflow-wrap: anywhere; }
+.tables-page .table-management-item span { font-size: 13px; }
+.tables-header-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.tables-page .primary-button { color: #fff; background: #155442; border-color: #155442; }
+.tables-page .primary-button:hover { background: #103f32; border-color: #103f32; }
+.tables-page .table-create-dialog { width: min(420px, calc(100vw - 32px)); }
+.tables-page .table-create-dialog .form-grid { grid-template-columns: minmax(0, 1fr); }
+.tables-page .table-create-dialog .primary-button { width: 100%; min-height: 44px; }
+.tables-page .table-create-dialog input, .tables-page .table-create-dialog select { font-size: 16px; }
+@media (max-width: 1100px) {
+  .tables-page .table-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .tables-page .table-list { grid-template-columns: minmax(0, 1fr); }
+}
