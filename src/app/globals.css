@@ -1394,3 +1394,10 @@ h2 { margin-bottom: 0; font-size: 24px; letter-spacing: -0.035em; }
 .members-page .membership-settings-dialog .primary-button { width: 100%; min-height: 44px; }
 @media (max-width: 1100px) { .members-page .branch-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 680px) { .membership-metrics, .members-page .branch-list { grid-template-columns: minmax(0, 1fr); } }
+.tax-fields { display: grid; gap: 14px; min-width: 0; margin: 0; padding: 0; border: 0; }
+.tax-fields:disabled input, .tax-fields:disabled textarea, .tax-fields:disabled select { background: #f0f1f0; color: #414843; opacity: 1; -webkit-text-fill-color: #414843; }
+.tax-settings-page .tax-branch-grid { align-items: start; }
+.tax-settings-page .primary-button { background: #155442; border-color: #155442; color: #fff; }
+.tax-settings-page .app-confirm-dialog { width: min(640px, calc(100vw - 32px)); border-radius: 20px; }
+.tax-settings-page .app-confirm-dialog h2 { font-size: 24px; }
+.tax-settings-page .app-confirm-dialog p { font-size: 16px; line-height: 1.6; }
