@@ -11,6 +11,7 @@ type ConfirmSubmitButtonProps = {
   message: string;
   title: string;
   titleText: string;
+  tone?: "danger" | "success";
 };
 
 export function ConfirmSubmitButton({
@@ -22,6 +23,7 @@ export function ConfirmSubmitButton({
   message,
   title,
   titleText,
+  tone = "danger",
 }: ConfirmSubmitButtonProps) {
   const [isOpen, setIsOpen] = useState(false);
   const buttonRef = useRef<HTMLButtonElement>(null);
@@ -59,7 +61,7 @@ export function ConfirmSubmitButton({
       <dialog
         aria-describedby={messageId}
         aria-labelledby={titleId}
-        className="app-confirm-dialog"
+        className={`app-confirm-dialog ${tone === "success" ? "confirmation-success" : ""}`}
         onCancel={(event) => {
           event.preventDefault();
           setIsOpen(false);
@@ -67,13 +69,15 @@ export function ConfirmSubmitButton({
         ref={dialogRef}
       >
         <div className="app-confirm-dialog-icon" aria-hidden="true">
-          <svg fill="none" height="24" viewBox="0 0 24 24" width="24"><path d="M12 8v4m0 4h.01M10.3 3.86 1.82 18.5A2 2 0 0 0 3.55 21.5h16.9a2 2 0 0 0 1.73-3L13.7 3.86a2 2 0 0 0-3.46 0Z" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" /></svg>
+          {tone === "success"
+            ? <svg fill="none" height="24" viewBox="0 0 24 24" width="24"><circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="1.8" /><path d="m8 12 3 3 5-6" stroke="currentColor" strokeWidth="1.8" /></svg>
+            : <svg fill="none" height="24" viewBox="0 0 24 24" width="24"><path d="M12 8v4m0 4h.01M10.3 3.86 1.82 18.5A2 2 0 0 0 3.55 21.5h16.9a2 2 0 0 0 1.73-3L13.7 3.86a2 2 0 0 0-3.46 0Z" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" /></svg>}
         </div>
         <h2 id={titleId}>{titleText}</h2>
         <p id={messageId}>{message}</p>
         <div className="app-confirm-dialog-actions">
           <button autoFocus className="secondary-button" onClick={() => setIsOpen(false)} type="button">ยกเลิก</button>
-          <button className="danger-button" onClick={confirm} type="button">{confirmLabel}</button>
+          <button className={tone === "success" ? "primary-button" : "danger-button"} onClick={confirm} type="button">{confirmLabel}</button>
         </div>
       </dialog>
     </>
