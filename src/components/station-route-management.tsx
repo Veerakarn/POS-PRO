@@ -1,0 +1,58 @@
+"use client";
+
+import { useActionState, useState } from "react";
+import { deleteMenuStationRoute, deleteProductionStation } from "@/app/settings/stations/actions";
+import { ConfirmSubmitButton } from "@/components/confirm-submit-button";
+import { MenuDialog } from "@/components/menu-dialog";
+import { MenuStationRouteForm } from "@/components/station-forms";
+
+type Station = { id: string; name: string; kind: string };
+type Menu = { id: string; name: string; category: string };
+type Route = { id: string; stationId: string; menuItemId: string; name: string; category: string };
+
+export function DeleteStationResource({ id, name, station = false }: { id: string; name: string; station?: boolean }) {
+  const [state, action, pending] = useActionState(station ? deleteProductionStation : deleteMenuStationRoute, {});
+  return <form action={action}>
+    <input type="hidden" name={station ? "stationId" : "routeId"} value={id} />
+    <ConfirmSubmitButton className="danger-button compact" disabled={pending} title={station ? "ลบจุดผลิต" : "ลบเส้นทาง"} titleText={station ? "ยืนยันลบจุดผลิต" : "ยืนยันลบเส้นทางเมนู"} message={`ยืนยันลบ “${name}” ใช่หรือไม่?${station ? " จุดผลิตจะถูกปิดใช้งานและเก็บประวัติเดิมไว้" : ""}`}>
+      {pending ? "กำลังบันทึก…" : station ? "ลบจุดผลิต" : "ลบเส้นทาง"}
+    </ConfirmSubmitButton>
+    {state.error ? <p className="form-error" role="alert">{state.error}</p> : null}
+    {state.success ? <p className="form-success" role="status">{state.success}</p> : null}
+  </form>;
+}
+
+export function StationRouteManagement({ stations, menuItems, routes }: { stations: Station[]; menuItems: Menu[]; routes: Route[] }) {
+  const [query, setQuery] = useState("");
+  const [selected, setSelected] = useState<string[]>([]);
+  const [draft, setDraft] = useState<string[]>([]);
+  const visible = routes.filter((route) => route.name.toLocaleLowerCase().includes(query.toLocaleLowerCase())
+    && (!selected.length || selected.includes(route.stationId)));
+  return <>
+    <div className="station-route-tools">
+      <label><span className="sr-only">ค้นหาชื่อเมนู</span><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="ค้นหาชื่อเมนู…" /></label>
+      <MenuDialog title="ตัวกรอง">
+        <fieldset className="audit-category-options"><legend>จุดผลิต</legend>
+          <label><input type="checkbox" checked={!draft.length} onChange={(event) => setDraft(event.target.checked ? [] : ["none"])} />ทั้งหมด</label>
+          {stations.map((station) => <label key={station.id}><input type="checkbox" checked={!draft.length || draft.includes(station.id)} onChange={(event) => {
+            const current = draft.length ? draft.filter((id) => id !== "none") : stations.map((item) => item.id);
+            const next = event.target.checked ? [...current, station.id] : current.filter((id) => id !== station.id);
+            setDraft(next.length ? next : ["none"]);
+          }} />{station.name}</label>)}
+        </fieldset>
+        <div className="audit-filter-actions"><button className="secondary-button" type="button" onClick={() => { setDraft([]); setSelected([]); }}>ล้างค่า</button><button className="primary-button" type="button" onClick={(event) => { setSelected(draft); event.currentTarget.closest("dialog")?.close(); }}>ใช้ตัวกรอง</button></div>
+      </MenuDialog>
+    </div>
+    <MenuStationRouteForm stations={stations} menuItems={menuItems} />
+    <div className="station-route-table-wrap"><table className="station-route-table">
+      <thead><tr><th>เมนู</th><th>ส่งไปที่</th><th>จัดการ</th></tr></thead>
+      <tbody>{visible.map((route) => {
+        const station = stations.find((item) => item.id === route.stationId);
+        return <tr key={route.id}><td>{route.name} · {route.category}</td><td><span className={`station-kind ${station?.kind.toLowerCase()}`}>{station?.name}</span></td><td><div className="station-row-actions">
+          <MenuDialog title="แก้ไขเส้นทางเมนู"><MenuStationRouteForm key={`${route.id}:${route.menuItemId}:${route.stationId}`} stations={stations} menuItems={menuItems} route={route} /></MenuDialog>
+          <DeleteStationResource id={route.id} name={route.name} />
+        </div></td></tr>;
+      })}{!visible.length ? <tr><td colSpan={3} className="empty-state">ไม่พบเส้นทางตามเงื่อนไข</td></tr> : null}</tbody>
+    </table></div>
+  </>;
+}
