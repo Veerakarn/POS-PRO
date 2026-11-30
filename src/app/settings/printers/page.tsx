@@ -28,7 +28,7 @@ export default async function PrintersPage({ searchParams }: { searchParams: Pro
       organization: { select: { name: true } },
       printAgents: { orderBy: { createdAt: "asc" }, select: { id: true, name: true, isActive: true, lastSeenAt: true, lastError: true, version: true } },
       printers: { orderBy: { createdAt: "asc" }, select: { id: true, name: true, connection: true, endpoint: true, paperWidth: true, codePage: true, isActive: true, printAgentId: true, printAgent: { select: { name: true } } } },
-      printRoutes: { where: { isActive: true }, orderBy: { createdAt: "asc" }, select: { id: true, documentType: true, copies: true, printer: { select: { name: true } }, station: { select: { name: true } } } },
+      printRoutes: { where: { isActive: true }, orderBy: { createdAt: "asc" }, select: { id: true, printerId: true, stationId: true, documentType: true, copies: true, printer: { select: { name: true } }, station: { select: { name: true } } } },
       stations: { where: { isActive: true }, orderBy: { name: "asc" }, select: { id: true, name: true, kind: true } },
       printJobs: { orderBy: { createdAt: "desc" }, take: 50, select: { id: true, documentType: true, status: true, attempts: true, error: true, createdAt: true, printedAt: true, printer: { select: { name: true } } } },
     },
@@ -45,7 +45,7 @@ export default async function PrintersPage({ searchParams }: { searchParams: Pro
         branchId={selected.id}
         jobs={branch.printJobs.map((job) => ({ ...job, createdAt: job.createdAt.toISOString(), printedAt: job.printedAt?.toISOString() ?? null, printerName: job.printer.name }))}
         printers={branch.printers.map((printer) => ({ ...printer, printAgentName: printer.printAgent?.name ?? null }))}
-        routes={branch.printRoutes.map((route) => ({ id: route.id, documentType: route.documentType, copies: route.copies, printerName: route.printer.name, stationName: route.station?.name ?? null }))}
+        routes={branch.printRoutes.map((route) => ({ id: route.id, printerId: route.printerId, stationId: route.stationId, documentType: route.documentType, copies: route.copies, printerName: route.printer.name, stationName: route.station?.name ?? null }))}
         stations={branch.stations}
       />
     </main>
