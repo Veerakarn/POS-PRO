@@ -1475,3 +1475,14 @@ h2 { margin-bottom: 0; font-size: 24px; letter-spacing: -0.035em; }
 .staff-page .menu-form-dialog h2 { font-size: 20px; }
 .staff-page .menu-form-dialog input, .staff-page .menu-form-dialog select { font-size: 16px; }
 .staff-page .staff-card-details { display: flex; flex-wrap: wrap; gap: 8px; }
+.staff-page .staff-role-layout { grid-template-columns: minmax(0, 1fr); }
+.staff-role-table-wrap { overflow-x: auto; padding: 20px; background: #fff; border: 1px solid var(--line); border-radius: 18px; }
+.staff-role-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.staff-role-table th, .staff-role-table td { padding: 16px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.staff-role-table th { font-weight: 600; }
+.staff-role-table td > small { display: block; margin-top: 6px; color: #6b766f; font-size: 12px; }
+.staff-role-actions { display: grid; gap: 8px; }
+.staff-role-actions .staff-status-form { padding: 0; background: transparent; border: 0; }
+.staff-role-actions .staff-status-form > .staff-inline-note { display: none; }
+.role-row-inactive { color: #8a938d; background: #f7f8f7; }
+.staff-page .menu-form-dialog .staff-field-grid { grid-template-columns: minmax(0, 1fr); }
