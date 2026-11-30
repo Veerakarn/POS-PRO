@@ -1401,3 +1401,23 @@ h2 { margin-bottom: 0; font-size: 24px; letter-spacing: -0.035em; }
 .tax-settings-page .app-confirm-dialog { width: min(640px, calc(100vw - 32px)); border-radius: 20px; }
 .tax-settings-page .app-confirm-dialog h2 { font-size: 24px; }
 .tax-settings-page .app-confirm-dialog p { font-size: 16px; line-height: 1.6; }
+.stations-page .primary-button { background: #155442; border-color: #155442; color: #fff; }
+.stations-page .primary-button:hover { background: #103f32; border-color: #103f32; }
+.stations-page .station-settings-layout { grid-template-columns: minmax(0, 1fr); }
+.stations-page .station-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.station-kind { display: inline-block; padding: 3px 8px; border-radius: 5px; color: #155442; background: #e5f3e9; font-size: 13px; }
+.station-kind.kitchen { color: #8c5800; background: #fff2c5; }
+.station-kind.bar { color: #00729b; background: #dff2ff; }
+.station-kind.service { color: #743bbb; background: #f0e5ff; }
+.station-kind.other { color: #52615a; background: #edf1ee; }
+.station-row-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.station-route-tools { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 12px; margin-bottom: 16px; }
+.station-route-tools input { min-height: 42px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 9px; font-size: 14px; }
+.station-route-table-wrap { overflow-x: auto; margin-top: 20px; }
+.station-route-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.station-route-table th, .station-route-table td { padding: 12px; border-bottom: 1px solid var(--line); text-align: left; }
+.station-route-table th { color: #155442; background: #edf5ef; }
+.stations-page .menu-form-dialog { width: min(500px, calc(100vw - 32px)); }
+.stations-page .menu-form-dialog .station-route-form { grid-template-columns: minmax(0, 1fr); }
+.stations-page .menu-form-dialog input, .stations-page .menu-form-dialog select { font-size: 16px; }
+@media (max-width: 680px) { .stations-page .station-list { grid-template-columns: minmax(0, 1fr); } }
