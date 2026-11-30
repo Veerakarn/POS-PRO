@@ -69,7 +69,7 @@ export async function createBranch(_: BranchState, formData: FormData): Promise<
 
     revalidatePath("/dashboard");
     revalidatePath("/settings/branches");
-    return { success: `เพิ่มสาขา ${branch.name} แล้ว` };
+    return { success: `${branchId ? "บันทึกสาขา" : "เพิ่มสาขา"} ${branch.name} แล้ว` };
   } catch (error) {
     const code = typeof error === "object" && error && "code" in error ? error.code : undefined;
     if (code === "P2002") return { error: "รหัสสาขานี้ถูกใช้แล้วในองค์กร" };
