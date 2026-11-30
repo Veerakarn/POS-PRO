@@ -1254,3 +1254,25 @@ h2 { margin-bottom: 0; font-size: 24px; letter-spacing: -0.035em; }
 .shifts-page .method-toggle .app-confirm-dialog-actions button { min-height: 44px; font-size: 16px; }
 .app-confirm-dialog.confirmation-success .app-confirm-dialog-icon { color: #155442; background: #dcefe4; }
 .app-confirm-dialog.confirmation-success .primary-button { background: #155442; border-color: #155442; color: #fff; }
+.sales-page { font-size: 14px; line-height: 1.6; }
+.app-shell .sales-page .dashboard-header h1 { font-size: clamp(24px, 2.5vw, 28px); }
+.sales-page .eyebrow, .sales-page .page-description, .sales-page .report-filter label { font-size: 14px; }
+.sales-page .report-filter input { font-size: 16px; }
+.sales-page .sales-header-total span { font-size: 16px; }
+.sales-page .sales-header-total strong { font-size: 30px; }
+.sales-page .primary-button { background: #155442; border-color: #155442; color: #fff; font-size: 14px; }
+.sales-page .primary-button:hover { background: #103f32; border-color: #103f32; }
+.sales-page .secondary-button, .sales-page .danger-button { font-size: 14px; }
+.sales-list-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin: 20px 0 14px; }
+.sales-list-heading h2 { margin: 0; font-size: 18px; }
+.sales-page .sale-card h2 { font-size: 18px; }
+.sales-page .sale-card header > strong { font-size: 20px; }
+.sales-page .sale-card small, .sales-page .sale-status { font-size: 13px; }
+.sales-page .sale-lines, .sales-page .sale-totals, .sales-page .sale-payments, .sales-page .discount-history p { font-size: 14px; }
+.sales-page .sale-card details > summary { font-size: 14px; }
+.sales-filter-legend { font-size: 14px; color: #617268; }
+.sales-page .sale-refund-dialog { width: min(540px, calc(100vw - 32px)); }
+.sales-page .sale-refund-dialog .refund-form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; margin: 0; padding: 0; background: #fff; border: 0; }
+.sales-page .sale-refund-dialog .refund-form label { font-size: 16px; }
+.sales-page .sale-refund-dialog .refund-form input { min-height: 46px; font-size: 16px; }
+.sales-page .sale-refund-dialog .danger-button { width: 100%; min-height: 46px; font-size: 16px; }
