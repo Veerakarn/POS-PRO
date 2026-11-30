@@ -1235,3 +1235,22 @@ h2 { margin-bottom: 0; font-size: 24px; letter-spacing: -0.035em; }
 .requests-page .request-icon.resolved { display: grid; place-items: center; color: #fff; background: #347e64; border-radius: 50%; font-weight: 700; }
 .requests-page .request-card.resolved .request-status { color: #155442; background: #dceee2; padding: 2px 7px; border-radius: 5px; font-weight: 600; }
 .requests-page .request-completed-at { display: block; margin-top: 5px; color: #155442; }
+.shifts-page { font-size: 14px; line-height: 1.6; }
+.app-shell .shifts-page .dashboard-header h1 { font-size: clamp(24px, 2.5vw, 28px); }
+.shifts-page .eyebrow, .shifts-page .page-description, .shifts-page .shift-copy { font-size: 14px; }
+.shifts-page .shift-panel h2, .shifts-page .shift-history h2 { font-size: 18px; }
+.shifts-page .shift-form label, .shifts-page .method-row strong { font-size: 14px; }
+.shifts-page .shift-form input, .shifts-page .shift-form select { font-size: 16px; }
+.shifts-page .shift-current-metric strong { font-size: 28px; }
+.shifts-page .method-row small, .shifts-page .shift-current-metric small { font-size: 12px; }
+.shifts-page .printer-job-table { font-size: 14px; }
+.shifts-page .printer-job-table th { color: #155442; background: #edf5ef; font-size: 13px; font-weight: 600; }
+.shifts-page .primary-button { background: #155442; border-color: #155442; color: #fff; font-size: 14px; }
+.shifts-page .primary-button:hover { background: #103f32; border-color: #103f32; }
+.shifts-page .secondary-button, .shifts-page .danger-button, .shifts-page .method-details summary { font-size: 14px; }
+.shifts-page .method-toggle .app-confirm-dialog { width: min(560px, calc(100vw - 32px)); padding: 28px; border-radius: 20px; }
+.shifts-page .method-toggle .app-confirm-dialog h2 { font-size: 20px; line-height: 1.5; }
+.shifts-page .method-toggle .app-confirm-dialog p { font-size: 16px; line-height: 1.6; color: #6b766f; }
+.shifts-page .method-toggle .app-confirm-dialog-actions button { min-height: 44px; font-size: 16px; }
+.app-confirm-dialog.confirmation-success .app-confirm-dialog-icon { color: #155442; background: #dcefe4; }
+.app-confirm-dialog.confirmation-success .primary-button { background: #155442; border-color: #155442; color: #fff; }
