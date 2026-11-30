@@ -4,6 +4,7 @@ import { connection } from "next/server";
 import { redirect } from "next/navigation";
 import { Prisma } from "@prisma/client";
 import { AppShell } from "@/components/app-shell";
+import { InventoryDialog } from "@/components/inventory-dialog";
 import { IngredientForm, IngredientToggle, StockMovementForm, StockThresholdForm, InventoryRefreshButton } from "@/components/inventory-forms";
 import { requirePermission } from "@/lib/auth";
 import { db } from "@/lib/db";
@@ -44,21 +45,25 @@ export default async function InventoryPage({ searchParams }: { searchParams: Pr
       <header className="dashboard-header"><div><p className="eyebrow">วัตถุดิบและสต็อก</p><h1>คลังของ {branch.name}</h1><p className="page-description">รับสินค้า ตรวจนับ และติดตามวัตถุดิบที่ใช้ไป</p></div><div className="inventory-actions"><InventoryRefreshButton /><Link className="primary-button compact" href={`/inventory/recipes?branch=${branch.id}`}>สูตรอาหารและต้นทุน</Link></div></header>
       <nav className="branch-switcher" aria-label="เลือกสาขาสต็อก">{branches.map((item) => <Link key={item.id} href={`/inventory?branch=${item.id}`} className={`filter-button ${item.id === branch.id ? "active" : ""}`}>{item.name}</Link>)}</nav>
       <section className="inventory-metrics" aria-label="ภาพรวมสต็อก">
-        <article><span>วัตถุดิบที่ใช้งาน</span><strong>{active.length}</strong></article>
-        <article><span>ถึงจุดเตือน / ติดลบ</span><strong>{lowStock.length}</strong></article>
-        <article><span>มูลค่าคงเหลือที่มีต้นทุน</span><strong>{costBaht(stockValue.toString())}</strong><small>ยังไม่มีต้นทุน {unknown.length} รายการ · ไม่รวมยอดติดลบ</small></article>
+        <article><span>วัตถุดิบที่ใช้งาน</span><strong>{active.length}</strong><small>ทั้งหมด {ingredients.length} รายการ · ปิดใช้งาน {ingredients.length - active.length} รายการ</small></article>
+        <article><span>ถึงจุดเตือน / ติดลบ</span><strong>{lowStock.length}</strong><small>{lowStock.length ? "ควรตรวจสอบและเติมวัตถุดิบในสาขานี้" : "ยอดคงเหลือสูงกว่าจุดเตือนทุกรายการ"}</small></article>
+        <article><span>มูลค่าคงเหลือที่มีต้นทุน</span><strong>{costBaht(stockValue.toString())}</strong><small>คำนวณจาก {active.length - unknown.length} รายการที่มีต้นทุน · ไม่รวมยอดติดลบ</small><small>ยังไม่มีต้นทุน {unknown.length} รายการ</small></article>
       </section>
       <p className="configuration-notice">เมนูที่ผูกสูตรจะตัดสต็อกทันทีเมื่อส่งออเดอร์ใหม่จาก QR หรือเคาน์เตอร์ แม้ยอดไม่พอก็ยังขายได้และจะแสดงสต็อกติดลบให้ตรวจสอบ · ยังมีเมนูไม่มีสูตร {missingRecipes} รายการ</p>
       <div className="inventory-layout">
         <div className="inventory-main-column">
         <section className="inventory-panel">
-          <header className="inventory-section-heading"><h2>วัตถุดิบคงเหลือ</h2><Link href={`${branchUrl}${params.archived === "1" ? "" : "&archived=1"}`}>{params.archived === "1" ? "ดูที่ใช้งาน" : "ดูที่ปิดใช้งาน"}</Link></header>
+          <header className="inventory-section-heading"><h2>วัตถุดิบคงเหลือ</h2><div className="inventory-actions">
+            <Link href={`${branchUrl}${params.archived === "1" ? "" : "&archived=1"}`}>{params.archived === "1" ? "ดูที่ใช้งาน" : "ดูที่ปิดใช้งาน"}</Link>
+            <InventoryDialog title="บันทึกสต็อก"><p>สาขา {branch.name} · ใช้หน่วยหลักเดียวกับสูตรอาหาร</p><StockMovementForm key={branch.id} branchId={branch.id} ingredients={options} requestId={randomUUID()} /></InventoryDialog>
+            {scope.canManageShared ? <InventoryDialog title="เพิ่มวัตถุดิบ" primary><p>ชื่อและหน่วยใช้ร่วมกันทุกสาขา ส่วนยอดและราคาทุนแยกตามสาขา</p><IngredientForm /></InventoryDialog> : null}
+          </div></header>
           <form className="inventory-search" method="get"><input type="hidden" name="branch" value={branch.id} /><input type="hidden" name="archived" value={params.archived ?? ""} /><label className="sr-only" htmlFor="ingredient-search">ค้นหาวัตถุดิบ</label><input id="ingredient-search" name="q" defaultValue={params.q} placeholder="ค้นหาชื่อวัตถุดิบ" maxLength={100} /><button className="secondary-button" type="submit">ค้นหา</button></form>
           {visible.length === 0 && <div className="inventory-empty-state">
             <span aria-hidden="true">+</span>
             <strong>{params.q ? "ไม่พบวัตถุดิบที่ตรงกับคำค้น" : params.archived === "1" ? "ยังไม่มีวัตถุดิบที่ปิดใช้งาน" : "ยังไม่มีวัตถุดิบในคลัง"}</strong>
             <p>{params.q ? "ลองค้นหาด้วยคำอื่น หรือล้างคำค้นเพื่อดูรายการทั้งหมด" : params.archived === "1" ? "วัตถุดิบที่ปิดใช้งานจะแสดงในรายการนี้" : "เพิ่มวัตถุดิบก่อน แล้วจึงบันทึกรับสินค้าเข้าคลัง"}</p>
-            {params.q ? <Link className="secondary-button compact" href={branchUrl}>ล้างคำค้น</Link> : scope.canManageShared && params.archived !== "1" ? <Link className="secondary-button compact" href="#add-ingredient">เริ่มเพิ่มวัตถุดิบ</Link> : null}
+            {params.q ? <Link className="secondary-button compact" href={branchUrl}>ล้างคำค้น</Link> : null}
           </div>}
           <div className="ingredient-list">{visible.map((item) => {
             const balance = item.balances[0];
@@ -76,10 +81,7 @@ export default async function InventoryPage({ searchParams }: { searchParams: Pr
             </article>;
           })}</div>
         </section>
-        {scope.canManageShared && <section className="inventory-panel" id="add-ingredient"><p className="eyebrow">เริ่มต้นคลัง</p><h2>เพิ่มวัตถุดิบ</h2><p>ชื่อและหน่วยใช้ร่วมกันทุกสาขา ส่วนยอดและราคาทุนแยกตามสาขา</p><IngredientForm /></section>}
         </div>
-          <aside className="inventory-sidebar"><section className="inventory-panel"><h2>บันทึกสต็อก</h2><p>สาขา {branch.name} · ใช้หน่วยหลักเดียวกับสูตรอาหาร</p><StockMovementForm key={branch.id} branchId={branch.id} ingredients={options} requestId={randomUUID()} /></section>
-        </aside>
       </div>
       <section className="inventory-panel inventory-history"><h2>ประวัติการเคลื่อนไหว</h2><p>เรียงจากล่าสุด · แก้ยอดผ่านรายการตรวจนับพร้อมเหตุผล ประวัติเดิมจะยังอยู่</p>
         {movements.length ? <div className="inventory-table-wrap"><table className="inventory-table"><thead><tr><th>เวลา / ผู้บันทึก</th><th>วัตถุดิบ</th><th>ประเภท / อ้างอิง</th><th>เปลี่ยนแปลง</th><th>คงเหลือหลังรายการ</th><th>ต้นทุนรายการ</th></tr></thead><tbody>
