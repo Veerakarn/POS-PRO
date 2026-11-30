@@ -3,7 +3,9 @@ import { redirect } from "next/navigation";
 import { connection } from "next/server";
 
 import { AppShell } from "@/components/app-shell";
-import { MenuStationRouteForm, StationForm } from "@/components/station-forms";
+import { MenuDialog } from "@/components/menu-dialog";
+import { DeleteStationResource, StationRouteManagement } from "@/components/station-route-management";
+import { StationForm } from "@/components/station-forms";
 import { requireOrganizationPermission } from "@/lib/auth";
 import { db } from "@/lib/db";
 
@@ -40,7 +42,7 @@ export default async function StationsPage({
               kind: true,
               menuRoutes: {
                 orderBy: { menuItem: { name: "asc" } },
-                select: { id: true, menuItem: { select: { name: true } } },
+                select: { id: true, menuItemId: true, menuItem: { select: { name: true, category: { select: { name: true } } } } },
               },
             },
           },
@@ -62,11 +64,11 @@ export default async function StationsPage({
       <main className="branch-page stations-page">
         <header className="dashboard-header">
           <div>
-            <p className="eyebrow">Operations setup · จุดผลิต</p>
+            <p className="eyebrow">จุดผลิตและเส้นทางเมนู</p>
             <h1>ครัว บาร์ และเส้นทางเมนู</h1>
             <p className="page-description">เพิ่มจุดผลิตได้ตามจริงของแต่ละสาขา แล้วกำหนดว่าเมนูใดต้องส่งไปจุดใด</p>
           </div>
-          <Link className="primary-button compact" href={`/kitchen/${selectedBranch.id}`}>เปิดหน้าจอครัว</Link>
+          <div className="station-row-actions"><MenuDialog title="+ เพิ่มจุดผลิต" primary><p>จุดผลิตหนึ่งจุดรับหลายเมนูได้ และเมนูหนึ่งรายการส่งได้มากกว่าหนึ่งจุด</p><StationForm branches={[selectedBranch]} selectedBranchId={selectedBranch.id} /></MenuDialog><Link className="secondary-button compact" href={`/kitchen/${selectedBranch.id}`}>เปิดหน้าจอครัว</Link></div>
         </header>
 
         {organization.branches.length > 1 ? <nav className="branch-switcher" aria-label="เลือกสาขา">{organization.branches.map((branch) => <Link className={branch.id === selectedBranch.id ? "filter-button active" : "filter-button"} href={`/settings/stations?branch=${encodeURIComponent(branch.id)}`} key={branch.id}>{branch.name}</Link>)}</nav> : null}
@@ -77,25 +79,23 @@ export default async function StationsPage({
             {selectedBranch.stations.length ? <div className="station-list">
               {selectedBranch.stations.map((station) => (
                 <article className="station-card" key={station.id}>
-                  <div><span>{stationKindLabel(station.kind)}</span><h3>{station.name}</h3></div>
+                  <div><span className={`station-kind ${station.kind.toLowerCase()}`}>{stationKindLabel(station.kind)}</span><h3>{station.name}</h3></div>
+                  <div className="station-row-actions"><MenuDialog title="แก้ไขจุดผลิต"><StationForm branches={[selectedBranch]} selectedBranchId={selectedBranch.id} station={station} /></MenuDialog><DeleteStationResource id={station.id} name={station.name} station /></div>
                   <p>{station.menuRoutes.length ? station.menuRoutes.map((route) => route.menuItem.name).join(" · ") : "ยังไม่มีเมนูส่งมาที่จุดนี้"}</p>
                 </article>
               ))}
-            </div> : <p className="empty-state">ยังไม่มีจุดผลิต เพิ่มครัวหรือบาร์แรกของสาขาได้จากฟอร์มด้านขวา</p>}
+            </div> : <p className="empty-state">ยังไม่มีจุดผลิต เพิ่มครัวหรือบาร์แรกของสาขาได้ด้วยปุ่ม “เพิ่มจุดผลิต”</p>}
           </article>
-          <aside className="branch-create-card">
-            <p className="eyebrow">เพิ่มจุดผลิต</p>
-            <h2>ครัวหรือบาร์ใหม่</h2>
-            <p>จุดผลิตหนึ่งจุดสามารถรับหลายเมนู และเมนูหนึ่งรายการกำหนดได้มากกว่าหนึ่งจุด</p>
-            <StationForm branches={organization.branches} selectedBranchId={selectedBranch.id} />
-          </aside>
+
         </section>
 
         <section className="station-routing-panel">
-          <div className="panel-heading"><div><p className="eyebrow">Menu routing</p><h2>กำหนดเมนูไปยังจุดผลิต</h2></div></div>
-          <MenuStationRouteForm
-            menuItems={organization.menuItems.map((item) => ({ id: item.id, name: item.name, category: item.category.name }))}
+          <div className="panel-heading"><div><p className="eyebrow">เส้นทางเมนู</p><h2>กำหนดเมนูไปยังจุดผลิต</h2></div></div>
+          <StationRouteManagement
+            key={selectedBranch.id}
             stations={selectedBranch.stations}
+            menuItems={organization.menuItems.map((item) => ({ id: item.id, name: item.name, category: item.category.name }))}
+            routes={selectedBranch.stations.flatMap((station) => station.menuRoutes.map((route) => ({ id: route.id, stationId: station.id, menuItemId: route.menuItemId, name: route.menuItem.name, category: route.menuItem.category.name })))}
           />
         </section>
       </main>
