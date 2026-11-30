@@ -17,6 +17,7 @@ export function CategoryDeleteButton({ categoryId, categoryName, isActive }: { c
       {state.error ? <small className="category-status-message" role="alert">{state.error}</small> : null}
       {state.success ? <small className="category-status-message success" role="status">{state.success}</small> : null}
       <ConfirmSubmitButton
+        tone={isActive ? "danger" : "success"}
         aria-label={isActive ? `ลบหมวดหมู่ ${categoryName}` : `กู้คืนหมวดหมู่ ${categoryName}`}
         className={isActive ? "danger-button compact category-delete-icon-button" : "secondary-button category-restore-button"}
         disabled={isPending}
