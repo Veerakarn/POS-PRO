@@ -1,6 +1,8 @@
 "use client";
 
 import { startTransition, useActionState, useState, type FormEvent } from "react";
+import { MenuDialog } from "@/components/menu-dialog";
+import { ConfirmSubmitButton } from "@/components/confirm-submit-button";
 
 import {
   addRoleAssignment,
@@ -321,9 +323,9 @@ function StaffStatusForm({ member, protectedAccount }: { member: StaffMember; pr
         <p className="staff-inline-note">เปิดบัญชีนี้เพื่อให้พนักงานกลับมาเข้าสู่ระบบและใช้สิทธิ์เดิมได้</p>
       )}
       <Feedback state={state} />
-      <button className={member.isActive ? "danger-button" : "secondary-button"} disabled={pending || protectedAccount} type="submit">
+      <ConfirmSubmitButton className={member.isActive ? "danger-button" : "secondary-button"} disabled={pending || protectedAccount} tone={member.isActive ? "danger" : "success"} title={member.isActive ? "ปิดใช้งานบัญชี" : "เปิดใช้งานบัญชี"} titleText={member.isActive ? "ยืนยันปิดใช้งานบัญชี" : "ยืนยันเปิดใช้งานบัญชี"} message={`ยืนยัน${member.isActive ? "ปิด" : "เปิด"}ใช้งานบัญชี “${member.displayName}” ใช่หรือไม่? ประวัติเดิมยังคงอยู่`}>
         {pending ? "กำลังบันทึก…" : member.isActive ? "ปิดใช้งานบัญชี" : "เปิดใช้งานบัญชีอีกครั้ง"}
-      </button>
+      </ConfirmSubmitButton>
     </form>
   );
 }
@@ -368,12 +370,10 @@ function StaffCard({
       </div>
 
       <div className="staff-card-details">
-        <details>
-          <summary>แก้ไขข้อมูล</summary>
+        <MenuDialog title="แก้ไขข้อมูลพนักงาน">
           <ProfileForm member={member} />
-        </details>
-        <details>
-          <summary>บทบาทและสาขา <span>{member.assignments.length}</span></summary>
+        </MenuDialog>
+        <MenuDialog title="เปลี่ยนบทบาทและสาขา">
           {isSystemOwner ? (
             <p className="staff-inline-note">บทบาทเจ้าของระบบถูกล็อกเพื่อป้องกันร้านสูญเสียบัญชีผู้ดูแล</p>
           ) : (
@@ -386,15 +386,13 @@ function StaffCard({
               <AddAssignmentForm assignments={member.assignments} branches={branches} memberId={member.id} roles={roles} />
             </>
           )}
-        </details>
-        <details>
-          <summary>รีเซ็ต PIN</summary>
+        </MenuDialog>
+        <MenuDialog title="รีเซ็ต PIN">
           <ResetPinForm member={member} protectedAccount={protectedAccount} />
-        </details>
-        <details>
-          <summary>สถานะบัญชี</summary>
+        </MenuDialog>
+        <MenuDialog title="สถานะบัญชี">
           <StaffStatusForm member={member} protectedAccount={protectedAccount} />
-        </details>
+        </MenuDialog>
       </div>
     </article>
   );
@@ -512,17 +510,13 @@ export function StaffManagement({
       </section>
 
       <section aria-labelledby="staff-list-heading" className="staff-section">
-        <div className="staff-section-heading"><div><p className="eyebrow">Accounts</p><h2 id="staff-list-heading">บัญชีพนักงาน</h2></div><p>แก้ข้อมูล รีเซ็ต PIN และควบคุมสิทธิ์ของทีม {organizationName} ได้จากการ์ดเดียว</p></div>
+        <div className="staff-section-heading"><div className="staff-list-title"><h2 id="staff-list-heading">รายชื่อพนักงานทั้งหมด</h2><span className="staff-count-badge">{staff.length} คน</span></div><p>แก้ข้อมูล รีเซ็ต PIN และควบคุมสิทธิ์ของทีม {organizationName} ได้จากการ์ดเดียว</p></div>
+        <div className="staff-create-toolbar"><MenuDialog title="+ เพิ่มพนักงาน" primary><CreateStaffForm branches={branches} roles={roles} /></MenuDialog></div>
         <div className="staff-admin-layout">
           <div className="staff-panel">
-            {staff.length ? <div className="staff-list">{staff.map((member) => <StaffCard branches={branches} currentUserId={currentUserId} key={member.id} member={member} roles={roles} />)}</div> : <p className="empty-state">ยังไม่มีพนักงาน เพิ่มบัญชีแรกจากฟอร์มด้านขวา</p>}
+            {staff.length ? <div className="staff-list">{staff.map((member) => <StaffCard branches={branches} currentUserId={currentUserId} key={member.id} member={member} roles={roles} />)}</div> : <p className="empty-state">ยังไม่มีพนักงาน เพิ่มบัญชีแรกด้วยปุ่ม “เพิ่มพนักงาน”</p>}
           </div>
-          <aside className="staff-create-card">
-            <p className="eyebrow">เพิ่มพนักงาน</p>
-            <h2>สร้างบัญชีใหม่</h2>
-            <p>พนักงานใช้อีเมลและ PIN 6 หลักเข้าสู่ระบบ จากนั้นจึงเปลี่ยน PIN ของตัวเองได้</p>
-            <CreateStaffForm branches={branches} roles={roles} />
-          </aside>
+
         </div>
       </section>
 
