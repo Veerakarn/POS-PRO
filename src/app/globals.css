@@ -1463,3 +1463,15 @@ h2 { margin-bottom: 0; font-size: 24px; letter-spacing: -0.035em; }
 .branches-management-page .menu-form-dialog h2 { font-size: 20px; }
 .branches-management-page .menu-form-dialog input, .branches-management-page .menu-form-dialog select { font-size: 16px; }
 .branches-management-page .menu-form-dialog .primary-button { width: 100%; min-height: 44px; }
+.staff-page .staff-metrics { margin-top: 0; }
+.staff-list-title { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
+.staff-count-badge { display: inline-block; padding: 3px 10px; border-radius: 5px; background: #e0eee5; color: #155442; font-size: 14px; white-space: nowrap; }
+.staff-create-toolbar { display: flex; justify-content: flex-end; margin: 0 0 16px; }
+.staff-page .staff-admin-layout { grid-template-columns: minmax(0, 1fr); }
+.staff-page .primary-button { background: #155442; border-color: #155442; color: #fff; }
+.staff-page .primary-button:hover { background: #103f32; border-color: #103f32; }
+.staff-page .menu-form-dialog { width: min(520px, calc(100vw - 32px)); }
+.staff-page .menu-form-dialog .staff-form { padding: 0; border: 0; background: #fff; }
+.staff-page .menu-form-dialog h2 { font-size: 20px; }
+.staff-page .menu-form-dialog input, .staff-page .menu-form-dialog select { font-size: 16px; }
+.staff-page .staff-card-details { display: flex; flex-wrap: wrap; gap: 8px; }
