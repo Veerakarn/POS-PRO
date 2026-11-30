@@ -100,6 +100,7 @@ export default async function KitchenPage({
       tableCode: item.order.tableSession.table.code,
       orderNumber: item.order.orderNumber,
       createdAtLabel: formatTicketTime(item.order.createdAt),
+      createdAt: item.order.createdAt.toISOString(),
     };
     if (!item.menuItem.stationRoutes.length) {
       unroutedTickets.push(ticket);
