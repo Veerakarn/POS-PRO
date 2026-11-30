@@ -286,3 +286,25 @@ export async function archiveMenuItem(_: MenuState, formData: FormData): Promise
     return { error: "ลบเมนูไม่สำเร็จ กรุณาลองอีกครั้ง" };
   }
 }
+
+export async function updateMenuCategory(_: MenuState, formData: FormData): Promise<MenuState> {
+  const user = await requireOrganizationPermission("menu.manage");
+  const id = readText(formData, "categoryId");
+  const name = readText(formData, "name");
+  if (!id || !name || name.length > 60) return { error: "กรอกชื่อหมวดหมู่ไม่เกิน 60 ตัวอักษร" };
+  try {
+    await db.$transaction(async (tx) => {
+      const category = await tx.menuCategory.findFirst({ where: { id, organizationId: user.organizationId }, select: { name: true } });
+      if (!category) throw new Error("ไม่พบหมวดหมู่");
+      await tx.menuCategory.update({ where: { id }, data: { name } });
+      await tx.auditLog.create({ data: {
+        organizationId: user.organizationId, actorId: user.id,
+        action: "menu_category.updated", entityType: "MenuCategory", entityId: id,
+        before: { name: category.name }, after: { name },
+      } });
+    });
+    revalidatePath("/settings/menu");
+    revalidatePath("/pos");
+    return { success: "บันทึกชื่อหมวดหมู่แล้ว" };
+  } catch { return { error: "แก้ไขหมวดหมู่ไม่สำเร็จ กรุณาลองอีกครั้ง" }; }
+}
