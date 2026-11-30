@@ -1449,3 +1449,17 @@ h2 { margin-bottom: 0; font-size: 24px; letter-spacing: -0.035em; }
 .printers-page .menu-form-dialog .primary-button { width: 100%; min-height: 44px; }
 .printers-page .app-confirm-dialog h2 { font-size: 20px; }
 .printers-page .app-confirm-dialog p { font-size: 16px; line-height: 1.6; }
+.branches-management-page .branch-layout { grid-template-columns: minmax(0, 1fr); }
+.branches-management-page .branch-list { display: grid; gap: 14px; }
+.branches-management-page .primary-button { color: #fff; background: #155442; border-color: #155442; }
+.branches-management-page .primary-button:hover { background: #103f32; border-color: #103f32; }
+.branches-management-page .branch-disabled { background: #e8e8e8; border-color: #d4d8d5; }
+.branches-management-page .branch-disabled > div > strong, .branches-management-page .branch-disabled > div > p { color: #858e88; }
+.branch-activity-status { padding: 3px 10px; border-radius: 5px; font-size: 14px; }
+.branch-activity-status.active { color: #155442; background: #e0eee5; }
+.branch-activity-status.inactive { color: #b4232b; background: #f6dfe1; }
+.branch-management-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.branches-management-page .menu-form-dialog { width: min(440px, calc(100vw - 32px)); }
+.branches-management-page .menu-form-dialog h2 { font-size: 20px; }
+.branches-management-page .menu-form-dialog input, .branches-management-page .menu-form-dialog select { font-size: 16px; }
+.branches-management-page .menu-form-dialog .primary-button { width: 100%; min-height: 44px; }
