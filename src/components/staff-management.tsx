@@ -7,6 +7,7 @@ import { ConfirmSubmitButton } from "@/components/confirm-submit-button";
 import {
   addRoleAssignment,
   createRole,
+  deleteStaffRole,
   createStaff,
   removeRoleAssignment,
   resetStaffPin,
@@ -458,38 +459,34 @@ function RoleStatusForm({ role }: { role: RoleOption }) {
           : "เปิดบทบาทนี้เพื่อให้เลือกมอบหมายแก่พนักงานได้อีกครั้ง"}
       </p>
       <Feedback state={state} />
-      <button className={role.isActive ? "danger-button" : "secondary-button"} disabled={pending} type="submit">
+      <ConfirmSubmitButton className={role.isActive ? "danger-button" : "secondary-button"} disabled={pending} tone={role.isActive ? "danger" : "success"} title="เปลี่ยนสถานะบทบาท" titleText={role.isActive ? "ยืนยันปิดใช้งานบทบาทและสิทธิ์" : "ยืนยันเปิดใช้งานบทบาทและสิทธิ์"} message={`ยืนยัน${role.isActive ? "ปิด" : "เปิด"}ใช้งานบทบาท “${role.name}” ใช่หรือไม่?`}>
         {pending ? "กำลังบันทึก…" : role.isActive ? "ปิดใช้งานบทบาท" : "เปิดใช้งานบทบาทอีกครั้ง"}
-      </button>
+      </ConfirmSubmitButton>
     </form>
   );
 }
 
-function RoleCard({ role }: { role: RoleOption }) {
-  const permissionNames = permissionCatalog.filter((permission) => role.permissions.includes(permission.key));
-
-  return (
-    <article className={`staff-role-card ${role.isActive ? "is-active" : "is-inactive"}`}>
-      <header>
-        <div><div className="staff-title-line"><h3>{role.name}</h3>{role.isSystem ? <span className="staff-system-badge">บทบาทระบบ</span> : null}</div><p>{role.description || "ไม่มีคำอธิบาย"}</p></div>
-        <span className={`staff-status-badge ${role.isActive ? "active" : "inactive"}`}>{role.isActive ? "เปิดใช้งาน" : "ปิดใช้งาน"}</span>
-      </header>
-      <div className="staff-role-meta"><span>{role.assignmentCount} การมอบหมาย</span><span>{permissionNames.length} สิทธิ์</span></div>
-      <div className="staff-permission-chips" aria-label={`สิทธิ์ของบทบาท ${role.name}`}>
-        {permissionNames.length ? permissionNames.map((permission) => <span key={permission.key}>{permission.label}</span>) : <span className="staff-empty-chip">ยังไม่มีสิทธิ์</span>}
-      </div>
-      {role.isSystem ? (
-        <p className="staff-system-note">บทบาทระบบถูกล็อกเพื่อรักษาสิทธิ์เจ้าของร้าน</p>
-      ) : (
-        <div className="staff-card-details">
-          <details><summary>แก้ไขบทบาท</summary><RoleEditor role={role} /></details>
-          <details><summary>สถานะบทบาท</summary><RoleStatusForm role={role} /></details>
-        </div>
-      )}
-    </article>
-  );
+function DeleteRoleForm({ role }: { role: RoleOption }) {
+  const [state, action, pending] = useActionState(deleteStaffRole, initialState);
+  return <form action={action}><input name="roleId" type="hidden" value={role.id} />
+    <ConfirmSubmitButton className="danger-button compact" disabled={pending} title="ลบบทบาท" titleText="ยืนยันลบบทบาทและสิทธิ์" message={`ยืนยันลบบทบาท “${role.name}” ใช่หรือไม่? ต้องถอดการมอบหมายบทบาททั้งหมดก่อนลบ`}>ลบบทบาท</ConfirmSubmitButton>
+    <Feedback state={state} />
+  </form>;
 }
 
+function RoleCard({ role }: { role: RoleOption }) {
+  const permissions = permissionCatalog.filter((permission) => role.permissions.includes(permission.key));
+  return <tr className={role.isActive ? "" : "role-row-inactive"}>
+    <td><strong>{role.name}</strong><small>{role.description || "ไม่มีคำอธิบาย"}</small></td>
+    <td><div className="staff-permission-chips">{permissions.slice(0, 3).map((permission) => <span key={permission.key}>{permission.label}</span>)}{permissions.length > 3 ? <details><summary>+ {permissions.length - 3} สิทธิ์</summary>{permissions.slice(3).map((permission) => <p key={permission.key}>{permission.label}</p>)}</details> : null}</div></td>
+    <td>{role.assignmentCount} การมอบหมาย</td>
+    <td><span className={`staff-status-badge ${role.isActive ? "active" : "inactive"}`}>{role.isActive ? "เปิดใช้งาน" : "ปิดใช้งาน"}</span></td>
+    <td>{role.isSystem ? <small>บทบาทระบบถูกล็อก</small> : <div className="staff-role-actions">
+      <MenuDialog title="แก้ไขบทบาทและสิทธิ์"><RoleEditor role={role} /></MenuDialog>
+      <RoleStatusForm role={role} /><DeleteRoleForm role={role} />
+    </div>}</td>
+  </tr>;
+}
 export function StaffManagement({
   organizationName,
   currentUserId,
@@ -521,17 +518,13 @@ export function StaffManagement({
       </section>
 
       <section aria-labelledby="role-list-heading" className="staff-section">
-        <div className="staff-section-heading"><div><p className="eyebrow">Roles & Permissions</p><h2 id="role-list-heading">บทบาทและสิทธิ์</h2></div><p>สร้างบทบาทตามตำแหน่งงาน แล้วนำไปมอบหมายแบบทุกสาขาหรือเฉพาะสาขา</p></div>
+        <div className="staff-section-heading"><div className="staff-list-title"><h2 id="role-list-heading">บทบาททั้งหมด</h2><span className="staff-count-badge">{roles.length} บทบาท</span></div><p>สร้างบทบาทตามตำแหน่งงาน แล้วนำไปมอบหมายแบบทุกสาขาหรือเฉพาะสาขา</p></div>
+        <div className="staff-create-toolbar"><MenuDialog title="+ เพิ่มบทบาทใหม่" primary><CreateRoleForm /></MenuDialog></div>
         <div className="staff-role-layout">
-          <div className="staff-role-grid">
-            {roles.length ? roles.map((role) => <RoleCard key={role.id} role={role} />) : <p className="empty-state">ยังไม่มีบทบาท สร้างบทบาทแรกจากฟอร์มด้านขวา</p>}
-          </div>
-          <aside className="staff-create-card staff-role-create-card">
-            <p className="eyebrow">เพิ่มบทบาท</p>
-            <h2>กำหนดสิทธิ์การทำงาน</h2>
-            <p>เลือกแม่แบบเพื่อเริ่มเร็วขึ้น แล้วปรับสิทธิ์ให้เหมาะกับขั้นตอนของร้านได้</p>
-            <CreateRoleForm />
-          </aside>
+          <div className="staff-role-table-wrap"><table className="staff-role-table"><thead><tr><th>บทบาท</th><th>สิทธิ์การใช้งาน</th><th>ผู้ใช้งาน</th><th>สถานะ</th><th>จัดการ</th></tr></thead><tbody>
+            {roles.length ? roles.map((role) => <RoleCard key={role.id} role={role} />) : <tr><td colSpan={5}>ยังไม่มีบทบาท</td></tr>}
+          </tbody></table></div>
+
         </div>
       </section>
     </div>
