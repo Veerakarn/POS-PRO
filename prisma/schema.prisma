@@ -109,6 +109,7 @@ model Organization {
 }
 
 model Branch {
+  isActive          Boolean                @default(true)
   id                String                 @id @default(cuid())
   organizationId    String
   name              String
