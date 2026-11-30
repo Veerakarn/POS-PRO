@@ -40,7 +40,7 @@ export function TableForm({ branches, selectedBranchId }: { branches: BranchOpti
       {state.error ? <p className="form-error" role="alert">{state.error}</p> : null}
       {state.success ? <p className="form-success" role="status">{state.success}</p> : null}
       <button className="primary-button" disabled={isPending} type="submit">
-        {isPending ? "กำลังเพิ่มโต๊ะ…" : "เพิ่มโต๊ะและสร้าง QR"}
+        {isPending ? "กำลังเพิ่มโต๊ะ…" : "เพิ่มโต๊ะ"}
       </button>
     </form>
   );
