@@ -1231,3 +1231,7 @@ h2 { margin-bottom: 0; font-size: 24px; letter-spacing: -0.035em; }
 @media (max-width: 680px) {
   .kitchen-status-board { grid-template-columns: 1fr; }
 }
+.requests-page .request-card.resolved { background: #edf6ef; border: 1px solid #347e64; }
+.requests-page .request-icon.resolved { display: grid; place-items: center; color: #fff; background: #347e64; border-radius: 50%; font-weight: 700; }
+.requests-page .request-card.resolved .request-status { color: #155442; background: #dceee2; padding: 2px 7px; border-radius: 5px; font-weight: 600; }
+.requests-page .request-completed-at { display: block; margin-top: 5px; color: #155442; }
