@@ -8,9 +8,9 @@ type KitchenResult = { error?: string; success?: string };
 const activeSessions = ["OPEN", "CHECK_REQUESTED", "PAYMENT_IN_PROGRESS"] as const;
 
 export async function updateKitchenOrder(input: {
-  branchId: string; orderId: string; stationId: string | null; status: "ACKNOWLEDGED" | "SERVED";
+  branchId: string; orderId: string; stationId: string | null; status: "ACKNOWLEDGED" | "READY" | "SERVED"; itemId?: string;
 }): Promise<KitchenResult> {
-  if (!input.branchId || !input.orderId || !["ACKNOWLEDGED", "SERVED"].includes(input.status)) return { error: "ข้อมูลออเดอร์ไม่ถูกต้อง" };
+  if (!input.branchId || !input.orderId || !["ACKNOWLEDGED", "READY", "SERVED"].includes(input.status)) return { error: "ข้อมูลออเดอร์ไม่ถูกต้อง" };
   const user = await requirePermission("kitchen.view", input.branchId);
   try {
     const result = await db.$transaction(async (tx) => {
@@ -21,7 +21,10 @@ export async function updateKitchenOrder(input: {
       const changed = await tx.orderItem.updateMany({
         where: {
           orderId: input.orderId,
-          status: input.status === "ACKNOWLEDGED" ? "NEW" : { in: ["ACKNOWLEDGED", "PREPARING", "READY"] },
+          ...(input.itemId ? { id: input.itemId } : {}),
+          status: input.status === "ACKNOWLEDGED"
+            ? input.itemId ? "READY" : "NEW"
+            : input.status === "READY" ? { in: ["ACKNOWLEDGED", "PREPARING"] } : { in: ["ACKNOWLEDGED", "PREPARING", "READY"] },
           order: { branchId: input.branchId, status: { not: "CANCELLED" }, tableSession: { status: { in: [...activeSessions] } } },
           menuItem: { stationRoutes: input.stationId ? { some: route } : { none: route } },
         },
@@ -33,7 +36,7 @@ export async function updateKitchenOrder(input: {
         action: "kitchen.order_status_updated", entityType: "Order", entityId: input.orderId,
         after: { stationId: input.stationId, status: input.status, itemCount: changed.count },
       } });
-      return { success: input.status === "ACKNOWLEDGED" ? "รับออเดอร์แล้ว" : "บันทึกเสิร์ฟแล้ว" };
+      return { success: input.status === "ACKNOWLEDGED" ? "บันทึกรับออเดอร์แล้ว" : input.status === "READY" ? "บันทึกพร้อมเสิร์ฟแล้ว" : "บันทึกเสิร์ฟแล้ว" };
     }, { isolationLevel: "Serializable" });
     revalidatePath(`/kitchen/${input.branchId}`);
     revalidatePath(`/pos/${input.branchId}`);
