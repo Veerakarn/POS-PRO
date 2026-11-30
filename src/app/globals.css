@@ -1352,3 +1352,25 @@ h2 { margin-bottom: 0; font-size: 24px; letter-spacing: -0.035em; }
 @media (max-width: 600px) {
   .menu-page .admin-menu-grid { grid-template-columns: minmax(0, 1fr); }
 }
+.promotion-metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-bottom: 24px; }
+.promotion-metrics article { min-width: 0; padding: 20px; border-radius: 16px; background: #fff; box-shadow: 0 5px 20px #103f2a0a; }
+.promotion-metrics article > div { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.promotion-metrics h2 { margin: 0; font-size: 16px; font-weight: 600; }
+.promotion-metrics strong { display: block; margin-top: 10px; color: #155442; font-size: clamp(24px, 2.5vw, 32px); overflow-wrap: anywhere; }
+.promotion-kpi-icon { display: grid; place-items: center; flex: 0 0 36px; width: 36px; height: 36px; border-radius: 50%; }
+.promotion-kpi-icon.tag { color: #155442; background: #e5f3e9; }
+.promotion-kpi-icon.bag { color: #007eb8; background: #dff2ff; }
+.promotion-kpi-icon.percent { color: #b26300; background: #fff2c5; }
+.promotion-kpi-icon.database { color: #8038d9; background: #f0e5ff; }
+.promotions-page .branch-create-card { grid-column: 1; grid-row: 1; }
+.promotions-page .branch-layout > .branch-panel { grid-column: 2; grid-row: 1; }
+.promotions-page .branch-layout { grid-template-columns: minmax(280px, 1fr) minmax(0, 1.7fr); }
+.promotions-page .primary-button { color: #fff; background: #155442; border-color: #155442; }
+.promotions-page .primary-button:hover { background: #103f32; border-color: #103f32; }
+@media (max-width: 1100px) {
+  .promotion-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 680px) {
+  .promotion-metrics, .promotions-page .branch-layout { grid-template-columns: minmax(0, 1fr); }
+  .promotions-page .branch-create-card, .promotions-page .branch-layout > .branch-panel { grid-column: auto; grid-row: auto; }
+}
