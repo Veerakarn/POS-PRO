@@ -109,3 +109,76 @@ export async function routeMenuItemToStation(_: StationState, formData: FormData
     return { error: "กำหนดเส้นทางเมนูไม่สำเร็จ กรุณาลองอีกครั้ง" };
   }
 }
+
+export async function updateProductionStation(_: StationState, form: FormData): Promise<StationState> {
+  const user = await requireOrganizationPermission("menu.manage");
+  const id = readText(form, "stationId");
+  const name = readText(form, "name");
+  const kind = readText(form, "kind");
+  if (!id || !name || name.length > 60 || !["KITCHEN", "BAR", "SERVICE", "OTHER"].includes(kind)) return { error: "กรอกชื่อจุดผลิตและประเภทให้ถูกต้อง" };
+  try {
+    const branchId = await db.$transaction(async (tx) => {
+      const station = await tx.productionStation.findFirst({ where: { id, isActive: true, branch: { organizationId: user.organizationId } } });
+      if (!station) throw new Error("ไม่พบจุดผลิต");
+      await tx.productionStation.update({ where: { id }, data: { name, kind } });
+      await tx.auditLog.create({ data: { organizationId: user.organizationId, branchId: station.branchId, actorId: user.id, action: "production_station.updated", entityType: "ProductionStation", entityId: id, before: { name: station.name, kind: station.kind }, after: { name, kind } } });
+      return station.branchId;
+    }, { isolationLevel: "Serializable" });
+    refreshStationPages(branchId);
+    return { success: "บันทึกจุดผลิตแล้ว" };
+  } catch { return { error: "แก้ไขไม่สำเร็จ ชื่ออาจซ้ำหรือจุดผลิตเปลี่ยนแปลงแล้ว" }; }
+}
+
+export async function deleteProductionStation(_: StationState, form: FormData): Promise<StationState> {
+  const user = await requireOrganizationPermission("menu.manage");
+  const id = readText(form, "stationId");
+  try {
+    const branchId = await db.$transaction(async (tx) => {
+      const station = await tx.productionStation.findFirst({ where: { id, isActive: true, branch: { organizationId: user.organizationId } } });
+      if (!station) throw new Error("ไม่พบจุดผลิต");
+      await tx.productionStation.update({ where: { id }, data: { isActive: false } });
+      await tx.auditLog.create({ data: { organizationId: user.organizationId, branchId: station.branchId, actorId: user.id, action: "production_station.deactivated", entityType: "ProductionStation", entityId: id, before: { isActive: true }, after: { isActive: false } } });
+      return station.branchId;
+    }, { isolationLevel: "Serializable" });
+    refreshStationPages(branchId);
+    return { success: "ลบจุดผลิตออกจากการใช้งานแล้ว" };
+  } catch { return { error: "ลบจุดผลิตไม่สำเร็จ กรุณาลองอีกครั้ง" }; }
+}
+
+export async function updateMenuStationRoute(_: StationState, form: FormData): Promise<StationState> {
+  const user = await requireOrganizationPermission("menu.manage");
+  const id = readText(form, "routeId");
+  const stationId = readText(form, "stationId");
+  const menuItemId = readText(form, "menuItemId");
+  if (!id || !stationId || !menuItemId) return { error: "เลือกเมนูและจุดผลิตให้ครบ" };
+  try {
+    const branchId = await db.$transaction(async (tx) => {
+      const route = await tx.menuItemStation.findFirst({ where: { id, station: { branch: { organizationId: user.organizationId } } }, include: { station: true } });
+      if (!route) throw new Error("ไม่พบเส้นทาง");
+      const station = await tx.productionStation.findFirst({ where: { id: stationId, branchId: route.station.branchId, isActive: true } });
+      const menu = await tx.menuItem.findFirst({ where: { id: menuItemId, organizationId: user.organizationId, isActive: true, category: { isActive: true } } });
+      if (!station || !menu) throw new Error("ไม่พบเมนูหรือจุดผลิตในสาขานี้");
+      await tx.menuItemStation.update({ where: { id }, data: { stationId, menuItemId } });
+      await tx.auditLog.create({ data: { organizationId: user.organizationId, branchId: station.branchId, actorId: user.id, action: "menu_route.updated", entityType: "MenuItemStation", entityId: id, before: { menuItemId: route.menuItemId, stationId: route.stationId }, after: { menuItemId, stationId } } });
+      return station.branchId;
+    }, { isolationLevel: "Serializable" });
+    refreshStationPages(branchId);
+    return { success: "บันทึกเส้นทางแล้ว" };
+  } catch { return { error: "แก้ไขเส้นทางไม่สำเร็จ เส้นทางอาจซ้ำหรือข้อมูลเปลี่ยนแปลงแล้ว" }; }
+}
+
+export async function deleteMenuStationRoute(_: StationState, form: FormData): Promise<StationState> {
+  const user = await requireOrganizationPermission("menu.manage");
+  const id = readText(form, "routeId");
+  try {
+    const branchId = await db.$transaction(async (tx) => {
+      const route = await tx.menuItemStation.findFirst({ where: { id, station: { branch: { organizationId: user.organizationId } } }, include: { station: true } });
+      if (!route) throw new Error("ไม่พบเส้นทาง");
+      await tx.menuItemStation.delete({ where: { id } });
+      await tx.auditLog.create({ data: { organizationId: user.organizationId, branchId: route.station.branchId, actorId: user.id, action: "menu_route.deleted", entityType: "MenuItemStation", entityId: id, before: { menuItemId: route.menuItemId, stationId: route.stationId } } });
+      return route.station.branchId;
+    }, { isolationLevel: "Serializable" });
+    refreshStationPages(branchId);
+    return { success: "ลบเส้นทางแล้ว" };
+  } catch { return { error: "ลบเส้นทางไม่สำเร็จ กรุณาลองอีกครั้ง" }; }
+}
