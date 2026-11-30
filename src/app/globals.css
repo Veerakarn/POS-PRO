@@ -1421,3 +1421,31 @@ h2 { margin-bottom: 0; font-size: 24px; letter-spacing: -0.035em; }
 .stations-page .menu-form-dialog .station-route-form { grid-template-columns: minmax(0, 1fr); }
 .stations-page .menu-form-dialog input, .stations-page .menu-form-dialog select { font-size: 16px; }
 @media (max-width: 680px) { .stations-page .station-list { grid-template-columns: minmax(0, 1fr); } }
+.printers-page { font-size: 14px; line-height: 1.6; }
+.app-shell .printers-page .dashboard-header h1 { font-size: clamp(24px, 2.5vw, 28px); }
+.printers-page .printer-section h2 { font-size: 20px; }
+.printers-page .printer-card h3, .printers-page .printer-section h3 { font-size: 18px; }
+.printers-page .eyebrow, .printers-page .page-description, .printers-page .printer-section-heading p { font-size: 14px; }
+.printers-page .printer-form label, .printers-page .printer-route-card strong, .printers-page .printer-endpoint, .printers-page .printer-agent-name { font-size: 14px; }
+.printers-page .printer-form input, .printers-page .printer-form select { font-size: 16px; }
+.printers-page .printer-card small, .printers-page .printer-route-card span, .printers-page .printer-job-table small { font-size: 12px; }
+.printers-page .printer-job-table { font-size: 14px; }
+.printers-page .printer-job-table th { font-size: 13px; color: #155442; background: #edf5ef; }
+.printers-page .primary-button { background: #155442; border-color: #155442; color: #fff; font-size: 14px; }
+.printers-page .primary-button:hover { background: #103f32; border-color: #103f32; }
+.printers-page .secondary-button, .printers-page .danger-button { font-size: 14px; }
+.printers-page .printer-status.active, .printers-page .job-status.printed { color: #fff; background: #216649; font-size: 12px; }
+.printers-page .printer-status.inactive, .printers-page .job-status.failed { color: #fff; background: #b4232b; font-size: 12px; }
+.printers-page .job-status.queued { color: #fff; background: #8c5800; font-size: 12px; }
+.printers-page .job-status.claimed { color: #fff; background: #176493; font-size: 12px; }
+.token-rotate-button { display: inline-flex; align-items: center; gap: 7px; }
+.token-rotate-button svg { color: #ad7600; }
+.printer-route-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.printers-page .printer-two-column { grid-template-columns: minmax(0, 1fr); }
+.printers-page .printer-two-column > .primary-button { justify-self: end; grid-row: 1; }
+.printers-page .menu-form-dialog { width: min(520px, calc(100vw - 32px)); }
+.printers-page .menu-form-dialog .route-form { grid-template-columns: minmax(0, 1fr); }
+.printers-page .menu-form-dialog h2 { font-size: 20px; }
+.printers-page .menu-form-dialog .primary-button { width: 100%; min-height: 44px; }
+.printers-page .app-confirm-dialog h2 { font-size: 20px; }
+.printers-page .app-confirm-dialog p { font-size: 16px; line-height: 1.6; }
