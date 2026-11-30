@@ -1106,3 +1106,70 @@ h2 { margin-bottom: 0; font-size: 24px; letter-spacing: -0.035em; }
   .counter-add-menu-copy strong { font-size: 12px; }
   .pos-operation-dialog { padding: 18px; border-radius: 16px; }
 }
+
+.app-shell .dashboard-page { font-size: 14px; line-height: 1.6; }
+.app-shell .dashboard-page .dashboard-hero h1 { font-size: clamp(24px, 2.5vw, 28px); }
+.app-shell .dashboard-page .eyebrow { font-size: 14px; }
+.app-shell .dashboard-page .dashboard-intro { font-size: 14px; }
+.app-shell .dashboard-page .metric-card p { font-size: 14px; }
+.app-shell .dashboard-page .metric-card strong { font-size: 30px; font-weight: 600; }
+.app-shell .dashboard-page .metric-card span { font-size: 13px; }
+.app-shell .dashboard-page .panel-heading h2 { font-size: 18px; }
+.app-shell .dashboard-page .metric-highlight { font-size: 13px; }
+.app-shell .dashboard-page .setup-checklist strong,
+.app-shell .dashboard-page .activity-item strong { font-size: 14px; }
+.app-shell .dashboard-page .setup-checklist small,
+.app-shell .dashboard-page .activity-item small { font-size: 12px; line-height: 1.6; }
+.app-shell .dashboard-page .empty-state { font-size: 14px; }
+.app-shell .dashboard-page .dashboard-branch-button {
+  color: #fff;
+  background: #155442;
+  border-color: #155442;
+  font-size: 14px;
+}
+.app-shell .dashboard-page .dashboard-branch-button:hover { background: #103f32; border-color: #103f32; }
+
+/* Report settings and typography. */
+.app-shell .reports-page { font-size: 14px; line-height: 1.6; }
+.app-shell .reports-page .dashboard-header h1 { font-size: clamp(24px, 2.5vw, 28px); }
+.reports-page .eyebrow, .reports-page .page-description { font-size: 14px; }
+.reports-page .report-header-actions { position: relative; align-items: flex-start; }
+.app-shell .reports-page .primary-button { color: #fff; background: #155442; border-color: #155442; font-size: 14px; }
+.app-shell .reports-page .primary-button:hover { background: #103f32; border-color: #103f32; }
+.reports-page .secondary-button { font-size: 14px; }
+.reports-page .report-metrics span { font-size: 14px; }
+.reports-page .report-metrics small { font-size: 12px; }
+.reports-page .report-metrics strong { font-size: 28px; font-weight: 600; }
+.reports-page .report-panel header h2 { font-size: 18px; font-weight: 700; }
+.reports-page .report-bar-row > span, .reports-page .report-bar-row strong { font-size: 13px; }
+.reports-page .report-bar-row strong { color: #617268; font-weight: 500; }
+.reports-page .report-ranking > div, .reports-page .report-table { font-size: 14px; }
+.reports-page .report-table th { color: #155442; background: #e5f0e9; font-size: 14px; font-weight: 700; border-bottom: 2px solid #b8d3c3; }
+.reports-page .top-menu-panel header h2 { color: #155442; font-size: 20px; }
+.reports-page .empty-state { font-size: 14px; }
+
+.report-settings-dialog {
+  width: min(475px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: 28px 32px;
+  overflow-y: auto;
+  border: 1px solid #e2e6e3;
+  border-radius: 20px;
+  background: #fff;
+  color: var(--ink);
+  font-family: "Noto Sans Thai", "Noto Sans Thai Fallback", sans-serif;
+  box-shadow: 0 20px 60px #0003;
+}
+.report-settings-dialog::backdrop { background: #0009; }
+.report-settings-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-bottom: 12px; margin-bottom: 16px; border-bottom: 1px solid #e7eae8; }
+.report-settings-heading h2 { margin: 0; font-size: 22px; font-weight: 700; }
+.report-settings-close { display: grid; place-items: center; flex-shrink: 0; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 8px; background: transparent; color: #17211d; font-size: 30px; cursor: pointer; }
+.report-settings-close:hover { background: #f0f5f2; }
+.report-settings-form { display: grid; gap: 14px; }
+.report-settings-form label { display: grid; min-width: 0; gap: 7px; font-size: 16px; font-weight: 600; }
+.report-settings-form input, .report-settings-form select { width: 100%; min-width: 0; min-height: 48px; padding: 10px 16px; border: 1px solid #e2e6e3; border-radius: 10px; background: #fff; color: #414843; font-size: 16px; font-weight: 400; }
+.app-shell .reports-page .report-settings-form .primary-button { width: 100%; min-height: 50px; font-size: 18px; font-weight: 600; border-radius: 9px; }
+@media (max-width: 480px) {
+  .report-settings-dialog { padding: 20px; }
+}
