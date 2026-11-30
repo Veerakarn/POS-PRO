@@ -1374,3 +1374,23 @@ h2 { margin-bottom: 0; font-size: 24px; letter-spacing: -0.035em; }
   .promotion-metrics, .promotions-page .branch-layout { grid-template-columns: minmax(0, 1fr); }
   .promotions-page .branch-create-card, .promotions-page .branch-layout > .branch-panel { grid-column: auto; grid-row: auto; }
 }
+
+.membership-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-bottom: 24px; }
+.membership-metrics article { min-width: 0; padding: 22px; background: #fff; border-radius: 16px; box-shadow: 0 5px 20px #103f2a0a; }
+.membership-metrics article > div { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.membership-metrics h2 { margin: 0; font-size: 16px; font-weight: 600; }
+.membership-metrics strong { display: block; color: #155442; margin-top: 12px; font-size: clamp(24px, 2.5vw, 32px); overflow-wrap: anywhere; }
+.membership-kpi-icon { display: grid; place-items: center; flex: 0 0 36px; width: 36px; height: 36px; border-radius: 50%; }
+.membership-kpi-icon.members { color: #007eb8; background: #dff2ff; }
+.membership-kpi-icon.points { color: #b26300; background: #fff2c5; }
+.membership-kpi-icon.redeemed { color: #155442; background: #e5f3e9; }
+.members-page .branch-layout { grid-template-columns: minmax(0, 1fr); }
+.members-page .branch-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.members-page .branch-item { min-width: 0; align-items: start; flex-wrap: wrap; }
+.members-page .primary-button { background: #155442; border-color: #155442; color: #fff; }
+.members-page .primary-button:hover { background: #103f32; border-color: #103f32; }
+.members-page .membership-settings-dialog { width: min(580px, calc(100vw - 32px)); }
+.members-page .membership-settings-dialog input { font-size: 16px; }
+.members-page .membership-settings-dialog .primary-button { width: 100%; min-height: 44px; }
+@media (max-width: 1100px) { .members-page .branch-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 680px) { .membership-metrics, .members-page .branch-list { grid-template-columns: minmax(0, 1fr); } }
