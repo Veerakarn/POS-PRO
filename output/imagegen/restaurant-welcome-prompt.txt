@@ -1,0 +1,3 @@
+Method: built-in image_gen
+Asset: public/restaurant-welcome.webp
+Prompt: Create a photorealistic wide website hero photograph for an elegant contemporary Thai neighborhood restaurant and bar. Landscape 3:1 banner composition. Deep forest green walls, warm pendant lights, polished wooden counter, tasteful shelves with glasses, leafy plants, welcoming cozy evening atmosphere. Right two thirds show the restaurant bar and soft blurred adult diners from behind. Left third clean dark green negative space for overlay welcome text. No lettering, no logos, no UI, no watermark. Professional hospitality photography, realistic lighting.
