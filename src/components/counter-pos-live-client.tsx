@@ -13,7 +13,7 @@ import {
 import { CounterBillingControls } from "@/components/counter-billing-controls";
 import { PosIcon } from "@/components/pos-icon";
 
-export type CounterTableStatus = "ว่าง" | "กำลังสั่ง" | "รออาหาร" | "ขอเช็กบิล";
+export type CounterTableStatus = "ว่าง" | "กำลังสั่ง" | "มีลูกค้า" | "กำลังสั่งอาหาร" | "รออาหาร" | "เสิร์ฟแล้ว" | "เสิร์ฟครบแล้ว" | "ขอเช็กบิล";
 
 export type CounterTable = {
   id: string;
@@ -61,6 +61,10 @@ const statusClass: Record<CounterTableStatus, string> = {
   กำลังสั่ง: "ordering",
   รออาหาร: "waiting",
   ขอเช็กบิล: "check-requested",
+  มีลูกค้า: "occupied",
+  กำลังสั่งอาหาร: "ordering",
+  เสิร์ฟแล้ว: "partly-served",
+  เสิร์ฟครบแล้ว: "served",
 };
 
 const orderItemStatus: Record<string, string> = {
@@ -105,7 +109,7 @@ export function CounterPosLiveClient({
 }) {
   const router = useRouter();
   const [selectedTableId, setSelectedTableId] = useState(() => tables.find((table) => table.id === initialTableId)?.id ?? tables.find((table) => table.hasOpenSession)?.id ?? tables[0]?.id ?? "");
-  const [filter, setFilter] = useState<CounterTableStatus | "ทั้งหมด">("ทั้งหมด");
+  const [filter, setFilter] = useState<CounterTableStatus | "ทั้งหมด" | "จองโต๊ะ" | "เก็บโต๊ะ">("ทั้งหมด");
   const [search, setSearch] = useState("");
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [tableView, setTableView] = useState<"tables" | "detail">(initialTableId ? "detail" : "tables");
@@ -220,7 +224,7 @@ export function CounterPosLiveClient({
   }
 
   return (
-    <main className="pos-page pos-workspace">
+    <main className="pos-page pos-workspace counter-reference">
       {sessionQr ? (
         <div className="session-qr-overlay" role="presentation" onMouseDown={(event) => {
           if (event.target === event.currentTarget) setSessionQr(null);
@@ -275,12 +279,15 @@ export function CounterPosLiveClient({
       </header>
 
       <div className="pos-overview" aria-label="ภาพรวมโต๊ะ">
-        <div><span className="pos-overview-icon"><PosIcon name="tables" /></span><span>โต๊ะทั้งหมด<strong>{tables.length}<small> โต๊ะ</small></strong></span></div>
-        <div><span className="pos-overview-dot available" /><span>โต๊ะว่าง<strong>{availableCount}<small> โต๊ะ</small></strong></span></div>
-        <div><span className="pos-overview-dot occupied" /><span>กำลังใช้งาน<strong>{tables.length - availableCount}<small> โต๊ะ</small></strong></span></div>
-        <div><span className="pos-overview-dot check" /><span>รอเช็กบิล<strong>{checkCount}<small> โต๊ะ</small></strong></span></div>
+        {[
+          { label: "โต๊ะทั้งหมด", count: tables.length, icon: "tables" as const },
+          { label: "โต๊ะว่าง", count: availableCount, icon: "tables" as const },
+          { label: "รอเช็กบิล", count: checkCount, icon: "receipt" as const },
+          { label: "กำลังเก็บโต๊ะ", count: 0, icon: "food" as const },
+          { label: "จองโต๊ะแล้ว", count: 0, icon: "tables" as const },
+          { label: "กำลังใช้งาน", count: tables.filter((table) => table.hasOpenSession).length, icon: "guests" as const },
+        ].map((metric, index) => <div className={index === 0 ? "metric-selected" : ""} key={metric.label}><span>{metric.label}<strong>{metric.count}</strong></span><PosIcon name={metric.icon} /></div>)}
       </div>
-
       <div className="pos-view-switch" aria-label="มุมมอง Counter POS">
         <button aria-pressed={tableView === "tables"} className={tableView === "tables" ? "active" : ""} onClick={() => setTableView("tables")} type="button"><PosIcon name="tables" />โต๊ะทั้งหมด</button>
         <button aria-pressed={tableView === "detail"} className={tableView === "detail" ? "active" : ""} onClick={() => setTableView("detail")} type="button"><PosIcon name="receipt" />{selectedTable.name}</button>
@@ -290,7 +297,7 @@ export function CounterPosLiveClient({
         <section className="table-board" aria-label="ผังโต๊ะ">
           <div className="pos-board-heading"><div><h2>เลือกโต๊ะ</h2><span>{visibleTables.length} จาก {tables.length} โต๊ะ</span></div><div className="pos-board-tools"><label className="pos-search"><PosIcon name="search" /><input aria-label="ค้นหาโต๊ะ" placeholder="ค้นหาชื่อ / เลขโต๊ะ" type="search" value={search} onChange={(event) => setSearch(event.target.value)} /></label><button className={`pos-filter-toggle${filtersOpen ? " active" : ""}`} aria-label="กรองสถานะโต๊ะ" aria-expanded={filtersOpen} aria-controls="pos-status-filters" type="button" onClick={() => setFiltersOpen(!filtersOpen)}><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round"><path d="M4 6h16M7 12h13m-10 6h10" /></svg></button></div></div>
           <div className={`filter-row${filtersOpen ? " is-filter-open" : ""}`} id="pos-status-filters" aria-label="กรองสถานะโต๊ะ">
-            {(["ทั้งหมด", "ว่าง", "กำลังสั่ง", "รออาหาร", "ขอเช็กบิล"] as const).map((status) => (
+            {(["ทั้งหมด", "ว่าง", "จองโต๊ะ", "มีลูกค้า", "กำลังสั่งอาหาร", "รออาหาร", "เสิร์ฟแล้ว", "เสิร์ฟครบแล้ว", "ขอเช็กบิล", "เก็บโต๊ะ"] as const).map((status) => (
               <button
                 className={filter === status ? "filter-button active" : "filter-button"}
                 aria-pressed={filter === status}
@@ -342,7 +349,7 @@ export function CounterPosLiveClient({
             </div>
           ) : (
             <>
-              <details className="pos-qr-details" open key={selectedTable.id}><summary><PosIcon name="qr" /><span>QR ประจำโต๊ะ</span><span className="pos-qr-chevron" aria-hidden="true">⌄</span></summary>
+              <div className="pos-qr-details" key={selectedTable.id}>
               <section aria-label={`QR ของ ${selectedTable.name}`} className="counter-active-qr">
                 <div className="counter-active-qr-heading">
                   <div><p className="eyebrow">QR ประจำรอบโต๊ะ</p><h3>{selectedTable.name}</h3></div>
@@ -354,7 +361,7 @@ export function CounterPosLiveClient({
                       <Image alt={`QR รอบปัจจุบันของ ${selectedTable.name}`} height={148} src={selectedQrImage} unoptimized width={148} />
                     </button>
                     <div className="counter-active-qr-details">
-                      <p>ให้ลูกค้าสแกน QR นี้เพื่อสั่งอาหาร เป็นรหัสของรอบโต๊ะปัจจุบัน</p>
+                      <p>QR สั่งอาหารโต๊ะ {selectedTable.name}</p>
                       <button className="secondary-button" onClick={() => { if (selectedSessionId) showQr(selectedSessionId, selectedTable.id, selectedTable.name, selectedQrImage); }} type="button">ขยาย QR</button>
                       <button className="primary-button" disabled={!selectedSessionId || isQrPrinting} onClick={() => { if (selectedSessionId) printQr(selectedTable.id, selectedSessionId); }} type="button">
                         {isQrPrinting ? "กำลังส่งพิมพ์…" : "พิมพ์ QR"}
@@ -374,7 +381,7 @@ export function CounterPosLiveClient({
                 )}
                 {qrPrintFeedback?.sessionId === selectedSessionId ? <p className={`pos-feedback ${qrPrintFeedback.tone}`} role="status">{qrPrintFeedback.message}</p> : null}
               </section>
-              </details>
+              </div>
               <div className="pos-order-list-heading"><h3>รายการอาหาร</h3><span>{selectedTable.orderLines.reduce((sum, item) => sum + item.quantity, 0)} รายการ</span></div>
               {selectedTable.orderLines.length ? (
                 <div className="order-lines">
