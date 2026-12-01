@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState, useTransition } from "react";
+import { useEffect, useId, useMemo, useRef, useState, useTransition } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -43,6 +43,14 @@ export function CounterAddItemsClient({
   tableName: string;
 }) {
   const router = useRouter();
+  const confirmDialog = useRef<HTMLDialogElement>(null);
+  const confirmTitleId = useId();
+  const [confirmation, setConfirmation] = useState<{ type: "remove"; id: string; name: string } | { type: "send" } | null>(null);
+  useEffect(() => {
+    const dialog = confirmDialog.current;
+    if (confirmation && dialog && !dialog.open) dialog.showModal();
+    if (!confirmation && dialog?.open) dialog.close();
+  }, [confirmation]);
   const [category, setCategory] = useState("ทั้งหมด");
   const [search, setSearch] = useState("");
   const [cart, setCart] = useState<CartItem[]>([]);
@@ -71,6 +79,11 @@ export function CounterAddItemsClient({
   }
 
   function changeQuantity(itemId: string, delta: number) {
+    const item = cart.find((line) => line.id === itemId);
+    if (item && delta < 0 && item.quantity === 1) {
+      setConfirmation({ type: "remove", id: item.id, name: item.name });
+      return;
+    }
     setCart((current) => current
       .map((item) => item.id === itemId ? { ...item, quantity: item.quantity + delta } : item)
       .filter((item) => item.quantity > 0));
@@ -100,17 +113,19 @@ export function CounterAddItemsClient({
   }
 
   return (
-    <main className="counter-add-items-page">
+    <main className="counter-add-items-page counter-add-reference">
       <header className="counter-add-items-header">
-        <div className="counter-add-header-top"><Link className="counter-back-link" href={`/pos/${branchId}?table=${encodeURIComponent(tableId)}`}>← กลับหน้าโต๊ะ</Link><span>{restaurantName} · {branchName}</span></div>
-        <div className="counter-add-title-row"><div><p className="eyebrow">COUNTER POS / รับออเดอร์</p><h1>วันนี้รับอะไรดี?</h1><p>เลือกเมนู เพิ่มจำนวน แล้วส่งเข้าครัวได้เลย</p></div><span className="counter-table-tag"><PosIcon name="tables" /><span>รับออเดอร์ให้<strong>{tableName}</strong></span></span></div>
+        <h1>เพิ่มรายการ</h1>
+        <Link className="primary-button counter-return-button" href={`/pos/${branchId}?table=${encodeURIComponent(tableId)}`}><PosIcon name="tables" /> เคาน์เตอร์</Link>
+        <span className="sr-only">{restaurantName} · {branchName}</span>
       </header>
-      <div className="counter-add-items-layout">
-        <section className="counter-add-menu-panel" aria-label="เมนูอาหาร">
-          <div className="counter-menu-toolbar"><div><h2>เมนูอาหาร</h2><span>{visibleMenuItems.length} เมนูพร้อมเลือก</span></div><label className="pos-search"><PosIcon name="search" /><input type="search" aria-label="ค้นหาเมนู" placeholder="ค้นหาชื่อเมนู…" value={search} onChange={(event) => setSearch(event.target.value)} /></label></div>
           <nav className="counter-add-category-row" aria-label="หมวดหมู่เมนู">
             {categories.map((name) => <button aria-pressed={category === name} className={category === name ? "filter-button active" : "filter-button"} key={name} onClick={() => setCategory(name)} type="button">{name}<span>{name === "ทั้งหมด" ? menuItems.length : menuItems.filter((item) => item.category === name).length}</span></button>)}
           </nav>
+      <div className="counter-add-items-layout">
+        <section className="counter-add-menu-panel" aria-label="เมนูอาหาร">
+          <div className="counter-menu-toolbar"><div><h2>{category}</h2><span>{visibleMenuItems.length} รายการ</span></div><label className="pos-search"><PosIcon name="search" /><input type="search" aria-label="ค้นหาเมนู" placeholder="ค้นหาชื่อเมนู…" value={search} onChange={(event) => setSearch(event.target.value)} /></label></div>
+
           {visibleMenuItems.length ? <div className="counter-add-menu-grid">
             {visibleMenuItems.map((item) => (
               <button aria-label={`เพิ่ม ${item.name}`} className={`counter-add-menu-item${cart.some((line) => line.id === item.id) ? " in-cart" : ""}`} key={item.id} onClick={() => addItem(item)} disabled={isPending} type="button">
@@ -123,18 +138,31 @@ export function CounterAddItemsClient({
           </div> : <div className="pos-table-empty"><PosIcon name="food" /><h3>{menuItems.length ? "ไม่พบเมนูที่ค้นหา" : "ยังไม่มีเมนูที่พร้อมขาย"}</h3>{menuItems.length ? <button type="button" className="secondary-button" onClick={() => { setSearch(""); setCategory("ทั้งหมด"); }}>ดูเมนูทั้งหมด</button> : <p>เพิ่มเมนูที่พร้อมขายก่อนเริ่มรับออเดอร์</p>}</div>}
         </section>
         <aside className="counter-add-cart-panel" aria-label="สรุปออเดอร์ใหม่" aria-busy={isPending}>
-          <div className="panel-heading"><div><p className="eyebrow">ออเดอร์ใหม่</p><h2><PosIcon name="receipt" />{tableName}</h2></div><span className="counter-cart-count" aria-live="polite">{itemCount} รายการ</span></div>
+          <div className="panel-heading"><div><p className="eyebrow">รายการอาหาร</p><h2><PosIcon name="receipt" />{tableName}</h2></div><span className="counter-cart-count" aria-live="polite">{itemCount} รายการ</span></div>
           {cart.length ? <div className="counter-add-cart-list">
-            {cart.map((item) => <article className="counter-add-cart-item" key={item.id}><div><strong>{item.name}</strong><small>{formatBaht(item.priceSatang * item.quantity)}</small></div><div className="counter-add-quantity"><button aria-label={`ลดจำนวน ${item.name}`} disabled={isPending} onClick={() => changeQuantity(item.id, -1)} type="button">−</button><span>{item.quantity}</span><button aria-label={`เพิ่มจำนวน ${item.name}`} disabled={isPending || item.quantity >= 20} onClick={() => changeQuantity(item.id, 1)} type="button">+</button></div></article>)}
+            {cart.map((item) => <article className="counter-add-cart-item" key={item.id}><div><strong>{item.name}</strong><small>{formatBaht(item.priceSatang * item.quantity)}</small></div><div className="counter-add-quantity"><button aria-label={`ลดจำนวน ${item.name}`} disabled={isPending} onClick={() => changeQuantity(item.id, -1)} type="button">−</button><span>{item.quantity}</span><button aria-label={`เพิ่มจำนวน ${item.name}`} disabled={isPending || item.quantity >= 20} onClick={() => changeQuantity(item.id, 1)} type="button">+</button><button className="counter-cart-remove" aria-label={`ลบ ${item.name}`} disabled={isPending} onClick={() => setConfirmation({ type: "remove", id: item.id, name: item.name })} type="button">×</button></div></article>)}
           </div> : <div className="counter-add-cart-empty"><PosIcon name="receipt" /><strong>เริ่มออเดอร์ใหม่</strong><p>แตะเมนูที่ต้องการ<br />รายการอาหารจะแสดงที่นี่</p></div>}
           <div className="counter-cart-footer">
-          <div className="counter-add-cart-total"><span>รวมรายการใหม่</span><strong>{formatBaht(cartTotal)}</strong></div>
+          <div className="counter-add-cart-total"><span>ยอดรวม</span><strong>{formatBaht(cartTotal)}</strong></div>
           {feedback ? <p className="form-error" role="alert">{feedback}</p> : null}
-          <button className="primary-button" disabled={isPending || !cart.length} onClick={sendOrder} type="button">{isPending ? "กำลังส่งออเดอร์…" : <>ส่งออเดอร์เข้าครัว<PosIcon name="arrow" /></>}</button>
+          <button className="primary-button" disabled={isPending || !cart.length} onClick={() => setConfirmation({ type: "send" })} type="button">{isPending ? "กำลังส่งออเดอร์…" : <>ส่งออเดอร์</>}</button>
           <p>ตรวจรายการให้ครบก่อนส่งเข้าครัว</p>
           </div>
         </aside>
       </div>
+      <dialog ref={confirmDialog} className={`counter-cart-confirm ${confirmation?.type === "remove" ? "is-danger" : "is-success"}`} aria-labelledby={confirmTitleId} onCancel={() => setConfirmation(null)}>
+        <div className="counter-confirm-icon" aria-hidden="true">{confirmation?.type === "remove" ? "!" : "✓"}</div>
+        <h2 id={confirmTitleId}>{confirmation?.type === "remove" ? "ยืนยันลบรายการ" : "ยืนยันส่งออเดอร์"}</h2>
+        <p>{confirmation?.type === "remove" ? `ยืนยันลบรายการ “${confirmation.name}” ใช่หรือไม่?` : "ยืนยันส่งออเดอร์ทั้งหมดเข้าครัว/บาร์ ใช่หรือไม่?"}</p>
+        <div className="counter-confirm-actions">
+          <button className="secondary-button" type="button" autoFocus onClick={() => setConfirmation(null)}>ยกเลิก</button>
+          <button className={confirmation?.type === "remove" ? "danger-button" : "primary-button"} disabled={isPending} type="button" onClick={() => {
+            if (confirmation?.type === "remove") setCart((current) => current.filter((item) => item.id !== confirmation.id));
+            else if (confirmation?.type === "send") sendOrder();
+            setConfirmation(null);
+          }}>ยืนยัน</button>
+        </div>
+      </dialog>
     </main>
   );
 }
