@@ -691,3 +691,30 @@ export async function mergeCounterTable(input: { branchId: string; tableId: stri
     return result;
   } catch { return { error: "รวมโต๊ะไม่สำเร็จ กรุณาลองอีกครั้ง" }; }
 }
+
+export async function cancelCounterTable(input: { branchId: string; tableId: string; sessionId: string }): Promise<CounterActionResult> {
+  if (!isSafeIdentifier(input.branchId) || !isSafeIdentifier(input.tableId) || !isSafeIdentifier(input.sessionId)) return { error: "ข้อมูลโต๊ะไม่ถูกต้อง" };
+  const user = await requirePermission("payment.manage", input.branchId);
+  try {
+    await db.$transaction(async (tx) => {
+      const session = await tx.tableSession.findFirst({
+        where: { id: input.sessionId, tableId: input.tableId, branchId: input.branchId, branch: { organizationId: user.organizationId }, status: { in: ["OPEN", "CHECK_REQUESTED", "PAYMENT_IN_PROGRESS"] } },
+        select: { id: true, bills: { where: { status: { not: "VOIDED" } }, select: { id: true } }, orders: { select: { id: true, items: { where: { status: { not: "CANCELLED" } }, select: { id: true } } } } },
+      });
+      if (!session) throw new Error("รอบโต๊ะเปลี่ยนไปแล้ว กรุณาโหลดใหม่");
+      if (session.bills.length) throw new Error("โต๊ะนี้มีบิลแล้ว กรุณาจัดการบิลและการคืนเงินก่อนยกเลิกโต๊ะ");
+      for (const order of session.orders) {
+        for (const item of order.items) {
+          await restoreCancelledOrderItemIngredients(tx, { orderItemId: item.id, branchId: input.branchId, organizationId: user.organizationId, actorName: user.displayName });
+          await tx.orderItem.update({ where: { id: item.id }, data: { status: "CANCELLED", cancelledAt: new Date(), cancelledById: user.id, cancellationReason: "ยกเลิกโต๊ะจากเคาน์เตอร์", stockRestored: true } });
+        }
+        await tx.order.update({ where: { id: order.id }, data: { status: "CANCELLED" } });
+      }
+      await tx.serviceRequest.updateMany({ where: { tableSessionId: session.id, status: { in: ["OPEN", "ACKNOWLEDGED"] } }, data: { status: "CANCELLED" } });
+      await tx.tableSession.update({ where: { id: session.id }, data: { status: "CANCELLED", closedAt: new Date() } });
+      await tx.auditLog.create({ data: { organizationId: user.organizationId, branchId: input.branchId, actorId: user.id, action: "table.cancelled", entityType: "TableSession", entityId: session.id, after: { status: "CANCELLED" } } });
+    }, { isolationLevel: "Serializable", timeout: 30000 });
+    refreshCounterPages(input.branchId);
+    return { success: "ยกเลิกโต๊ะและคืนสต็อกแล้ว" };
+  } catch (error) { return { error: error instanceof Error ? error.message : "ยกเลิกโต๊ะไม่สำเร็จ" }; }
+}
