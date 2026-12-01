@@ -151,10 +151,12 @@ export function CounterBillingControls({
 
   return (
     <section className="billing-controls" aria-label="จัดการบิลและโต๊ะ">
+      <div className="billing-footer-summary"><span>ยอดรวม ({table.orderLines.reduce((sum, item) => sum + item.quantity, 0)} รายการ)</span><strong>{money(table.totalSatang)}</strong></div>
       <div className="billing-section-heading">
         <div>
-          <p className="eyebrow">จัดการโต๊ะ</p>
-          <h3>บิลและการชำระเงิน</h3>
+          <p className="eyebrow">บิลและการชำระเงิน</p>
+<h3>บิลและการชำระเงิน</h3>
+          {canManagePayments && availableLines.length ? <button className="secondary-button compact billing-footer-split" type="button" disabled={isPending} onClick={() => { setFeedback(null); setActiveOperation("split"); }}>แยกบิลตามรายการ</button> : null}
         </div>
         {availableLines.length ? (
           <button
@@ -324,7 +326,7 @@ function BillCard({
   }
 
   function submitPayment() {
-    const amountSatang = paymentAmountSatang;
+    const amountSatang = selectedPaymentMethod?.isCash ? Math.min(paymentAmountSatang, remaining) : paymentAmountSatang;
     if (!Number.isInteger(amountSatang) || amountSatang < 1 || !paymentMethod) return;
     run(
       () => receiveCounterPayment({ branchId, billId: bill.id, method: paymentMethod, amountSatang, idempotencyKey: paymentKey }),
@@ -357,10 +359,10 @@ function BillCard({
       {bill.discounts.length ? <div className="bill-discount-history">{bill.discounts.map((discount) => <small key={discount.id}>ส่วนลด {money(discount.amountSatang)} · {discount.reason}</small>)}</div> : null}
 
       {bill.member ? <div className="bill-member-info"><strong>สมาชิก · {bill.member.name}</strong><span>{bill.member.phone} · {bill.member.points} แต้ม</span></div> : null}
-      {canManagePayments && remaining > 0 ? <div className="bill-control-grid">
+      {canManagePayments && remaining > 0 ? <details className="bill-extra-options"><summary>+ เพิ่มส่วนลด / รหัสสมาชิก</summary><div className="bill-control-grid">
         <div className="bill-action-form"><label><span>รหัสโปรโมชั่น</span><input maxLength={24} onChange={(event) => setPromoCode(event.target.value.toUpperCase())} placeholder="เช่น LUNCH10" value={promoCode} /></label><button className="secondary-button" disabled={isPending || promoCode.trim().length < 3} onClick={() => run(() => applyCounterPromoCode({ branchId, billId: bill.id, code: promoCode }), () => setPromoCode("") )} type="button">ใช้รหัส</button></div>
         {!bill.member ? <div className="bill-action-form"><label><span>เบอร์สมาชิก</span><input autoComplete="tel" inputMode="tel" onChange={(event) => setMemberPhone(event.target.value)} placeholder="08xxxxxxxx" value={memberPhone} /></label><label><span>ชื่อ</span><input maxLength={100} onChange={(event) => setMemberName(event.target.value)} value={memberName} /></label><button className="secondary-button" disabled={isPending || memberName.trim().length < 2 || memberPhone.trim().length < 9} onClick={() => run(() => linkCounterMember({ branchId, billId: bill.id, phone: memberPhone, name: memberName }), () => { setMemberPhone(""); setMemberName(""); })} type="button">สมัคร/ผูกสมาชิก</button></div> : <button className="secondary-button" disabled={isPending} onClick={() => run(() => redeemCounterMemberPoints({ branchId, billId: bill.id }))} type="button">แลกแต้มเป็นส่วนลด</button>}
-      </div> : null}
+      </div></details> : null}
       {bill.taxInvoices.map((invoice) => <p className="tax-invoice-link" key={invoice.id}><Link href={`/tax-invoices/${invoice.id}`}>เปิดใบกำกับภาษี {invoice.invoiceNumber}</Link></p>)}
       {canManagePayments && bill.status === "PAID" && bill.taxInvoices.length === 0 ? <TaxInvoiceIssueForm branchId={branchId} billId={bill.id} /> : null}
 
@@ -374,11 +376,15 @@ function BillCard({
             <button className="secondary-button" disabled={isPending || !discountValue || discountReason.trim().length < 3} onClick={submitDiscount} type="button">ใช้ส่วนลด</button>
           </details>
           <div className="bill-action-form payment-form">
-            <label><span>ช่องทาง</span><select onChange={(event) => setPaymentMethod(event.target.value)} value={paymentMethod}>{paymentOptions.map((method) => <option key={method.code} value={method.code}>{paymentMethodLabel(method)}</option>)}</select></label>
+            <label className="payment-select-label"><span>ช่องทางการชำระเงิน</span><select onChange={(event) => setPaymentMethod(event.target.value)} value={paymentMethod}>{paymentOptions.map((method) => <option key={method.code} value={method.code}>{paymentMethodLabel(method)}</option>)}</select></label>
+            <div className="counter-payment-options" aria-label="ช่องทางการชำระเงิน">{paymentOptions.map((method) => <button className={paymentMethod === method.code ? "active" : ""} type="button" key={method.code} disabled={isPending} aria-pressed={paymentMethod === method.code} onClick={() => setPaymentMethod(method.code)}>
+              <span aria-hidden="true">{method.isCash ? "฿" : method.code === "CARD" ? "▤" : "▦"}</span>{paymentMethodLabel(method)}
+            </button>)}</div>
             {selectedPaymentHint ? <small className="payment-method-hint">{selectedPaymentHint}</small> : null}
-            <label><span>รับชำระ (บาท)</span><input max={(remaining / 100).toFixed(2)} min="0.01" onChange={(event) => setPaymentAmount(event.target.value)} step="0.01" type="number" value={paymentAmount} /></label>
+            <label><span>{selectedPaymentMethod?.isCash ? "รับเงินมา (บาท)" : "รับชำระ (บาท)"}</span><input max={selectedPaymentMethod?.isCash ? undefined : (remaining / 100).toFixed(2)} min="0.01" onChange={(event) => setPaymentAmount(event.target.value)} step="0.01" type="number" value={paymentAmount} /></label>
+            {selectedPaymentMethod?.isCash ? <><div className="counter-cash-presets">{[remaining, 50000, 100000].map((amount, index) => <button type="button" key={index} disabled={isPending} onClick={() => setPaymentAmount((amount / 100).toFixed(2))}>{index === 0 ? "พอดี" : money(amount)}</button>)}</div><div className="counter-cash-change"><span>เงินทอน</span><strong>{money(Number.isFinite(paymentAmountSatang) ? Math.max(0, paymentAmountSatang - remaining) : 0)}</strong></div></> : null}
             {selectedPaymentMethod?.isCash && !hasOpenCashShift ? <small className="cash-shift-warning">ต้องเปิดกะเงินสดก่อนรับช่องทางนี้</small> : null}
-            <button className="primary-button" disabled={isPending || remaining < 1 || !Number.isInteger(paymentAmountSatang) || paymentAmountSatang < 1 || paymentAmountSatang > remaining || !paymentMethod || (Boolean(selectedPaymentMethod?.isCash) && !hasOpenCashShift)} onClick={submitPayment} type="button">รับชำระ</button>
+            <button className="primary-button" disabled={isPending || remaining < 1 || !Number.isInteger(paymentAmountSatang) || paymentAmountSatang < 1 || (!selectedPaymentMethod?.isCash && paymentAmountSatang > remaining) || !paymentMethod || (Boolean(selectedPaymentMethod?.isCash) && !hasOpenCashShift)} onClick={submitPayment} type="button">รับชำระ</button>
           </div>
         </div>
       ) : null}
