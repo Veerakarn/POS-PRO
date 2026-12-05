@@ -438,6 +438,7 @@ function RoleEditor({ role }: { role: RoleOption }) {
         <label htmlFor={`role-name-${role.id}`}><span>ชื่อบทบาท</span><input defaultValue={role.name} id={`role-name-${role.id}`} maxLength={60} name="name" required /></label>
         <label htmlFor={`role-description-${role.id}`}><span>คำอธิบาย</span><input defaultValue={role.description ?? ""} id={`role-description-${role.id}`} maxLength={240} name="description" /></label>
       </div>
+      {role.permissions.includes("payment.manage") ? <p className="staff-scope-note">บทบาทนี้ยังมีสิทธิ์การเงินแบบเดิมที่ครอบคลุมหลายการทำงาน เมื่อบันทึกสิทธิ์ที่เลือก ระบบจะเปลี่ยนเป็นรายการสิทธิ์ใหม่ที่แสดงด้านล่าง</p> : null}
       <PermissionFields idPrefix={`role-${role.id}`} onChange={setPermissions} selected={permissions} />
       <Feedback state={state} />
       <button className="primary-button" disabled={pending || !permissions.length} type="submit">{pending ? "กำลังบันทึก…" : "บันทึกบทบาท"}</button>
@@ -479,6 +480,7 @@ function RoleCard({ role }: { role: RoleOption }) {
       <div className="staff-role-meta"><span>{role.assignmentCount} การมอบหมาย</span><span>{permissionNames.length} สิทธิ์</span></div>
       <div className="staff-permission-chips" aria-label={`สิทธิ์ของบทบาท ${role.name}`}>
         {permissionNames.length ? permissionNames.map((permission) => <span key={permission.key}>{permission.label}</span>) : <span className="staff-empty-chip">ยังไม่มีสิทธิ์</span>}
+        {role.permissions.includes("payment.manage") ? <span className="legacy-permission-tag">สิทธิ์การเงินเดิม · กว้าง</span> : null}
       </div>
       {role.isSystem ? (
         <p className="staff-system-note">บทบาทระบบถูกล็อกเพื่อรักษาสิทธิ์เจ้าของร้าน</p>

@@ -24,8 +24,8 @@ function refresh(branchId: string) {
   revalidatePath("/dashboard");
 }
 
-async function managedBranch(branchId: string) {
-  const user = await requirePermission("payment.manage", branchId);
+async function managedBranch(branchId: string, permission: "cashshift.operate" | "cashshift.manage") {
+  const user = await requirePermission(permission, branchId);
   const branch = await db.branch.findFirst({ where: { id: branchId, organizationId: user.organizationId }, select: { id: true } });
   return { user, branch };
 }
@@ -35,7 +35,7 @@ export async function openCashShift(_: ShiftActionState, formData: FormData): Pr
   const openingCashSatang = bahtToSatang(text(formData, "openingCash"));
   const note = text(formData, "note");
   if (!branchId || openingCashSatang === null || note.length > 200) return { error: "กรอกเงินสดตั้งต้นให้ถูกต้อง" };
-  const { user, branch } = await managedBranch(branchId);
+  const { user, branch } = await managedBranch(branchId, "cashshift.operate");
   if (!branch) return { error: "ไม่พบสาขา" };
   try {
     const shift = await db.$transaction(async (tx) => {
@@ -57,7 +57,7 @@ export async function closeCashShift(_: ShiftActionState, formData: FormData): P
   const closingCashSatang = bahtToSatang(text(formData, "closingCash"));
   const note = text(formData, "note");
   if (!branchId || !shiftId || closingCashSatang === null || note.length > 200) return { error: "กรอกยอดเงินสดที่นับได้ให้ถูกต้อง" };
-  const { user, branch } = await managedBranch(branchId);
+  const { user, branch } = await managedBranch(branchId, "cashshift.operate");
   if (!branch) return { error: "ไม่พบสาขา" };
   try {
     const summary = await db.$transaction(async (tx) => {
@@ -76,7 +76,7 @@ export async function createPaymentMethod(_: ShiftActionState, formData: FormDat
   const name = text(formData, "name");
   const isCash = text(formData, "isCash") === "on";
   if (!branchId || !/^[A-Z0-9_]{2,30}$/.test(code) || name.length < 2 || name.length > 60) return { error: "กรอกชื่อและรหัสช่องทางชำระให้ถูกต้อง" };
-  const { user, branch } = await managedBranch(branchId);
+  const { user, branch } = await managedBranch(branchId, "cashshift.manage");
   if (!branch) return { error: "ไม่พบสาขา" };
   try {
     const method = await db.$transaction(async (tx) => {
@@ -97,7 +97,7 @@ export async function togglePaymentMethod(_: ShiftActionState, formData: FormDat
   const branchId = text(formData, "branchId");
   const methodId = text(formData, "methodId");
   const isActive = text(formData, "isActive") === "true";
-  const { user, branch } = await managedBranch(branchId);
+  const { user, branch } = await managedBranch(branchId, "cashshift.manage");
   if (!branch) return { error: "ไม่พบสาขา" };
   const method = await db.paymentMethodSetting.findFirst({ where: { id: methodId, branchId }, select: { id: true, name: true } });
   if (!method) return { error: "ไม่พบช่องทางชำระ" };

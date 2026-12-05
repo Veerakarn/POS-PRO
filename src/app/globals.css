@@ -419,6 +419,7 @@ h2 { margin-bottom: 0; font-size: 24px; letter-spacing: -0.035em; }
 .staff-role-meta { display: flex; gap: 8px; margin-top: 14px; }
 .staff-role-meta span { padding: 5px 8px; color: var(--muted); background: #f4f6f4; border-radius: 7px; font-size: 10px; font-weight: 800; }
 .staff-permission-chips > span { padding: 5px 7px; font-size: 10px; }
+.staff-permission-chips > .legacy-permission-tag { color: #8a4a18; background: #fff4e8; border-color: #f2d4b7; }
 .staff-system-note { margin: 16px 0 0; padding-top: 13px; color: var(--muted); border-top: 1px solid var(--line); font-size: 11px; line-height: 1.5; }
 .staff-role-create-card { min-width: 0; }
 .staff-management :is(button, a, input, select, textarea, summary):focus-visible, .staff-page :is(button, a, input, select, textarea, summary):focus-visible { outline: 3px solid rgba(31, 106, 78, .28); outline-offset: 2px; }

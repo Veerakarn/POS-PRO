@@ -21,7 +21,7 @@ export async function refundSalePayment(_: RefundState, formData: FormData): Pro
   const reason = text(formData, "reason");
   const amountSatang = bahtToSatang(text(formData, "amount"));
   if (!branchId || !paymentId || !idempotencyKey || amountSatang === null || amountSatang < 1 || reason.length < 3 || reason.length > 200) return { error: "กรอกยอดและเหตุผลคืนเงินให้ถูกต้อง" };
-  const user = await requirePermission("payment.manage", branchId);
+  const user = await requirePermission("payment.refund", branchId);
   try {
     const refund = await db.$transaction(async (tx) => {
       const branch = await tx.branch.findFirst({ where: { id: branchId, organizationId: user.organizationId }, select: { id: true } });

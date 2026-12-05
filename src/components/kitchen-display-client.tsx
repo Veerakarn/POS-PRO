@@ -4,16 +4,12 @@ import { useEffect, useState, useTransition } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { setKitchenTracking, updateKitchenOrder } from "@/app/kitchen/actions";
-import { groupKitchenOrders, orderItemStatusLabels, type KitchenLine } from "@/lib/order-progress";
+import { groupKitchenOrders, orderItemStatusLabels } from "@/lib/order-progress";
+import type { ProductionArea } from "@/lib/production-access";
+import type { ProductionStationBoard, ProductionTicket } from "@/lib/production-board";
 
-export type KitchenTicket = KitchenLine & { tableCode: string };
-
-export type KitchenStationBoard = {
-  id: string;
-  name: string;
-  kind: string;
-  tickets: KitchenTicket[];
-};
+export type KitchenTicket = ProductionTicket;
+export type KitchenStationBoard = ProductionStationBoard;
 
 export function KitchenDisplayClient({
   branchId,
@@ -21,12 +17,18 @@ export function KitchenDisplayClient({
   branchName,
   stations,
   unroutedTickets,
+  area,
+  canManageTracking,
+  canManageStations,
 }: {
   branchId: string;
   trackingEnabled: boolean;
   branchName: string;
   stations: KitchenStationBoard[];
   unroutedTickets: KitchenTicket[];
+  area: ProductionArea;
+  canManageTracking: boolean;
+  canManageStations: boolean;
 }) {
   const router = useRouter();
   const [pending, startTransition] = useTransition();
@@ -55,7 +57,7 @@ export function KitchenDisplayClient({
         <footer><span className="kitchen-wait-time">◷ {ticket.createdAtLabel}</span>
           {trackingEnabled ? <button disabled={pending} onClick={() => {
             if (nextStatus === "SERVED" && !window.confirm(`ยืนยันว่าเสิร์ฟออเดอร์ #${ticket.orderNumber} โต๊ะ ${ticket.tableName} แล้ว?`)) return;
-            run(() => updateKitchenOrder({ branchId, orderId: ticket.orderId, stationId, status: nextStatus }));
+            run(() => updateKitchenOrder({ branchId, orderId: ticket.orderId, stationId, status: nextStatus, area }));
           }} type="button">
             {pending ? "กำลังบันทึก…" : hasNew ? "รับออเดอร์" : "เสิร์ฟแล้ว"}
           </button> : null}
@@ -77,16 +79,16 @@ export function KitchenDisplayClient({
   }, [router]);
 
   return (
-    <main className="kitchen-page">
+    <main className={`kitchen-page ${area === "BAR" ? "production-bar-page" : "production-kitchen-page"}`}>
       <header className="kitchen-header">
-        <div><p className="eyebrow">Kitchen display · {branchName}</p><h1>คิวครัวและบาร์</h1><p>รวมรายการตามออเดอร์และจุดผลิต · อัปเดตทุก 5 วินาที · {trackingEnabled ? "นำออกเมื่อเสิร์ฟแล้วหรือปิดโต๊ะ" : "นำออกเมื่อปิดโต๊ะ"}</p></div>
-        <Link className="secondary-button" href="/settings/stations">ตั้งค่าจุดผลิต</Link>
+        <div><p className="eyebrow">{area === "BAR" ? "Bar display" : "Kitchen display"} · {branchName}</p><h1>{area === "BAR" ? "คิวบาร์" : "คิวครัว"}</h1><p>รายการของจุดผลิต{area === "BAR" ? "บาร์" : "ครัว"} · อัปเดตทุก 5 วินาที · {trackingEnabled ? "นำออกเมื่อเสิร์ฟแล้วหรือปิดโต๊ะ" : "นำออกเมื่อปิดโต๊ะ"}</p></div>
+        {canManageStations ? <Link className="secondary-button" href="/settings/stations">ตั้งค่าจุดผลิต</Link> : null}
       </header>
 
-      <section className="kitchen-tracking-settings">
+      {area === "KITCHEN" && canManageTracking ? <section className="kitchen-tracking-settings">
         <div><strong>ติดตามสถานะอาหารให้ลูกค้า</strong><p>{trackingEnabled ? "เปิดอยู่: กดรับออเดอร์และเสิร์ฟแล้ว ลูกค้าจะเห็นสถานะอัตโนมัติ" : "ปิดอยู่: ไม่ต้องกดสถานะ และซ่อนสถานะอาหารจากหน้าลูกค้า"}</p><small>ออเดอร์ที่รับแล้วจะอยู่จนกว่าจะกดเสิร์ฟ รายการที่เสิร์ฟแล้วจะไม่กลับมาแสดงเมื่อสลับการตั้งค่า</small></div>
         <button aria-checked={trackingEnabled} role="switch" className="secondary-button" disabled={pending} onClick={() => run(() => setKitchenTracking({ branchId, enabled: !trackingEnabled }))} type="button">{trackingEnabled ? "ปิดการติดตามสถานะ" : "เปิดการติดตามสถานะ"}</button>
-      </section>
+      </section> : null}
       {feedback.error ? <p className="form-error" role="alert">{feedback.error}</p> : null}
       {feedback.success ? <p className="form-success" role="status">{feedback.success}</p> : null}
       {unroutedTickets.length ? <section className="unrouted-tickets"><div><strong>มี {unroutedTickets.length} รายการที่ยังไม่ได้กำหนดจุดผลิต</strong><span>จัดการสถานะได้ที่นี่ หรือกำหนดเส้นทางเมนูจากหน้าตั้งค่าจุดผลิต</span></div><div className="kitchen-ticket-list">{renderTickets(unroutedTickets, null)}</div></section> : null}

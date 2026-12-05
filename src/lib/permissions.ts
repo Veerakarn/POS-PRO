@@ -3,11 +3,22 @@ export const permissionCatalog = [
   { key: "branch.manage", label: "จัดการสาขา", description: "เพิ่มและตั้งค่าสาขา", scope: "organization" },
   { key: "menu.manage", label: "จัดการเมนูกลาง", description: "หมวดหมู่ เมนู ราคา และสูตรกลาง", scope: "organization" },
   { key: "user.manage", label: "จัดการพนักงาน", description: "บัญชี บทบาท PIN และสิทธิ์", scope: "organization" },
-  { key: "table.manage", label: "จัดการโต๊ะและ QR", description: "โต๊ะและ QR ภายในสาขา", scope: "branch" },
-  { key: "pos.use", label: "ใช้งาน Counter POS", description: "เปิดโต๊ะและรับออเดอร์ที่เคาน์เตอร์", scope: "branch" },
-  { key: "kitchen.view", label: "จัดการคิวครัวและบาร์", description: "ดูคิว รับออเดอร์ บันทึกเสิร์ฟ และเปิด–ปิดสถานะลูกค้าในสาขา", scope: "branch" },
-  { key: "service.manage", label: "ดูแลคำขอจากโต๊ะ", description: "รับเรื่องเรียกพนักงานและเช็กบิล", scope: "branch" },
-  { key: "payment.manage", label: "รับชำระเงิน", description: "เช็กบิลและบันทึกการชำระ", scope: "branch" },
+  { key: "table.manage", label: "จัดการโต๊ะและ QR", description: "ตั้งค่า ย้าย และรวมโต๊ะภายในสาขา", scope: "branch" },
+  { key: "pos.use", label: "รับออเดอร์ที่ Counter POS", description: "เปิดโต๊ะและบันทึก/เพิ่มรายการอาหาร", scope: "branch" },
+  { key: "kitchen.view", label: "เข้าหน้าคิวครัว", description: "ดูคิวและอัปเดตสถานะรายการที่จุดผลิตครัว", scope: "branch" },
+  { key: "kitchen.manage", label: "ตั้งค่าการทำงานครัว", description: "เปิดหรือปิดการติดตามสถานะอาหารของสาขา", scope: "branch" },
+  { key: "bar.view", label: "เข้าหน้าคิวบาร์", description: "ดูคิวและอัปเดตสถานะรายการที่จุดผลิตบาร์", scope: "branch" },
+  { key: "service.manage", label: "ดูแลคำขอจากโต๊ะ", description: "รับเรื่องเรียกพนักงานและคำขอเช็กบิล", scope: "branch" },
+  { key: "payment.receive", label: "รับชำระและปิดบิล", description: "บันทึกการรับชำระและปิดบิลที่ชำระครบ", scope: "branch" },
+  { key: "bill.split", label: "แยกบิล", description: "แยกบิลตามรายการอาหาร", scope: "branch" },
+  { key: "bill.discount", label: "ให้ส่วนลด", description: "ใช้ส่วนลด โปรโมชั่น หรือแลกแต้ม", scope: "branch" },
+  { key: "order.cancel", label: "ยกเลิกรายการอาหาร", description: "ยกเลิกรายการพร้อมบันทึกเหตุผลและคืนสต็อก", scope: "branch" },
+  { key: "bill.void", label: "ยกเลิกบิล", description: "ยกเลิกบิลที่ยังเปิดอยู่พร้อมบันทึกเหตุผล", scope: "branch" },
+  { key: "payment.refund", label: "คืนเงิน", description: "บันทึกรายการคืนเงินพร้อมเหตุผล", scope: "branch" },
+  { key: "sales.view", label: "ดูรายการขาย", description: "ค้นและดูบิลย้อนหลังโดยไม่สามารถคืนเงิน", scope: "branch" },
+  { key: "cashshift.operate", label: "เปิด/ปิดกะของตัวเอง", description: "เปิดกะและปิดเฉพาะกะของบัญชีตนเอง", scope: "branch" },
+  { key: "cashshift.manage", label: "ดูแลกะสาขา", description: "ดูประวัติกะของสาขาและกำหนดช่องทางชำระ", scope: "branch" },
+  { key: "payment.configure", label: "จัดการการตั้งค่าการชำระ", description: "จัดการข้อมูลภาษีและการตั้งค่าชำระของสาขา", scope: "branch" },
   { key: "inventory.manage", label: "วัตถุดิบและสต็อก", description: "รับเข้า ตรวจนับ ของเสีย และต้นทุน", scope: "branch" },
   { key: "printer.manage", label: "เครื่องพิมพ์", description: "ตั้งค่าเครื่องพิมพ์และงานพิมพ์", scope: "branch" },
   { key: "report.view", label: "ดูรายงาน", description: "ยอดขายและภาพรวมของสาขาที่ได้รับสิทธิ์", scope: "branch" },
@@ -15,19 +26,69 @@ export const permissionCatalog = [
 
 export type PermissionKey = (typeof permissionCatalog)[number]["key"];
 
-export const knownPermissionKeys = new Set<string>(permissionCatalog.map((permission) => permission.key));
+const catalogPermissionKeys = new Set<string>(permissionCatalog.map((permission) => permission.key));
+export const legacyPermissionKeys = new Set(["payment.manage"]);
+export const knownPermissionKeys = new Set([...catalogPermissionKeys, ...legacyPermissionKeys]);
 export const organizationPermissionKeys = new Set<string>(
   permissionCatalog.filter((permission) => permission.scope === "organization").map((permission) => permission.key),
 );
 
-export const roleTemplates = [
-  { name: "ผู้จัดการสาขา", permissions: ["table.manage", "pos.use", "kitchen.view", "service.manage", "payment.manage", "inventory.manage", "printer.manage", "report.view"] },
-  { name: "แคชเชียร์", permissions: ["pos.use", "service.manage", "payment.manage"] },
-  { name: "ครัว / บาร์", permissions: ["kitchen.view"] },
-  { name: "พนักงานบริการ", permissions: ["pos.use", "service.manage"] },
-  { name: "สต็อก", permissions: ["inventory.manage", "report.view"] },
+export const legacyPaymentPermissionAliases = new Set([
+  "payment.receive",
+  "bill.split",
+  "bill.discount",
+  "order.cancel",
+  "bill.void",
+  "payment.refund",
+  "sales.view",
+  "cashshift.operate",
+  "cashshift.manage",
+  "payment.configure",
+]);
+
+const managerBranchPermissions = [
+  "table.manage", "pos.use", "kitchen.view", "kitchen.manage", "bar.view", "service.manage",
+  "payment.receive", "bill.split", "bill.discount", "order.cancel", "bill.void", "payment.refund",
+  "sales.view", "cashshift.operate", "cashshift.manage", "payment.configure", "inventory.manage",
+  "printer.manage", "report.view",
 ] as const;
 
+export const roleTemplates = [
+  { name: "ผู้จัดการสาขา", permissions: managerBranchPermissions },
+  { name: "แคชเชียร์", permissions: ["pos.use", "service.manage", "payment.receive", "bill.split", "cashshift.operate"] },
+  { name: "พนักงานบริการ", permissions: ["pos.use", "service.manage"] },
+  { name: "ครัว", permissions: ["kitchen.view"] },
+  { name: "บาร์", permissions: ["bar.view"] },
+  { name: "สต็อก", permissions: ["inventory.manage"] },
+  { name: "บัญชี", permissions: ["report.view", "sales.view"] },
+] as const;
+
+function stringPermissions(value: unknown) {
+  return Array.isArray(value) ? value.filter((permission): permission is string => typeof permission === "string") : [];
+}
+
+export function resolveRolePermissions(roleName: string, value: unknown, isSystem = false): string[] {
+  const stored = stringPermissions(value);
+  if (isSystem && roleName === "Owner") return [...catalogPermissionKeys].sort();
+
+  if (roleName === "ผู้จัดการสาขา" && stored.includes("payment.manage")) {
+    return [...new Set([...stored.filter((permission) => permission !== "payment.manage" && knownPermissionKeys.has(permission)), ...managerBranchPermissions])].sort();
+  }
+
+  if (roleName === "แคชเชียร์" && stored.includes("payment.manage")) {
+    return [...new Set([
+      ...stored.filter((permission) => permission !== "payment.manage" && knownPermissionKeys.has(permission)),
+      "payment.receive", "bill.split", "cashshift.operate",
+    ])].sort();
+  }
+
+  if (roleName === "ครัว / บาร์") {
+    return [...new Set(stored.filter((permission) => permission !== "payment.manage" && knownPermissionKeys.has(permission)))].sort();
+  }
+
+  return [...new Set(stored.filter((permission) => knownPermissionKeys.has(permission)))].sort();
+}
+
 export function normalizePermissions(values: string[]) {
-  return [...new Set(values.filter((permission) => knownPermissionKeys.has(permission)))].sort();
+  return [...new Set(values.filter((permission) => catalogPermissionKeys.has(permission)))].sort();
 }

@@ -9,7 +9,7 @@ export default async function TaxSettingsPage() {
   await connection();
   const user = await requireAuthenticatedUser();
   const branches = await db.branch.findMany({ where: { organizationId: user.organizationId }, orderBy: { createdAt: "asc" }, select: { id: true, name: true, organization: { select: { name: true } }, taxProfile: true } });
-  const permitted = branches.filter((branch) => userHasPermission(user.roleAssignments, "payment.manage", branch.id));
+  const permitted = branches.filter((branch) => userHasPermission(user.roleAssignments, "payment.configure", branch.id));
   const first = permitted[0] ?? branches[0];
   return <AppShell branchName={first?.name} organizationName={first?.organization.name} userName={user.displayName}><main className="branch-page">
     <header className="dashboard-header"><div><p className="eyebrow">Back Office · Tax</p><h1>ข้อมูลภาษีและใบกำกับภาษี</h1><p className="page-description">กำหนดข้อมูลผู้ขายแยกตามสาขา อัตราภาษีจะนำไปใช้กับบิลที่เปิดใหม่</p></div></header>

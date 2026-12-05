@@ -13,7 +13,7 @@ import {
   type Assignment,
 } from "@/lib/authorization";
 import { db } from "@/lib/db";
-import { organizationPermissionKeys } from "@/lib/permissions";
+import { organizationPermissionKeys, resolveRolePermissions } from "@/lib/permissions";
 
 const scrypt = promisify(scryptCallback);
 const SESSION_COOKIE = "pospro_session";
@@ -146,7 +146,7 @@ export const getCurrentUser = cache(async (): Promise<SessionUser | null> => {
       role: {
         id: assignment.role.id,
         name: assignment.role.name,
-        permissions: assignment.role.permissions,
+        permissions: resolveRolePermissions(assignment.role.name, assignment.role.permissions, assignment.role.isSystem),
         isActive: assignment.role.isActive,
         isSystem: assignment.role.isSystem,
       },

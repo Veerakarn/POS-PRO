@@ -14,7 +14,7 @@ export default async function TaxInvoicePage({ params }: { params: Promise<{ inv
   const { invoiceId } = await params;
   const invoice = await db.taxInvoice.findFirst({ where: { id: invoiceId }, select: { id: true, invoiceNumber: true, sellerSnapshot: true, buyerSnapshot: true, itemsSnapshot: true, subtotalSatang: true, discountSatang: true, taxableSatang: true, taxSatang: true, totalSatang: true, createdAt: true, bill: { select: { branchId: true, billNumber: true } } } });
   if (!invoice) notFound();
-  await requirePermission("payment.manage", invoice.bill.branchId);
+  await requirePermission("sales.view", invoice.bill.branchId);
   const seller = invoice.sellerSnapshot as Seller;
   const buyer = invoice.buyerSnapshot as Buyer;
   const items = invoice.itemsSnapshot as Item[];

@@ -460,7 +460,7 @@ export async function receiveCounterPayment(
     return { error: "ข้อมูลการชำระเงินไม่ถูกต้อง" };
   }
 
-  const user = await requirePermission("payment.manage", input.branchId);
+  const user = await requirePermission("payment.receive", input.branchId);
   try {
     const result = await db.$transaction(
       async (tx) => {
@@ -498,7 +498,7 @@ export async function receiveCounterPayment(
 
 export async function createSplitCounterBill(input: { branchId: string; tableId: string; selections: Array<{ orderItemId: string; quantity: number }> }): Promise<CounterActionResult> {
   if (!isSafeIdentifier(input.branchId) || !isSafeIdentifier(input.tableId) || !input.selections.length || input.selections.length > 100) return { error: "เลือกรายการสำหรับแยกบิล" };
-  const user = await requirePermission("payment.manage", input.branchId);
+  const user = await requirePermission("bill.split", input.branchId);
   try {
     const result = await db.$transaction(async (tx) => {
       const session = await tx.tableSession.findFirst({ where: { tableId: input.tableId, branchId: input.branchId, status: { in: ["OPEN", "CHECK_REQUESTED", "PAYMENT_IN_PROGRESS"] }, branch: { organizationId: user.organizationId } }, orderBy: { openedAt: "desc" }, select: { id: true } });
@@ -519,7 +519,7 @@ export async function createSplitCounterBill(input: { branchId: string; tableId:
 export async function applyCounterDiscount(input: { branchId: string; billId: string; billLineId?: string; kind: "FIXED" | "PERCENT"; value: number; reason: string }): Promise<CounterActionResult> {
   if (!isSafeIdentifier(input.branchId) || !isSafeIdentifier(input.billId) || (input.billLineId && !isSafeIdentifier(input.billLineId)) || !["FIXED", "PERCENT"].includes(input.kind) || !Number.isInteger(input.value) || input.value < 1 || input.reason.trim().length < 3 || input.reason.length > 200) return { error: "ข้อมูลส่วนลดไม่ถูกต้อง" };
   if (input.kind === "PERCENT" && input.value > 10_000) return { error: "ส่วนลดเปอร์เซ็นต์ต้องไม่เกิน 100%" };
-  const user = await requirePermission("payment.manage", input.branchId);
+  const user = await requirePermission("bill.discount", input.branchId);
   try {
     await db.$transaction(async (tx) => {
       const discount = await applyBillDiscount(tx, {
@@ -540,7 +540,7 @@ export async function applyCounterDiscount(input: { branchId: string; billId: st
 
 export async function applyCounterPromoCode(input: { branchId: string; billId: string; code: string }): Promise<CounterActionResult> {
   if (!isSafeIdentifier(input.branchId) || !isSafeIdentifier(input.billId) || !/^[a-z0-9_-]{3,24}$/i.test(input.code.trim())) return { error: "รหัสโปรโมชั่นไม่ถูกต้อง" };
-  const user = await requirePermission("payment.manage", input.branchId);
+  const user = await requirePermission("bill.discount", input.branchId);
   try {
     await db.$transaction(async (tx) => {
       const code = input.code.trim().toUpperCase();
@@ -579,7 +579,7 @@ export async function linkCounterMember(input: { branchId: string; billId: strin
   const phone = normalizeThaiPhone(input.phone);
   const name = input.name.trim();
   if (!phone || name.length < 2 || name.length > 100) return { error: "กรอกเบอร์มือถือไทยและชื่อสมาชิกให้ถูกต้อง" };
-  const user = await requirePermission("payment.manage", input.branchId);
+  const user = await requirePermission("bill.discount", input.branchId);
   try {
     await db.$transaction(async (tx) => {
       const bill = await tx.bill.findFirst({ where: { id: input.billId, branchId: input.branchId, status: { in: ["OPEN", "PARTIALLY_PAID"] }, branch: { organizationId: user.organizationId } }, select: { id: true } });
@@ -594,7 +594,7 @@ export async function linkCounterMember(input: { branchId: string; billId: strin
 }
 
 export async function redeemCounterMemberPoints(input: { branchId: string; billId: string }): Promise<CounterActionResult> {
-  const user = await requirePermission("payment.manage", input.branchId);
+  const user = await requirePermission("bill.discount", input.branchId);
   try {
     const result = await db.$transaction(async (tx) => {
       const bill = await tx.bill.findFirst({ where: { id: input.billId, branchId: input.branchId, branch: { organizationId: user.organizationId } }, select: { memberId: true } });
@@ -610,7 +610,7 @@ export async function redeemCounterMemberPoints(input: { branchId: string; billI
 
 export async function cancelCounterOrderItem(input: { branchId: string; tableId: string; orderItemId: string; reason: string }): Promise<CounterActionResult> {
   if (!isSafeIdentifier(input.branchId) || !isSafeIdentifier(input.tableId) || !isSafeIdentifier(input.orderItemId) || input.reason.trim().length < 3 || input.reason.length > 200) return { error: "ระบุเหตุผลการยกเลิกอย่างน้อย 3 ตัวอักษร" };
-  const user = await requirePermission("payment.manage", input.branchId);
+  const user = await requirePermission("order.cancel", input.branchId);
   try {
     const result = await db.$transaction(async (tx) => {
       const item = await tx.orderItem.findFirst({ where: { id: input.orderItemId, order: { branchId: input.branchId, tableSession: { tableId: input.tableId }, branch: { organizationId: user.organizationId } } }, select: { id: true, nameSnapshot: true, status: true, orderId: true, billLines: { where: { bill: { status: { not: "VOIDED" } } }, select: { id: true } } } });
@@ -632,7 +632,7 @@ export async function cancelCounterOrderItem(input: { branchId: string; tableId:
 
 export async function voidCounterBill(input: { branchId: string; billId: string; reason: string }): Promise<CounterActionResult> {
   if (!isSafeIdentifier(input.branchId) || !isSafeIdentifier(input.billId) || input.reason.trim().length < 3 || input.reason.length > 200) return { error: "ระบุเหตุผลการยกเลิกบิล" };
-  const user = await requirePermission("payment.manage", input.branchId);
+  const user = await requirePermission("bill.void", input.branchId);
   try {
     await db.$transaction(async (tx) => {
       await voidOpenBill(tx, {
@@ -652,7 +652,7 @@ export async function voidCounterBill(input: { branchId: string; billId: string;
 
 export async function moveCounterTable(input: { branchId: string; tableId: string; targetTableId: string }): Promise<CounterActionResult> {
   if (!isSafeIdentifier(input.branchId) || !isSafeIdentifier(input.tableId) || !isSafeIdentifier(input.targetTableId) || input.tableId === input.targetTableId) return { error: "เลือกโต๊ะปลายทางให้ถูกต้อง" };
-  const user = await requirePermission("pos.use", input.branchId);
+  const user = await requirePermission("table.manage", input.branchId);
   try {
     const result = await db.$transaction(async (tx) => {
       const [source, target] = await Promise.all([
@@ -673,7 +673,7 @@ export async function moveCounterTable(input: { branchId: string; tableId: strin
 
 export async function mergeCounterTable(input: { branchId: string; tableId: string; targetTableId: string }): Promise<CounterActionResult> {
   if (!isSafeIdentifier(input.branchId) || !isSafeIdentifier(input.tableId) || !isSafeIdentifier(input.targetTableId) || input.tableId === input.targetTableId) return { error: "เลือกโต๊ะที่จะรวมให้ถูกต้อง" };
-  const user = await requirePermission("payment.manage", input.branchId);
+  const user = await requirePermission("table.manage", input.branchId);
   try {
     const result = await db.$transaction(async (tx) => {
       const sessions = await tx.tableSession.findMany({ where: { tableId: { in: [input.tableId, input.targetTableId] }, branchId: input.branchId, status: { in: ["OPEN", "CHECK_REQUESTED", "PAYMENT_IN_PROGRESS"] }, branch: { organizationId: user.organizationId } }, select: { id: true, tableId: true, table: { select: { name: true } } } });
