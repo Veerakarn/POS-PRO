@@ -16,6 +16,7 @@ function readText(formData: FormData, key: string) {
 
 export async function createBranch(_: BranchState, formData: FormData): Promise<BranchState> {
   const user = await requireOrganizationPermission("branch.manage");
+  const branchId = readText(formData, "branchId");
   const name = readText(formData, "name");
   const code = readText(formData, "code").toUpperCase();
   const timezone = readText(formData, "timezone") || "Asia/Bangkok";
@@ -31,7 +32,12 @@ export async function createBranch(_: BranchState, formData: FormData): Promise<
 
   try {
     const branch = await db.$transaction(async (tx) => {
-      const createdBranch = await tx.branch.create({
+      const previous = branchId ? await tx.branch.findFirst({ where: { id: branchId, organizationId: user.organizationId } }) : null;
+      if (branchId && !previous) throw new Error("ไม่พบสาขา");
+      const branchData = { organizationId: user.organizationId, name, code, timezone, currency };
+      const createdBranch = branchId
+        ? await tx.branch.update({ where: { id: branchId }, data: branchData })
+        : await tx.branch.create({
         data: {
           organizationId: user.organizationId,
           name,
@@ -46,7 +52,7 @@ export async function createBranch(_: BranchState, formData: FormData): Promise<
           organizationId: user.organizationId,
           branchId: createdBranch.id,
           actorId: user.id,
-          action: "branch.created",
+          action: branchId ? "branch.updated" : "branch.created",
           entityType: "Branch",
           entityId: createdBranch.id,
           after: {
@@ -63,7 +69,7 @@ export async function createBranch(_: BranchState, formData: FormData): Promise<
 
     revalidatePath("/dashboard");
     revalidatePath("/settings/branches");
-    return { success: `เพิ่มสาขา ${branch.name} แล้ว` };
+    return { success: `${branchId ? "บันทึกสาขา" : "เพิ่มสาขา"} ${branch.name} แล้ว` };
   } catch (error) {
     const code = typeof error === "object" && error && "code" in error ? error.code : undefined;
     if (code === "P2002") return { error: "รหัสสาขานี้ถูกใช้แล้วในองค์กร" };
@@ -129,4 +135,31 @@ export async function deleteBranch(_: BranchState, formData: FormData): Promise<
   } catch {
     return { error: "ลบสาขาไม่สำเร็จ กรุณาลองอีกครั้ง" };
   }
+}
+
+export async function setBranchActive(_: BranchState, form: FormData): Promise<BranchState> {
+  const user = await requireOrganizationPermission("branch.manage");
+  const branchId = readText(form, "branchId");
+  const value = readText(form, "isActive");
+  if (!branchId || !["true", "false"].includes(value)) return { error: "ข้อมูลสาขาไม่ถูกต้อง" };
+  const isActive = value === "true";
+  try {
+    await db.$transaction(async (tx) => {
+      const branch = await tx.branch.findFirst({ where: { id: branchId, organizationId: user.organizationId } });
+      if (!branch) throw new Error("ไม่พบสาขา");
+      if (branch.isActive === isActive) return;
+      if (!isActive) {
+        const activeCount = await tx.branch.count({ where: { organizationId: user.organizationId, isActive: true } });
+        if (activeCount <= 1) throw new Error("ต้องมีสาขาที่เปิดใช้งานอย่างน้อย 1 สาขา");
+        const openTables = await tx.tableSession.count({ where: { branchId, status: { in: ["OPEN", "CHECK_REQUESTED", "PAYMENT_IN_PROGRESS"] } } });
+        const openShifts = await tx.cashShift.count({ where: { branchId, status: "OPEN" } });
+        if (openTables || openShifts) throw new Error("ปิดโต๊ะและกะที่ค้างอยู่ก่อนปิดใช้งานสาขา");
+      }
+      await tx.branch.update({ where: { id: branchId }, data: { isActive } });
+      await tx.auditLog.create({ data: { organizationId: user.organizationId, branchId, actorId: user.id, action: isActive ? "branch.activated" : "branch.deactivated", entityType: "Branch", entityId: branchId, before: { isActive: branch.isActive }, after: { isActive } } });
+    }, { isolationLevel: "Serializable" });
+    revalidatePath("/settings/branches");
+    revalidatePath("/dashboard");
+    return { success: isActive ? "เปิดใช้งานสาขาแล้ว" : "ปิดใช้งานสาขาแล้ว" };
+  } catch (error) { return { error: error instanceof Error ? error.message : "บันทึกสถานะไม่สำเร็จ" }; }
 }

@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState, useState } from "react";
+import { ConfirmSubmitButton } from "@/components/confirm-submit-button";
 import { createPromoCode, saveMembershipSettings, saveTaxProfile, type CommerceState } from "@/app/settings/commerce/actions";
 
 function Feedback({ state }: { state: CommerceState }) {
@@ -34,7 +35,7 @@ export function MembershipForm({ defaults }: { defaults: { earnEveryBaht: number
   </form>;
 }
 
-export function TaxProfileForm({ branchId, defaults }: { branchId: string; defaults?: { legalName: string; taxpayerId: string; address: string; branchNumber: string; isVatRegistered: boolean; vatRatePercent: number; taxIncluded: boolean; documentPrefix: string } }) {
+export function TaxProfileForm({ branchId, branchName, editable = true, defaults }: { branchId: string; branchName: string; editable?: boolean; defaults?: { legalName: string; taxpayerId: string; address: string; branchNumber: string; isVatRegistered: boolean; vatRatePercent: number; taxIncluded: boolean; documentPrefix: string } }) {
   const [state, action, pending] = useActionState(saveTaxProfile, {});
   const [values, setValues] = useState({
     legalName: defaults?.legalName ?? "",
@@ -49,6 +50,7 @@ export function TaxProfileForm({ branchId, defaults }: { branchId: string; defau
 
   return <form action={action} className="stacked-form">
     <input name="branchId" type="hidden" value={branchId} />
+    <fieldset className="tax-fields" disabled={!editable || pending}>
     <label><span>ชื่อผู้ประกอบการ/ร้าน</span><input autoComplete="organization" name="legalName" onChange={(event) => setValues((current) => ({ ...current, legalName: event.target.value }))} value={values.legalName} maxLength={200} placeholder="ชื่อร้านตามเอกสารภาษี" required type="text" /><small>กรอกได้ทั้งตัวอักษรและตัวเลข</small></label>
     <label><span>เลขประจำตัวผู้เสียภาษี 13 หลัก</span><input name="taxpayerId" onChange={(event) => setValues((current) => ({ ...current, taxpayerId: event.target.value.replace(/\D/g, "").slice(0, 13) }))} value={values.taxpayerId} type="text" inputMode="numeric" minLength={13} maxLength={13} pattern="[0-9]{13}" placeholder="กรอกตัวเลข 13 หลัก" required title="กรอกเฉพาะตัวเลขให้ครบ 13 หลัก" /><small>บันทึกเลขสมมติ 13 หลักเพื่อทดสอบได้ แก้เป็นเลขจริงก่อนออกใบกำกับภาษี</small></label>
     <label><span>ที่อยู่ตามทะเบียน</span><textarea autoComplete="street-address" inputMode="text" name="address" onChange={(event) => setValues((current) => ({ ...current, address: event.target.value }))} value={values.address} maxLength={500} placeholder="ที่อยู่ตามเอกสารภาษี" required rows={3} /><small>กรอกได้ทั้งตัวอักษรและตัวเลข</small></label>
@@ -58,6 +60,10 @@ export function TaxProfileForm({ branchId, defaults }: { branchId: string; defau
     <label className="checkbox-row"><input checked={values.isVatRegistered} name="isVatRegistered" onChange={(event) => setValues((current) => ({ ...current, isVatRegistered: event.target.checked }))} type="checkbox" /><span>สาขานี้จดทะเบียนภาษีมูลค่าเพิ่ม (VAT)</span></label>
     <label className="checkbox-row"><input checked={values.taxIncluded} name="taxIncluded" onChange={(event) => setValues((current) => ({ ...current, taxIncluded: event.target.checked }))} type="checkbox" /><span>ราคาที่ตั้งไว้รวม VAT แล้ว</span></label>
     <p className="page-description">อัตราและวิธีคิดภาษีจะบันทึกลงบิลใหม่เท่านั้น การแก้ข้อมูลนี้ไม่เปลี่ยนบิลเก่า</p>
-    <Feedback state={state} /><button className="primary-button" disabled={pending}>{pending ? "กำลังบันทึก…" : "บันทึกข้อมูลภาษี"}</button>
+    </fieldset>
+    <Feedback state={state} />
+    {editable ? <ConfirmSubmitButton className="primary-button" disabled={pending} title="บันทึกข้อมูลภาษี" titleText="ยืนยันบันทึกการแก้ไขข้อมูล" message={`ยืนยันบันทึกการแก้ไขข้อมูลของ “สาขา${branchName}” ใช่หรือไม่?`} tone="success">
+      {pending ? "กำลังบันทึก…" : "บันทึกข้อมูลภาษี"}
+    </ConfirmSubmitButton> : null}
   </form>;
 }

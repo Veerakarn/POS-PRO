@@ -66,16 +66,7 @@ export default async function StaffPage() {
       userName={user.displayName}
     >
       <main className="branch-page staff-page">
-        <header className="dashboard-header">
-          <div>
-            <p className="eyebrow">Back Office · Access control</p>
-            <h1>พนักงานและสิทธิ์</h1>
-            <p className="page-description">
-              แยกหน้าจอทำงานตามตำแหน่ง กำหนดได้ทั้งทุกสาขาหรือเฉพาะสาขา และบังคับเปลี่ยน PIN เมื่อเข้าใช้ครั้งแรก
-            </p>
-          </div>
-        </header>
-        <StaffManagement
+<StaffManagement
           branches={organization.branches}
           currentUserId={user.id}
           organizationName={organization.name}

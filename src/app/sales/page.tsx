@@ -1,9 +1,10 @@
-import type { Prisma } from "@prisma/client";
+import type { BillStatus, Prisma } from "@prisma/client";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { connection } from "next/server";
 
 import { AppShell } from "@/components/app-shell";
+import { SalesStatusFilter } from "@/components/sales-status-filter";
 import { SalesManagement, type SaleBill } from "@/components/sales-management";
 import { getPermissionScope, requirePermission } from "@/lib/auth";
 import { userHasPermission } from "@/lib/authorization";
@@ -17,7 +18,7 @@ function validDay(value: string | undefined) {
   return Number.isNaN(new Date(`${value}T00:00:00+07:00`).getTime()) ? "" : value;
 }
 
-export default async function SalesPage({ searchParams }: { searchParams: Promise<{ branch?: string; q?: string; from?: string; to?: string; page?: string }> }) {
+export default async function SalesPage({ searchParams }: { searchParams: Promise<{ branch?: string; q?: string; from?: string; to?: string; page?: string; status?: string }> }) {
   await connection();
   const [user, query] = await Promise.all([requirePermission("sales.view"), searchParams]);
   const scope = getPermissionScope(user, "sales.view");
@@ -39,7 +40,11 @@ export default async function SalesPage({ searchParams }: { searchParams: Promis
     ...(to ? { lt: new Date(new Date(`${to}T00:00:00+07:00`).getTime() + DAY_MS) } : {}),
   } : undefined;
   const billNumber = /^\d{1,9}$/.test(q) ? Number.parseInt(q, 10) : null;
+  const allowedStatuses: BillStatus[] = ["OPEN", "PARTIALLY_PAID", "PAID", "VOIDED", "REFUNDED"];
+  const statuses = query.status ? [...new Set(query.status.split(",").filter((value): value is BillStatus => allowedStatuses.includes(value as BillStatus)))] : [];
+  const statusQuery = query.status ? statuses.join(",") || "none" : "";
   const where: Prisma.BillWhereInput = {
+    ...(query.status ? { status: { in: statuses } } : {}),
     branchId: selected.id,
     ...(createdAt ? { createdAt } : {}),
     ...(q ? { OR: [
@@ -61,6 +66,7 @@ export default async function SalesPage({ searchParams }: { searchParams: Promis
   const netSales = bills.filter((bill) => ["PAID", "REFUNDED"].includes(bill.status)).reduce((sum, bill) => sum + bill.totalSatang - bill.refundedSatang, 0);
   const params = ({ branch = selected.id, nextPage = 1 }: { branch?: string; nextPage?: number } = {}) => {
     const value = new URLSearchParams({ branch });
+    if (statusQuery) value.set("status", statusQuery);
     if (q) value.set("q", q);
     if (from) value.set("from", from);
     if (to) value.set("to", to);
@@ -69,10 +75,16 @@ export default async function SalesPage({ searchParams }: { searchParams: Promis
   };
   return <AppShell branchName={selected.name} organizationName={selected.organization.name} userName={user.displayName}>
     <main className="branch-page sales-page">
-      <header className="dashboard-header"><div><p className="eyebrow">Sales ledger · Refunds</p><h1>รายการขายและคืนเงิน</h1><p className="page-description">ค้นบิลย้อนหลัง ตรวจการชำระ ส่วนลด และคืนเงินพร้อมเก็บเหตุผลกับผู้ทำรายการ</p></div><div className="sales-header-total"><span>ยอดสุทธิจากหน้าที่แสดง</span><strong>{new Intl.NumberFormat("th-TH", { style: "currency", currency: "THB" }).format(netSales / 100)}</strong></div></header>
+      <header className="dashboard-header"><div><p className="eyebrow">ประวัติการขายและการคืนเงิน</p><h1>รายการขายและคืนเงิน</h1><p className="page-description">ค้นบิลย้อนหลัง ตรวจการชำระ ส่วนลด และคืนเงินพร้อมเก็บเหตุผลกับผู้ทำรายการ</p></div><div className="sales-header-total"><span>ยอดสุทธิจากหน้าที่แสดง</span><strong>{new Intl.NumberFormat("th-TH", { style: "currency", currency: "THB" }).format(netSales / 100)}</strong></div></header>
       {branches.length > 1 ? <nav className="branch-switcher" aria-label="เลือกสาขา">{branches.map((item) => <Link className={item.id === selected.id ? "filter-button active" : "filter-button"} href={`/sales?${params({ branch: item.id })}`} key={item.id}>{item.name}</Link>)}</nav> : null}
+<<<<<<< HEAD
       <form className="report-filter sales-filter" method="get"><input name="branch" type="hidden" value={selected.id} /><label><span>เลขบิลหรือชื่อโต๊ะ</span><input defaultValue={q} maxLength={80} name="q" placeholder="เช่น 125 หรือ โต๊ะ A1" /></label><label><span>ตั้งแต่วันที่</span><input defaultValue={from} name="from" type="date" /></label><label><span>ถึงวันที่</span><input defaultValue={to} name="to" type="date" /></label><button className="primary-button" type="submit">ค้นหา</button><Link className="secondary-button" href={`/sales?branch=${encodeURIComponent(selected.id)}`}>ล้างตัวกรอง</Link></form>
       <SalesManagement bills={bills} branchId={selected.id} canRefund={userHasPermission(user.roleAssignments, "payment.refund", selected.id)} />
+=======
+      <form className="report-filter sales-filter" method="get"><input name="branch" type="hidden" value={selected.id} /><input name="status" type="hidden" value={statusQuery} /><label><span>ค้นหาบิล</span><input defaultValue={q} maxLength={80} name="q" placeholder="เลขบิลหรือชื่อโต๊ะ" /></label><label><span>ตั้งแต่วันที่</span><input defaultValue={from} name="from" type="date" /></label><label><span>ถึงวันที่</span><input defaultValue={to} name="to" type="date" /></label><button className="primary-button" type="submit">ค้นหา</button><Link className="secondary-button" href={`/sales?branch=${encodeURIComponent(selected.id)}`}>ล้างตัวกรอง</Link></form>
+      <div className="sales-list-heading"><h2>ประวัติรายการขาย</h2><SalesStatusFilter selected={statusQuery ? statuses.length ? statuses : ["none"] : []} branch={selected.id} query={q} from={from} to={to} /></div>
+      <SalesManagement bills={bills} branchId={selected.id} />
+>>>>>>> 3a02254f6e298c32c4f4d572cdd9cef4ed902485
       <nav className="audit-pagination" aria-label="หน้ารายการขาย">{page > 1 ? <Link className="secondary-button" href={`/sales?${params({ nextPage: page - 1 })}`}>ก่อนหน้า</Link> : <span /> }<span>หน้า {page} · ทั้งหมด {count} บิล</span>{page * PAGE_SIZE < count ? <Link className="secondary-button" href={`/sales?${params({ nextPage: page + 1 })}`}>ถัดไป</Link> : <span />}</nav>
     </main>
   </AppShell>;

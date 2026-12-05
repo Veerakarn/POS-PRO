@@ -183,6 +183,7 @@ export async function togglePrinter(_: PrinterActionState, formData: FormData): 
 
 export async function createPrintRoute(_: PrinterActionState, formData: FormData): Promise<PrinterActionState> {
   const branchId = readText(formData, "branchId");
+  const routeId = readText(formData, "routeId");
   const printerId = readText(formData, "printerId");
   const documentType = readText(formData, "documentType");
   const stationId = readText(formData, "stationId");
@@ -199,12 +200,17 @@ export async function createPrintRoute(_: PrinterActionState, formData: FormData
   if (!printer || (stationId && !station)) return { error: "เครื่องพิมพ์หรือจุดผลิตไม่ได้อยู่ในสาขานี้" };
   try {
     const route = await db.$transaction(async (tx) => {
-      const created = await tx.printRoutingRule.create({ data: { branchId, printerId, stationId: stationId || null, documentType: documentType as "ORDER_TICKET" | "RECEIPT" | "TABLE_QR", copies } });
-      await tx.auditLog.create({ data: { organizationId: user.organizationId, branchId, actorId: user.id, action: "print_route.created", entityType: "PrintRoutingRule", entityId: created.id, after: { printerId, stationId: stationId || null, documentType, copies } } });
+      const previous = routeId ? await tx.printRoutingRule.findFirst({ where: { id: routeId, branchId } }) : null;
+      if (routeId && !previous) throw new Error("ไม่พบเส้นทางในสาขานี้");
+      const data = { branchId, printerId, stationId: stationId || null, documentType: documentType as "ORDER_TICKET" | "RECEIPT" | "TABLE_QR", copies };
+      const created = routeId
+        ? await tx.printRoutingRule.update({ where: { id: routeId }, data })
+        : await tx.printRoutingRule.create({ data });
+      await tx.auditLog.create({ data: { organizationId: user.organizationId, branchId, actorId: user.id, action: routeId ? "print_route.updated" : "print_route.created", entityType: "PrintRoutingRule", entityId: created.id, after: { printerId, stationId: stationId || null, documentType, copies } } });
       return created;
-    });
+    }, { isolationLevel: "Serializable" });
     refresh(branchId);
-    return { success: `เพิ่มเส้นทางไป ${printer.name} แล้ว (${route.copies} ชุด)` };
+    return { success: `${routeId ? "บันทึกเส้นทางไป" : "เพิ่มเส้นทางไป"} ${printer.name} แล้ว (${route.copies} ชุด)` };
   } catch (error) {
     const code = typeof error === "object" && error && "code" in error ? error.code : undefined;
     return { error: code === "P2002" ? "มีเส้นทางนี้แล้ว" : "เพิ่มเส้นทางพิมพ์ไม่สำเร็จ" };
@@ -279,4 +285,24 @@ export async function reprintJob(_: PrinterActionState, formData: FormData): Pro
   });
   refresh(branchId);
   return { success: `สร้างงานพิมพ์ซ้ำแล้ว · ${created.id.slice(-8)}` };
+}
+
+export async function deletePrinter(_: PrinterActionState, form: FormData): Promise<PrinterActionState> {
+  const branchId = readText(form, "branchId");
+  const printerId = readText(form, "printerId");
+  const { user, branch } = await requireManagedBranch(branchId);
+  if (!branch || !printerId) return { error: "ไม่พบเครื่องพิมพ์ในสาขานี้" };
+  try {
+    await db.$transaction(async (tx) => {
+      const printer = await tx.printer.findFirst({ where: { id: printerId, branchId }, select: { id: true, name: true } });
+      if (!printer) throw new Error("ไม่พบเครื่องพิมพ์");
+      const jobs = await tx.printJob.count({ where: { printerId } });
+      const routes = await tx.printRoutingRule.count({ where: { printerId } });
+      if (jobs || routes) throw new Error("เครื่องพิมพ์มีประวัติงานพิมพ์หรือเส้นทางที่ผูกอยู่ กรุณาปิดใช้งานเพื่อเก็บประวัติ");
+      await tx.printer.delete({ where: { id: printer.id } });
+      await tx.auditLog.create({ data: { organizationId: user.organizationId, branchId, actorId: user.id, action: "printer.deleted", entityType: "Printer", entityId: printer.id, before: { name: printer.name } } });
+    }, { isolationLevel: "Serializable" });
+    refresh(branchId);
+    return { success: "ลบเครื่องพิมพ์แล้ว" };
+  } catch (error) { return { error: error instanceof Error ? error.message : "ลบเครื่องพิมพ์ไม่สำเร็จ" }; }
 }

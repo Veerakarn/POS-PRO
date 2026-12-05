@@ -5,11 +5,13 @@ import { CategoryForm, MenuItemForm } from "@/components/menu-forms";
 import { MenuItemEditor } from "@/components/menu-item-editor";
 import { CategoryDeleteButton } from "@/components/category-delete-button";
 import { AppShell } from "@/components/app-shell";
+import { MenuDialog } from "@/components/menu-dialog";
+import { MenuCategoryFilter } from "@/components/menu-category-filter";
 import { requireOrganizationPermission } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { formatBaht } from "@/lib/demo-data";
 
-export default async function MenuPage() {
+export default async function MenuPage({ searchParams }: { searchParams: Promise<{ q?: string; categories?: string }> }) {
   await connection();
   const user = await requireOrganizationPermission("menu.manage");
   const organization = await db.organization.findUnique({
@@ -47,16 +49,24 @@ export default async function MenuPage() {
     },
   });
   if (!organization) redirect("/setup");
+  const query = await searchParams;
+  const q = (query.q ?? "").trim().slice(0, 100);
+  const activeCategories = organization.categories.filter((category) => category.isActive);
+  const selectedCategories = query.categories ? query.categories.split(",").filter((id) => activeCategories.some((category) => category.id === id)) : [];
+  const categoryQuery = query.categories ? selectedCategories.join(",") || "none" : "";
+  const visibleItems = organization.menuItems.filter((item) =>
+    item.name.toLowerCase().includes(q.toLowerCase()) && (!query.categories || selectedCategories.includes(item.categoryId)));
 
   return (
     <AppShell branchName={organization.branches[0]?.name} organizationName={organization.name} userName={user.displayName}>
       <main className="branch-page menu-page">
         <header className="dashboard-header">
           <div>
-            <p className="eyebrow">Back Office · เมนูกลาง</p>
+            <p className="eyebrow">เมนูกลาง</p>
             <h1>หมวดหมู่และเมนู</h1>
             <p className="page-description">เมนูชุดเดียวใช้ได้ทุกสาขา แล้วกำหนดจุดครัวหรือบาร์รายสาขาในขั้นตอนถัดไป หมวดหมู่ที่ลบสามารถกู้คืนได้</p>
           </div>
+          <MenuDialog title="+ เพิ่มเมนูใหม่" primary><MenuItemForm categories={activeCategories} /></MenuDialog>
         </header>
         <section className="menu-admin-grid">
           <article className="branch-panel">
@@ -65,23 +75,22 @@ export default async function MenuPage() {
               {organization.categories.length ? organization.categories.map((category) => (
                 <div className={category.isActive ? "category-summary" : "category-summary is-inactive"} key={category.id}>
                   <div><strong>{category.name}</strong><span>{category._count.menuItems} เมนู{category.isActive ? "" : " · ปิดใช้งาน"}</span></div>
-                  <CategoryDeleteButton categoryId={category.id} categoryName={category.name} isActive={category.isActive} />
+                  <div className="menu-category-actions">{category.isActive ? <MenuDialog title="แก้ไขหมวดหมู่"><CategoryForm category={{ id: category.id, name: category.name }} /></MenuDialog> : null}
+                  <CategoryDeleteButton categoryId={category.id} categoryName={category.name} isActive={category.isActive} /></div>
                 </div>
               )) : <p className="empty-state">ยังไม่มีหมวดหมู่ เริ่มเพิ่มหมวดแรกได้ด้านล่าง</p>}
             </div>
-            <CategoryForm />
+            <MenuDialog title="+ เพิ่มหมวดหมู่" primary><CategoryForm /></MenuDialog>
           </article>
-          <aside className="branch-create-card">
-            <p className="eyebrow">เพิ่มเมนู</p>
-            <h2>รายการอาหารใหม่</h2>
-            <p>ราคาเก็บเป็นสตางค์เพื่อคำนวณบิลได้แม่นยำ และจะแสดงใน QR Ordering เมื่อเปิดใช้งาน</p>
-            <MenuItemForm categories={organization.categories.filter((category) => category.isActive).map(({ id, name }) => ({ id, name }))} />
-          </aside>
-        </section>
+
         <section className="menu-admin-list">
-          <div className="panel-heading"><div><p className="eyebrow">เมนูในระบบ</p><h2>{organization.menuItems.length} รายการ</h2></div></div>
-          {organization.menuItems.length ? <div className="admin-menu-grid">
-            {organization.menuItems.map((item) => (
+          <div className="panel-heading"><div><p className="eyebrow">เมนูในระบบ</p><h2>{visibleItems.length} รายการ</h2></div></div>
+          <div className="menu-list-tools">
+            <form action="/settings/menu" method="get" className="menu-search-form"><input type="hidden" name="categories" value={categoryQuery} /><label className="sr-only" htmlFor="menu-search">ค้นหาชื่อเมนู</label><input id="menu-search" name="q" defaultValue={q} placeholder="ค้นหาชื่อเมนู…" maxLength={100} /><button className="secondary-button" type="submit">ค้นหา</button></form>
+            <MenuCategoryFilter categories={activeCategories} selected={categoryQuery ? selectedCategories.length ? selectedCategories : ["none"] : []} query={q} />
+          </div>
+          {visibleItems.length ? <div className="admin-menu-grid">
+            {visibleItems.map((item) => (
               <article className="admin-menu-card" key={item.id}>
                 <div className="admin-menu-art">{item.imageUrl ? (
                   // External image URLs are supplied by the restaurant as well as local uploads.
@@ -89,14 +98,15 @@ export default async function MenuPage() {
                   <img alt={item.name} src={item.imageUrl} loading="lazy" width={360} height={180} />
                 ) : "🍽️"}</div>
                 <div><span>{item.category.name}</span><h3>{item.name}</h3><p>{item.description || "ไม่มีคำอธิบาย"}</p></div>
-                <footer><small>{item.sku || "ไม่มี SKU"}</small><strong>{formatBaht(item.priceSatang)}</strong></footer>
+                <footer><small>{item.sku || "ไม่มีรหัสเมนู"}</small><strong>{formatBaht(item.priceSatang)}</strong></footer>
                 <MenuItemEditor
                   categories={organization.categories.filter((category) => category.isActive).map(({ id, name }) => ({ id, name }))}
                   item={item}
                 />
               </article>
             ))}
-          </div> : <p className="empty-state">เมื่อเพิ่มเมนู รายการจะแสดงที่นี่และพร้อมส่งไปยังหน้าสั่งอาหารผ่าน QR</p>}
+          </div> : <p className="empty-state">ไม่พบเมนูตามเงื่อนไข หรือยังไม่มีเมนูที่เปิดใช้งาน</p>}
+        </section>
         </section>
       </main>
     </AppShell>

@@ -9,7 +9,7 @@ import { userHasPermission } from "@/lib/authorization";
 const navigation = [
   { href: "/dashboard", label: "ภาพรวมร้าน", permission: "report.view", group: "ภาพรวม" },
   { href: "/reports", label: "รายงาน", permission: "report.view", group: "ภาพรวม" },
-  { href: "/audit", label: "ประวัติระบบ", permission: "report.view", group: "ภาพรวม" },
+  { href: "/audit", label: "ประวัติการใช้งานระบบ", permission: "report.view", group: "ภาพรวม" },
   { href: "/pos", label: "Counter POS", permission: "pos.use", group: "หน้าร้าน" },
   { href: "/kitchen", label: "ครัว", permission: "kitchen.view", group: "หน้าร้าน" },
   { href: "/bar", label: "บาร์", permission: "bar.view", group: "หน้าร้าน" },

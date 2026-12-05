@@ -6,22 +6,24 @@ import { MenuImageFields } from "@/components/menu-image-fields";
 import {
   createMenuCategory,
   createMenuItem,
+  updateMenuCategory,
   type MenuState,
 } from "@/app/settings/menu/actions";
 
 const initialState: MenuState = {};
 
-export function CategoryForm() {
-  const [state, formAction, isPending] = useActionState(createMenuCategory, initialState);
+export function CategoryForm({ category }: { category?: { id: string; name: string } }) {
+  const [state, formAction, isPending] = useActionState(category ? updateMenuCategory : createMenuCategory, initialState);
   return (
     <form action={formAction} className="inline-form">
+      {category ? <input type="hidden" name="categoryId" value={category.id} /> : null}
       <label>
         <span>ชื่อหมวดหมู่</span>
-        <input name="name" placeholder="เช่น อาหารจานเดียว" required />
+        <input name="name" defaultValue={category?.name} maxLength={60} placeholder="เช่น อาหารจานเดียว" required />
       </label>
       {state.error ? <p className="form-error" role="alert">{state.error}</p> : null}
       {state.success ? <p className="form-success" role="status">{state.success}</p> : null}
-      <button className="primary-button compact" disabled={isPending} type="submit">{isPending ? "กำลังเพิ่ม…" : "เพิ่มหมวดหมู่"}</button>
+      <button className="primary-button compact" disabled={isPending} type="submit">{isPending ? "กำลังบันทึก…" : category ? "บันทึก" : "เพิ่มหมวดหมู่"}</button>
     </form>
   );
 }
@@ -53,7 +55,7 @@ export function MenuItemForm({ categories }: { categories: Array<{ id: string; n
       </label>
       <div className="form-grid">
         <label>
-          <span>SKU</span>
+          <span>รหัสเมนู</span>
           <input disabled={!hasCategories} name="sku" placeholder="KRP01 (ไม่บังคับ)" />
         </label>
       </div>

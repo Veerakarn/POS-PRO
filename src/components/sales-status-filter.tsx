@@ -1,0 +1,41 @@
+"use client";
+
+import { useId, useRef, useState } from "react";
+
+const statuses = [
+  { value: "PAID", label: "ชำระแล้ว" },
+  { value: "OPEN", label: "รอชำระ" },
+  { value: "PARTIALLY_PAID", label: "ชำระบางส่วน" },
+  { value: "REFUNDED", label: "คืนเงินแล้ว" },
+  { value: "VOIDED", label: "ยกเลิกบิล" },
+];
+
+export function SalesStatusFilter({ selected, branch, query, from, to }: {
+  selected: string[]; branch: string; query: string; from: string; to: string;
+}) {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const titleId = useId();
+  const [checked, setChecked] = useState(selected);
+  const all = checked.length === 0;
+  const values = statuses.map((status) => status.value);
+  return <>
+    <button className="secondary-button" type="button" onClick={() => { setChecked(selected); dialog.current?.showModal(); }}>กรองสถานะ</button>
+    <dialog className="report-settings-dialog sales-status-dialog" ref={dialog} aria-labelledby={titleId}>
+      <header className="report-settings-heading"><h2 id={titleId}>กรองสถานะ</h2><button className="report-settings-close" aria-label="ปิดตัวกรองสถานะ" type="button" onClick={() => dialog.current?.close()}>×</button></header>
+      <form action="/sales" method="get">
+        <input type="hidden" name="branch" value={branch} /><input type="hidden" name="q" value={query} />
+        <input type="hidden" name="from" value={from} /><input type="hidden" name="to" value={to} />
+        <input type="hidden" name="status" value={checked.join(",")} />
+        <fieldset className="audit-category-options"><legend className="sales-filter-legend">เลือกสถานะบิล</legend>
+          <label><input type="checkbox" checked={all} onChange={(event) => setChecked(event.target.checked ? [] : ["none"])} />ทั้งหมด</label>
+          {statuses.map((status) => <label key={status.value}><input type="checkbox" checked={all || checked.includes(status.value)} onChange={(event) => {
+            const current = all ? values : checked.filter((value) => value !== "none");
+            const next = event.target.checked ? [...current, status.value] : current.filter((value) => value !== status.value);
+            setChecked(next.length ? next : ["none"]);
+          }} />{status.label}</label>)}
+        </fieldset>
+        <div className="audit-filter-actions"><button className="secondary-button" type="button" onClick={() => setChecked([])}>ล้างค่า</button><button className="primary-button" type="submit">ใช้ตัวกรอง</button></div>
+      </form>
+    </dialog>
+  </>;
+}

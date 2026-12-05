@@ -6,24 +6,24 @@ import { createBranch, type BranchState } from "@/app/settings/branches/actions"
 
 const initialState: BranchState = {};
 
-export function BranchForm() {
+export function BranchForm({ branch }: { branch?: { id: string; name: string; code: string; timezone: string; currency: string } }) {
   const [state, formAction, isPending] = useActionState(createBranch, initialState);
 
   return (
-    <form action={formAction} className="branch-form">
+    <form action={formAction} className="branch-form">{branch ? <input name="branchId" type="hidden" value={branch.id} /> : null}
       <label>
         <span>ชื่อสาขา</span>
-        <input name="name" placeholder="เช่น สาขาอโศก" required />
+        <input defaultValue={branch?.name} name="name" placeholder="เช่น สาขาอโศก" required />
       </label>
       <label>
         <span>รหัสสาขา</span>
-        <input autoCapitalize="characters" name="code" pattern="[A-Z0-9_\x2d]{2,12}" placeholder="ASK01" required />
+        <input defaultValue={branch?.code} autoCapitalize="characters" name="code" pattern="[A-Z0-9_\x2d]{2,12}" placeholder="ASK01" required />
         <small>ใช้ภาษาอังกฤษ ตัวเลข _ หรือ - เช่น ASK01</small>
       </label>
       <div className="form-grid">
         <label>
           <span>เขตเวลา</span>
-          <select defaultValue="Asia/Bangkok" name="timezone">
+          <select defaultValue={branch?.timezone ?? "Asia/Bangkok"} name="timezone">
             <option value="Asia/Bangkok">Asia/Bangkok</option>
             <option value="Asia/Jakarta">Asia/Jakarta</option>
             <option value="Asia/Singapore">Asia/Singapore</option>
@@ -31,7 +31,7 @@ export function BranchForm() {
         </label>
         <label>
           <span>สกุลเงิน</span>
-          <select defaultValue="THB" name="currency">
+          <select defaultValue={branch?.currency ?? "THB"} name="currency">
             <option value="THB">THB · บาท</option>
             <option value="IDR">IDR · รูเปียห์</option>
             <option value="SGD">SGD · ดอลลาร์สิงคโปร์</option>
@@ -41,7 +41,7 @@ export function BranchForm() {
       {state.error ? <p className="form-error" role="alert">{state.error}</p> : null}
       {state.success ? <p className="form-success" role="status">{state.success}</p> : null}
       <button className="primary-button" disabled={isPending} type="submit">
-        {isPending ? "กำลังเพิ่มสาขา…" : "เพิ่มสาขา"}
+        {isPending ? "กำลังบันทึก…" : branch ? "บันทึก" : "เพิ่มสาขา"}
       </button>
     </form>
   );

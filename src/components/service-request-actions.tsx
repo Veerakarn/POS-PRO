@@ -42,6 +42,8 @@ export function ServiceRequestActions({
     });
   }
 
+  if (status === "RESOLVED" || status === "CANCELLED") return null;
+
   return (
     <div className="request-actions">
       {status === "OPEN" ? (

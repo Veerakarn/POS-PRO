@@ -130,8 +130,12 @@ export default async function CounterPosPage({
     const hasPreparingItem = orderLines.some((item) => ["NEW", "ACKNOWLEDGED", "PREPARING"].includes(item.status));
     let status: CounterTableStatus = "ว่าง";
     if (session?.status === "CHECK_REQUESTED" || session?.status === "PAYMENT_IN_PROGRESS") status = "ขอเช็กบิล";
-    else if (session && hasPreparingItem) status = "รออาหาร";
-    else if (session) status = "กำลังสั่ง";
+    else if (session && hasPreparingItem && !orderLines.some((item) => item.status === "SERVED")) status = "รออาหาร";
+    else if (session && orderLines.length && orderLines.every((item) => item.status === "SERVED")) status = "เสิร์ฟครบแล้ว";
+    else if (session && orderLines.some((item) => item.status === "SERVED")) status = "เสิร์ฟแล้ว";
+    else if (session && orderLines.some((item) => item.status === "READY")) status = "รออาหาร";
+    else if (session && orderLines.length) status = "กำลังสั่งอาหาร";
+    else if (session) status = "มีลูกค้า";
 
     const lastOrderUpdate = session?.orders.reduce<Date | null>(
       (latest, order) => !latest || order.updatedAt > latest ? order.updatedAt : latest,

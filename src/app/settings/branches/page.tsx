@@ -4,6 +4,8 @@ import { connection } from "next/server";
 import { BranchForm } from "@/components/branch-form";
 import { BranchDeleteButton } from "@/components/branch-delete-button";
 import { AppShell } from "@/components/app-shell";
+import { MenuDialog } from "@/components/menu-dialog";
+import { BranchStatusButton } from "@/components/branch-status-button";
 import { requireOrganizationPermission } from "@/lib/auth";
 import { db } from "@/lib/db";
 
@@ -23,6 +25,7 @@ export default async function BranchesPage() {
           timezone: true,
           currency: true,
           createdAt: true,
+          isActive: true,
           _count: {
             select: {
               tables: true,
@@ -40,13 +43,14 @@ export default async function BranchesPage() {
 
   return (
     <AppShell branchName={primaryBranch?.name} organizationName={organization.name} userName={user.displayName}>
-      <main className="branch-page">
+      <main className="branch-page branches-management-page">
         <header className="dashboard-header">
           <div>
-            <p className="eyebrow">Back Office · Organization</p>
+            <p className="eyebrow">สาขาในองค์กร</p>
             <h1>จัดการสาขา</h1>
             <p className="page-description">สร้างสาขาได้ไม่จำกัด แล้วค่อยกำหนดโต๊ะ เมนู จุดผลิต และเครื่องพิมพ์ของแต่ละสาขา</p>
           </div>
+          <MenuDialog title="+ เพิ่มสาขาใหม่" primary><BranchForm /></MenuDialog>
         </header>
         <section className="branch-layout">
           <article className="branch-panel">
@@ -55,12 +59,13 @@ export default async function BranchesPage() {
             </div>
             <div className="branch-list">
               {organization.branches.map((branch) => (
-                <article className="branch-item" key={branch.id}>
+                <article className={`branch-item${branch.isActive ? "" : " branch-disabled"}`} key={branch.id}>
                   <div>
                     <strong>{branch.name}</strong>
                     <p>{branch.code} · {branch.timezone} · {branch.currency}</p>
                   </div>
-                  <div className="branch-item-actions">
+                  <div className="branch-item-actions"><span className={`branch-activity-status ${branch.isActive ? "active" : "inactive"}`}>{branch.isActive ? "เปิดใช้งาน" : "ปิดใช้งาน"}</span>
+<div className="branch-management-actions"><MenuDialog title="แก้ไขสาขา"><BranchForm branch={branch} /></MenuDialog><BranchStatusButton id={branch.id} name={branch.name} active={branch.isActive} /></div>
                     <div className="branch-counts" aria-label={`สถานะ ${branch.name}`}>
                       <span>{branch._count.tables} โต๊ะ</span>
                       <span>{branch._count.stations} จุดผลิต</span>
@@ -74,12 +79,7 @@ export default async function BranchesPage() {
               ))}
             </div>
           </article>
-          <aside className="branch-create-card">
-            <p className="eyebrow">เพิ่มสาขา</p>
-            <h2>เริ่มสาขาถัดไป</h2>
-            <p>ข้อมูลสาขาจะถูกแยกจากสาขาอื่น แต่ยังรวมในรายงานขององค์กรเดียวกัน</p>
-            <BranchForm />
-          </aside>
+
         </section>
       </main>
     </AppShell>

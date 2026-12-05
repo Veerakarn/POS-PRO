@@ -7,6 +7,7 @@ import { issueTaxInvoice } from "@/app/settings/commerce/actions";
 
 import {
   applyCounterDiscount,
+  cancelCounterTable,
   applyCounterPromoCode,
   cancelCounterOrderItem,
   createSplitCounterBill,
@@ -22,7 +23,7 @@ import {
 import type { CounterPaymentOption, CounterTable } from "@/components/counter-pos-live-client";
 
 type Feedback = { message: string; tone: "success" | "error" };
-type TableOperation = "split" | "cancel" | "move" | "merge";
+type TableOperation = "split" | "cancel" | "move" | "merge" | "cancel-table";
 
 function CounterOperationDialog({ children, onClose, title }: { children: ReactNode; onClose: () => void; title: string }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -164,7 +165,7 @@ export function CounterBillingControls({
     <section className="billing-controls" aria-label="จัดการบิลและโต๊ะ">
       <div className="billing-section-heading">
         <div>
-          <p className="eyebrow">Billing</p>
+          <p className="eyebrow">จัดการโต๊ะ</p>
           <h3>บิลและการชำระเงิน</h3>
         </div>
         {availableLines.length ? (
@@ -190,6 +191,12 @@ export function CounterBillingControls({
         </div>
       ) : null}
 
+      {canManagePayments && table.sessionId ? <button className="danger-button cancel-table-trigger" type="button" disabled={isPending} onClick={() => { setFeedback(null); setActiveOperation("cancel-table"); }}>ยกเลิกโต๊ะ</button> : null}
+      {activeOperation === "cancel-table" ? <CounterOperationDialog title="ยืนยันยกเลิกโต๊ะ" onClose={() => setActiveOperation(null)}>
+        <p>ยืนยันยกเลิกโต๊ะ “{table.name}” ใช่หรือไม่? รายการอาหารจะถูกยกเลิกและคืนสต็อก</p>
+        {feedback ? <p className={`billing-feedback ${feedback.tone}`} role="status">{feedback.message}</p> : null}
+        <div className="table-operation-row"><button className="secondary-button" type="button" disabled={isPending} onClick={() => setActiveOperation(null)}>ยกเลิก</button><button className="danger-button" type="button" disabled={isPending} onClick={() => run(() => cancelCounterTable({ branchId, tableId: table.id, sessionId: table.sessionId! }), () => setActiveOperation(null))}>{isPending ? "กำลังยกเลิก…" : "ยืนยัน"}</button></div>
+      </CounterOperationDialog> : null}
       {activeOperation === "split" ? (
         <CounterOperationDialog onClose={() => setActiveOperation(null)} title="แยกบิลตามรายการ">
           <p className="pos-operation-dialog-description">เลือกจำนวนของแต่ละเมนูที่ต้องการแยกไปสร้างเป็นบิลใหม่</p>
@@ -425,5 +432,5 @@ function TaxInvoiceIssueForm({ branchId, billId }: { branchId: string; billId: s
 
 function CancelItemControl({ branchId, tableId, itemId, itemName, disabled, onSuccess, run }: { branchId: string; tableId: string; itemId: string; itemName: string; disabled: boolean; onSuccess: () => void; run: (action: () => Promise<CounterActionResult>, onSuccess?: () => void) => void }) {
   const [reason, setReason] = useState("");
-  return <div className="cancel-item-row"><label><span>ยกเลิก {itemName}</span><input maxLength={200} minLength={3} onChange={(event) => setReason(event.target.value)} placeholder="เหตุผล" value={reason} /></label><button className="danger-button" disabled={disabled || reason.trim().length < 3} onClick={() => run(() => cancelCounterOrderItem({ branchId, tableId, orderItemId: itemId, reason }), () => { setReason(""); onSuccess(); })} type="button">ยกเลิกรายการ</button></div>;
+  return <div className="cancel-item-row"><label><span>ยกเลิก {itemName}</span><input maxLength={200} minLength={3} onChange={(event) => setReason(event.target.value)} placeholder="เหตุผล" value={reason} /></label><div className="cancel-reason-options">{["ลูกค้าเปลี่ยนใจ", "ทำอาหารผิด", "วัตถุดิบหมด"].map((value) => <button className="secondary-button" type="button" disabled={disabled} key={value} onClick={() => setReason(value)}>{value}</button>)}</div><button className="danger-button" disabled={disabled || reason.trim().length < 3} onClick={() => run(() => cancelCounterOrderItem({ branchId, tableId, orderItemId: itemId, reason }), () => { setReason(""); onSuccess(); })} type="button">ยกเลิกรายการ</button></div>;
 }

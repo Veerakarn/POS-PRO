@@ -572,3 +572,21 @@ export async function toggleRoleStatus(
     return { error: "เปลี่ยนสถานะบทบาทไม่สำเร็จ กรุณาลองอีกครั้ง" };
   }
 }
+
+export async function deleteStaffRole(_: StaffActionState, formData: FormData): Promise<StaffActionState> {
+  const user = await requireOrganizationPermission("user.manage");
+  const roleId = String(formData.get("roleId") ?? "").trim();
+  if (!roleId) return { error: "เลือกบทบาทที่ต้องการลบ" };
+  try {
+    await db.$transaction(async (tx) => {
+      const role = await tx.role.findFirst({ where: { id: roleId, organizationId: user.organizationId }, select: { id: true, name: true, isSystem: true } });
+      if (!role || role.isSystem) throw new Error("ไม่สามารถลบบทบาทระบบได้");
+      const assigned = await tx.roleAssignment.count({ where: { roleId } });
+      if (assigned) throw new Error("ย้ายหรือถอดบทบาทจากพนักงานก่อนลบบทบาทนี้");
+      await tx.role.delete({ where: { id: roleId } });
+      await tx.auditLog.create({ data: { organizationId: user.organizationId, actorId: user.id, action: "role.deleted", entityType: "Role", entityId: roleId, before: { name: role.name } } });
+    }, { isolationLevel: "Serializable" });
+    revalidatePath("/settings/staff");
+    return { success: "ลบบทบาทแล้ว" };
+  } catch (error) { return { error: error instanceof Error ? error.message : "ลบบทบาทไม่สำเร็จ" }; }
+}

@@ -3,6 +3,9 @@ import { redirect } from "next/navigation";
 import { connection } from "next/server";
 
 import { AppShell } from "@/components/app-shell";
+import { AuditFilters } from "@/components/audit-filters";
+import { auditCategories } from "@/lib/audit-categories";
+import { bangkokDateKey } from "@/lib/report-period";
 import { getPermissionScope, requirePermission } from "@/lib/auth";
 import { db } from "@/lib/db";
 
@@ -14,13 +17,13 @@ const actionLabels: Record<string, string> = {
   "owner-registration": "สมัครเจ้าของร้าน",
   "user.created": "เพิ่มพนักงาน",
   "user.updated": "แก้ไขข้อมูลพนักงาน",
-  "user.pin_changed": "เปลี่ยน PIN",
-  "user.pin_reset": "ตั้ง PIN ใหม่ให้พนักงาน",
+  "user.pin_changed": "เปลี่ยนรหัสส่วนตัว",
+  "user.pin_reset": "ตั้งรหัสส่วนตัว ใหม่ให้พนักงาน",
   "role.created": "สร้างบทบาทพนักงาน",
   "role.updated": "แก้ไขบทบาทพนักงาน",
   "role_assignment.created": "มอบหมายบทบาทให้พนักงาน",
   "role_assignment.scope_changed": "เปลี่ยนขอบเขตสาขาของบทบาทพนักงาน",
-  "role_assignment.removed": "นำบทบาทออกจากพนักงาน",
+  "role_assignment.removed": "ถอดถอนบทบาทพนักงาน",
   "payment.received_at_counter": "รับชำระเงิน",
   "payment.refunded": "คืนเงิน",
   "bill.discount_applied": "ใช้ส่วนลด",
@@ -36,20 +39,24 @@ const actionLabels: Record<string, string> = {
   "table.moved": "ย้ายโต๊ะ",
   "table.merged": "รวมโต๊ะ",
   "table.check_bill_requested_from_counter": "เรียกเช็กบิล",
-  "table.qr_reprinted_from_counter": "พิมพ์ QR โต๊ะซ้ำ",
+  "table.qr_reprinted_from_counter": "พิมพ์คิวอาร์โค้ด โต๊ะซ้ำ",
   "cash_shift.opened": "เปิดกะเงินสด",
   "cash_shift.closed": "ปิดกะเงินสด",
   "order.submitted_from_counter": "ส่งออเดอร์จากเคาน์เตอร์",
-  "order.submitted_from_qr": "ลูกค้าส่งออเดอร์ผ่าน QR",
+  "order.submitted_from_qr": "ลูกค้าส่งออเดอร์ผ่านคิวอาร์โค้ด",
   "ingredient.active_changed": "เปลี่ยนสถานะวัตถุดิบ",
   "recipe.updated": "แก้ไขสูตรอาหาร",
-  "menu_category.created": "เพิ่มหมวดหมู่อาหาร",
+  "menu_category.created": "เพิ่มหมวดหมู่เมนู",
+  "menu_category.archived": "ปิดการใช้งานหมวดหมู่เมนู",
+  "menu_category.restored": "เปิดการใช้งานหมวดหมู่เมนู",
+  "table.deactivated": "ปิดการใช้งานโต๊ะ",
+  "table.restored": "เปิดการใช้งานโต๊ะ",
   "membership.settings_updated": "เปลี่ยนกติกาสะสมแต้ม",
   "user.deactivated": "ปิดใช้งานบัญชีผู้ใช้",
   "user.activated": "เปิดใช้งานบัญชีผู้ใช้",
   "menu_item.created": "เพิ่มเมนู",
   "menu_item.updated": "แก้ไขเมนู",
-  "menu_item.archived": "ซ่อนเมนู",
+  "menu_item.archived": "ปิดการใช้งานเมนู",
   "production_station.created": "เพิ่มจุดเตรียมอาหาร",
   "menu_item.routed_to_station": "กำหนดจุดเตรียมเมนู",
   "payment_method.created": "เพิ่มช่องทางชำระเงิน",
@@ -61,8 +68,8 @@ const actionLabels: Record<string, string> = {
   "print_route.created": "เพิ่มเส้นทางงานพิมพ์",
   "print_route.deleted": "ลบเส้นทางงานพิมพ์",
   "table.created": "เพิ่มโต๊ะ",
-  "qr-order": "ลูกค้าส่งออเดอร์ผ่าน QR",
-  "qr-service": "ลูกค้าส่งคำขอผ่าน QR",
+  "qr-order": "ลูกค้าส่งออเดอร์ผ่านคิวอาร์โค้ด",
+  "qr-service": "ลูกค้าส่งคำขอผ่านคิวอาร์โค้ด",
 };
 
 const entityLabels: Record<string, string> = {
@@ -100,7 +107,7 @@ const fieldLabels: Record<string, string> = {
   reason: "เหตุผล",
   status: "สถานะ",
   isActive: "สถานะการใช้งาน",
-  mustChangePin: "ต้องเปลี่ยน PIN",
+  mustChangePin: "ต้องเปลี่ยนรหัสส่วนตัว",
   roleName: "บทบาท",
   branchName: "สาขา",
   tableName: "โต๊ะ",
@@ -149,7 +156,7 @@ const valueLabels: Record<string, string> = {
   FIXED: "ลดเป็นจำนวนเงิน",
   PERCENT: "ลดเป็นเปอร์เซ็นต์",
   COUNTER: "เคาน์เตอร์",
-  QR: "QR โต๊ะ",
+  QR: "คิวอาร์โค้ดโต๊ะ",
   PREPARING: "กำลังเตรียม",
   READY: "พร้อมเสิร์ฟ",
   PARTIALLY_PAID: "ชำระแล้วบางส่วน",
@@ -158,6 +165,20 @@ const valueLabels: Record<string, string> = {
   SUCCEEDED: "สำเร็จ",
   FAILED: "ไม่สำเร็จ",
   QUEUED: "รอดำเนินการ",
+  PENDING: "รอดำเนินการ",
+  ACKNOWLEDGED: "รับเรื่องแล้ว",
+  CHECK_REQUESTED: "รอเช็กบิล",
+  PAYMENT_IN_PROGRESS: "กำลังชำระเงิน",
+  SUBMITTED: "ส่งรายการแล้ว",
+  COOKING: "กำลังปรุง",
+  SERVED: "เสิร์ฟแล้ว",
+  COMPLETED: "เสร็จสิ้น",
+  VOIDED: "ยกเลิกแล้ว",
+  NEW: "รายการใหม่",
+  CLAIMED: "รับงานพิมพ์แล้ว",
+  RESOLVED: "ดำเนินการแล้ว",
+  PRINTING: "กำลังพิมพ์",
+  PRINTED: "พิมพ์แล้ว",
   KG: "กิโลกรัม",
   GRAM: "กรัม",
   LITER: "ลิตร",
@@ -206,7 +227,7 @@ function ReadableAuditData({ value }: { value: unknown }) {
   return <dl className="audit-readable-data">{entries.map(([key, item]) => <div key={key}><dt>{fieldLabel(key)}</dt><dd>{readableValue(key, item)}</dd></div>)}</dl>;
 }
 
-export default async function AuditPage({ searchParams }: { searchParams: Promise<{ branch?: string; q?: string; page?: string }> }) {
+export default async function AuditPage({ searchParams }: { searchParams: Promise<{ branch?: string; q?: string; page?: string; period?: string; actor?: string; entities?: string }> }) {
   await connection();
   const [user, query] = await Promise.all([requirePermission("report.view"), searchParams]);
   const scope = getPermissionScope(user, "report.view");
@@ -215,16 +236,46 @@ export default async function AuditPage({ searchParams }: { searchParams: Promis
   const branchId = query.branch === "all" ? "all" : branches.some((branch) => branch.id === query.branch) ? query.branch! : "all";
   const q = (query.q ?? "").trim().slice(0, 80);
   const page = Math.max(1, Math.min(10_000, Number.parseInt(query.page ?? "1", 10) || 1));
-  const where = { organizationId: user.organizationId, ...(branchId === "all" ? { branchId: scope.allBranches ? undefined : { in: scope.branchIds } } : { branchId }), ...(q ? { OR: [{ action: { contains: q, mode: "insensitive" as const } }, { entityType: { contains: q, mode: "insensitive" as const } }, { reason: { contains: q, mode: "insensitive" as const } }] } : {}) };
-  const [logs, count] = await Promise.all([
+  const period = ["today", "week", "month"].includes(query.period ?? "") ? query.period! : "all";
+  const actor = query.actor?.slice(0, 128) || "all";
+  const validEntities = new Set(auditCategories.flatMap((category) => category.pages.map((page) => page.value)));
+  const entities = query.entities ? [...new Set(query.entities.split(",").filter((value) => validEntities.has(value)))] : [];
+  const today = new Date(bangkokDateKey(new Date()) + "T00:00:00+07:00");
+  const days = period === "month" ? 30 : period === "week" ? 7 : 1;
+  const dateFilter = period === "all" ? {} : { createdAt: { gte: new Date(today.getTime() - (days - 1) * 86400000), lt: new Date(today.getTime() + 86400000) } };
+  const actorFilter = actor === "all" ? {} : { actorId: actor === "system" ? null : actor };
+  const entityFilter = query.entities ? { entityType: { in: entities } } : {};
+  const where = {
+    organizationId: user.organizationId,
+    branchId: branchId === "all" ? scope.allBranches ? undefined : { in: scope.branchIds } : branchId,
+    ...dateFilter,
+    ...actorFilter,
+    ...entityFilter,
+    ...(q ? {
+      OR: [
+        { action: { in: Object.entries(actionLabels).filter(([, label]) => label.includes(q)).map(([action]) => action) } },
+        { entityType: { in: Object.entries(entityLabels).filter(([, label]) => label.includes(q)).map(([entity]) => entity) } },
+        { action: { contains: q, mode: "insensitive" as const } },
+        { entityType: { contains: q, mode: "insensitive" as const } },
+        { reason: { contains: q, mode: "insensitive" as const } },
+      ],
+    } : {}),
+  };
+  const [logs, count, actorRows] = await Promise.all([
     db.auditLog.findMany({ where, orderBy: [{ createdAt: "desc" }, { id: "desc" }], take: 50, skip: (page - 1) * 50, select: { id: true, action: true, entityType: true, entityId: true, reason: true, before: true, after: true, createdAt: true, branch: { select: { name: true } }, actor: { select: { displayName: true, email: true } } } }),
     db.auditLog.count({ where }),
+    db.auditLog.findMany({
+      where: { organizationId: user.organizationId, ...(branchId === "all" ? { branchId: scope.allBranches ? undefined : { in: scope.branchIds } } : { branchId }), actorId: { not: null } },
+      distinct: ["actorId"],
+      select: { actor: { select: { id: true, displayName: true } } },
+    }),
   ]);
-  const params = (nextPage: number) => new URLSearchParams({ branch: branchId, q, page: String(nextPage) }).toString();
+  const actors = actorRows.flatMap((row) => row.actor ? [row.actor] : []);
+  const params = (nextPage: number) => new URLSearchParams({ branch: branchId, q, period, actor, ...(query.entities ? { entities: entities.join(",") || "none" } : {}), page: String(nextPage) }).toString();
   return <AppShell branchName={branchId === "all" ? "ทุกสาขา" : branches.find((branch) => branch.id === branchId)?.name} organizationName={branches[0].organization.name} userName={user.displayName}>
-    <main className="branch-page audit-page"><header className="dashboard-header"><div><p className="eyebrow">Audit trail</p><h1>ประวัติการทำรายการ</h1><p className="page-description">ตรวจว่าใครทำอะไร ที่สาขาใด พร้อมเหตุผลและข้อมูลก่อน–หลังของรายการสำคัญ</p></div><Link className="secondary-button" href="/reports">กลับรายงาน</Link></header>
-      <form className="report-filter audit-filter" method="get"><label><span>สาขา</span><select defaultValue={branchId} name="branch"><option value="all">ทุกสาขาที่ได้รับสิทธิ์</option>{branches.map((branch) => <option key={branch.id} value={branch.id}>{branch.name}</option>)}</select></label><label><span>ค้นหาการทำรายการ</span><input defaultValue={q} maxLength={80} name="q" placeholder="เช่น payment, Bill, เหตุผล" /></label><button className="primary-button" type="submit">ค้นหา</button></form>
-      <section className="audit-list">{logs.length ? logs.map((log) => <article className="audit-card" key={log.id}><div className="audit-time"><strong>{new Intl.DateTimeFormat("th-TH", { dateStyle: "medium", timeStyle: "medium", timeZone: "Asia/Bangkok" }).format(log.createdAt)}</strong><span>{log.branch?.name ?? "ระดับองค์กร"}</span></div><div className="audit-main"><h2>{actionLabels[log.action] ?? "ทำรายการในระบบ"}</h2><p>{log.actor ? `${log.actor.displayName} · ${log.actor.email}` : "ระบบ / ลูกค้า QR"}</p><small>{entityLabels[log.entityType] ?? "รายการ"}</small>{log.reason ? <blockquote>เหตุผล: {log.reason}</blockquote> : null}</div>{log.before || log.after ? <details><summary>ดูรายละเอียดการเปลี่ยนแปลง</summary>{log.before ? <section className="audit-change"><b>ก่อนทำรายการ</b><ReadableAuditData value={log.before} /></section> : null}{log.after ? <section className="audit-change"><b>หลังทำรายการ</b><ReadableAuditData value={log.after} /></section> : null}</details> : null}</article>) : <p className="empty-state">ไม่พบประวัติตามเงื่อนไข</p>}</section>
+    <main className="branch-page audit-page"><header className="dashboard-header"><div><p className="eyebrow">บันทึกกิจกรรม</p><h1>ประวัติการใช้งานระบบ</h1><p className="page-description">ตรวจว่าใครทำอะไร ที่สาขาใด พร้อมเหตุผลและข้อมูลก่อน–หลังแก้ไขของรายการสำคัญ</p></div><Link className="secondary-button" href="/reports">กลับรายงาน</Link></header>
+      <form className="report-filter audit-filter" method="get"><label><span>สาขา</span><select defaultValue={branchId} name="branch"><option value="all">ทุกสาขาที่ได้รับสิทธิ์</option>{branches.map((branch) => <option key={branch.id} value={branch.id}>{branch.name}</option>)}</select></label><label><span>ค้นหาการทำรายการ</span><input defaultValue={q} maxLength={80} name="q" placeholder="ค้นหากิจกรรม ประเภท หรือเหตุผล" /></label><input type="hidden" name="period" value={period} /><input type="hidden" name="actor" value={actor} />{query.entities ? <input type="hidden" name="entities" value={entities.join(",") || "none"} /> : null}<button className="primary-button" type="submit">ค้นหา</button></form><div className="audit-filter-toolbar"><AuditFilters branch={branchId} query={q} period={period} actor={actor} entities={query.entities ? entities.length ? entities : ["none"] : []} actors={actors} /></div>
+      <section className="audit-list">{logs.length ? logs.map((log) => <article className="audit-card" key={log.id}><div className="audit-time"><strong>{new Intl.DateTimeFormat("th-TH", { dateStyle: "medium", timeStyle: "medium", timeZone: "Asia/Bangkok" }).format(log.createdAt)}</strong><span>{log.branch?.name ?? "ระดับองค์กร"}</span></div><div className="audit-main"><h2>{actionLabels[log.action] ?? "ทำรายการในระบบ"}</h2><p>{log.actor ? `${log.actor.displayName} · ${log.actor.email}` : "ระบบ / ลูกค้าผ่านคิวอาร์โค้ด"}</p><small>{entityLabels[log.entityType] ?? "รายการ"}</small>{log.reason ? <blockquote>เหตุผล: {log.reason}</blockquote> : null}</div>{log.before || log.after ? <details><summary>ดูรายละเอียดการเปลี่ยนแปลง</summary>{log.before ? <section className="audit-change"><b>ก่อนแก้ไข</b><ReadableAuditData value={log.before} /></section> : null}{log.after ? <section className="audit-change"><b>หลังแก้ไข</b><ReadableAuditData value={log.after} /></section> : null}</details> : null}</article>) : <p className="empty-state">ไม่พบประวัติตามเงื่อนไข</p>}</section>
       <nav className="audit-pagination" aria-label="หน้าประวัติ">{page > 1 ? <Link className="secondary-button" href={`/audit?${params(page - 1)}`}>ก่อนหน้า</Link> : <span /> }<span>หน้า {page} · ทั้งหมด {count} รายการ</span>{page * 50 < count ? <Link className="secondary-button" href={`/audit?${params(page + 1)}`}>ถัดไป</Link> : <span />}</nav>
     </main>
   </AppShell>;

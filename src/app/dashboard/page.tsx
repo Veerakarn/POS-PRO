@@ -21,7 +21,7 @@ function activityTitle(action: string, branchName: string | null, actorName: str
   if (action === "branch.created") return `เพิ่มสาขา${branchName ? ` ${branchName}` : ""}`;
   const labels: Record<string, string> = {
     "auth.login_succeeded": "พนักงานเข้าสู่ระบบ",
-    "user.pin_changed": actorName ? `${actorName} เปลี่ยน PIN` : "มีการเปลี่ยน PIN",
+    "user.pin_changed": actorName ? `${actorName} เปลี่ยนรหัสส่วนตัว` : "มีการเปลี่ยนรหัสส่วนตัว",
     "table.created": "เพิ่มโต๊ะใหม่",
     "table.deactivated": "ปิดใช้งานโต๊ะ",
     "table.restored": "กู้คืนโต๊ะ",
@@ -29,7 +29,7 @@ function activityTitle(action: string, branchName: string | null, actorName: str
     "owner-registration": "สมัครเจ้าของร้าน",
     "user.created": "เพิ่มพนักงาน",
     "user.updated": "แก้ไขข้อมูลพนักงาน",
-    "user.pin_reset": "ตั้ง PIN ใหม่ให้พนักงาน",
+    "user.pin_reset": "ตั้งรหัสส่วนตัวใหม่ให้พนักงาน",
     "role.created": "สร้างบทบาทพนักงาน",
     "role.updated": "แก้ไขบทบาทพนักงาน",
     "payment.received_at_counter": "รับชำระเงินที่เคาน์เตอร์",
@@ -46,7 +46,7 @@ function activityTitle(action: string, branchName: string | null, actorName: str
     "kitchen.order_status_updated": "อัปเดตสถานะอาหารจากครัว",
     "kitchen.tracking_changed": "เปิด–ปิดการติดตามสถานะอาหาร",
     "table.check_bill_requested_from_counter": "เรียกเช็กบิล",
-    "table.qr_reprinted_from_counter": "พิมพ์ QR โต๊ะซ้ำ",
+    "table.qr_reprinted_from_counter": "พิมพ์คิวอาร์โค้ดโต๊ะซ้ำ",
     "ingredient.active_changed": "เปลี่ยนสถานะวัตถุดิบ",
     "recipe.updated": "แก้ไขสูตรอาหาร",
     "menu_category.created": "เพิ่มหมวดหมู่อาหาร",
@@ -63,9 +63,9 @@ function activityTitle(action: string, branchName: string | null, actorName: str
     "role_assignment.removed": "ถอดบทบาทของพนักงาน",
     "cash_shift.opened": "เปิดกะเงินสด",
     "cash_shift.closed": "ปิดกะเงินสด",
-    "table.opened_from_counter": "เปิดโต๊ะจาก Counter POS",
-    "order.submitted_from_counter": "ส่งออเดอร์จาก Counter POS",
-    "order.submitted_from_qr": "ลูกค้าส่งออเดอร์ผ่าน QR",
+    "table.opened_from_counter": "เปิดโต๊ะจากหน้าขาย",
+    "order.submitted_from_counter": "ส่งรายการอาหารจากหน้าขาย",
+    "order.submitted_from_qr": "ลูกค้าส่งรายการอาหารผ่านคิวอาร์โค้ด",
     "production_station.created": "เพิ่มจุดเตรียมอาหาร",
     "menu_item.routed_to_station": "กำหนดจุดเตรียมเมนู",
     "payment_method.created": "เพิ่มช่องทางชำระเงิน",
@@ -76,8 +76,8 @@ function activityTitle(action: string, branchName: string | null, actorName: str
     "print_job.reprinted": "พิมพ์เอกสารซ้ำ",
     "print_route.created": "เพิ่มเส้นทางงานพิมพ์",
     "print_route.deleted": "ลบเส้นทางงานพิมพ์",
-    "qr-order": "ลูกค้าส่งออเดอร์ผ่าน QR",
-    "qr-service": "ลูกค้าส่งคำขอผ่าน QR",
+    "qr-order": "ลูกค้าส่งรายการอาหารผ่านคิวอาร์โค้ด",
+    "qr-service": "ลูกค้าส่งคำขอผ่านคิวอาร์โค้ด",
   };
   return labels[action] ?? "มีกิจกรรมในระบบ";
 }
@@ -155,7 +155,7 @@ export default async function DashboardPage() {
   const metrics = [
     { label: "ยอดขายที่ชำระแล้ว", value: formatBaht(paidSalesTotal), change: "เฉพาะสาขาที่ได้รับสิทธิ์", href: userHasPermission(user.roleAssignments, "sales.view") ? "/sales" : "/reports" },
     { label: "สาขาที่ดูแล", value: String(organization.branches.length), change: scope.allBranches ? "ทุกสาขาในองค์กร" : "ตามสิทธิ์ที่ได้รับ", href: userHasPermission(user.roleAssignments, "branch.manage") ? "/settings/branches" : null },
-    { label: "โต๊ะที่ตั้งค่าแล้ว", value: String(tableCount), change: "พร้อมเปิดใช้งาน Counter POS", href: userHasPermission(user.roleAssignments, "table.manage") ? "/settings/tables" : userHasPermission(user.roleAssignments, "pos.use") ? "/pos" : null },
+    { label: "โต๊ะที่ตั้งค่าแล้ว", value: String(tableCount), change: "พร้อมเปิดใช้งานหน้าขาย", href: userHasPermission(user.roleAssignments, "table.manage") ? "/settings/tables" : userHasPermission(user.roleAssignments, "pos.use") ? "/pos" : null },
     { label: "คำขอจากโต๊ะ", value: String(pendingServiceRequests), change: "เรียกพนักงานและเช็กบิล", href: userHasPermission(user.roleAssignments, "service.manage") ? "/requests" : null },
   ];
 
@@ -169,7 +169,7 @@ export default async function DashboardPage() {
             <p className="dashboard-intro">ติดตามยอดขาย โต๊ะ และความเคลื่อนไหวของร้านได้ในที่เดียว</p>
           </div>
           {userHasPermission(user.roleAssignments, "branch.manage") ? (
-            <Link className="secondary-button" href="/settings/branches">จัดการสาขา</Link>
+            <Link className="secondary-button dashboard-branch-button" href="/settings/branches">จัดการสาขา</Link>
           ) : null}
         </header>
         <section className="metric-grid">
@@ -190,9 +190,9 @@ export default async function DashboardPage() {
             </div>
             <ol className="setup-checklist">
               <li className="complete"><span>1</span><div><strong>สร้างร้านและสาขา</strong><small>บันทึกลงฐานข้อมูลกลางแล้ว</small></div></li>
-              <li className={hasTables ? "complete" : undefined}><span>2</span><div><strong>เพิ่มโต๊ะและ QR</strong><small>สร้างรหัสโต๊ะและลิงก์สั่งอาหารของสาขา</small></div></li>
+              <li className={hasTables ? "complete" : undefined}><span>2</span><div><strong>เพิ่มโต๊ะและคิวอาร์โค้ด</strong><small>สร้างรหัสโต๊ะและลิงก์สั่งอาหารของสาขา</small></div></li>
               <li className={hasMenu ? "complete" : undefined}><span>3</span><div><strong>สร้างหมวดหมู่และเมนู</strong><small>กำหนดราคา เส้นทางครัว และต้นทุน</small></div></li>
-              <li className={hasProduction ? "complete" : undefined}><span>4</span><div><strong>กำหนดจุดผลิตและเครื่องพิมพ์</strong><small>เชื่อม USB หรือ Network ผ่าน Print Agent</small></div></li>
+              <li className={hasProduction ? "complete" : undefined}><span>4</span><div><strong>กำหนดจุดผลิตและเครื่องพิมพ์</strong><small>เชื่อมเครื่องพิมพ์ผ่านสายหรือเครือข่าย</small></div></li>
             </ol>
           </article>
           <article className="dashboard-panel activity-panel">

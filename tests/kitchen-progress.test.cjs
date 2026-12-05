@@ -48,7 +48,7 @@ function fixture() {
       assert.equal(route.station.branchId, branch.id);
       assert.equal(route.station.isActive, true);
       const allowed = typeof where.status === "string" ? [where.status] : where.status.in;
-      const selected = lines.filter((line) => state.open && line.orderId === where.orderId && allowed.includes(line.status)
+      const selected = lines.filter((line) => state.open && line.orderId === where.orderId && (!where.id || line.id === where.id) && allowed.includes(line.status)
         && (where.menuItem.stationRoutes.some ? line.station === route.stationId : line.station === null));
       selected.forEach((line) => { line.status = data.status; });
       return { count: selected.length };
@@ -131,6 +131,24 @@ test("cannot serve before receiving or regress a served item on a duplicate clic
   await f.actions.updateKitchenOrder({ ...f.input, status: "SERVED" });
   assert.ok((await f.actions.updateKitchenOrder(f.input)).error);
   assert.equal(f.lines[0].status, "SERVED");
+});
+
+test("ready checkboxes update only the selected station item and cannot change served items", async () => {
+  const f = fixture();
+  assert.ok((await f.actions.updateKitchenOrder({ ...f.input, status: "READY", itemId: "food1" })).error);
+  await f.actions.updateKitchenOrder(f.input);
+  assert.ok((await f.actions.updateKitchenOrder({ ...f.input, status: "READY", itemId: "food1" })).success);
+  assert.equal(f.lines[0].status, "READY");
+  assert.equal(f.lines[1].status, "ACKNOWLEDGED");
+  assert.ok((await f.actions.updateKitchenOrder({ ...f.input, itemId: "food1" })).success);
+  assert.equal(f.lines[0].status, "ACKNOWLEDGED");
+  assert.ok((await f.actions.updateKitchenOrder({ ...f.input, status: "READY", itemId: "drink" })).error);
+  assert.ok((await f.actions.updateKitchenOrder({ ...f.input, status: "READY" })).success);
+  assert.equal(f.lines[0].status, "READY");
+  assert.equal(f.lines[1].status, "READY");
+  assert.equal(f.lines[2].status, "NEW");
+  await f.actions.updateKitchenOrder({ ...f.input, status: "SERVED" });
+  assert.ok((await f.actions.updateKitchenOrder({ ...f.input, itemId: "food1" })).error);
 });
 
 test("unrouted orders can be handled without changing routed items", async () => {

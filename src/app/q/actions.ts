@@ -71,6 +71,7 @@ export async function submitQrOrder(input: QrOrderInput): Promise<QrOrderResult>
       isActive: true,
       sessions: { some: { accessNonce: input.sessionNonce, status: { in: ["OPEN", "CHECK_REQUESTED", "PAYMENT_IN_PROGRESS"] } } },
       branch: {
+        isActive: true,
         code: input.branchCode.toUpperCase(),
         organization: { slug: input.branchSlug.toLowerCase() },
       },
@@ -98,7 +99,8 @@ export async function submitQrOrder(input: QrOrderInput): Promise<QrOrderResult>
             qrSecret: input.qrSecret,
             isActive: true,
             branch: {
-              code: input.branchCode.toUpperCase(),
+              isActive: true,
+        code: input.branchCode.toUpperCase(),
               organization: {
                 slug: input.branchSlug.toLowerCase(),
               },
@@ -231,6 +233,7 @@ export async function requestQrService(input: QrServiceRequestInput): Promise<Qr
       isActive: true,
       sessions: { some: { accessNonce: input.sessionNonce, status: { in: ["OPEN", "CHECK_REQUESTED", "PAYMENT_IN_PROGRESS"] } } },
       branch: {
+        isActive: true,
         code: input.branchCode.toUpperCase(),
         organization: { slug: input.branchSlug.toLowerCase() },
       },
@@ -259,7 +262,8 @@ export async function requestQrService(input: QrServiceRequestInput): Promise<Qr
             isActive: true,
           sessions: { some: { accessNonce: input.sessionNonce, status: { in: ["OPEN", "CHECK_REQUESTED", "PAYMENT_IN_PROGRESS"] } } },
             branch: {
-              code: input.branchCode.toUpperCase(),
+              isActive: true,
+        code: input.branchCode.toUpperCase(),
               organization: {
                 slug: input.branchSlug.toLowerCase(),
               },
