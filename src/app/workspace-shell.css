@@ -132,3 +132,4 @@
 /* Sidebar category icons: 20 by 20 pixels. */
 .sidebar-group-toggle>span:first-child{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;flex:0 0 20px;font-size:20px;line-height:1}
 .sidebar-group-toggle>.sidebar-group-icon{width:20px;height:20px;flex:0 0 20px}
+.sidebar-group-toggle>.group-chevron{width:16px;height:16px;flex:0 0 16px}
