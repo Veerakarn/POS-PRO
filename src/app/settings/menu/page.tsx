@@ -59,7 +59,7 @@ export default async function MenuPage({ searchParams }: { searchParams: Promise
 
   return (
     <AppShell branchName={organization.branches[0]?.name} organizationName={organization.name} userName={user.displayName}>
-      <main className="branch-page menu-page">
+      <main className="branch-page menu-page menu-reference">
         <header className="dashboard-header">
           <div>
             <p className="eyebrow">เมนูกลาง</p>
@@ -68,6 +68,7 @@ export default async function MenuPage({ searchParams }: { searchParams: Promise
           </div>
           <MenuDialog title="+ เพิ่มเมนูใหม่" primary><MenuItemForm categories={activeCategories} /></MenuDialog>
         </header>
+        <p className="menu-image-credit">ภาพตัวอย่างต้มยำสำหรับเมนูที่ยังไม่มีรูป จาก <a href="https://www.phuket.net/directory/profile/green-tamarind-kitchen/" target="_blank" rel="noreferrer">Phuket.net</a> · สามารถอัปโหลดรูปอาหารของร้านแทนได้</p>
         <section className="menu-admin-grid">
           <article className="branch-panel">
             <div className="panel-heading"><div><p className="eyebrow">หมวดหมู่</p><h2>{organization.categories.filter((category) => category.isActive).length} หมวดที่ใช้งาน</h2></div></div>
@@ -92,10 +93,10 @@ export default async function MenuPage({ searchParams }: { searchParams: Promise
           {visibleItems.length ? <div className="admin-menu-grid">
             {visibleItems.map((item) => (
               <article className="admin-menu-card" key={item.id}>
-                <div className="admin-menu-art">{item.imageUrl ? (
+                <div className="admin-menu-art">{(item.imageUrl || (item.name.includes("ต้มยำ") ? "https://cdn.phuket.net/bucket/directory/size/600/400/2016/01/100741-003.jpg" : null)) ? (
                   // External image URLs are supplied by the restaurant as well as local uploads.
                   // eslint-disable-next-line @next/next/no-img-element
-                  <img alt={item.name} src={item.imageUrl} loading="lazy" width={360} height={180} />
+                  <img alt={item.name} src={item.imageUrl || "https://cdn.phuket.net/bucket/directory/size/600/400/2016/01/100741-003.jpg"} loading="lazy" width={360} height={180} />
                 ) : "🍽️"}</div>
                 <div><span>{item.category.name}</span><h3>{item.name}</h3><p>{item.description || "ไม่มีคำอธิบาย"}</p></div>
                 <footer><small>{item.sku || "ไม่มีรหัสเมนู"}</small><strong>{formatBaht(item.priceSatang)}</strong></footer>
