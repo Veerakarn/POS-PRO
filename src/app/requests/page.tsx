@@ -2,27 +2,10 @@ import { connection } from "next/server";
 
 import { AppShell } from "@/components/app-shell";
 import { RequestAutoRefresh } from "@/components/request-auto-refresh";
-import { ServiceRequestActions } from "@/components/service-request-actions";
+import { RequestBoard } from "@/components/request-board";
 import { getPermissionScope, requirePermission } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { bangkokDateKey } from "@/lib/report-period";
-
-function requestLabel(type: "STAFF_CALL" | "CHECK_BILL") {
-  return type === "STAFF_CALL" ? "เรียกพนักงาน" : "ขอเช็กบิล";
-}
-
-function requestStatusLabel(status: string) {
-  if (status === "RESOLVED") return "เสร็จสิ้น";
-  return status === "OPEN" ? "รอรับเรื่อง" : "รับเรื่องแล้ว · กำลังดำเนินการ";
-}
-
-function formatRequestTime(date: Date) {
-  return new Intl.DateTimeFormat("th-TH", {
-    hour: "2-digit",
-    minute: "2-digit",
-    timeZone: "Asia/Bangkok",
-  }).format(date);
-}
 
 export default async function RequestsPage() {
   await connection();
@@ -73,30 +56,17 @@ export default async function RequestsPage() {
 
   return (
     <AppShell branchName={organization.branches[0]?.name} organizationName={organization.name} userName={user.displayName}>
-      <main className="branch-page requests-page">
+      <main className="branch-page requests-page requests-reference">
         <header className="dashboard-header">
           <div>
-            <p className="eyebrow">Front of house · Live requests</p>
+            <p className="eyebrow">บริการหน้าร้าน</p>
             <h1>คำขอจากโต๊ะ</h1>
-            <p className="page-description">รับเรื่องเรียกพนักงานและเช็กบิลจากลูกค้าที่สแกน QR</p>
+            <p className="page-description">รับเรื่องเรียกพนักงานและเช็กบิลจากลูกค้าที่สแกนคิวอาร์โค้ด</p>
             <RequestAutoRefresh />
           </div>
           <span className="request-total">{pendingCount} รายการรอดำเนินการ</span>
         </header>
-        {requests.length ? <section className="request-list">
-          {sortedRequests.map((request) => (
-            <article className={`request-card${request.status === "RESOLVED" ? " resolved" : ""}`} key={request.id}>
-              <div aria-hidden="true" className={`request-icon ${request.status === "RESOLVED" ? "resolved" : request.type === "CHECK_BILL" ? "bill" : "staff"}`}>{request.status === "RESOLVED" ? "✓" : request.type === "CHECK_BILL" ? "฿" : "✦"}</div>
-              <div className="request-copy">
-                <p>{requestLabel(request.type)} · <span className="request-status">{requestStatusLabel(request.status)}</span></p>
-                <h2>{request.table.name} <span>{request.table.code}</span></h2>
-                <small>{request.branch.name} · {formatRequestTime(request.createdAt)} น.</small>
-                {request.status === "RESOLVED" ? <small className="request-completed-at">{request.type === "CHECK_BILL" ? "ส่งต่อชำระแล้ว" : "ดำเนินการเสร็จแล้ว"} · {formatRequestTime(request.updatedAt)} น.</small> : null}
-              </div>
-              <ServiceRequestActions requestId={request.id} requestType={request.type} status={request.status} />
-            </article>
-          ))}
-        </section> : <section className="empty-request-state"><span>✓</span><h2>ไม่มีคำขอค้างอยู่</h2><p>คำขอจาก QR ของลูกค้าจะแสดงในหน้านี้ทันที</p></section>}
+        {requests.length ? <RequestBoard requests={sortedRequests.map(request => ({ ...request, createdAt: request.createdAt.toISOString(), updatedAt: request.updatedAt.toISOString() }))} /> : <section className="empty-request-state"><span>✓</span><h2>ไม่มีคำขอค้างอยู่</h2><p>คำขอจาก QR ของลูกค้าจะแสดงในหน้านี้ทันที</p></section>}
       </main>
     </AppShell>
   );
