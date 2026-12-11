@@ -158,3 +158,9 @@
 .workspace-shell .topbar-restaurant-logo{width:55px;height:55px;flex:0 0 55px}
 .workspace-shell.navigation-open .sidebar-heading .brand-copy strong,
 .workspace-shell .workspace-header-brand .topbar-page-brand strong{font-weight:700}
+/* Borderless account trigger; preserve avatar, name and dropdown indicator. */
+.workspace-shell .account-trigger{border:0;background:transparent;box-shadow:none}
+.workspace-shell .account-trigger:hover{background:transparent;box-shadow:none}
+.workspace-shell .account-trigger-name{display:inline}
+.workspace-shell .account-trigger>svg{display:block}
+.workspace-shell .account-trigger:focus-visible{outline:2px solid #499c7b;outline-offset:3px}
