@@ -1743,3 +1743,5 @@ h2 { margin-bottom: 0; font-size: 24px; letter-spacing: -0.035em; }
 .dashboard-reference .dashboard-sales-card h2{font-size:20px;font-weight:500}
 /* Dashboard period label size. */
 .dashboard-reference .dashboard-periods button{font-size:14px}
+/* Dashboard sales heading: semibold. */
+.dashboard-reference .dashboard-sales-card h2{font-weight:600}
