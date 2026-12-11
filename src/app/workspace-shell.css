@@ -134,5 +134,5 @@
 .sidebar-group-toggle>.sidebar-group-icon{width:20px;height:20px;flex:0 0 20px}
 .sidebar-group-toggle>.group-chevron{width:20px;height:20px;flex:0 0 20px}
 /* Noto Sans Thai is limited to the left navigation menu. */
-@font-face{font-family:"Noto Sans Thai";src:url("/fonts/noto-sans-thai.ttf") format("truetype");font-style:normal;font-weight:100 900;font-display:swap}
-.workspace-shell .sidebar-nav,.workspace-shell .sidebar-group-toggle,.workspace-shell .sidebar-link{font-family:"Noto Sans Thai","Noto Sans Thai Fallback",sans-serif}
+@font-face{font-family:"Noto Sans Thai", "Noto Sans Thai Fallback", sans-serif;src:url("/fonts/noto-sans-thai.ttf") format("truetype");font-style:normal;font-weight:100 900;font-display:swap}
+.workspace-shell .sidebar-nav,.workspace-shell .sidebar-group-toggle,.workspace-shell .sidebar-link{font-family:"Noto Sans Thai", "Noto Sans Thai Fallback", sans-serif}

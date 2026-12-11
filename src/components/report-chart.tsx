@@ -17,7 +17,7 @@ export function ReportChart({ data, compact = false }: { data: { label: string; 
       series.strokes.template.set("strokeWidth", 2.5); series.fills.template.setAll({ visible: true, fillGradient: am5.LinearGradient.new(root, { rotation: 90, stops: [{ opacity: .4 }, { opacity: 0 }] }) });
       x.data.setAll(data); series.data.setAll(data);
     } else {
-      const yr = xy.AxisRendererY.new(root, { inversed: true, minGridDistance: 24 }); yr.grid.template.set("forceHidden", true); yr.labels.template.setAll({ fontSize: 12, fill: am5.color(0x4f6056), fontFamily: "Inter, Prompt, sans-serif" });
+      const yr = xy.AxisRendererY.new(root, { inversed: true, minGridDistance: 24 }); yr.grid.template.set("forceHidden", true); yr.labels.template.setAll({ fontSize: 12, fill: am5.color(0x4f6056), fontFamily: '"Noto Sans Thai", "Noto Sans Thai Fallback", sans-serif' });
       const xr = xy.AxisRendererX.new(root, {}); xr.labels.template.set("forceHidden", true); xr.grid.template.set("forceHidden", true);
       const y = chart.yAxes.push(xy.CategoryAxis.new(root, { categoryField: "label", renderer: yr }));
       const x = chart.xAxes.push(xy.ValueAxis.new(root, { min: Math.min(0, ...data.map(point => point.value)), extraMax: .25, renderer: xr }));
