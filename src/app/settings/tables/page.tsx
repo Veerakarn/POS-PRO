@@ -51,7 +51,7 @@ export default async function TablesPage({
 
   return (
     <AppShell branchName={selectedBranch.name} organizationName={organization.name} userName={user.displayName}>
-      <main className="branch-page tables-page">
+      <main className="branch-page tables-page tables-reference">
         <header className="dashboard-header">
           <div>
             <p className="eyebrow">โต๊ะและ QR</p>
@@ -81,7 +81,7 @@ export default async function TablesPage({
             <div className="panel-heading">
               <div><p className="eyebrow">โต๊ะในสาขา</p><h2>{selectedBranch.tables.filter((table) => table.isActive).length} โต๊ะที่ใช้งาน</h2></div>
             </div>
-            {selectedBranch.tables.length ? <div className="table-list">{selectedBranch.tables.map((table) => <article className={table.isActive ? "printer-route-card table-management-item" : "printer-route-card table-management-item is-inactive"} key={table.id}><div><strong>{table.name}</strong><span>{table.code} · {table.capacity} ที่นั่ง{table.isActive ? "" : " · ปิดใช้งาน"}</span></div><TableDeleteButton isActive={table.isActive} tableId={table.id} tableName={table.name} /></article>)}</div> : <p className="empty-state">ยังไม่มีโต๊ะในสาขานี้ กดปุ่ม “สร้างโต๊ะใหม่” เพื่อเพิ่มโต๊ะ</p>}
+            {selectedBranch.tables.length ? <div className="table-list">{selectedBranch.tables.map((table) => <article className={table.isActive ? "printer-route-card table-management-item" : "printer-route-card table-management-item is-inactive"} key={table.id}><div><strong>{table.name}</strong><span>{table.code} · {table.capacity} ที่นั่ง{table.isActive ? "" : " · ปิดใช้งาน"}</span></div><div className="table-management-actions">{table.isActive ? <TableCreateDialog branch={{ id: selectedBranch.id, name: selectedBranch.name, code: selectedBranch.code }} table={table} /> : null}<TableDeleteButton isActive={table.isActive} tableId={table.id} tableName={table.name} /></div></article>)}</div> : <p className="empty-state">ยังไม่มีโต๊ะในสาขานี้ กดปุ่ม “สร้างโต๊ะใหม่” เพื่อเพิ่มโต๊ะ</p>}
             <p className="configuration-notice">เปิดโต๊ะที่หน้า <Link href="/pos">เคาน์เตอร์</Link> เพื่อสร้าง QR ใหม่และส่งพิมพ์อัตโนมัติ</p>
           </article>
 </section>
