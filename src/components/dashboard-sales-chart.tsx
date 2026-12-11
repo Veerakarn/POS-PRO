@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import * as am5 from "@amcharts/amcharts5";
 import * as xy from "@amcharts/amcharts5/xy";
 
@@ -38,5 +38,5 @@ export function DashboardSalesChart({ bills }: { bills: { date: string; value: n
     return () => root.dispose();
   }, [data, period]);
   const total = data.reduce((sum, point) => sum + point.value, 0);
-  return <section className="dashboard-sales-card"><header><div><h2>ยอดขายสุทธิ{period === 1 ? "วันนี้" : period === 7 ? " 7 วันล่าสุด" : " 30 วันล่าสุด"}</h2><strong>{total.toLocaleString("th-TH", { style: "currency", currency: "THB" })}</strong></div><div className="dashboard-periods">{[[30,"รายเดือน"],[7,"รายสัปดาห์"],[1,"วันนี้"]].map(([value,label]) => <button key={value} type="button" aria-pressed={period === value} onClick={() => setPeriod(Number(value))}>{label}</button>)}</div></header><div ref={element} className="dashboard-amchart" role="img" aria-label={`กราฟยอดขายสุทธิ ${total.toLocaleString("th-TH")} บาท`} />{!total && !bills.length ? <p className="dashboard-chart-empty">ยังไม่มียอดขายที่ชำระแล้ว</p> : null}</section>;
+  return <section className="dashboard-sales-card"><header><div><h2>ยอดขายสุทธิ{period === 1 ? "วันนี้" : period === 7 ? " 7 วันล่าสุด" : " 30 วันล่าสุด"}</h2><strong>{total.toLocaleString("th-TH", { style: "currency", currency: "THB" })}</strong></div><div className="dashboard-periods" style={{ "--period-index": period === 30 ? 0 : period === 7 ? 1 : 2 } as CSSProperties}><span className="dashboard-period-slider" aria-hidden="true" />{[[30,"รายเดือน"],[7,"รายสัปดาห์"],[1,"วันนี้"]].map(([value,label]) => <button key={value} type="button" aria-pressed={period === value} onClick={() => setPeriod(Number(value))}>{label}</button>)}</div></header><div ref={element} className="dashboard-amchart" role="img" aria-label={`กราฟยอดขายสุทธิ ${total.toLocaleString("th-TH")} บาท`} />{!total && !bills.length ? <p className="dashboard-chart-empty">ยังไม่มียอดขายที่ชำระแล้ว</p> : null}</section>;
 }
