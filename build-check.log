@@ -1,0 +1,80 @@
+
+> pos-pro@0.1.0 build
+> prisma generate && next build
+
+Prisma schema loaded from prisma\schema.prisma
+
+✔ Generated Prisma Client (v6.19.3) to .\node_modules\@prisma\client in 166ms
+
+Start by importing your Prisma Client (See: https://pris.ly/d/importing-client)
+
+Tip: Want to turn off tips and other hints? https://pris.ly/tip-4-nohints
+
+▲ Next.js 16.3.8 (Turbopack)
+- Environments: .env.local
+✓ Running next.config.ts took 37ms
+- Experiments (use with caution):
+  · serverActions
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 768ms
+  Running TypeScript ...
+  Finished TypeScript in 3.5s ...
+  Collecting page data using 19 workers ...
+  Generating static pages using 19 workers (0/35) ...
+  Generating static pages using 19 workers (8/35) 
+  Generating static pages using 19 workers (17/35) 
+  Generating static pages using 19 workers (26/35) 
+✓ Generating static pages using 19 workers (35/35) in 257ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ƒ /
+├ ○ /_not-found
+├ ƒ /access/claim
+├ ƒ /account/change-pin
+├ ƒ /account/no-access
+├ ƒ /api/account/notifications
+├ ƒ /api/health
+├ ƒ /api/menu-images/[id]
+├ ƒ /api/print-agent/jobs/[jobId]/complete
+├ ƒ /api/print-agent/pull
+├ ƒ /audit
+├ ƒ /bar
+├ ƒ /bar/[branchId]
+├ ƒ /dashboard
+├ ƒ /inventory
+├ ƒ /inventory/recipes
+├ ƒ /kitchen
+├ ƒ /kitchen/[branchId]
+├ ƒ /login
+├ ○ /manifest.webmanifest
+├ ○ /offline
+├ ƒ /pos
+├ ƒ /pos/[branchId]
+├ ƒ /pos/[branchId]/add-items/[tableId]
+├ ƒ /q/[branchSlug]/[branchCode]
+├ ƒ /q/[branchSlug]/[branchCode]/[tableCode]
+├ ƒ /register
+├ ƒ /reports
+├ ƒ /reports/export
+├ ƒ /requests
+├ ƒ /sales
+├ ƒ /settings/branches
+├ ƒ /settings/members
+├ ƒ /settings/menu
+├ ƒ /settings/printers
+├ ƒ /settings/promotions
+├ ƒ /settings/readiness
+├ ƒ /settings/staff
+├ ƒ /settings/stations
+├ ƒ /settings/tables
+├ ƒ /settings/tax
+├ ƒ /setup
+├ ƒ /shifts
+└ ƒ /tax-invoices/[invoiceId]
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+

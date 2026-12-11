@@ -413,11 +413,7 @@ export function CounterPosLiveClient({
 
               <div className="pos-order-quick-action"><div><span>ยอดรายการอาหาร</span><strong>{formatBaht(selectedTable.totalSatang)}</strong></div>{selectedTable.status !== "ขอเช็กบิล" ? <Link className="primary-button" href={`/pos/${branchId}/add-items/${selectedTable.id}`}><span aria-hidden="true">+</span> เพิ่มรายการ</Link> : <span className="pos-check-note">รอชำระเงิน</span>}</div>
 
-<<<<<<< HEAD
-              {selectedTable.hasOpenSession ? <CounterBillingControls branchId={branchId} canManagePayments={canManagePayments} hasOpenCashShift={hasOpenCashShift} paymentMethods={paymentMethods} table={selectedTable} tables={tables} /> : null}
-=======
-              {selectedTable.totalSatang ? <CounterBillingControls branchId={branchId} canReceivePayments={canReceivePayments} canSplitBills={canSplitBills} canDiscountBills={canDiscountBills} canCancelOrders={canCancelOrders} canVoidBills={canVoidBills} canManageTables={canManageTables} canConfigurePayments={canConfigurePayments} hasOpenCashShift={hasOpenCashShift} paymentMethods={paymentMethods} table={selectedTable} tables={tables} /> : null}
->>>>>>> f47681bb89b5bb0915772b0c8ac4e1e80a439436
+              {selectedTable.hasOpenSession ? <CounterBillingControls branchId={branchId} canReceivePayments={canReceivePayments} canSplitBills={canSplitBills} canDiscountBills={canDiscountBills} canCancelOrders={canCancelOrders} canVoidBills={canVoidBills} canManageTables={canManageTables} canConfigurePayments={canConfigurePayments} hasOpenCashShift={hasOpenCashShift} paymentMethods={paymentMethods} table={selectedTable} tables={tables} /> : null}
             </>
           )}
         </aside>

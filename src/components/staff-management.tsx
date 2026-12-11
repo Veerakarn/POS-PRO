@@ -467,39 +467,12 @@ function RoleStatusForm({ role }: { role: RoleOption }) {
   );
 }
 
-<<<<<<< HEAD
-function RoleCard({ role }: { role: RoleOption }) {
-  const permissionNames = permissionCatalog.filter((permission) => role.permissions.includes(permission.key));
-
-  return (
-    <article className={`staff-role-card ${role.isActive ? "is-active" : "is-inactive"}`}>
-      <header>
-        <div><div className="staff-title-line"><h3>{role.name}</h3>{role.isSystem ? <span className="staff-system-badge">บทบาทระบบ</span> : null}</div><p>{role.description || "ไม่มีคำอธิบาย"}</p></div>
-        <span className={`staff-status-badge ${role.isActive ? "active" : "inactive"}`}>{role.isActive ? "เปิดใช้งาน" : "ปิดใช้งาน"}</span>
-      </header>
-      <div className="staff-role-meta"><span>{role.assignmentCount} การมอบหมาย</span><span>{permissionNames.length} สิทธิ์</span></div>
-      <div className="staff-permission-chips" aria-label={`สิทธิ์ของบทบาท ${role.name}`}>
-        {permissionNames.length ? permissionNames.map((permission) => <span key={permission.key}>{permission.label}</span>) : <span className="staff-empty-chip">ยังไม่มีสิทธิ์</span>}
-        {role.permissions.includes("payment.manage") ? <span className="legacy-permission-tag">สิทธิ์การเงินเดิม · กว้าง</span> : null}
-      </div>
-      {role.isSystem ? (
-        <p className="staff-system-note">บทบาทระบบถูกล็อกเพื่อรักษาสิทธิ์เจ้าของร้าน</p>
-      ) : (
-        <div className="staff-card-details">
-          <details><summary>แก้ไขบทบาท</summary><RoleEditor role={role} /></details>
-          <details><summary>สถานะบทบาท</summary><RoleStatusForm role={role} /></details>
-        </div>
-      )}
-    </article>
-  );
-=======
 function DeleteRoleForm({ role }: { role: RoleOption }) {
   const [state, action, pending] = useActionState(deleteStaffRole, initialState);
   return <form action={action}><input name="roleId" type="hidden" value={role.id} />
     <ConfirmSubmitButton className="danger-button compact" disabled={pending} title="ลบบทบาท" titleText="ยืนยันลบบทบาทและสิทธิ์" message={`ยืนยันลบบทบาท “${role.name}” ใช่หรือไม่? ต้องถอดการมอบหมายบทบาททั้งหมดก่อนลบ`}>ลบบทบาท</ConfirmSubmitButton>
     <Feedback state={state} />
   </form>;
->>>>>>> 3a02254f6e298c32c4f4d572cdd9cef4ed902485
 }
 
 function RoleCard({ role }: { role: RoleOption }) {

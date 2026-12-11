@@ -20,7 +20,7 @@ export function DashboardSalesChart({ bills }: { bills: { date: string; value: n
     const root = am5.Root.new(element.current);
     root.setThemes([]);
     root.interfaceColors.set("grid", am5.color(0xdfe5e0));
-    root.dateFormatter.set("timezone", am5.Timezone.new("Asia/Bangkok"));
+    root.timezone = am5.Timezone.new("Asia/Bangkok");
     const chart = root.container.children.push(xy.XYChart.new(root, { panX: false, panY: false, paddingLeft: 0, paddingRight: 8 }));
     const xr = xy.AxisRendererX.new(root, { minGridDistance: 55 });
     xr.labels.template.setAll({ fill: am5.color(0x85918b), fontSize: 11, fontFamily: "Inter" });
