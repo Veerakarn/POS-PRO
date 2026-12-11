@@ -148,3 +148,8 @@
 /* Sidebar brand: medium weight. */
 .workspace-shell.navigation-open .sidebar-heading .brand-copy strong,
 .workspace-shell.navigation-open .sidebar-heading .brand-copy small{font-weight:500}
+/* Shared brand sizes: sidebar and topbar. */
+.workspace-shell.navigation-open .sidebar-heading .brand-copy strong,
+.workspace-shell .workspace-header-brand .topbar-page-brand strong{font-size:25px;font-weight:500}
+.workspace-shell.navigation-open .sidebar-heading .brand-copy small,
+.workspace-shell .workspace-header-brand .topbar-page-brand small{font-size:12px;font-weight:500}
