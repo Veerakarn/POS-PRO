@@ -1726,3 +1726,5 @@ h2 { margin-bottom: 0; font-size: 24px; letter-spacing: -0.035em; }
 .app-shell .dashboard-reference .dashboard-header.dashboard-hero::after{display:none;content:none}
 .app-shell .dashboard-reference .dashboard-branch-button{display:inline-flex;align-items:center;justify-content:center;gap:7px;font-weight:500}
 .app-shell .dashboard-reference .dashboard-branch-button svg{flex-shrink:0}
+/* Dashboard period selector: medium text. */
+.dashboard-reference .dashboard-periods button{font-weight:500}
