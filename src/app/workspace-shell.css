@@ -136,3 +136,6 @@
 /* Noto Sans Thai is limited to the left navigation menu. */
 @font-face{font-family:"Noto Sans Thai", "Noto Sans Thai Fallback", sans-serif;src:url("/fonts/noto-sans-thai.ttf") format("truetype");font-style:normal;font-weight:100 900;font-display:swap}
 .workspace-shell .sidebar-nav,.workspace-shell .sidebar-group-toggle,.workspace-shell .sidebar-link{font-family:"Noto Sans Thai", "Noto Sans Thai Fallback", sans-serif}
+/* Sidebar brand typography. */
+.workspace-shell.navigation-open .brand-copy strong{font-size:30px;line-height:1.2}
+.workspace-shell.navigation-open .brand-copy small{font-size:15px;line-height:1.4}
