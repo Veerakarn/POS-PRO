@@ -71,12 +71,12 @@ export function KitchenDisplayClient({
       stationId: station.id,
       stationName: station.name,
       elapsed,
-      overdue: elapsed !== null && elapsed >= overdueMinutes,
+      overdue: elapsed !== null && elapsed > overdueMinutes,
       stage: waiting ? "waiting" : ready ? "ready" : "preparing",
     };
   })).sort((a, b) => Number(b.overdue) - Number(a.overdue) || (b.elapsed ?? 0) - (a.elapsed ?? 0));
 
-  return <main className="kitchen-page kitchen-workspace">
+  return <main className="kitchen-page kitchen-workspace kitchen-reference">
     <header className="kitchen-header">
       <div><h1>ครัวและบาร์</h1><p>{branchName} · อัปเดตทุก 5 วินาที</p></div>
       <nav className="kitchen-tabs" aria-label="จุดผลิต">
@@ -98,8 +98,8 @@ export function KitchenDisplayClient({
         const visible = tickets.filter((ticket) => ticket.stage === column.key);
         return <section className={`kitchen-status-column ${column.key}`} key={column.key} aria-label={column.label}>
           <header className="kitchen-column-heading"><h2>{column.label}</h2><span>{visible.length}</span></header>
-          <div className="kitchen-ticket-list">{visible.map((ticket) => <article className={`kitchen-ticket ${ticket.stage}${ticket.overdue ? " overdue" : ""}`} key={`${ticket.stationId ?? "unrouted"}-${ticket.orderId}`}>
-            <header className="ticket-top"><div><strong>โต๊ะ {ticket.tableName}</strong><small>{ticket.stationName}</small></div><div className="ticket-meta"><span>#{ticket.orderNumber}</span><time>{ticket.elapsed === null ? ticket.createdAtLabel : `${ticket.elapsed} นาที`}</time>{ticket.overdue ? <b>เกินเวลา</b> : null}</div></header>
+          <div className="kitchen-ticket-list">{visible.map((ticket) => <article className={`kitchen-ticket ${ticket.stage}${ticket.overdue && ticket.stage === "preparing" ? " overdue" : ""}`} key={`${ticket.stationId ?? "unrouted"}-${ticket.orderId}`}>
+            <header className="ticket-top"><div><strong>โต๊ะ {ticket.tableName}</strong><small>{ticket.stationName}</small></div><div className="ticket-meta"><span>#{ticket.orderNumber}</span><time>{ticket.elapsed === null ? ticket.createdAtLabel : `${ticket.elapsed} นาที`}</time>{ticket.overdue && ticket.stage === "preparing" ? <b>รอนานเกินกำหนด</b> : null}</div></header>
             <ul className="kitchen-order-lines">{ticket.lines.map((line) => <li key={line.id} className={line.status === "READY" ? "line-ready" : ""}>
               <label>{ticket.stage !== "waiting" && trackingEnabled ? <input type="checkbox" checked={line.status === "READY"} disabled={pending} aria-label={`${line.name} พร้อมเสิร์ฟ`} onChange={(event) => run(() => updateKitchenOrder({ branchId, orderId: ticket.orderId, stationId: ticket.stationId, itemId: line.id, area, status: event.target.checked ? "READY" : "ACKNOWLEDGED" }))} /> : null}
                 <span><strong>{line.quantity}×</strong> {line.name}</span>
