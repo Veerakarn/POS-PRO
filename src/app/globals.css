@@ -1728,3 +1728,8 @@ h2 { margin-bottom: 0; font-size: 24px; letter-spacing: -0.035em; }
 .app-shell .dashboard-reference .dashboard-branch-button svg{flex-shrink:0}
 /* Dashboard period selector: medium text. */
 .dashboard-reference .dashboard-periods button{font-weight:500}
+/* Smooth dashboard period selection. */
+.dashboard-reference .dashboard-periods button{transition:background-color 220ms ease,color 220ms ease,box-shadow 220ms ease,transform 180ms ease}
+.dashboard-reference .dashboard-periods button[aria-pressed=true]{box-shadow:0 1px 4px #173e2414}
+.dashboard-reference .dashboard-periods button:active{transform:scale(.96)}
+@media(prefers-reduced-motion:reduce){.dashboard-reference .dashboard-periods button{transition:none;transform:none}}
