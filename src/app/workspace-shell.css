@@ -166,3 +166,5 @@
 .workspace-shell .account-trigger:focus-visible{outline:2px solid #499c7b;outline-offset:3px}
 /* Topbar user name size. */
 .workspace-shell .account-trigger-name{font-size:14px}
+/* Topbar current page label. */
+.workspace-shell .workspace-header-brand .topbar-page-brand small{font-size:14px}
