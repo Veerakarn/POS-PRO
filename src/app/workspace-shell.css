@@ -125,3 +125,7 @@
 /* Restaurant logo size on desktop and tablet. */
 .workspace-shell .sidebar-restaurant-logo,.workspace-shell .topbar-restaurant-logo{width:65px;height:65px;flex-shrink:0;object-fit:cover}
 .workspace-shell .topbar{min-height:81px}
+/* Sidebar medium headings and current page, shared across devices. */
+.workspace-shell.navigation-open .sidebar-group-toggle,
+.workspace-shell.navigation-open .sidebar-group-toggle[aria-expanded=true],
+.workspace-shell.navigation-open .sidebar-link.active{font-size:16px;font-weight:500}
