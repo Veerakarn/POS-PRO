@@ -131,3 +131,4 @@
 .workspace-shell.navigation-open .sidebar-link.active{font-size:16px;font-weight:500}
 /* Sidebar category icons: 20 by 20 pixels. */
 .sidebar-group-toggle>span:first-child{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;flex:0 0 20px;font-size:20px;line-height:1}
+.sidebar-group-toggle>.sidebar-group-icon{width:20px;height:20px;flex:0 0 20px}

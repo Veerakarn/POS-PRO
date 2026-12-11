@@ -36,7 +36,7 @@ export function AppNavigation({
       <nav aria-label="เมนูหลัก" className="sidebar-nav" id="app-sidebar-nav">
         {groups.map((group) => (
           <div className="sidebar-group" key={group}>
-            <button className="sidebar-group-toggle" type="button" aria-expanded={expanded[group] ?? items.some((item) => item.group === group && (pathname === item.href || pathname.startsWith(`${item.href}/`) || (item.label === "ครัวและบาร์" && (pathname.startsWith("/bar") || pathname.startsWith("/kitchen")))))} aria-controls={`sidebar-group-${groups.indexOf(group)}`} onClick={() => setExpanded((current) => ({ ...current, [group]: !(current[group] ?? items.some((item) => item.group === group && (pathname === item.href || pathname.startsWith(`${item.href}/`) || (item.label === "ครัวและบาร์" && (pathname.startsWith("/bar") || pathname.startsWith("/kitchen")))))) }))}><span aria-hidden="true">{group === "ภาพรวม" ? "◷" : group === "หน้าร้าน" ? "▣" : group === "จัดการร้าน" ? "◇" : "⚙"}</span>{group === "ตั้งค่า" ? "การตั้งค่า" : group}<span className="group-chevron" aria-hidden="true">⌄</span></button>
+            <button className="sidebar-group-toggle" type="button" aria-expanded={expanded[group] ?? items.some((item) => item.group === group && (pathname === item.href || pathname.startsWith(`${item.href}/`) || (item.label === "ครัวและบาร์" && (pathname.startsWith("/bar") || pathname.startsWith("/kitchen")))))} aria-controls={`sidebar-group-${groups.indexOf(group)}`} onClick={() => setExpanded((current) => ({ ...current, [group]: !(current[group] ?? items.some((item) => item.group === group && (pathname === item.href || pathname.startsWith(`${item.href}/`) || (item.label === "ครัวและบาร์" && (pathname.startsWith("/bar") || pathname.startsWith("/kitchen")))))) }))}><SidebarGroupIcon group={group} />{group === "ตั้งค่า" ? "การตั้งค่า" : group}<span className="group-chevron" aria-hidden="true">⌄</span></button>
             <div id={`sidebar-group-${groups.indexOf(group)}`} hidden={!(expanded[group] ?? items.some((item) => item.group === group && (pathname === item.href || pathname.startsWith(`${item.href}/`) || (item.label === "ครัวและบาร์" && (pathname.startsWith("/bar") || pathname.startsWith("/kitchen"))))))}>
             {items.filter((item) => item.group === group).map((item) => {
               const active = pathname === item.href || pathname.startsWith(`${item.href}/`) || (item.label === "ครัวและบาร์" && (pathname.startsWith("/bar") || pathname.startsWith("/kitchen")));
@@ -65,4 +65,19 @@ export function AppNavigation({
       </div>
     </aside>
   );
+}
+
+function SidebarGroupIcon({ group }: { group: string }) {
+  if (group === "ภาพรวม") return <svg className="sidebar-group-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M21 12c.552 0 1.005-.449.95-.998a10 10 0 00-8.953-8.951c-.55-.055-.998.398-.998.95v8a1 1 0 001 1z" />
+    <path d="M21.21 15.89A10 10 0 118 2.83" />
+  </svg>;
+
+  const paths: Record<string, string> = {
+    "ภาพรวม": "M12 3v9h9 M9 3.5A9 9 0 1 0 20.5 15 M15 3.5a9 9 0 0 1 5.5 5.5H15V3.5Z",
+    "หน้าร้าน": "M4 7h16v14H4V7Z M4 11h16 M8 7V4h8v3",
+    "จัดการร้าน": "m12 3 9 5v8l-9 5-9-5V8l9-5Z M3 8l9 5 9-5 M12 13v8 M7.5 5.5l9 5",
+    "ตั้งค่า": "m9 3-.6 2.1-1.8 1L4.5 6.6 3 9l1.6 1.6v2.8L3 15l1.5 2.4 2.1-.5 1.8 1L9 20h3l.6-2.1 1.8-1 2.1.5L18 15l-1.6-1.6v-2.8L18 9l-1.5-2.4-2.1.5-1.8-1L12 3H9Z M13.5 11.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0",
+  };
+  return <svg className="sidebar-group-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={paths[group] ?? paths["ตั้งค่า"]} /></svg>;
 }
