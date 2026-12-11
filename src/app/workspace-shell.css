@@ -142,3 +142,6 @@
 /* Topbar brand typography across desktop and tablet. */
 .workspace-shell .workspace-header-brand .topbar-page-brand strong{font-size:30px}
 .workspace-shell .workspace-header-brand .topbar-page-brand small{font-size:15px}
+/* Match sidebar heading specificity so the brand sizes apply. */
+.workspace-shell.navigation-open .sidebar-heading .brand-copy strong{font-size:30px;line-height:1.2}
+.workspace-shell.navigation-open .sidebar-heading .brand-copy small{font-size:15px;line-height:1.4;letter-spacing:0;font-weight:500;margin-top:2px;white-space:nowrap}
