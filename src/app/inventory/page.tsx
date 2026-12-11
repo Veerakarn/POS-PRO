@@ -41,7 +41,7 @@ export default async function InventoryPage({ searchParams }: { searchParams: Pr
   const options = active.map(({ id, name, unit }) => ({ id, name, unit }));
 
   return <AppShell branchName={branch.name} organizationName={organization.name} userName={user.displayName}>
-    <main className="branch-page inventory-page">
+    <main className="branch-page inventory-page inventory-reference">
       <header className="dashboard-header"><div><p className="eyebrow">วัตถุดิบและสต็อก</p><h1>คลังของ {branch.name}</h1><p className="page-description">รับสินค้า ตรวจนับ และติดตามวัตถุดิบที่ใช้ไป</p></div><div className="inventory-actions"><InventoryRefreshButton /><Link className="primary-button compact" href={`/inventory/recipes?branch=${branch.id}`}>สูตรอาหารและต้นทุน</Link></div></header>
       <nav className="branch-switcher" aria-label="เลือกสาขาสต็อก">{branches.map((item) => <Link key={item.id} href={`/inventory?branch=${item.id}`} className={`filter-button ${item.id === branch.id ? "active" : ""}`}>{item.name}</Link>)}</nav>
       <section className="inventory-metrics" aria-label="ภาพรวมสต็อก">
@@ -74,9 +74,9 @@ export default async function InventoryPage({ searchParams }: { searchParams: Pr
               <div className="ingredient-heading"><div><h3>{item.name}</h3><small>{balance?.averageCostSatang != null ? `ทุนเฉลี่ย ${costBaht(balance.averageCostSatang.times(priceUnit).toString())} / ${priceUnit === 1000 ? "1,000 " : "1 "}${unitLabels[item.unit]}` : "ยังไม่มีราคาทุน · รับเข้าพร้อมต้นทุนเพื่อเริ่มคำนวณ"}</small></div>
                 <div className={low ? "stock-quantity low" : "stock-quantity"}><strong>{stockNumber(quantity.toString())}</strong><span>{unitLabels[item.unit]}</span>{low && <small>{quantity.lt(0) ? "ยอดติดลบ" : "ถึงจุดเตือน"}</small>}</div>
               </div>
-              <details><summary>แก้ไข / จุดเตือน / สถานะ</summary><div className="ingredient-settings">
-                {item.isActive && <StockThresholdForm key={balance?.lowStockThreshold.toString() ?? "0"} branchId={branch.id} ingredientId={item.id} threshold={balance?.lowStockThreshold.toString() ?? "0"} unit={unitLabels[item.unit]} />}
-                {scope.canManageShared ? <><IngredientForm key={item.name} ingredient={{ id: item.id, name: item.name, unit: item.unit }} /><IngredientToggle id={item.id} active={item.isActive} /></> : <small>ชื่อและสถานะวัตถุดิบเป็นข้อมูลกลาง ให้ผู้ดูแลทุกสาขาแก้ไข</small>}
+              <details><summary aria-label={`จัดการวัตถุดิบ ${item.name}`}>⋯</summary><div className="ingredient-settings">
+                {item.isActive && <InventoryDialog title="ตั้งจุดเตือน"><StockThresholdForm key={balance?.lowStockThreshold.toString() ?? "0"} branchId={branch.id} ingredientId={item.id} threshold={balance?.lowStockThreshold.toString() ?? "0"} unit={unitLabels[item.unit]} /></InventoryDialog>}
+                {scope.canManageShared ? <><InventoryDialog title="แก้ไขข้อมูล"><IngredientForm key={item.name} ingredient={{ id: item.id, name: item.name, unit: item.unit }} /></InventoryDialog><IngredientToggle id={item.id} active={item.isActive} /></> : <small>ชื่อและสถานะวัตถุดิบเป็นข้อมูลกลาง ให้ผู้ดูแลทุกสาขาแก้ไข</small>}
               </div></details>
             </article>;
           })}</div>
