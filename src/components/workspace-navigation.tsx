@@ -1,5 +1,6 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { createContext, useCallback, useContext, useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 
 const desktopNavigationQuery = "(min-width: 1280px) and (pointer: fine)";
@@ -64,8 +65,21 @@ export function WorkspaceNavigation({ children }: { children: ReactNode }) {
 
 export function WorkspaceHeaderBrand({ organizationName, branchName }: { organizationName: string; branchName: string }) {
   const { open, setOpen } = useWorkspaceNavigation();
-  return <div className="workspace-header-brand">
-    {<button className="workspace-menu-toggle" aria-controls="app-sidebar-nav" aria-expanded={open} aria-label={open ? "ปิดเมนูหลัก" : "เปิดเมนูหลัก"} onClick={() => setOpen(!open)} type="button"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><path d="M4 6h16M4 12h16M4 18h16" /></svg><span>เมนู</span></button>}
-    <div><strong>{organizationName}</strong><small>{branchName}</small></div>
+  const pathname = usePathname();
+  const pages: [string, string][] = [
+    ["/dashboard", "ภาพรวมร้าน"], ["/reports", "รายงานร้าน"], ["/audit", "ประวัติการใช้งานระบบ"],
+    ["/pos", "เคาน์เตอร์"], ["/kitchen", "ครัวและบาร์"], ["/bar", "ครัวและบาร์"], ["/requests", "คำขอจากโต๊ะ"],
+    ["/shifts", "กะและการชำระ"], ["/sales", "รายการขายและคืนเงิน"], ["/inventory/recipes", "สูตรอาหารและต้นทุน"],
+    ["/inventory", "วัตถุดิบและสต็อก"], ["/settings/tables", "โต๊ะและคิวอาร์โค้ด"], ["/settings/menu", "หมวดหมู่และเมนู"],
+    ["/settings/promotions", "โปรโมชั่น"], ["/settings/members", "สมาชิกและสะสมแต้ม"], ["/settings/tax", "ภาษีและใบกำกับภาษี"],
+    ["/settings/stations", "จุดผลิตและเส้นทางเมนู"], ["/settings/printers", "เครื่องพิมพ์และคิวงาน"],
+    ["/settings/branches", "จัดการสาขา"], ["/settings/staff", "พนักงานและสิทธิ์"], ["/settings/readiness", "ความพร้อมของร้าน"],
+  ];
+  const title = pages.find(([path]) => pathname === path || pathname.startsWith(`${path}/`))?.[1] ?? "พื้นที่ทำงาน";
+  return <div className="workspace-header-brand" title={`${organizationName} · ${branchName}`}>
+    <button className="workspace-menu-toggle" aria-controls="app-sidebar-nav" aria-expanded={open} aria-label={open ? "ปิดเมนูหลัก" : "เปิดเมนูหลัก"} onClick={() => setOpen(!open)} type="button"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"><path d="M3 6h18M3 12h18M3 18h18" /></svg></button>
+    {/* eslint-disable-next-line @next/next/no-img-element */}
+    <img className="topbar-restaurant-logo" src="/restaurant-logo.png" alt="โลโก้ร้าน F.A.A" width={40} height={40} />
+    <div className="topbar-page-brand"><strong>F.A.A</strong><small aria-live="polite">{title}</small></div>
   </div>;
 }
