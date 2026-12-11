@@ -10,7 +10,7 @@ const navigation = [
   { href: "/dashboard", label: "ภาพรวมร้าน", permission: "report.view", group: "ภาพรวม" },
   { href: "/reports", label: "รายงาน", permission: "report.view", group: "ภาพรวม" },
   { href: "/audit", label: "ประวัติการใช้งานระบบ", permission: "report.view", group: "ภาพรวม" },
-  { href: "/pos", label: "Counter POS", permission: "pos.use", group: "หน้าร้าน" },
+  { href: "/pos", label: "เคาน์เตอร์", permission: "pos.use", group: "หน้าร้าน" },
   { href: "/kitchen", label: "ครัวและบาร์", permission: "kitchen.view", group: "หน้าร้าน" },
   { href: "/bar", label: "บาร์", permission: "bar.view", group: "หน้าร้าน" },
   { href: "/requests", label: "คำขอจากโต๊ะ", permission: "service.manage", group: "หน้าร้าน" },

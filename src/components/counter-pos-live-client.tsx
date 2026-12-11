@@ -181,7 +181,7 @@ export function CounterPosLiveClient({
         <section className="empty-request-state">
           <span>+</span>
           <h2>ยังไม่มีโต๊ะในสาขานี้</h2>
-          <p>เพิ่มโต๊ะจากเมนู “โต๊ะและ QR” ก่อนเปิด Counter POS</p>
+          <p>เพิ่มโต๊ะจากเมนู “โต๊ะและ QR” ก่อนใช้งานเคาน์เตอร์</p>
         </section>
       </main>
     );
@@ -243,7 +243,7 @@ export function CounterPosLiveClient({
         }}>
           <section aria-labelledby="session-qr-title" aria-modal="true" className="session-qr-dialog" role="dialog">
             <button aria-label="ปิด QR" autoFocus className="session-qr-close" onClick={() => setSessionQr(null)} type="button">×</button>
-            <p className="eyebrow">QR ประจำรอบโต๊ะ</p>
+            <p className="eyebrow">QR ประจำโต๊ะ</p>
             <h2 id="session-qr-title">{sessionQr.tableName}</h2>
             <Image alt={`QR รอบปัจจุบันของ ${sessionQr.tableName}`} height={260} src={sessionQr.image} unoptimized width={260} />
             <p>QR นี้ใช้ได้เฉพาะรอบที่เปิดอยู่ เมื่อปิดโต๊ะแล้ว QR นี้จะใช้ไม่ได้</p>
@@ -364,7 +364,7 @@ export function CounterPosLiveClient({
               <div className="pos-qr-details" key={selectedTable.id}>
               <section aria-label={`QR ของ ${selectedTable.name}`} className="counter-active-qr">
                 <div className="counter-active-qr-heading">
-                  <div><p className="eyebrow">QR ประจำรอบโต๊ะ</p><h3>{selectedTable.name}</h3></div>
+                  <div><p className="eyebrow">QR ประจำโต๊ะ</p><h3>{selectedTable.name}</h3></div>
                   <span>ใช้ได้จนกว่าจะปิดโต๊ะ</span>
                 </div>
                 {selectedQrImage ? (
