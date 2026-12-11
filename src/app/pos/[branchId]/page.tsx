@@ -29,7 +29,13 @@ export default async function CounterPosPage({
   await connection();
   const [{ branchId }, query] = await Promise.all([params, searchParams]);
   const user = await requirePermission("pos.use", branchId);
-  const canManagePayments = userHasPermission(user.roleAssignments, "payment.manage", branchId);
+  const canReceivePayments = userHasPermission(user.roleAssignments, "payment.receive", branchId);
+  const canSplitBills = userHasPermission(user.roleAssignments, "bill.split", branchId);
+  const canDiscountBills = userHasPermission(user.roleAssignments, "bill.discount", branchId);
+  const canCancelOrders = userHasPermission(user.roleAssignments, "order.cancel", branchId);
+  const canVoidBills = userHasPermission(user.roleAssignments, "bill.void", branchId);
+  const canManageTables = userHasPermission(user.roleAssignments, "table.manage", branchId);
+  const canConfigurePayments = userHasPermission(user.roleAssignments, "payment.configure", branchId);
   const canManageServiceRequests = userHasPermission(user.roleAssignments, "service.manage", branchId);
   const branch = await db.branch.findFirst({
     where: {
@@ -172,7 +178,13 @@ export default async function CounterPosPage({
         branchName={branch.name}
         organizationName={branch.organization.name}
         initialTableId={query.table}
-        canManagePayments={canManagePayments}
+        canReceivePayments={canReceivePayments}
+        canSplitBills={canSplitBills}
+        canDiscountBills={canDiscountBills}
+        canCancelOrders={canCancelOrders}
+        canVoidBills={canVoidBills}
+        canManageTables={canManageTables}
+        canConfigurePayments={canConfigurePayments}
         canManageServiceRequests={canManageServiceRequests}
         pendingServiceRequests={pendingServiceRequests}
         paymentMethods={branch.paymentMethods}
