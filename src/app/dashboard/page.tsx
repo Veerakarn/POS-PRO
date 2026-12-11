@@ -1,3 +1,4 @@
+import { DashboardSalesChart } from "@/components/dashboard-sales-chart";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { connection } from "next/server";
@@ -6,7 +7,7 @@ import { AppShell } from "@/components/app-shell";
 import { getPermissionScope, requirePermission } from "@/lib/auth";
 import { userHasPermission } from "@/lib/authorization";
 import { db } from "@/lib/db";
-import { formatBaht } from "@/lib/demo-data";
+
 
 function formatActivityTime(date: Date) {
   return new Intl.DateTimeFormat("th-TH", {
@@ -116,7 +117,7 @@ export default async function DashboardPage() {
         branch: { organizationId: user.organizationId },
         status: { in: ["PAID", "REFUNDED"] },
       },
-      select: { totalSatang: true, refunds: { where: { status: "SUCCEEDED" }, select: { amountSatang: true } } },
+      select: { createdAt: true, totalSatang: true, refunds: { where: { status: "SUCCEEDED" }, select: { amountSatang: true } } },
     }),
     db.menuItem.count({ where: { organizationId: user.organizationId, isActive: true, category: { isActive: true } } }),
     db.auditLog.findMany({
@@ -147,26 +148,21 @@ export default async function DashboardPage() {
 
   const primaryBranch = organization.branches[0];
   const tableCount = organization.branches.reduce((total, branch) => total + branch._count.tables, 0);
-  const paidSalesTotal = paidBills.reduce((sum, bill) => sum + bill.totalSatang - bill.refunds.reduce((refundSum, refund) => refundSum + refund.amountSatang, 0), 0);
+
   const hasTables = tableCount > 0;
   const hasMenu = menuCount > 0;
   const hasProduction = organization.branches.some((branch) => branch._count.stations > 0 && branch._count.printers > 0);
   const setupCompleted = [true, hasTables, hasMenu, hasProduction].filter(Boolean).length;
   const metrics = [
-<<<<<<< HEAD
-    { label: "ยอดขายที่ชำระแล้ว", value: formatBaht(paidSalesTotal), change: "เฉพาะสาขาที่ได้รับสิทธิ์", href: userHasPermission(user.roleAssignments, "payment.manage") ? "/sales" : "/reports" },
     { label: "สาขาที่ดูแล", value: String(organization.branches.length), change: scope.allBranches ? "ทุกสาขาในองค์กร" : "ตามสิทธิ์ที่ได้รับ", href: "#managed-branches" },
-=======
-    { label: "ยอดขายที่ชำระแล้ว", value: formatBaht(paidSalesTotal), change: "เฉพาะสาขาที่ได้รับสิทธิ์", href: userHasPermission(user.roleAssignments, "sales.view") ? "/sales" : "/reports" },
-    { label: "สาขาที่ดูแล", value: String(organization.branches.length), change: scope.allBranches ? "ทุกสาขาในองค์กร" : "ตามสิทธิ์ที่ได้รับ", href: userHasPermission(user.roleAssignments, "branch.manage") ? "/settings/branches" : null },
->>>>>>> f47681bb89b5bb0915772b0c8ac4e1e80a439436
+
     { label: "โต๊ะที่ตั้งค่าแล้ว", value: String(tableCount), change: "พร้อมเปิดใช้งานหน้าขาย", href: userHasPermission(user.roleAssignments, "table.manage") ? "/settings/tables" : userHasPermission(user.roleAssignments, "pos.use") ? "/pos" : null },
     { label: "คำขอจากโต๊ะ", value: String(pendingServiceRequests), change: "เรียกพนักงานและเช็กบิล", href: userHasPermission(user.roleAssignments, "service.manage") ? "/requests" : null },
   ];
 
   return (
     <AppShell branchName={primaryBranch?.name} organizationName={organization.name} userName={user.displayName}>
-      <main className="dashboard-page">
+      <main className="dashboard-page dashboard-reference">
         <header className="dashboard-header dashboard-hero">
           <div>
             <p className="eyebrow">ภาพรวมร้าน</p>
@@ -177,7 +173,7 @@ export default async function DashboardPage() {
             <Link className="secondary-button dashboard-branch-button" href="/settings/branches">จัดการสาขา</Link>
           ) : null}
         </header>
-        <section className="metric-grid">
+        <div className="dashboard-sales-layout"><DashboardSalesChart bills={paidBills.map((bill) => ({ date: bill.createdAt.toISOString(), value: (bill.totalSatang - bill.refunds.reduce((sum, refund) => sum + refund.amountSatang, 0)) / 100 }))} /><section className="metric-grid">
           {metrics.map((metric) => {
             const content = <><p>{metric.label}</p><strong>{metric.value}</strong><span>{metric.change}</span></>;
             return metric.href ? (
@@ -187,7 +183,8 @@ export default async function DashboardPage() {
             );
           })}
         </section>
-        <section className="dashboard-panel" id="managed-branches" aria-labelledby="managed-branches-title">
+        </div>
+        <details className="dashboard-panel managed-branches-details"><summary>สาขาที่ดูแล</summary><section id="managed-branches" aria-labelledby="managed-branches-title">
           <h2 id="managed-branches-title">สาขาที่ดูแล</h2>
           {organization.branches.length ? organization.branches.map((branch) => (
             <article key={branch.id} className="dashboard-panel">
@@ -201,12 +198,14 @@ export default async function DashboardPage() {
             </article>
           )) : <p>ยังไม่มีสาขาที่ได้รับสิทธิ์</p>}
         </section>
+        </details>
         <section className="dashboard-grid">
           <article className="dashboard-panel setup-progress-panel">
             <div className="panel-heading">
-              <div><p className="eyebrow">เริ่มใช้งานสาขา</p><h2>ลำดับถัดไป</h2></div>
+              <div><p className="eyebrow">เริ่มใช้งานสาขา</p><h2>เริ่มต้นใช้งานสาขา</h2></div>
               <span className="metric-highlight">{setupCompleted} / 4 เสร็จแล้ว</span>
             </div>
+            <progress max={4} value={setupCompleted} aria-label="ความคืบหน้าการตั้งค่าสาขา" />
             <ol className="setup-checklist">
               <li className="complete"><span>1</span><div><strong>สร้างร้านและสาขา</strong><small>บันทึกลงฐานข้อมูลกลางแล้ว</small></div></li>
               <li className={hasTables ? "complete" : undefined}><span>2</span><div><strong>เพิ่มโต๊ะและคิวอาร์โค้ด</strong><small>สร้างรหัสโต๊ะและลิงก์สั่งอาหารของสาขา</small></div></li>
@@ -215,7 +214,7 @@ export default async function DashboardPage() {
             </ol>
           </article>
           <article className="dashboard-panel activity-panel">
-            <div className="panel-heading"><div><p className="eyebrow">บันทึกกิจกรรม</p><h2>การเปลี่ยนแปลงล่าสุด</h2></div></div>
+            <div className="panel-heading"><div><p className="eyebrow">บันทึกกิจกรรม</p><h2>ประวัติการใช้งานล่าสุด</h2></div></div>
             <div className="activity-list">
               {activity.length ? activity.map((item) => (
                 <div className="activity-item" key={item.id}>
