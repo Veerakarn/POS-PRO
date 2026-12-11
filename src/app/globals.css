@@ -1745,3 +1745,5 @@ h2 { margin-bottom: 0; font-size: 24px; letter-spacing: -0.035em; }
 .dashboard-reference .dashboard-periods button{font-size:14px}
 /* Dashboard sales heading: semibold. */
 .dashboard-reference .dashboard-sales-card h2{font-weight:600}
+/* Dashboard KPI card headings. */
+.dashboard-reference .metric-grid .metric-card p{font-size:20px;font-weight:600}
