@@ -170,7 +170,7 @@ export default async function DashboardPage() {
             <p className="dashboard-intro">ติดตามยอดขาย โต๊ะ และความเคลื่อนไหวของร้านได้ในที่เดียว</p>
           </div>
           {userHasPermission(user.roleAssignments, "branch.manage") ? (
-            <Link className="secondary-button dashboard-branch-button" href="/settings/branches">จัดการสาขา</Link>
+            <Link className="secondary-button dashboard-branch-button" href="/settings/branches"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 10h.01 M12 14h.01 M12 6h.01 M16 10h.01 M16 14h.01 M16 6h.01 M8 10h.01 M8 14h.01 M8 6h.01 M9 22v-3a1 1 0 011-1h4a1 1 0 011 1v3" /><rect x="4" y="2" width="16" height="20" rx="2" /></svg>จัดการสาขา</Link>
           ) : null}
         </header>
         <div className="dashboard-sales-layout"><DashboardSalesChart bills={paidBills.map((bill) => ({ date: bill.createdAt.toISOString(), value: (bill.totalSatang - bill.refunds.reduce((sum, refund) => sum + refund.amountSatang, 0)) / 100 }))} /><section className="metric-grid">
