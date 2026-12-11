@@ -145,3 +145,6 @@
 /* Match sidebar heading specificity so the brand sizes apply. */
 .workspace-shell.navigation-open .sidebar-heading .brand-copy strong{font-size:30px;line-height:1.2}
 .workspace-shell.navigation-open .sidebar-heading .brand-copy small{font-size:15px;line-height:1.4;letter-spacing:0;font-weight:500;margin-top:2px;white-space:nowrap}
+/* Sidebar brand: medium weight. */
+.workspace-shell.navigation-open .sidebar-heading .brand-copy strong,
+.workspace-shell.navigation-open .sidebar-heading .brand-copy small{font-weight:500}
