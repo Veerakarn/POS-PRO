@@ -1739,3 +1739,7 @@ h2 { margin-bottom: 0; font-size: 24px; letter-spacing: -0.035em; }
 .dashboard-reference .dashboard-periods button{position:relative;background:transparent;white-space:nowrap}
 .dashboard-reference .dashboard-periods button[aria-pressed=true]{background:transparent;box-shadow:none}
 @media(prefers-reduced-motion:reduce){.dashboard-reference .dashboard-period-slider{transition:none}}
+/* Dashboard sales chart heading. */
+.dashboard-reference .dashboard-sales-card h2{font-size:20px;font-weight:500}
+/* Dashboard period label size. */
+.dashboard-reference .dashboard-periods button{font-size:14px}
