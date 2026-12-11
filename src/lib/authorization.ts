@@ -1,4 +1,4 @@
-import { knownPermissionKeys, organizationPermissionKeys } from "./permissions.ts";
+import { knownPermissionKeys, legacyPaymentPermissionAliases, organizationPermissionKeys } from "./permissions.ts";
 
 export type Assignment = {
   branchId: string | null;
@@ -22,7 +22,10 @@ export function hasPermissionValue(value: unknown, permission: string) {
     return false;
   }
 
-  return value.some((candidate) => candidate === permission);
+  return value.some((candidate) =>
+    candidate === permission ||
+    (candidate === "payment.manage" && legacyPaymentPermissionAliases.has(permission)),
+  );
 }
 
 function activeAssignments(assignments: readonly Assignment[]) {
@@ -94,8 +97,11 @@ const defaultRoutes = [
   ["report.view", "/dashboard"],
   ["pos.use", "/pos"],
   ["kitchen.view", "/kitchen"],
+  ["bar.view", "/bar"],
+  ["sales.view", "/sales"],
   ["service.manage", "/requests"],
-  ["payment.manage", "/shifts"],
+  ["cashshift.operate", "/shifts"],
+  ["cashshift.manage", "/shifts"],
   ["inventory.manage", "/inventory"],
   ["table.manage", "/settings/tables"],
   ["printer.manage", "/settings/printers"],
