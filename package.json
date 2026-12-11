@@ -25,6 +25,7 @@
     "test:table-session:db": "node --test tests/table-session-db.test.cjs"
   },
   "dependencies": {
+    "@amcharts/amcharts5": "^5.25.1",
     "@neondatabase/serverless": "^1.0.2",
     "@prisma/client": "^6.19.2",
     "@types/qrcode": "^1.5.6",
