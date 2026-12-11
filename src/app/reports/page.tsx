@@ -1,3 +1,4 @@
+import { ReportChart } from "@/components/report-chart";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { connection } from "next/server";
@@ -26,7 +27,7 @@ export default async function ReportsPage({ searchParams }: { searchParams: Prom
   const period = reportPeriod(query.from, query.to);
   const branchIds = selectedBranchId === "all" ? branches.map((branch) => branch.id) : [selectedBranchId];
 
-  const [bills, refunds, payments, wasteMovements, openTables, pendingRequests] = await Promise.all([
+  const [bills, refunds, payments, wasteMovements] = await Promise.all([
     db.bill.findMany({
       where: { branchId: { in: branchIds }, status: { in: ["PAID", "REFUNDED"] }, createdAt: { gte: period.start, lt: period.endExclusive } },
       orderBy: { createdAt: "asc" },
@@ -45,8 +46,6 @@ export default async function ReportsPage({ searchParams }: { searchParams: Prom
       select: { amountSatang: true, method: true },
     }),
     db.stockMovement.findMany({ where: { branchId: { in: branchIds }, type: "WASTE", createdAt: { gte: period.start, lt: period.endExclusive } }, select: { quantity: true, unitCostSatang: true } }),
-    db.tableSession.count({ where: { branchId: { in: branchIds }, status: { in: ["OPEN", "CHECK_REQUESTED", "PAYMENT_IN_PROGRESS"] } } }),
-    db.serviceRequest.count({ where: { branchId: { in: branchIds }, status: { in: ["OPEN", "ACKNOWLEDGED"] } } }),
   ]);
 
   const refundSatang = refunds.reduce((sum, refund) => sum + refund.amountSatang, 0);
@@ -77,16 +76,21 @@ export default async function ReportsPage({ searchParams }: { searchParams: Prom
     paymentSales.set(refund.payment.method, (paymentSales.get(refund.payment.method) ?? 0) - refund.amountSatang);
   }
   const dailyRows = [...daily.entries()].sort(([a], [b]) => a.localeCompare(b));
-  const maxDaily = Math.max(1, ...dailyRows.map(([, amount]) => Math.abs(amount)));
+  const chartData = dailyRows.map(([date, amount]) => ({ label: new Intl.DateTimeFormat("th-TH", { day: "numeric", month: "short", timeZone: "Asia/Bangkok" }).format(new Date(`${date}T12:00:00+07:00`)), value: amount / 100 }));
+  const paymentLabels: Record<string, string> = { CASH: "เงินสด", CARD: "บัตรเครดิต / เดบิต", PROMPTPAY: "สแกนจ่าย / พร้อมเพย์", QR: "สแกนจ่าย", TRANSFER: "โอนเงินผ่านธนาคาร", BANK_TRANSFER: "โอนเงินผ่านธนาคาร", EWALLET: "กระเป๋าเงินอิเล็กทรอนิกส์" };
   const topMenus = [...menuSales.entries()].sort((a, b) => b[1].amount - a[1].amount).slice(0, 10);
   const exportQuery = new URLSearchParams({ branch: selectedBranchId, from: period.from, to: period.to });
   const selectedName = selectedBranchId === "all" ? "ทุกสาขา" : branches.find((branch) => branch.id === selectedBranchId)?.name ?? branches[0].name;
 
   return <AppShell branchName={selectedName} organizationName={branches[0].organization.name} userName={user.displayName}>
-    <main className="branch-page reports-page">
+    <main className="branch-page reports-page reports-reference">
       <header className="dashboard-header"><div><p className="eyebrow">ยอดขาย · ต้นทุน · การดำเนินงาน</p><h1>รายงานร้าน</h1><p className="page-description">ยอดขายสุทธิ ส่วนลด คืนเงิน ต้นทุนตามสูตร ของเสีย และประสิทธิภาพเมนู</p></div><div className="report-header-actions"><ReportSettings branches={branches.map(({ id, name }) => ({ id, name }))} selectedBranchId={selectedBranchId} from={period.from} to={period.to} /><Link className="secondary-button" href="/audit">ประวัติการใช้งานระบบ</Link><a className="primary-button" href={`/reports/export?${exportQuery.toString()}`}>ดาวน์โหลดรายงาน</a></div></header>
-      <section className="report-metrics"><article><span>ยอดขายสุทธิ</span><strong>{money(netSatang)}</strong><small>{bills.length} บิล · หักคืนตามวันที่คืนจริง</small></article><article><span>ส่วนลด</span><strong>{money(discountSatang)}</strong><small>รวมในยอดบิลแล้ว</small></article><article><span>คืนเงิน</span><strong>{money(refundSatang)}</strong><small>รายการคืนในช่วงที่เลือก</small></article><article><span>ต้นทุนตามสูตร</span><strong>{money(costSatang)}</strong><small>กำไรขั้นต้นประมาณ {money(netSatang - costSatang)}</small></article><article><span>ต้นทุนของเสีย</span><strong>{money(wasteCostSatang)}</strong><small>จากรายการของเสีย</small></article><article><span>สถานะหน้าร้าน</span><strong>{openTables} โต๊ะ</strong><small>คำขอค้าง {pendingRequests}</small></article></section>
-      <section className="report-grid"><article className="report-panel"><header><div><p className="eyebrow">สรุปยอดขาย</p><h2>ยอดขายสุทธิรายวัน</h2></div></header>{dailyRows.length ? <div className="report-bars">{dailyRows.map(([date, amount]) => <div className="report-bar-row" key={date}><span>{new Intl.DateTimeFormat("th-TH", { day: "numeric", month: "short" }).format(new Date(`${date}T12:00:00+07:00`))}</span><div><i style={{ width: `${Math.max(2, Math.abs(amount) / maxDaily * 100)}%` }} /></div><strong>{money(amount)}</strong></div>)}</div> : <p className="empty-state">ยังไม่มียอดขายในช่วงนี้</p>}</article><article className="report-panel"><header><div><p className="eyebrow">ช่องทางรับเงิน</p><h2>ยอดรับตามช่องทาง</h2></div></header><div className="report-ranking">{[...paymentSales.entries()].sort((a, b) => b[1] - a[1]).map(([method, amount]) => <div key={method}><span>{method}</span><strong>{money(amount)}</strong></div>)}{!paymentSales.size ? <p className="empty-state">ยังไม่มีการชำระเงิน</p> : null}</div></article></section>
+      <section className="report-metrics">
+        <article className="report-net-card"><div><span>ยอดขายสุทธิ</span><strong>{money(netSatang)}</strong><small>{bills.length} บิล · หักคืนตามวันที่คืนจริง</small></div><ReportChart data={chartData} compact /></article>
+        <article><span>ต้นทุนและของเสีย</span><div className="report-paired-values"><div><small>ต้นทุนตามสูตร</small><b>{money(costSatang)}</b></div><div><small>ต้นทุนของเสีย</small><b>{money(wasteCostSatang)}</b></div></div></article>
+        <article><span>ส่วนลดและคืนเงิน</span><div className="report-paired-values report-red-values"><div><small>ส่วนลด</small><b>{money(discountSatang)}</b></div><div><small>คืนเงิน</small><b>{money(refundSatang)}</b></div></div></article>
+      </section>
+      <section className="report-grid"><article className="report-panel"><header><div><p className="eyebrow">สรุปยอดขาย</p><h2>ยอดขายสุทธิรายวัน</h2></div></header>{dailyRows.length ? <ReportChart data={chartData} /> : <p className="empty-state">ยังไม่มียอดขายในช่วงนี้</p>}</article><article className="report-panel"><header><div><p className="eyebrow">ช่องทางรับเงิน</p><h2>ยอดรับตามช่องทาง</h2></div></header><div className="report-ranking">{[...paymentSales.entries()].sort((a, b) => b[1] - a[1]).map(([method, amount]) => <div key={method}><span>{paymentLabels[method] ?? "ช่องทางอื่น"}</span><strong>{money(amount)}</strong></div>)}{!paymentSales.size ? <p className="empty-state">ยังไม่มีการชำระเงิน</p> : null}</div></article></section>
       <section className="report-panel top-menu-panel"><header><div><p className="eyebrow">อันดับยอดขาย</p><h2>เมนูขายดี</h2></div></header>{topMenus.length ? <div className="report-table-wrap"><table className="report-table"><thead><tr><th>อันดับ</th><th>เมนู</th><th>จำนวน</th><th>ยอดก่อนส่วนลด</th></tr></thead><tbody>{topMenus.map(([name, sale], index) => <tr key={name}><td>{index + 1}</td><td>{name}</td><td>{sale.quantity}</td><td>{money(sale.amount)}</td></tr>)}</tbody></table></div> : <p className="empty-state">ยังไม่มีรายการขาย</p>}</section>
     </main>
   </AppShell>;

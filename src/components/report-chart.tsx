@@ -1,0 +1,32 @@
+"use client";
+import { useEffect, useRef } from "react";
+import * as am5 from "@amcharts/amcharts5";
+import * as xy from "@amcharts/amcharts5/xy";
+export function ReportChart({ data, compact = false }: { data: { label: string; value: number }[]; compact?: boolean }) {
+  const element = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!element.current) return;
+    const root = am5.Root.new(element.current);
+    const chart = root.container.children.push(xy.XYChart.new(root, { paddingLeft: 0, paddingRight: 30, paddingTop: 8, paddingBottom: 0, panX: false, panY: false }));
+    if (compact) {
+      const xr = xy.AxisRendererX.new(root, {}); xr.labels.template.set("forceHidden", true); xr.grid.template.set("forceHidden", true);
+      const yr = xy.AxisRendererY.new(root, {}); yr.labels.template.set("forceHidden", true); yr.grid.template.set("forceHidden", true);
+      const x = chart.xAxes.push(xy.CategoryAxis.new(root, { categoryField: "label", renderer: xr }));
+      const y = chart.yAxes.push(xy.ValueAxis.new(root, { renderer: yr }));
+      const series = chart.series.push(xy.SmoothedXLineSeries.new(root, { xAxis: x, yAxis: y, categoryXField: "label", valueYField: "value", stroke: am5.color(0x72b799), fill: am5.color(0xb7d3a5) }));
+      series.strokes.template.set("strokeWidth", 2.5); series.fills.template.setAll({ visible: true, fillGradient: am5.LinearGradient.new(root, { rotation: 90, stops: [{ opacity: .4 }, { opacity: 0 }] }) });
+      x.data.setAll(data); series.data.setAll(data);
+    } else {
+      const yr = xy.AxisRendererY.new(root, { inversed: true, minGridDistance: 24 }); yr.grid.template.set("forceHidden", true); yr.labels.template.setAll({ fontSize: 12, fill: am5.color(0x4f6056), fontFamily: "Inter, IBM Plex Sans Thai" });
+      const xr = xy.AxisRendererX.new(root, {}); xr.labels.template.set("forceHidden", true); xr.grid.template.set("forceHidden", true);
+      const y = chart.yAxes.push(xy.CategoryAxis.new(root, { categoryField: "label", renderer: yr }));
+      const x = chart.xAxes.push(xy.ValueAxis.new(root, { min: Math.min(0, ...data.map(point => point.value)), extraMax: .25, renderer: xr }));
+      const series = chart.series.push(xy.ColumnSeries.new(root, { xAxis: x, yAxis: y, categoryYField: "label", valueXField: "value", fill: am5.color(0x299a77), stroke: am5.color(0x299a77), tooltip: am5.Tooltip.new(root, { labelText: "{categoryY}: ฿{valueX.formatNumber('#,###.00')}" }) }));
+      series.columns.template.setAll({ height: 11, cornerRadiusTR: 4, cornerRadiusBR: 4, cornerRadiusTL: 4, cornerRadiusBL: 4 });
+      series.bullets.push(() => am5.Bullet.new(root, { locationX: 1, sprite: am5.Label.new(root, { text: "฿{valueX.formatNumber('#,###.00')}", populateText: true, centerY: am5.p50, fontSize: 11, fill: am5.color(0x44574b), paddingLeft: 8 }) }));
+      y.data.setAll(data); series.data.setAll(data);
+    }
+    return () => root.dispose();
+  }, [data, compact]);
+  return <div ref={element} className={compact ? "report-sparkline" : "report-amchart"} role="img" aria-label={compact ? "แนวโน้มยอดขายสุทธิ" : "กราฟยอดขายสุทธิรายวัน"} />;
+}
