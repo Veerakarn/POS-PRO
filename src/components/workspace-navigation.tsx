@@ -45,7 +45,7 @@ export function WorkspaceNavigation({ children }: { children: ReactNode }) {
       if (!content) return;
       content.inert = media.matches;
       document.body.style.overflow = media.matches ? "hidden" : previousOverflow;
-      if (media.matches) root?.querySelector<HTMLButtonElement>(".sidebar-toggle")?.focus();
+      if (media.matches) root?.querySelector<HTMLButtonElement>(".sidebar-group-toggle")?.focus();
     }
     updateOverlay();
     media.addEventListener("change", updateOverlay);

@@ -14,7 +14,6 @@ type NavigationItem = {
 export function AppNavigation({
   homeHref,
   items,
-  organizationName,
 }: {
   homeHref: string;
   items: NavigationItem[];
@@ -31,18 +30,8 @@ export function AppNavigation({
         <Link className="brand" href={homeHref} onClick={() => { if (window.matchMedia("(max-width: 1000px)").matches) setIsOpen(false); }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img className="sidebar-restaurant-logo" src="/restaurant-logo.png" alt="โลโก้ร้าน F.A.A" />
-          <span className="brand-copy"><strong>{organizationName}</strong><small>Fun And Alcohol</small></span>
+          <span className="brand-copy"><strong>F.A.A</strong><small>Fun And Alcohol</small></span>
         </Link>
-        {<button
-          aria-controls="app-sidebar-nav"
-          aria-expanded={isOpen}
-          aria-label={isOpen ? "ปิดเมนู" : "เปิดเมนู"}
-          className="sidebar-toggle"
-          onClick={() => setIsOpen(!isOpen)}
-          type="button"
-        >
-          <span aria-hidden="true">☰</span> เมนู
-        </button>}
       </div>
       <nav aria-label="เมนูหลัก" className="sidebar-nav" id="app-sidebar-nav">
         {groups.map((group) => (
