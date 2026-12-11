@@ -23,10 +23,10 @@ export function DashboardSalesChart({ bills }: { bills: { date: string; value: n
     root.timezone = am5.Timezone.new("Asia/Bangkok");
     const chart = root.container.children.push(xy.XYChart.new(root, { panX: false, panY: false, paddingLeft: 0, paddingRight: 8 }));
     const xr = xy.AxisRendererX.new(root, { minGridDistance: 55 });
-    xr.labels.template.setAll({ fill: am5.color(0x85918b), fontSize: 11, fontFamily: "Inter" });
+    xr.labels.template.setAll({ fill: am5.color(0x85918b), fontSize: 11, fontFamily: "Inter, Prompt, sans-serif" });
     xr.grid.template.set("visible", false);
     const yr = xy.AxisRendererY.new(root, {});
-    yr.labels.template.setAll({ fill: am5.color(0x9aa69e), fontSize: 10, fontFamily: "Inter" });
+    yr.labels.template.setAll({ fill: am5.color(0x9aa69e), fontSize: 10, fontFamily: "Inter, Prompt, sans-serif" });
     yr.grid.template.set("strokeOpacity", .5);
     const x = chart.xAxes.push(xy.DateAxis.new(root, { baseInterval: { timeUnit: period === 1 ? "hour" : "day", count: 1 }, renderer: xr }));
     const y = chart.yAxes.push(xy.ValueAxis.new(root, { min: 0, extraMax: .1, renderer: yr }));
