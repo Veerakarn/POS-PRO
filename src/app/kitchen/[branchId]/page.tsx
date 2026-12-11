@@ -1,53 +1,31 @@
-import { redirect } from "next/navigation";
-import { connection } from "next/server";
+import { notFound } from "next/navigation";
 
 import { AppShell } from "@/components/app-shell";
-import {
-  KitchenDisplayClient,
-  type KitchenStationBoard,
-  type KitchenTicket,
-} from "@/components/kitchen-display-client";
+import { KitchenDisplayClient } from "@/components/kitchen-display-client";
 import { requirePermission } from "@/lib/auth";
-import { db } from "@/lib/db";
+import { userHasPermission } from "@/lib/authorization";
+import { loadProductionBoard } from "@/lib/production-board";
 
-function formatTicketTime(date: Date) {
-  const minutes = Math.max(0, Math.round((Date.now() - date.getTime()) / 60_000));
-  if (minutes < 1) return "เมื่อสักครู่";
-  if (minutes < 60) return `${minutes} นาที`;
-  return `${Math.floor(minutes / 60)} ชม.`;
-}
-
-function stationKindLabel(kind: string) {
-  if (kind === "KITCHEN") return "ครัว";
-  if (kind === "BAR") return "บาร์";
-  if (kind === "SERVICE") return "บริการ";
-  return "อื่น ๆ";
-}
-
-export default async function KitchenPage({
-  params,
-}: {
-  params: Promise<{ branchId: string }>;
-}) {
-  await connection();
+export default async function KitchenBranchPage({ params }: { params: Promise<{ branchId: string }> }) {
   const { branchId } = await params;
   const user = await requirePermission("kitchen.view", branchId);
-  const branch = await db.branch.findFirst({
-    where: { id: branchId, organizationId: user.organizationId },
-    select: {
-      id: true,
-      name: true,
-      orderStatusTrackingEnabled: true,
-      organization: { select: { name: true } },
-      stations: {
-        where: { isActive: true },
-        orderBy: { name: "asc" },
-        select: { id: true, name: true, kind: true },
-      },
-    },
-  });
-  if (!branch) redirect("/settings/branches");
+  const board = await loadProductionBoard(branchId, user.organizationId, "KITCHEN");
+  if (!board) notFound();
 
+<<<<<<< HEAD
+  return <AppShell branchName={board.branch.name} organizationName={board.branch.organization.name} userName={user.displayName}>
+    <KitchenDisplayClient
+      branchId={branchId}
+      trackingEnabled={board.branch.orderStatusTrackingEnabled}
+      branchName={board.branch.name}
+      stations={board.stations}
+      unroutedTickets={board.unroutedTickets}
+      area="KITCHEN"
+      canManageTracking={userHasPermission(user.roleAssignments, "kitchen.manage", branchId)}
+      canManageStations={userHasPermission(user.roleAssignments, "menu.manage")}
+    />
+  </AppShell>;
+=======
   const orderItems = await db.orderItem.findMany({
     where: {
       status: { notIn: ["CANCELLED", "SERVED"] },
@@ -121,4 +99,5 @@ export default async function KitchenPage({
       <KitchenDisplayClient branchId={branch.id} trackingEnabled={branch.orderStatusTrackingEnabled} branchName={branch.name} stations={stations} unroutedTickets={unroutedTickets} />
     </AppShell>
   );
+>>>>>>> 3a02254f6e298c32c4f4d572cdd9cef4ed902485
 }
