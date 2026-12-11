@@ -153,3 +153,8 @@
 .workspace-shell .workspace-header-brand .topbar-page-brand strong{font-size:25px;font-weight:500}
 .workspace-shell.navigation-open .sidebar-heading .brand-copy small,
 .workspace-shell .workspace-header-brand .topbar-page-brand small{font-size:12px;font-weight:500}
+/* Brand logo size and bold restaurant name, all viewports. */
+.workspace-shell .sidebar-restaurant-logo,
+.workspace-shell .topbar-restaurant-logo{width:55px;height:55px;flex:0 0 55px}
+.workspace-shell.navigation-open .sidebar-heading .brand-copy strong,
+.workspace-shell .workspace-header-brand .topbar-page-brand strong{font-weight:700}
