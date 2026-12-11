@@ -122,3 +122,6 @@
 .workspace-shell.navigation-open .sidebar-group-toggle{font-size:16px;font-weight:600}
 .workspace-shell.navigation-open .sidebar-link{font-size:16px;font-weight:400}
 .workspace-shell.navigation-open .sidebar-link.active{font-size:16px;font-weight:600}
+/* Restaurant logo size on desktop and tablet. */
+.workspace-shell .sidebar-restaurant-logo,.workspace-shell .topbar-restaurant-logo{width:65px;height:65px;flex-shrink:0;object-fit:cover}
+.workspace-shell .topbar{min-height:81px}
