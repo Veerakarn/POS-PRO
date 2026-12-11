@@ -18,7 +18,7 @@ const actionLabels: Record<string, string> = {
   "user.created": "เพิ่มพนักงาน",
   "user.updated": "แก้ไขข้อมูลพนักงาน",
   "user.pin_changed": "เปลี่ยนรหัสส่วนตัว",
-  "user.pin_reset": "ตั้งรหัสส่วนตัว ใหม่ให้พนักงาน",
+  "user.pin_reset": "ตั้งรหัสส่วนตัวใหม่ให้พนักงาน",
   "role.created": "สร้างบทบาทพนักงาน",
   "role.updated": "แก้ไขบทบาทพนักงาน",
   "role_assignment.created": "มอบหมายบทบาทให้พนักงาน",
@@ -39,7 +39,7 @@ const actionLabels: Record<string, string> = {
   "table.moved": "ย้ายโต๊ะ",
   "table.merged": "รวมโต๊ะ",
   "table.check_bill_requested_from_counter": "เรียกเช็กบิล",
-  "table.qr_reprinted_from_counter": "พิมพ์คิวอาร์โค้ด โต๊ะซ้ำ",
+  "table.qr_reprinted_from_counter": "พิมพ์คิวอาร์โค้ดโต๊ะซ้ำ",
   "cash_shift.opened": "เปิดกะเงินสด",
   "cash_shift.closed": "ปิดกะเงินสด",
   "order.submitted_from_counter": "ส่งออเดอร์จากเคาน์เตอร์",
@@ -160,7 +160,7 @@ const valueLabels: Record<string, string> = {
   PREPARING: "กำลังเตรียม",
   READY: "พร้อมเสิร์ฟ",
   PARTIALLY_PAID: "ชำระแล้วบางส่วน",
-  PAID: "ชำระครบแล้ว",
+  PAID: "ชำระแล้ว",
   REFUNDED: "คืนเงินแล้ว",
   SUCCEEDED: "สำเร็จ",
   FAILED: "ไม่สำเร็จ",
@@ -176,7 +176,7 @@ const valueLabels: Record<string, string> = {
   VOIDED: "ยกเลิกแล้ว",
   NEW: "รายการใหม่",
   CLAIMED: "รับงานพิมพ์แล้ว",
-  RESOLVED: "ดำเนินการแล้ว",
+  RESOLVED: "เสร็จสิ้น",
   PRINTING: "กำลังพิมพ์",
   PRINTED: "พิมพ์แล้ว",
   KG: "กิโลกรัม",
@@ -273,9 +273,13 @@ export default async function AuditPage({ searchParams }: { searchParams: Promis
   const actors = actorRows.flatMap((row) => row.actor ? [row.actor] : []);
   const params = (nextPage: number) => new URLSearchParams({ branch: branchId, q, period, actor, ...(query.entities ? { entities: entities.join(",") || "none" } : {}), page: String(nextPage) }).toString();
   return <AppShell branchName={branchId === "all" ? "ทุกสาขา" : branches.find((branch) => branch.id === branchId)?.name} organizationName={branches[0].organization.name} userName={user.displayName}>
-    <main className="branch-page audit-page"><header className="dashboard-header"><div><p className="eyebrow">บันทึกกิจกรรม</p><h1>ประวัติการใช้งานระบบ</h1><p className="page-description">ตรวจว่าใครทำอะไร ที่สาขาใด พร้อมเหตุผลและข้อมูลก่อน–หลังแก้ไขของรายการสำคัญ</p></div><Link className="secondary-button" href="/reports">กลับรายงาน</Link></header>
-      <form className="report-filter audit-filter" method="get"><label><span>สาขา</span><select defaultValue={branchId} name="branch"><option value="all">ทุกสาขาที่ได้รับสิทธิ์</option>{branches.map((branch) => <option key={branch.id} value={branch.id}>{branch.name}</option>)}</select></label><label><span>ค้นหาการทำรายการ</span><input defaultValue={q} maxLength={80} name="q" placeholder="ค้นหากิจกรรม ประเภท หรือเหตุผล" /></label><input type="hidden" name="period" value={period} /><input type="hidden" name="actor" value={actor} />{query.entities ? <input type="hidden" name="entities" value={entities.join(",") || "none"} /> : null}<button className="primary-button" type="submit">ค้นหา</button></form><div className="audit-filter-toolbar"><AuditFilters branch={branchId} query={q} period={period} actor={actor} entities={query.entities ? entities.length ? entities : ["none"] : []} actors={actors} /></div>
-      <section className="audit-list">{logs.length ? logs.map((log) => <article className="audit-card" key={log.id}><div className="audit-time"><strong>{new Intl.DateTimeFormat("th-TH", { dateStyle: "medium", timeStyle: "medium", timeZone: "Asia/Bangkok" }).format(log.createdAt)}</strong><span>{log.branch?.name ?? "ระดับองค์กร"}</span></div><div className="audit-main"><h2>{actionLabels[log.action] ?? "ทำรายการในระบบ"}</h2><p>{log.actor ? `${log.actor.displayName} · ${log.actor.email}` : "ระบบ / ลูกค้าผ่านคิวอาร์โค้ด"}</p><small>{entityLabels[log.entityType] ?? "รายการ"}</small>{log.reason ? <blockquote>เหตุผล: {log.reason}</blockquote> : null}</div>{log.before || log.after ? <details><summary>ดูรายละเอียดการเปลี่ยนแปลง</summary>{log.before ? <section className="audit-change"><b>ก่อนแก้ไข</b><ReadableAuditData value={log.before} /></section> : null}{log.after ? <section className="audit-change"><b>หลังแก้ไข</b><ReadableAuditData value={log.after} /></section> : null}</details> : null}</article>) : <p className="empty-state">ไม่พบประวัติตามเงื่อนไข</p>}</section>
+    <main className="branch-page audit-page audit-reference"><header className="dashboard-header"><div><p className="eyebrow">บันทึกกิจกรรม</p><h1>ประวัติการใช้งานระบบ</h1><p className="page-description">ตรวจว่าใครทำอะไร ที่สาขาใด พร้อมเหตุผลและข้อมูลก่อน–หลังแก้ไขของรายการสำคัญ</p></div><Link className="secondary-button" href="/reports">กลับรายงาน</Link></header>
+      <section className="audit-reference-panel"><div className="audit-search-row"><form id="audit-search-form" className="report-filter audit-filter" method="get"><label><span className="sr-only">สาขา</span><select defaultValue={branchId} name="branch"><option value="all">ทุกสาขา</option>{branches.map((branch) => <option key={branch.id} value={branch.id}>{branch.name}</option>)}</select></label><label><span className="sr-only">ค้นหา</span><input defaultValue={q} maxLength={80} name="q" placeholder="ค้นหา..." /></label><input type="hidden" name="period" value={period} /><input type="hidden" name="actor" value={actor} />{query.entities ? <input type="hidden" name="entities" value={entities.join(",") || "none"} /> : null}</form><AuditFilters branch={branchId} query={q} period={period} actor={actor} entities={query.entities ? entities.length ? entities : ["none"] : []} actors={actors} /><button className="primary-button" form="audit-search-form" type="submit">ค้นหา</button></div>
+      <section className="audit-list">{logs.length ? logs.map((log, index) => {
+        const date = bangkokDateKey(log.createdAt);
+        const newDay = index === 0 || bangkokDateKey(logs[index - 1].createdAt) !== date;
+        return <div key={log.id}>{newDay ? <h2 className="audit-day-heading">{new Intl.DateTimeFormat("th-TH", { dateStyle: "long", timeZone: "Asia/Bangkok" }).format(log.createdAt)}</h2> : null}<details className="audit-event"><summary><div className="audit-time"><strong>{new Intl.DateTimeFormat("th-TH", { timeStyle: "medium", timeZone: "Asia/Bangkok" }).format(log.createdAt)}</strong><span>{log.branch?.name ?? "ทุกสาขา"}</span></div><div className="audit-main"><h3>{actionLabels[log.action] ?? "ทำรายการในระบบ"}</h3><p><span className="audit-actor-icon" aria-hidden="true">♙</span>{log.actor ? `${log.actor.displayName} · ${log.actor.email}` : "ระบบ / ลูกค้าผ่านคิวอาร์โค้ด"}<small>{entityLabels[log.entityType] ?? "รายการ"}</small></p></div><span className="audit-expand" aria-hidden="true">⌄</span></summary><div className="audit-change-grid"><strong>การเปลี่ยนแปลงข้อมูล</strong><section className="audit-change"><b>ก่อนแก้ไข</b>{log.before ? <ReadableAuditData value={log.before} /> : <p>ไม่มีข้อมูลก่อนแก้ไข</p>}</section><section className="audit-change"><b>หลังแก้ไข</b>{log.after ? <ReadableAuditData value={log.after} /> : <p>ไม่มีข้อมูลหลังแก้ไข</p>}</section>{log.reason ? <p className="audit-reason">เหตุผล: {log.reason}</p> : null}</div></details></div>;
+      }) : <p className="empty-state">ไม่พบประวัติตามเงื่อนไข</p>}</section></section>
       <nav className="audit-pagination" aria-label="หน้าประวัติ">{page > 1 ? <Link className="secondary-button" href={`/audit?${params(page - 1)}`}>ก่อนหน้า</Link> : <span /> }<span>หน้า {page} · ทั้งหมด {count} รายการ</span>{page * 50 < count ? <Link className="secondary-button" href={`/audit?${params(page + 1)}`}>ถัดไป</Link> : <span />}</nav>
     </main>
   </AppShell>;
