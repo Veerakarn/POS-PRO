@@ -153,8 +153,13 @@ export default async function DashboardPage() {
   const hasProduction = organization.branches.some((branch) => branch._count.stations > 0 && branch._count.printers > 0);
   const setupCompleted = [true, hasTables, hasMenu, hasProduction].filter(Boolean).length;
   const metrics = [
+<<<<<<< HEAD
     { label: "ยอดขายที่ชำระแล้ว", value: formatBaht(paidSalesTotal), change: "เฉพาะสาขาที่ได้รับสิทธิ์", href: userHasPermission(user.roleAssignments, "payment.manage") ? "/sales" : "/reports" },
     { label: "สาขาที่ดูแล", value: String(organization.branches.length), change: scope.allBranches ? "ทุกสาขาในองค์กร" : "ตามสิทธิ์ที่ได้รับ", href: "#managed-branches" },
+=======
+    { label: "ยอดขายที่ชำระแล้ว", value: formatBaht(paidSalesTotal), change: "เฉพาะสาขาที่ได้รับสิทธิ์", href: userHasPermission(user.roleAssignments, "sales.view") ? "/sales" : "/reports" },
+    { label: "สาขาที่ดูแล", value: String(organization.branches.length), change: scope.allBranches ? "ทุกสาขาในองค์กร" : "ตามสิทธิ์ที่ได้รับ", href: userHasPermission(user.roleAssignments, "branch.manage") ? "/settings/branches" : null },
+>>>>>>> f47681bb89b5bb0915772b0c8ac4e1e80a439436
     { label: "โต๊ะที่ตั้งค่าแล้ว", value: String(tableCount), change: "พร้อมเปิดใช้งานหน้าขาย", href: userHasPermission(user.roleAssignments, "table.manage") ? "/settings/tables" : userHasPermission(user.roleAssignments, "pos.use") ? "/pos" : null },
     { label: "คำขอจากโต๊ะ", value: String(pendingServiceRequests), change: "เรียกพนักงานและเช็กบิล", href: userHasPermission(user.roleAssignments, "service.manage") ? "/requests" : null },
   ];
