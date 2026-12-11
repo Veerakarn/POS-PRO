@@ -97,7 +97,7 @@ export async function saveMembershipSettings(_: CommerceState, data: FormData): 
 
 export async function saveTaxProfile(_: CommerceState, data: FormData): Promise<CommerceState> {
   const branchId = text(data, "branchId");
-  const user = await requirePermission("payment.manage", branchId);
+  const user = await requirePermission("payment.configure", branchId);
   const legalName = text(data, "legalName");
   const taxpayerId = text(data, "taxpayerId");
   const address = text(data, "address");
@@ -135,7 +135,7 @@ export async function issueTaxInvoice(_: CommerceState, data: FormData): Promise
   const buyerAddress = text(data, "buyerAddress");
   const rawBuyerId = text(data, "buyerTaxId").replace(/\D/g, "");
   if (!billId || !branchId || buyerName.length < 2 || buyerName.length > 200 || buyerAddress.length < 5 || buyerAddress.length > 500 || (rawBuyerId && !isThaiTaxId(rawBuyerId))) return { error: "กรอกชื่อและที่อยู่ผู้ซื้อให้ครบ และตรวจเลขผู้เสียภาษี 13 หลัก" };
-  const user = await requirePermission("payment.manage", branchId);
+  const user = await requirePermission("payment.configure", branchId);
   try {
     const invoice = await db.$transaction(async (tx) => {
       const bill = await tx.bill.findFirst({ where: { id: billId, branchId, status: "PAID", branch: { organizationId: user.organizationId } }, select: { id: true, billNumber: true, subtotalSatang: true, discountSatang: true, taxSatang: true, taxIncluded: true, taxRateBps: true, totalSatang: true, lines: { orderBy: { createdAt: "asc" }, select: { nameSnapshot: true, quantity: true, unitPriceSatang: true, subtotalSatang: true } } } });
