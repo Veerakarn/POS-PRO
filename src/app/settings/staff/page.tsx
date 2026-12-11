@@ -5,6 +5,7 @@ import { AppShell } from "@/components/app-shell";
 import { StaffManagement } from "@/components/staff-management";
 import { requireOrganizationPermission } from "@/lib/auth";
 import { db } from "@/lib/db";
+import { resolveRolePermissions } from "@/lib/permissions";
 
 export default async function StaffPage() {
   await connection();
@@ -73,9 +74,7 @@ export default async function StaffPage() {
             id: role.id,
             name: role.name,
             description: role.description,
-            permissions: Array.isArray(role.permissions)
-              ? role.permissions.filter((permission): permission is string => typeof permission === "string")
-              : [],
+            permissions: resolveRolePermissions(role.name, role.permissions, role.isSystem),
             isSystem: role.isSystem,
             isActive: role.isActive,
             assignmentCount: role._count.roleAssignments,
