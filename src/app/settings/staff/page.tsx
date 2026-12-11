@@ -65,7 +65,7 @@ export default async function StaffPage() {
       organizationName={organization.name}
       userName={user.displayName}
     >
-      <main className="branch-page staff-page">
+      <main className="branch-page staff-page staff-reference">
 <StaffManagement
           branches={organization.branches}
           currentUserId={user.id}

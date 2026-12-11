@@ -61,7 +61,7 @@ export default async function StationsPage({
 
   return (
     <AppShell branchName={selectedBranch.name} organizationName={organization.name} userName={user.displayName}>
-      <main className="branch-page stations-page">
+      <main className="branch-page stations-page stations-reference">
         <header className="dashboard-header">
           <div>
             <p className="eyebrow">จุดผลิตและเส้นทางเมนู</p>
@@ -79,9 +79,9 @@ export default async function StationsPage({
             {selectedBranch.stations.length ? <div className="station-list">
               {selectedBranch.stations.map((station) => (
                 <article className="station-card" key={station.id}>
-                  <div><span className={`station-kind ${station.kind.toLowerCase()}`}>{stationKindLabel(station.kind)}</span><h3>{station.name}</h3></div>
+                  <div><span className={`station-card-icon ${station.kind.toLowerCase()}`} aria-hidden="true"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round">{station.kind === "BAR" ? <path d="M5 7h14l-2 14H7L5 7 M4 7h16 M13 7l2-5h4" /> : <path d="M3 12h15a7.5 7.5 0 0 1-15 0 M18 12l5-4 M7 3v4 M12 2v5" />}</svg></span><span className={`station-kind ${station.kind.toLowerCase()}`}>{stationKindLabel(station.kind)}</span><h3>{station.name}</h3></div>
                   <div className="station-row-actions"><MenuDialog title="แก้ไขจุดผลิต"><StationForm branches={[selectedBranch]} selectedBranchId={selectedBranch.id} station={station} /></MenuDialog><DeleteStationResource id={station.id} name={station.name} station /></div>
-                  <p>{station.menuRoutes.length ? station.menuRoutes.map((route) => route.menuItem.name).join(" · ") : "ยังไม่มีเมนูส่งมาที่จุดนี้"}</p>
+                  <small className="station-menu-count">{station.menuRoutes.length} เมนู</small><p>{station.menuRoutes.length ? station.menuRoutes.map((route) => route.menuItem.name).join(" · ") : "ยังไม่มีเมนูส่งมาที่จุดนี้"}</p>
                 </article>
               ))}
             </div> : <p className="empty-state">ยังไม่มีจุดผลิต เพิ่มครัวหรือบาร์แรกของสาขาได้ด้วยปุ่ม “เพิ่มจุดผลิต”</p>}

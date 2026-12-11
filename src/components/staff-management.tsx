@@ -370,7 +370,7 @@ function StaffCard({
         )) : <span className="staff-empty-chip">ยังไม่มีบทบาท</span>}
       </div>
 
-      <div className="staff-card-details">
+      <details className="staff-card-menu"><summary aria-label={`จัดการพนักงาน ${member.displayName}`}>⋯</summary><div className="staff-card-details">
         <MenuDialog title="แก้ไขข้อมูลพนักงาน">
           <ProfileForm member={member} />
         </MenuDialog>
@@ -394,7 +394,7 @@ function StaffCard({
         <MenuDialog title="สถานะบัญชี">
           <StaffStatusForm member={member} protectedAccount={protectedAccount} />
         </MenuDialog>
-      </div>
+      </div></details>
     </article>
   );
 }
@@ -455,7 +455,7 @@ function RoleStatusForm({ role }: { role: RoleOption }) {
       <p className="staff-inline-note">
         {role.isActive
           ? role.assignmentCount
-            ? `มีการมอบหมาย ${role.assignmentCount} รายการ หากยังมีพนักงานที่เปิดใช้งาน ระบบจะแจ้งให้ย้ายบทบาทก่อน`
+            ? `มีการมอบหมาย ${role.assignmentCount} รายการ หากยังมีบัญชีที่ใช้งานอยู่งาน ระบบจะแจ้งให้ย้ายบทบาทก่อน`
             : "บทบาทที่ปิดแล้วจะไม่แสดงในฟอร์มมอบหมายสิทธิ์"
           : "เปิดบทบาทนี้เพื่อให้เลือกมอบหมายแก่พนักงานได้อีกครั้ง"}
       </p>
@@ -482,10 +482,10 @@ function RoleCard({ role }: { role: RoleOption }) {
     <td><div className="staff-permission-chips">{permissions.slice(0, 3).map((permission) => <span key={permission.key}>{permission.label}</span>)}{permissions.length > 3 ? <details><summary>+ {permissions.length - 3} สิทธิ์</summary>{permissions.slice(3).map((permission) => <p key={permission.key}>{permission.label}</p>)}</details> : null}</div></td>
     <td>{role.assignmentCount} การมอบหมาย</td>
     <td><span className={`staff-status-badge ${role.isActive ? "active" : "inactive"}`}>{role.isActive ? "เปิดใช้งาน" : "ปิดใช้งาน"}</span></td>
-    <td>{role.isSystem ? <small>บทบาทระบบถูกล็อก</small> : <div className="staff-role-actions">
+    <td>{role.isSystem ? <small>บทบาทระบบถูกล็อก</small> : <details className="staff-role-menu"><summary aria-label={`จัดการบทบาท ${role.name}`}>⋯</summary><div className="staff-role-actions">
       <MenuDialog title="แก้ไขบทบาทและสิทธิ์"><RoleEditor role={role} /></MenuDialog>
       <RoleStatusForm role={role} /><DeleteRoleForm role={role} />
-    </div>}</td>
+    </div></details>}</td>
   </tr>;
 }
 export function StaffManagement({
@@ -495,19 +495,22 @@ export function StaffManagement({
   roles,
   staff,
 }: StaffManagementProps) {
+  const [tab, setTab] = useState("staff");
+  const [roleQuery, setRoleQuery] = useState("");
+  const visibleRoles = roles.filter(role => role.name.toLocaleLowerCase().includes(roleQuery.toLocaleLowerCase()));
   const activeStaffCount = staff.filter((member) => member.isActive).length;
   const inactiveStaffCount = staff.length - activeStaffCount;
   const activeRoleCount = roles.filter((role) => role.isActive).length;
 
   return (
-    <div className="staff-management">
-      <section aria-label="ภาพรวมพนักงาน" className="staff-metrics">
-        <article><span>พนักงานที่เปิดใช้</span><strong>{activeStaffCount}</strong><small>เข้าสู่ระบบและทำงานได้</small></article>
-        <article><span>บัญชีที่ปิดไว้</span><strong>{inactiveStaffCount}</strong><small>ประวัติรายการยังอยู่ครบ</small></article>
-        <article><span>บทบาทที่พร้อมใช้</span><strong>{activeRoleCount}</strong><small>กำหนดแยกทุกสาขาหรือรายสาขาได้</small></article>
+    <div className="staff-management"><nav className="staff-view-tabs" aria-label="พนักงานและสิทธิ์"><button type="button" aria-pressed={tab === "staff"} onClick={() => setTab("staff")}>รายชื่อพนักงาน</button><button type="button" aria-pressed={tab === "roles"} onClick={() => setTab("roles")}>บทบาทและสิทธิ์</button></nav>
+      <section hidden={tab !== "staff"} aria-label="ภาพรวมพนักงาน" className="staff-metrics">
+        <article><span>บัญชีที่ใช้งานอยู่</span><strong>{activeStaffCount}</strong><small>เข้าสู่ระบบและทำงานได้</small></article>
+        <article><span>บัญชีที่ปิดใช้งาน</span><strong>{inactiveStaffCount}</strong><small>ประวัติรายการยังอยู่ครบ</small></article>
+        <article><span>บทบาททั้งหมด</span><strong>{activeRoleCount}</strong><small>กำหนดแยกทุกสาขาหรือรายสาขาได้</small></article>
       </section>
 
-      <section aria-labelledby="staff-list-heading" className="staff-section">
+      <section hidden={tab !== "staff"} aria-labelledby="staff-list-heading" className="staff-section">
         <div className="staff-section-heading"><div className="staff-list-title"><h2 id="staff-list-heading">รายชื่อพนักงานทั้งหมด</h2><span className="staff-count-badge">{staff.length} คน</span></div><p>แก้ข้อมูล รีเซ็ต PIN และควบคุมสิทธิ์ของทีม {organizationName} ได้จากการ์ดเดียว</p></div>
         <div className="staff-create-toolbar"><MenuDialog title="+ เพิ่มพนักงาน" primary><CreateStaffForm branches={branches} roles={roles} /></MenuDialog></div>
         <div className="staff-admin-layout">
@@ -518,12 +521,12 @@ export function StaffManagement({
         </div>
       </section>
 
-      <section aria-labelledby="role-list-heading" className="staff-section">
+      <section hidden={tab !== "roles"} aria-labelledby="role-list-heading" className="staff-section">
         <div className="staff-section-heading"><div className="staff-list-title"><h2 id="role-list-heading">บทบาททั้งหมด</h2><span className="staff-count-badge">{roles.length} บทบาท</span></div><p>สร้างบทบาทตามตำแหน่งงาน แล้วนำไปมอบหมายแบบทุกสาขาหรือเฉพาะสาขา</p></div>
-        <div className="staff-create-toolbar"><MenuDialog title="+ เพิ่มบทบาทใหม่" primary><CreateRoleForm /></MenuDialog></div>
+        <div className="staff-create-toolbar"><input className="staff-role-search" aria-label="ค้นหาบทบาท" placeholder="ค้นหาชื่อบทบาท..." value={roleQuery} onChange={event => setRoleQuery(event.target.value)} /><MenuDialog title="+ เพิ่มบทบาทใหม่" primary><CreateRoleForm /></MenuDialog></div>
         <div className="staff-role-layout">
           <div className="staff-role-table-wrap"><table className="staff-role-table"><thead><tr><th>บทบาท</th><th>สิทธิ์การใช้งาน</th><th>ผู้ใช้งาน</th><th>สถานะ</th><th>จัดการ</th></tr></thead><tbody>
-            {roles.length ? roles.map((role) => <RoleCard key={role.id} role={role} />) : <tr><td colSpan={5}>ยังไม่มีบทบาท</td></tr>}
+            {visibleRoles.length ? visibleRoles.map((role) => <RoleCard key={role.id} role={role} />) : <tr><td colSpan={5}>ยังไม่มีบทบาท</td></tr>}
           </tbody></table></div>
 
         </div>
