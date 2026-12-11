@@ -8,19 +8,20 @@ function Feedback({ state }: { state: CommerceState }) {
   return state.error ? <p className="form-error" role="alert">{state.error}</p> : state.success ? <p className="form-success" role="status">{state.success}</p> : null;
 }
 
-export function PromoForm() {
+export type PromoDefaults = { id: string; code: string; name: string; kind: string; value: number; minimumSatang: number; maximumDiscountSatang: number | null; usageLimit: number | null; startsAt: string | null; endsAt: string | null };
+export function PromoForm({ defaults, duplicate = false }: { defaults?: PromoDefaults; duplicate?: boolean }) {
   const [state, action, pending] = useActionState(createPromoCode, {});
-  return <form action={action} className="stacked-form">
-    <label><span>รหัสโปรโมชั่น</span><input name="code" maxLength={24} pattern="[A-Za-z0-9_\x2d]{3,24}" required placeholder="เช่น LUNCH10" /></label>
-    <label><span>ชื่อโปรโมชั่น</span><input name="name" maxLength={80} required /></label>
-    <label><span>รูปแบบส่วนลด</span><select name="kind"><option value="PERCENT">เปอร์เซ็นต์</option><option value="FIXED">จำนวนเงิน (บาท)</option></select></label>
-    <label><span>ส่วนลด (% หรือ บาท)</span><input name="value" type="number" min="0.01" step="0.01" required /></label>
-    <label><span>ยอดขั้นต่ำ (บาท)</span><input name="minimum" type="number" min="0" step="0.01" defaultValue="0" required /></label>
-    <label><span>ลดสูงสุด (บาท, ไม่บังคับ)</span><input name="maximumDiscount" type="number" min="0.01" step="0.01" /></label>
-    <label><span>จำกัดจำนวนครั้ง (ไม่บังคับ)</span><input name="usageLimit" type="number" min="1" step="1" /></label>
-    <label><span>เริ่มใช้</span><input name="startsAt" type="date" /></label>
-    <label><span>สิ้นสุด</span><input name="endsAt" type="date" /></label>
-    <Feedback state={state} /><button className="primary-button" disabled={pending}>{pending ? "กำลังบันทึก…" : "สร้างโปรโมชั่น"}</button>
+  return <form action={action} className="stacked-form promo-editor-form"><input name="promoCodeId" type="hidden" value={duplicate ? "" : defaults?.id ?? ""} />
+    <label><span>รหัสโปรโมชั่น</span><input defaultValue={duplicate ? `${defaults?.code?.slice(0, 18)}_COPY` : defaults?.code} name="code" maxLength={24} pattern="[A-Za-z0-9_\x2d]{3,24}" required placeholder="เช่น LUNCH10" /></label>
+    <label><span>ชื่อโปรโมชั่น</span><input defaultValue={defaults?.name} name="name" maxLength={80} required /></label>
+    <label><span>รูปแบบส่วนลด</span><select defaultValue={defaults?.kind ?? "PERCENT"} name="kind"><option value="PERCENT">เปอร์เซ็นต์</option><option value="FIXED">จำนวนเงิน (บาท)</option></select></label>
+    <label><span>ส่วนลด (% หรือ บาท)</span><input defaultValue={defaults ? defaults.value / 100 : undefined} name="value" type="number" min="0.01" step="0.01" required /></label>
+    <label><span>ยอดขั้นต่ำ (บาท)</span><input defaultValue={defaults ? defaults.minimumSatang / 100 : 0} name="minimum" type="number" min="0" step="0.01" required /></label>
+    <label><span>ลดสูงสุด (บาท, ไม่บังคับ)</span><input defaultValue={defaults?.maximumDiscountSatang ? defaults.maximumDiscountSatang / 100 : undefined} name="maximumDiscount" type="number" min="0.01" step="0.01" /></label>
+    <label><span>จำกัดจำนวนครั้ง (ไม่บังคับ)</span><input defaultValue={defaults?.usageLimit ?? undefined} name="usageLimit" type="number" min="1" step="1" /></label>
+    <label><span>เริ่มใช้</span><input defaultValue={defaults?.startsAt?.slice(0,10)} name="startsAt" type="date" /></label>
+    <label><span>สิ้นสุด</span><input defaultValue={defaults?.endsAt?.slice(0,10)} name="endsAt" type="date" /></label>
+    <Feedback state={state} /><button className="primary-button" disabled={pending}>{pending ? "กำลังบันทึก…" : defaults && !duplicate ? "บันทึก" : "สร้างโปรโมชั่น"}</button>
   </form>;
 }
 
@@ -62,7 +63,7 @@ export function TaxProfileForm({ branchId, branchName, editable = true, defaults
     <p className="page-description">อัตราและวิธีคิดภาษีจะบันทึกลงบิลใหม่เท่านั้น การแก้ข้อมูลนี้ไม่เปลี่ยนบิลเก่า</p>
     </fieldset>
     <Feedback state={state} />
-    {editable ? <ConfirmSubmitButton className="primary-button" disabled={pending} title="บันทึกข้อมูลภาษี" titleText="ยืนยันบันทึกการแก้ไขข้อมูล" message={`ยืนยันบันทึกการแก้ไขข้อมูลของ “สาขา${branchName}” ใช่หรือไม่?`} tone="success">
+    {editable ? <ConfirmSubmitButton className="primary-button" disabled={pending} title="บันทึกข้อมูล" titleText="ยืนยันบันทึกการแก้ไขข้อมูล" message={`ยืนยันบันทึกการแก้ไขข้อมูลของ “${branchName}” ใช่หรือไม่?`} tone="success">
       {pending ? "กำลังบันทึก…" : "บันทึกข้อมูลภาษี"}
     </ConfirmSubmitButton> : null}
   </form>;

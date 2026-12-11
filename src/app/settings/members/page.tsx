@@ -1,3 +1,5 @@
+import { MemberList, MemberForm } from "@/components/member-list";
+import { MenuDialog } from "@/components/menu-dialog";
 import { connection } from "next/server";
 import { AppShell } from "@/components/app-shell";
 import { MembershipSettingsDialog } from "@/components/membership-settings-dialog";
@@ -45,10 +47,10 @@ export default async function MembersPage() {
     { label: "มูลค่าแต้มที่แลกแล้ว", value: new Intl.NumberFormat("th-TH", { style: "currency", currency: "THB" }).format(-(redeemed._sum.points ?? 0) / 100), icon: "redeemed" },
   ];
   const balance = new Map(entries.map((entry) => [entry.memberId, entry._sum.points ?? 0]));
-  return <AppShell branchName={org?.branches[0]?.name} organizationName={org?.name} userName={user.displayName}><main className="branch-page members-page">
+  return <AppShell branchName={org?.branches[0]?.name} organizationName={org?.name} userName={user.displayName}><main className="branch-page members-page members-reference">
     <header className="dashboard-header"><div><p className="eyebrow">การจัดการสมาชิกและแต้ม</p><h1>สมาชิกและสะสมแต้ม</h1><p className="page-description">สมัครสมาชิกจากหน้าเคาน์เตอร์ ด้วยเบอร์มือถือ และสะสมแต้มอัตโนมัติเมื่อชำระบิลครบ</p></div><MembershipSettingsDialog><MembershipForm defaults={{ earnEveryBaht: Math.max(1, Math.round((settings?.pointsPerHundredSatang ?? 10_000) / 100)), pointsPerInterval: settings?.pointsPerHundredBaht ?? 1, redemptionCapPercent: settings?.redemptionCapPercent ?? 50 }} />
       <section className="membership-history"><h3>ประวัติการตั้งค่าแต้ม</h3>{settingsHistory.length ? <div className="membership-history-list">{settingsHistory.map((entry) => <article key={entry.id}><small>{new Intl.DateTimeFormat("th-TH", { dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Bangkok" }).format(entry.createdAt)} · {entry.actor?.displayName ?? "ผู้ใช้ที่ไม่ทราบชื่อ"}</small><p><span>ก่อน:</span> {formatMembershipSnapshot(entry.before)}</p><p><span>หลัง:</span> {formatMembershipSnapshot(entry.after)}</p></article>)}</div> : <p className="membership-history-empty">ยังไม่มีประวัติการเปลี่ยนกติกาแต้ม</p>}</section>
-    </MembershipSettingsDialog></header>
+    </MembershipSettingsDialog><MenuDialog title="＋ เพิ่มสมาชิกใหม่" primary><MemberForm /></MenuDialog></header>
     <section className="membership-metrics" aria-label="ภาพรวมสมาชิก">
       {metrics.map((metric) => <article key={metric.icon}><div><h2>{metric.label}</h2><span className={`membership-kpi-icon ${metric.icon}`} aria-hidden="true">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
@@ -57,8 +59,6 @@ export default async function MembersPage() {
           {metric.icon === "redeemed" ? <><circle cx="12" cy="12" r="9" /><path d="M10 6v12M8 8h5a2 2 0 0 1 0 4H8h5a2 2 0 0 1 0 4H8m4-10v12" /></> : null}
         </svg></span></div><strong>{metric.value}</strong></article>)}
     </section>
-    <section className="branch-layout"><article className="branch-panel"><div className="panel-heading"><div><p className="eyebrow">สมาชิก</p><h2>{members.length} ราย</h2></div></div>
-      {members.length ? <div className="branch-list">{members.map((member) => <article className="branch-item" key={member.id}><div><strong>{member.name}</strong><p>{member.phone} · สมัคร {member.createdAt.toLocaleDateString("th-TH")}</p></div><span>{balance.get(member.id) ?? 0} แต้ม</span></article>)}</div> : <p className="empty-state">สมาชิกจะปรากฏเมื่อผูกสมาชิกกับบิลจากหน้าเคาน์เตอร์</p>}
-    </article></section>
+    <MemberList members={members.map(m=>({...m,createdAt:m.createdAt.toISOString(),points:balance.get(m.id) ?? 0}))} />
   </main></AppShell>;
 }
