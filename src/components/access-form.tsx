@@ -20,10 +20,13 @@ function SecretField({ label, ...props }: InputHTMLAttributes<HTMLInputElement> 
       <div className="access-secret-input">
         <input {...props} id={inputId} type={visible ? "text" : "password"} />
         <button type="button" className="access-secret-toggle" aria-label={`${visible ? "ซ่อน" : "แสดง"}${label}`} aria-pressed={visible} aria-controls={inputId} onClick={() => setVisible((current) => !current)}>
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z" />
-            <circle cx="12" cy="12" r="3" />
-            {visible ? <path d="m3 3 18 18" /> : null}
+          <svg className={`access-eye ${visible ? "is-open" : "is-closed"}`} width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <g className="access-eye-lids">
+              <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z" />
+              <circle className="access-eye-pupil" cx="12" cy="12" r="3" />
+            </g>
+            <path className="access-eye-closed-lid" d="M2 12q10 7 20 0m-16 2-1 3m7-2v3m6-4 1 3" />
+            <path className="access-eye-slash" pathLength="1" d="m3 3 18 18" />
           </svg>
         </button>
       </div>

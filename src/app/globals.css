@@ -1788,3 +1788,21 @@ h2 { margin-bottom: 0; font-size: 24px; letter-spacing: -0.035em; }
 .access-secret-toggle:hover { color: #193d2c; background: #193d2c0d; }
 .access-secret-toggle:focus-visible { outline: 2px solid #193d2c; outline-offset: -2px; }
 .login-card .primary-button:disabled { color: #fff; background: #17533f; border-color: #17533f; opacity: .45; cursor: not-allowed; box-shadow: none; }
+<<<<<<< HEAD
+=======
+/* Animate the same SVG paths in both directions, including rapid toggles. */
+.access-eye { overflow: visible; }
+.access-eye-lids { transform-box: view-box; transform-origin: 12px 12px; transform: scaleY(1); opacity: 1; transition: transform 480ms cubic-bezier(.22,1,.36,1), opacity 260ms ease; }
+.access-eye-pupil { transform-box: view-box; transform-origin: 12px 12px; transform: scale(1); opacity: 1; transition: transform 400ms ease, opacity 300ms ease; }
+.access-eye-closed-lid { opacity: 0; transition: opacity 220ms ease; }
+.access-eye-slash { stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; transition: stroke-dashoffset 380ms ease, opacity 200ms ease 180ms; }
+.access-eye.is-closed .access-eye-lids { transform: scaleY(.04); opacity: 0; transition-delay: 180ms; }
+.access-eye.is-closed .access-eye-pupil { transform: scale(.15); opacity: 0; transition-delay: 140ms; }
+.access-eye.is-closed .access-eye-closed-lid { opacity: 1; transition-delay: 400ms; }
+.access-eye.is-closed .access-eye-slash { stroke-dashoffset: 0; opacity: 1; transition-delay: 0ms; }
+.access-eye.is-open .access-eye-lids { transition-delay: 140ms; }
+.access-eye.is-open .access-eye-pupil { transition-delay: 220ms; }
+@media (prefers-reduced-motion: reduce) {
+  .access-eye-lids, .access-eye-pupil, .access-eye-closed-lid, .access-eye-slash { transition: none; }
+}
+>>>>>>> ccf89797792f9b5826299a8afe702b88b22bca50
