@@ -998,8 +998,8 @@ h2 { margin-bottom: 0; font-size: 24px; letter-spacing: -0.035em; }
 .login-card .access-form label { gap: 8px; }
 .login-card .access-form input { min-height: 50px; padding: 0 15px; background: #fbfdfb; border-color: #d9e5dc; border-radius: 11px; }
 .login-card .access-form input:focus { background: #fff; border-color: #2c9661; box-shadow: 0 0 0 4px rgba(44, 150, 97, .13); }
-.login-card .primary-button { width: 100%; min-height: 50px; margin-top: 6px; color: #193d2c; background: #193d2c29; border-color: transparent; box-shadow: none; }
-.login-card .primary-button:hover:not(:disabled) { background: #193d2c29; border-color: #193d2c; }
+.login-card .primary-button { width: 100%; min-height: 50px; margin-top: 6px; color: #fff; background: #17533f; border-color: #17533f; box-shadow: none; }
+.login-card .primary-button:hover:not(:disabled) { color: #fff; background: #17533f; border-color: #17533f; }
 .login-card .access-link { display: block; margin-top: 28px; padding-top: 22px; border-top: 1px solid #edf1ec; font-size: 12px; line-height: 1.6; }
 @media (max-width: 1279px) {
   .app-shell { display: block; }
