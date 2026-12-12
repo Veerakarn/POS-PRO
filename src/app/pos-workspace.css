@@ -404,3 +404,5 @@
 @media (prefers-reduced-motion: reduce) {
  .pos-workspace.counter-reference .pos-order-panel .counter-active-qr-details button { transition: none; }
 }
+.pos-workspace.counter-reference .pos-order-panel .counter-active-qr-details { grid-template-columns: minmax(0, 1fr); }
+.pos-workspace.counter-reference .pos-order-panel .counter-active-qr-details button { width: 100%; }
