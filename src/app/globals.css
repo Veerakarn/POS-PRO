@@ -1784,3 +1784,4 @@ h2 { margin-bottom: 0; font-size: 24px; letter-spacing: -0.035em; }
 .access-secret-toggle { position: absolute; right: 4px; top: 50%; transform: translateY(-50%); display: grid; place-items: center; width: 40px; height: 40px; padding: 0; color: #527467; background: transparent; border: 0; border-radius: 7px; cursor: pointer; }
 .access-secret-toggle:hover { color: #193d2c; background: #193d2c0d; }
 .access-secret-toggle:focus-visible { outline: 2px solid #193d2c; outline-offset: -2px; }
+.login-card .primary-button:disabled { color: #fff; background: #17533f; border-color: #17533f; opacity: .45; cursor: not-allowed; box-shadow: none; }

@@ -39,10 +39,15 @@ type AccessFormProps = {
 export function AccessForm({ mode, requiresSetupToken = false }: AccessFormProps) {
   const action = mode === "claim" ? claimOwnerAccess : login;
   const [state, formAction, isPending] = useActionState(action, initialState);
+  const [loginFieldsComplete, setLoginFieldsComplete] = useState(false);
   const isClaim = mode === "claim";
 
   return (
-    <form action={formAction} className="access-form">
+    <form action={formAction} className="access-form" onChange={(event) => {
+      if (mode !== "login") return;
+      const fields = new FormData(event.currentTarget);
+      setLoginFieldsComplete(Boolean(String(fields.get("email") ?? "").trim() && String(fields.get("pin") ?? "").trim()));
+    }}>
       <label>
         <span>อีเมล</span>
         <input autoComplete="email" name="email" placeholder="owner@example.com" required type="email" />
@@ -55,7 +60,7 @@ export function AccessForm({ mode, requiresSetupToken = false }: AccessFormProps
         <SecretField label="รหัสตั้งค่าครั้งแรก" autoComplete="off" name="setupToken" required />
       ) : null}
       {state.error ? <p className="form-error" role="alert">{state.error}</p> : null}
-      <button className="primary-button" disabled={isPending} type="submit">
+      <button className="primary-button" disabled={isPending || (mode === "login" && !loginFieldsComplete)} type="submit">
         {isPending ? "กำลังตรวจสอบ…" : isClaim ? "เปิดใช้บัญชีเจ้าของ" : "เข้าสู่ระบบ"}
       </button>
     </form>
