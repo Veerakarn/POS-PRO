@@ -196,3 +196,58 @@
 }
 /* Counter reference refinement: three tables and persistent right detail. */
 .app-shell .counter-reference{grid-template-columns:minmax(0,1fr) 285px;gap:16px 20px;padding:20px 28px 28px}.counter-reference .pos-overview>div{box-shadow:none}.counter-reference .table-board .table-grid{gap:16px}.counter-reference .table-grid .table-card{min-height:144px}.counter-reference .pos-order-panel>.panel-heading{background:#175440;min-height:84px;padding:16px}.counter-reference .pos-order-panel>.panel-heading h2{font-size:30px;font-weight:600;color:white}.counter-reference .pos-order-panel>.panel-heading .eyebrow{font-size:12px;color:white}.counter-reference .pos-order-panel .counter-active-qr-heading{display:none}.counter-reference .pos-order-panel .counter-active-qr{padding:12px 0;margin:0;border:0;border-bottom:1px solid #edf0ed;background:white;box-shadow:none;border-radius:0}.counter-reference .pos-order-panel .counter-active-qr-content{display:flex;align-items:center;gap:12px}.counter-reference .pos-order-panel .counter-active-qr-image{width:66px;height:66px;flex-shrink:0;padding:0;border:0;background:white}.counter-reference .pos-order-panel .counter-active-qr-image img{width:66px;height:66px}.counter-reference .counter-active-qr-details{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.counter-reference .counter-active-qr-details p{width:100%;font-size:12px;font-weight:600;margin:0 0 3px}.counter-reference .counter-active-qr-details button{font-size:11px;min-height:28px;padding:4px 10px;background:white;border:1px solid #dfe6e1;color:#175440;border-radius:6px}.counter-reference .pos-order-line{gap:8px;font-size:12px;padding:12px 0}.counter-reference .pos-order-line strong{font-size:12px}.counter-reference .pos-order-line small{font-size:10px;color:#8a948e}.counter-reference .table-board .filter-button{font-size:11px;padding:0 10px;white-space:nowrap}.counter-reference .pos-order-panel{scrollbar-width:thin;scrollbar-color:#b4ccbf transparent}.counter-reference .primary-button{background:#175440;border-color:#175440}.counter-reference .pos-order-list-heading h3{font-size:13px}.pos-operation-dialog{border-radius:18px!important;padding:24px!important;width:min(480px,calc(100vw - 32px))!important}.pos-operation-dialog h2{font-size:22px!important}.pos-operation-dialog-description{color:#87918a;font-size:13px}.pos-operation-dialog input,.pos-operation-dialog select{min-height:42px;border:1px solid #e0e6e1;border-radius:8px;font:inherit;font-size:14px}.pos-operation-dialog .primary-button{background:#175440;border-color:#175440}.pos-operation-dialog .cancel-reason-options{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.pos-operation-dialog .cancel-reason-options button{background:#e3efe7;color:#175440;border:0;border-radius:7px;font-size:12px}.session-qr-dialog{border-radius:18px!important;padding:24px!important;max-width:420px!important;background:white}.session-qr-dialog>.eyebrow{font-size:18px;font-weight:600;color:#175440;text-transform:none}.session-qr-dialog h2{font-size:30px}.session-qr-dialog>p:not(.eyebrow){font-size:12px;color:#87918a}.session-qr-dialog .session-qr-dialog-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}.session-qr-dialog .primary-button{background:#175440;border-color:#175440}.session-qr-close{font-size:28px}.counter-reference button:focus-visible{outline:2px solid #499c7b;outline-offset:3px}@media(min-width:761px) and (max-width:1100px){.app-shell .counter-reference{grid-template-columns:minmax(0,1fr) 260px;padding:16px;gap:12px}.counter-reference>.pos-overview{grid-template-columns:repeat(3,minmax(0,1fr))}.app-shell .counter-reference .table-board .table-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.counter-reference .table-grid .table-card{padding:14px 10px;min-height:144px}.counter-reference .table-card>strong{font-size:25px}.counter-reference .table-status{font-size:9px;padding:3px 5px}.counter-reference .pos-table-card-top{top:10px;right:8px}.counter-reference .table-card>strong{margin-top:16px}}@media(max-width:760px){.app-shell .counter-reference{display:block;padding:14px}.app-shell .counter-reference .table-board .table-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.counter-reference>.pos-view-switch{display:flex}.counter-reference>.pos-layout{display:block}.counter-reference>.pos-layout>.pos-order-panel{position:static;max-height:none;margin-top:16px}.counter-reference>.pos-overview{margin:14px 0}.counter-reference .pos-board-tools{min-width:0}}
+
+/* Final counter layout overrides the earlier POS workspace presentation. */
+.app-shell .pos-workspace.counter-reference { grid-template-rows: 32px 76px auto; align-content: start; align-items: start; row-gap: 12px; }
+.pos-workspace.counter-reference > .pos-header { min-height: 32px; padding: 0; }
+.pos-workspace.counter-reference > .pos-overview { align-self: start; height: 76px; }
+.pos-workspace.counter-reference .table-board { align-self: start; }
+.pos-workspace.counter-reference .pos-board-heading { display: flex; align-items: center; justify-content: space-between; margin: 0 0 8px; }
+.pos-workspace.counter-reference .pos-board-heading > div:first-child { display: flex; }
+.pos-workspace.counter-reference .pos-board-tools { width: auto; }
+.pos-workspace.counter-reference .pos-board-tools .pos-search { width: 230px; }
+.pos-workspace.counter-reference .table-board .filter-row { margin-bottom: 16px; }
+.pos-workspace.counter-reference .table-grid .table-card { display: flex; flex-direction: column; align-items: stretch; min-height: 148px; padding: 22px 16px 12px; }
+.pos-workspace.counter-reference .table-card > .pos-table-card-top { position: absolute; inset: 16px 12px auto auto; width: auto; margin: 0; padding: 0; transform: none; }
+.pos-workspace.counter-reference .table-card > strong { margin: 0 0 12px; padding: 0; font-size: 30px; line-height: 1.25; color: #254638; }
+.pos-workspace.counter-reference .table-card .table-status { position: static; display: inline-flex; padding: 3px 8px; font-size: 11px; }
+.pos-workspace.counter-reference .counter-table-meta { margin-bottom: 9px; }
+.pos-workspace.counter-reference .table-card .pos-table-amount { margin-top: auto; font-size: 13px; padding-top: 10px; }
+.pos-workspace.counter-reference .table-card em { bottom: 14px; right: 14px; }
+.pos-workspace.counter-reference > .pos-layout > .pos-order-panel { display: flex; flex-direction: column; min-height: calc(100dvh - 126px); max-height: none; overflow: visible; padding: 0; }
+.pos-workspace.counter-reference .pos-order-panel > .panel-heading { flex-shrink: 0; border-radius: 16px 16px 0 0; padding: 14px 16px; min-height: 78px; }
+.pos-workspace.counter-reference .counter-active-qr-details { display: grid; grid-template-columns: 1fr 1fr; flex: 1; gap: 6px; min-width: 0; }
+.pos-workspace.counter-reference .counter-active-qr-details p { grid-column: 1 / -1; width: auto; }
+.pos-workspace.counter-reference .counter-active-qr-details button { width: auto; min-height: 28px; padding: 4px 6px; font-size: 11px; box-shadow: none; }
+.pos-workspace.counter-reference .order-lines { margin: 0 16px; }
+.pos-workspace.counter-reference .pos-order-line { grid-template-columns: 22px minmax(0,1fr) auto; padding: 10px 0; }
+.pos-workspace.counter-reference .pos-order-quick-action { margin: 10px 16px 0; padding: 0 0 12px; }
+.pos-workspace.counter-reference .pos-order-quick-action > div { display: none; }
+.pos-workspace.counter-reference .pos-order-quick-action .primary-button { min-height: 30px; border: 1px solid #dfe6e1; background: white; color: #17533f; padding: 4px 12px; box-shadow: none; font-size: 12px; }
+.pos-workspace.counter-reference .billing-controls { display: flex; flex: 1; flex-direction: column; margin: 0; padding: 0; border: 0; }
+.pos-workspace.counter-reference .pos-operation-buttons { order: 0; display: flex; gap: 6px; margin: 0 16px 12px; padding-top: 12px; border-top: 1px solid #e7ede9; }
+.pos-workspace.counter-reference .pos-operation-buttons::before { content: "จัดการโต๊ะ"; flex-basis: 100%; font-size: 12px; font-weight: 600; }
+.pos-workspace.counter-reference .pos-operation-buttons > button { flex: 1; min-height: 28px; padding: 4px 6px; font-size: 11px; border-radius: 6px; box-shadow: none; white-space: nowrap; }
+.pos-workspace.counter-reference .pos-operation-buttons > .billing-operation-split { display: none; }
+.pos-workspace.counter-reference .cancel-table-trigger { margin: 0; color: #f43f43; background: white; border: 1px solid #f0d8d8; }
+.pos-workspace.counter-reference .billing-footer-summary { order: 2; margin-top: auto; display: flex; justify-content: space-between; gap: 10px; padding: 14px 16px; background: #f3f7f3; font-size: 12px; }
+.pos-workspace.counter-reference .billing-section-heading { order: 3; display: grid; grid-template-columns: 1fr 1fr; align-items: end; gap: 8px; padding: 0 16px 14px; margin: 0; background: #f3f7f3; border-radius: 0 0 16px 16px; }
+.pos-workspace.counter-reference .billing-section-heading .eyebrow { display: none; }
+.pos-workspace.counter-reference .billing-section-heading h3 { font-size: 12px; margin: 0 0 8px; }
+.pos-workspace.counter-reference .billing-section-heading button { width: 100%; min-height: 28px; padding: 4px 6px; font-size: 11px; border-radius: 6px; box-shadow: none; }
+.pos-workspace.counter-reference .counter-bill-list, .pos-workspace.counter-reference .billing-empty { order: 4; margin: 12px 16px; }
+.pos-workspace.counter-reference .billing-empty { display: none; }
+@media (min-width: 761px) and (max-width: 1100px) {
+ .pos-workspace.counter-reference > .pos-overview { grid-template-columns: repeat(6,minmax(0,1fr)); }
+ .pos-workspace.counter-reference > .pos-overview > div { padding: 9px 7px; }
+ .pos-workspace.counter-reference .table-grid .table-card { padding: 20px 12px 12px; }
+ .pos-workspace.counter-reference .table-card > strong { font-size: 26px; }
+ .pos-workspace.counter-reference .table-card .table-status { font-size: 9px; padding: 3px 5px; }
+}
+@media (max-width: 760px) {
+ .app-shell .pos-workspace.counter-reference { display: block; }
+ .pos-workspace.counter-reference > .pos-overview { height: auto; }
+ .pos-workspace.counter-reference .pos-board-tools .pos-search { width: 100%; }
+ .pos-workspace.counter-reference .pos-board-tools { width: 100%; }
+ .pos-workspace.counter-reference > .pos-layout > .pos-order-panel { min-height: 550px; }
+}

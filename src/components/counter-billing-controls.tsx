@@ -184,16 +184,17 @@ export function CounterBillingControls({
 
       {feedback && !activeOperation ? <p className={`billing-feedback ${feedback.tone}`} role="status">{feedback.message}</p> : null}
 
-      {(canSplitBills && availableLines.length > 0) || (canCancelOrders && cancelableLines.length > 0) || (canManageTables && vacantTargets.length > 0) || (canManageTables && activeTargets.length > 0) ? (
+      {(canSplitBills && availableLines.length > 0) || (canCancelOrders && cancelableLines.length > 0) || (canManageTables && vacantTargets.length > 0) || (canManageTables && activeTargets.length > 0) || (canCancelOrders && Boolean(table.sessionId)) ? (
         <div className="pos-operation-buttons">
-          {canSplitBills && availableLines.length ? <button className="secondary-button" disabled={isPending} onClick={() => { setFeedback(null); setActiveOperation("split"); }} type="button">แยกบิลตามรายการ</button> : null}
+          {canSplitBills && availableLines.length ? <button className="secondary-button billing-operation-split" disabled={isPending} onClick={() => { setFeedback(null); setActiveOperation("split"); }} type="button">แยกบิลตามรายการ</button> : null}
           {canCancelOrders && cancelableLines.length ? <button className="danger-button" disabled={isPending} onClick={() => { setFeedback(null); setActiveOperation("cancel"); }} type="button">ยกเลิกรายการ</button> : null}
           {canManageTables && vacantTargets.length ? <button className="secondary-button" disabled={isPending} onClick={() => { setFeedback(null); setActiveOperation("move"); }} type="button">ย้ายโต๊ะ</button> : null}
           {canManageTables && activeTargets.length ? <button className="secondary-button" disabled={isPending} onClick={() => { setFeedback(null); setActiveOperation("merge"); }} type="button">รวมโต๊ะ</button> : null}
+          {canCancelOrders && table.sessionId ? <button className="danger-button cancel-table-trigger" type="button" disabled={isPending} onClick={() => { setFeedback(null); setActiveOperation("cancel-table"); }}>ยกเลิกโต๊ะ</button> : null}
         </div>
       ) : null}
 
-      {canCancelOrders && table.sessionId ? <button className="danger-button cancel-table-trigger" type="button" disabled={isPending} onClick={() => { setFeedback(null); setActiveOperation("cancel-table"); }}>ยกเลิกโต๊ะ</button> : null}
+      
       {activeOperation === "cancel-table" ? <CounterOperationDialog title="ยืนยันยกเลิกโต๊ะ" onClose={() => setActiveOperation(null)}>
         <p>ยืนยันยกเลิกโต๊ะ “{table.name}” ใช่หรือไม่? รายการอาหารจะถูกยกเลิกและคืนสต็อก</p>
         {feedback ? <p className={`billing-feedback ${feedback.tone}`} role="status">{feedback.message}</p> : null}
