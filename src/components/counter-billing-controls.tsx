@@ -191,7 +191,7 @@ export function CounterBillingControls({
         </div>
       ) : null}
 
-      {canManagePayments && table.sessionId ? <button className="danger-button cancel-table-trigger" type="button" disabled={isPending} onClick={() => { setFeedback(null); setActiveOperation("cancel-table"); }}>ยกเลิกโต๊ะ</button> : null}
+      {canCancelOrders && table.sessionId ? <button className="danger-button cancel-table-trigger" type="button" disabled={isPending} onClick={() => { setFeedback(null); setActiveOperation("cancel-table"); }}>ยกเลิกโต๊ะ</button> : null}
       {activeOperation === "cancel-table" ? <CounterOperationDialog title="ยืนยันยกเลิกโต๊ะ" onClose={() => setActiveOperation(null)}>
         <p>ยืนยันยกเลิกโต๊ะ “{table.name}” ใช่หรือไม่? รายการอาหารจะถูกยกเลิกและคืนสต็อก</p>
         {feedback ? <p className={`billing-feedback ${feedback.tone}`} role="status">{feedback.message}</p> : null}

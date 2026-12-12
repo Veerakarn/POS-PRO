@@ -6,7 +6,7 @@ const {
   permissionScope,
   userHasPermission,
 } = require("../src/lib/authorization.ts");
-const { resolveRolePermissions, roleTemplates } = require("../src/lib/permissions.ts");
+const { missingRoleTemplates, resolveRolePermissions, roleTemplates } = require("../src/lib/permissions.ts");
 
 const assignment = (branchId, permissions, isActive = true) => ({
   branchId,
@@ -131,6 +131,12 @@ test("manager can access both production areas and high-risk payment actions", (
   for (const permission of ["kitchen.view", "bar.view", "bill.discount", "order.cancel", "bill.void", "payment.refund"]) {
     assert.ok(manager.permissions.includes(permission), `manager must have ${permission}`);
   }
+});
+
+test("missing standard roles can be created without duplicating roles already in the shop", () => {
+  const missing = missingRoleTemplates(["ผู้จัดการสาขา", "แคชเชียร์"]);
+  assert.deepEqual(missing.map((role) => role.name), ["พนักงานบริการ", "ครัว", "บาร์", "สต็อก", "บัญชี"]);
+  assert.equal(missingRoleTemplates(roleTemplates.map((role) => role.name)).length, 0);
 });
 
 test("known legacy cashier permissions are reduced while custom legacy payment roles retain access", () => {

@@ -54,14 +54,21 @@ const managerBranchPermissions = [
 ] as const;
 
 export const roleTemplates = [
-  { name: "ผู้จัดการสาขา", permissions: managerBranchPermissions },
-  { name: "แคชเชียร์", permissions: ["pos.use", "service.manage", "payment.receive", "bill.split", "cashshift.operate"] },
-  { name: "พนักงานบริการ", permissions: ["pos.use", "service.manage"] },
-  { name: "ครัว", permissions: ["kitchen.view"] },
-  { name: "บาร์", permissions: ["bar.view"] },
-  { name: "สต็อก", permissions: ["inventory.manage"] },
-  { name: "บัญชี", permissions: ["report.view", "sales.view"] },
+  { name: "ผู้จัดการสาขา", description: "ดูแลการทำงานประจำวันและจัดการข้อยกเว้นของสาขา", permissions: managerBranchPermissions },
+  { name: "แคชเชียร์", description: "รับออเดอร์ รับชำระ แยกบิล และจัดการกะของตนเอง", permissions: ["pos.use", "service.manage", "payment.receive", "bill.split", "cashshift.operate"] },
+  { name: "พนักงานบริการ", description: "รับออเดอร์และดูแลคำขอจากโต๊ะ", permissions: ["pos.use", "service.manage"] },
+  { name: "ครัว", description: "ดูคิวครัวและอัปเดตสถานะอาหาร", permissions: ["kitchen.view"] },
+  { name: "บาร์", description: "ดูคิวบาร์และอัปเดตสถานะเครื่องดื่ม", permissions: ["bar.view"] },
+  { name: "สต็อก", description: "ดูแลวัตถุดิบและสต็อกของสาขา", permissions: ["inventory.manage"] },
+  { name: "บัญชี", description: "ดูรายงานและรายการขายโดยไม่มีสิทธิ์คืนเงิน", permissions: ["report.view", "sales.view"] },
 ] as const;
+
+export const operationalRoleTemplates = roleTemplates.slice(2);
+
+export function missingRoleTemplates(existingRoleNames: readonly string[]) {
+  const existing = new Set(existingRoleNames);
+  return roleTemplates.filter((template) => !existing.has(template.name));
+}
 
 function stringPermissions(value: unknown) {
   return Array.isArray(value) ? value.filter((permission): permission is string => typeof permission === "string") : [];

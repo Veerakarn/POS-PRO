@@ -9,17 +9,10 @@ type KitchenResult = { error?: string; success?: string };
 const activeSessions = ["OPEN", "CHECK_REQUESTED", "PAYMENT_IN_PROGRESS"] as const;
 
 export async function updateKitchenOrder(input: {
-<<<<<<< HEAD
-  branchId: string; orderId: string; stationId: string | null; status: "ACKNOWLEDGED" | "SERVED"; area: ProductionArea;
+  branchId: string; orderId: string; stationId: string | null; status: "ACKNOWLEDGED" | "READY" | "SERVED"; area: ProductionArea; itemId?: string;
 }): Promise<KitchenResult> {
-  if (!input.branchId || !input.orderId || !["ACKNOWLEDGED", "SERVED"].includes(input.status) || !["KITCHEN", "BAR"].includes(input.area)) return { error: "ข้อมูลออเดอร์ไม่ถูกต้อง" };
+  if (!input.branchId || !input.orderId || !["ACKNOWLEDGED", "READY", "SERVED"].includes(input.status) || !["KITCHEN", "BAR"].includes(input.area)) return { error: "ข้อมูลออเดอร์ไม่ถูกต้อง" };
   const user = await requirePermission(productionPermission(input.area), input.branchId);
-=======
-  branchId: string; orderId: string; stationId: string | null; status: "ACKNOWLEDGED" | "READY" | "SERVED"; itemId?: string;
-}): Promise<KitchenResult> {
-  if (!input.branchId || !input.orderId || !["ACKNOWLEDGED", "READY", "SERVED"].includes(input.status)) return { error: "ข้อมูลออเดอร์ไม่ถูกต้อง" };
-  const user = await requirePermission("kitchen.view", input.branchId);
->>>>>>> 3a02254f6e298c32c4f4d572cdd9cef4ed902485
   try {
     const result = await db.$transaction(async (tx) => {
       const station = input.stationId
