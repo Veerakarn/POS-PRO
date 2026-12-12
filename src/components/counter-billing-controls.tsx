@@ -332,6 +332,16 @@ function BillCard({
   const [paymentKey, setPaymentKey] = useState(createIdempotencyKey);
   const [voidReason, setVoidReason] = useState("");
   const [voidDialogOpen, setVoidDialogOpen] = useState(false);
+  const [extrasOpen, setExtrasOpen] = useState(false);
+  const [extrasFeedback, setExtrasFeedback] = useState<CounterActionResult>({});
+
+  function runExtra(action: () => Promise<CounterActionResult>, onSuccess?: () => void) {
+    setExtrasFeedback({});
+    run(async () => {
+      try { const result = await action(); setExtrasFeedback(result); return result; }
+      catch { const result = { error: "เชื่อมต่อไม่สำเร็จ กรุณาลองอีกครั้ง" }; setExtrasFeedback(result); return result; }
+    }, onSuccess);
+  }
   const remaining = Math.max(0, bill.totalSatang - bill.paidSatang);
   const paymentAmountSatang = Math.round(Number(paymentAmount) * 100);
   const selectedPaymentMethod = paymentMethods.find((method) => method.code === paymentMethod);
@@ -343,7 +353,7 @@ function BillCard({
     const numericValue = Number(discountValue);
     if (!Number.isFinite(numericValue) || numericValue <= 0) return;
     const value = Math.round(numericValue * 100);
-    run(
+    runExtra(
       () => applyCounterDiscount({ branchId, billId: bill.id, kind: discountKind, value, reason: discountReason }),
       () => {
         setDiscountValue("");
@@ -386,22 +396,34 @@ function BillCard({
       {bill.discounts.length ? <div className="bill-discount-history">{bill.discounts.map((discount) => <small key={discount.id}>ส่วนลด {money(discount.amountSatang)} · {discount.reason}</small>)}</div> : null}
 
       {bill.member ? <div className="bill-member-info"><strong>สมาชิก · {bill.member.name}</strong><span>{bill.member.phone} · {bill.member.points} แต้ม</span></div> : null}
-      {canDiscountBills && remaining > 0 ? <details className="bill-extra-options"><summary>+ เพิ่มส่วนลด / รหัสสมาชิก</summary><div className="bill-control-grid">
-        <div className="bill-action-form"><label><span>รหัสโปรโมชั่น</span><input maxLength={24} onChange={(event) => setPromoCode(event.target.value.toUpperCase())} placeholder="เช่น LUNCH10" value={promoCode} /></label><button className="secondary-button" disabled={isPending || promoCode.trim().length < 3} onClick={() => run(() => applyCounterPromoCode({ branchId, billId: bill.id, code: promoCode }), () => setPromoCode("") )} type="button">ใช้รหัส</button></div>
-        {!bill.member ? <div className="bill-action-form"><label><span>เบอร์สมาชิก</span><input autoComplete="tel" inputMode="tel" onChange={(event) => setMemberPhone(event.target.value)} placeholder="08xxxxxxxx" value={memberPhone} /></label><label><span>ชื่อ</span><input maxLength={100} onChange={(event) => setMemberName(event.target.value)} value={memberName} /></label><button className="secondary-button" disabled={isPending || memberName.trim().length < 2 || memberPhone.trim().length < 9} onClick={() => run(() => linkCounterMember({ branchId, billId: bill.id, phone: memberPhone, name: memberName }), () => { setMemberPhone(""); setMemberName(""); })} type="button">สมัคร/ผูกสมาชิก</button></div> : <button className="secondary-button" disabled={isPending} onClick={() => run(() => redeemCounterMemberPoints({ branchId, billId: bill.id }))} type="button">แลกแต้มเป็นส่วนลด</button>}
-      </div></details> : null}
+      {canDiscountBills && remaining > 0 ? <>
+        <button className="bill-extras-trigger" type="button" onClick={() => { setExtrasFeedback({}); setExtrasOpen(true); }}>+ เพิ่มส่วนลด / รหัสสมาชิก</button>
+        {extrasOpen ? <CounterOperationDialog title="รหัสสมาชิก / โปรโมชั่น / ส่วนลด" onClose={() => setExtrasOpen(false)}>
+          <div className="counter-extras-dialog">
+            {extrasFeedback.error ? <p className="form-error" role="alert">{extrasFeedback.error}</p> : null}
+            {extrasFeedback.success ? <p className="form-success" role="status">{extrasFeedback.success}</p> : null}
+            <section><h4>สมาชิก</h4>
+        {!bill.member ? <div className="bill-action-form"><label><span>เบอร์สมาชิก</span><input autoComplete="tel" inputMode="tel" onChange={(event) => setMemberPhone(event.target.value)} placeholder="กรอกเบอร์สมาชิก…" value={memberPhone} /></label><label><span>ชื่อสมาชิก</span><input maxLength={100} onChange={(event) => setMemberName(event.target.value)} placeholder="กรอกชื่อสมาชิก…" value={memberName} /></label><button className="secondary-button" disabled={isPending || memberName.trim().length < 2 || memberPhone.trim().length < 9} onClick={() => runExtra(() => linkCounterMember({ branchId, billId: bill.id, phone: memberPhone, name: memberName }), () => { setMemberPhone(""); setMemberName(""); })} type="button">สมัคร/ผูกสมาชิก</button></div> : <button className="secondary-button" disabled={isPending} onClick={() => runExtra(() => redeemCounterMemberPoints({ branchId, billId: bill.id }))} type="button">แลกแต้มเป็นส่วนลด</button>}
+            </section>
+            <section><h4>รหัสโปรโมชั่น</h4><div className="bill-action-form"><input aria-label="รหัสโปรโมชั่น" maxLength={24} onChange={(event) => setPromoCode(event.target.value.toUpperCase())} placeholder="เช่น PROMOTION01" value={promoCode} /><button className="secondary-button" disabled={isPending || promoCode.trim().length < 3} onClick={() => runExtra(() => applyCounterPromoCode({ branchId, billId: bill.id, code: promoCode }), () => setPromoCode(""))} type="button">ใช้รหัสโปรโมชั่น</button></div></section>
+            <section><h4>ส่วนลด</h4>
+          <div className="bill-action-form">
+            
+            <label><span>ประเภท</span><select onChange={(event) => setDiscountKind(event.target.value as "FIXED" | "PERCENT")} value={discountKind}><option value="FIXED">จำนวนเงิน (บาท)</option><option value="PERCENT">เปอร์เซ็นต์ (%)</option></select></label>
+            <label><span>{discountKind === "FIXED" ? "จำนวนเงิน" : "เปอร์เซ็นต์"}</span><input max={discountKind === "PERCENT" ? 100 : undefined} min="0.01" onChange={(event) => setDiscountValue(event.target.value)} step="0.01" type="number" value={discountValue} /></label>
+            <label><span>เหตุผล</span><input maxLength={200} minLength={3} onChange={(event) => setDiscountReason(event.target.value)} placeholder="เช่น โปรโมชั่นสมาชิก" value={discountReason} /></label>
+            <button className="secondary-button" disabled={isPending || !discountValue || discountReason.trim().length < 3} onClick={submitDiscount} type="button">ใช้ส่วนลด</button>
+          </div>
+
+            </section>
+          </div>
+        </CounterOperationDialog> : null}
+      </> : null}
       {bill.taxInvoices.map((invoice) => <p className="tax-invoice-link" key={invoice.id}><Link href={`/tax-invoices/${invoice.id}`}>เปิดใบกำกับภาษี {invoice.invoiceNumber}</Link></p>)}
       {canConfigurePayments && bill.status === "PAID" && bill.taxInvoices.length === 0 ? <TaxInvoiceIssueForm branchId={branchId} billId={bill.id} /> : null}
 
       {(canDiscountBills || canReceivePayments) && remaining > 0 ? (
         <div className="bill-control-grid">
-          {canDiscountBills ? <details className="bill-action-form">
-            <summary>เพิ่มส่วนลด</summary>
-            <label><span>ประเภท</span><select onChange={(event) => setDiscountKind(event.target.value as "FIXED" | "PERCENT")} value={discountKind}><option value="FIXED">จำนวนเงิน (บาท)</option><option value="PERCENT">เปอร์เซ็นต์ (%)</option></select></label>
-            <label><span>{discountKind === "FIXED" ? "จำนวนเงิน" : "เปอร์เซ็นต์"}</span><input max={discountKind === "PERCENT" ? 100 : undefined} min="0.01" onChange={(event) => setDiscountValue(event.target.value)} step="0.01" type="number" value={discountValue} /></label>
-            <label><span>เหตุผล</span><input maxLength={200} minLength={3} onChange={(event) => setDiscountReason(event.target.value)} placeholder="เช่น โปรโมชั่นสมาชิก" value={discountReason} /></label>
-            <button className="secondary-button" disabled={isPending || !discountValue || discountReason.trim().length < 3} onClick={submitDiscount} type="button">ใช้ส่วนลด</button>
-          </details> : null}
           {canReceivePayments ? <div className="bill-action-form payment-form">
             <label className="payment-select-label"><span>ช่องทางการชำระเงิน</span><select onChange={(event) => setPaymentMethod(event.target.value)} value={paymentMethod}>{paymentOptions.map((method) => <option key={method.code} value={method.code}>{paymentMethodLabel(method)}</option>)}</select></label>
             <div className="counter-payment-options" aria-label="ช่องทางการชำระเงิน">{paymentOptions.map((method) => <button className={paymentMethod === method.code ? "active" : ""} type="button" key={method.code} disabled={isPending} aria-pressed={paymentMethod === method.code} onClick={() => setPaymentMethod(method.code)}>
