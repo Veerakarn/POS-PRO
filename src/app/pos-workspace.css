@@ -303,3 +303,6 @@
 .pos-workspace.counter-reference .pos-order-panel[data-table-state="ขอเช็กบิล"] > .billing-controls { flex: 0 0 auto; }
 .pos-workspace.counter-reference .pos-order-panel[data-table-state="ขอเช็กบิล"] .counter-item-actions { margin-top: 0; }
 .pos-workspace.counter-reference .counter-void-button { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 40px; margin-top: 12px; padding: 8px 12px; border: 1px solid #ef4444; border-radius: 8px; color: white; background: #ef4444; font-size: 14px; font-weight: 600; }
+/* Payment controls use the surrounding bill panel without a second frame. */
+.pos-workspace.counter-reference .bill-control-grid > .payment-form { padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
+.pos-workspace.counter-reference .payment-form > .primary-button { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 40px; padding: 8px 12px; border-radius: 8px; font-size: 14px; font-weight: 600; box-sizing: border-box; }
