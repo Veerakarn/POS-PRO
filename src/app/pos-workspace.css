@@ -465,3 +465,8 @@
  .pos-workspace.counter-reference .pos-board-tools { width: 100%; }
  .pos-workspace.counter-reference .pos-board-tools .pos-search { width: 100%; }
 }
+/* Restore KPI cards hidden by the old iPad rule so the reserved row is filled. */
+@media (min-width: 761px) and (max-width: 1366px) and (hover: none) and (pointer: coarse) {
+ .pos-workspace.counter-reference > .pos-overview { display: grid; margin: 0; padding: 0; }
+ .app-shell .pos-workspace.counter-reference { row-gap: 12px; }
+}
