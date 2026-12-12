@@ -468,7 +468,8 @@ export async function createRole(
   }
 }
 
-export async function createDefaultRoles(_: StaffActionState): Promise<StaffActionState> {
+export async function createDefaultRoles(previousState: StaffActionState): Promise<StaffActionState> {
+  void previousState;
   const actor = await requireOrganizationPermission("user.manage");
   const existing = await db.role.findMany({
     where: { organizationId: actor.organizationId, name: { in: operationalRoleTemplates.map((template) => template.name) } },
