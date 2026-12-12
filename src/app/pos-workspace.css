@@ -360,3 +360,10 @@
  .app-shell .counter-add-reference .counter-add-menu-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
  .counter-add-reference .counter-add-cart-panel { position: static; width: 100%; height: 540px; min-height: 0; }
 }
+/* Order lines keep their natural height instead of stretching to fill the receipt. */
+.counter-add-reference .counter-add-cart-list { display: flex; flex-direction: column; justify-content: flex-start; align-items: stretch; gap: 0; margin: 0; padding: 8px 18px; }
+.counter-add-reference .counter-add-cart-list > .counter-add-cart-item { display: grid; grid-template-columns: minmax(0, 1fr) auto; flex: 0 0 auto; align-items: center; min-height: 72px; padding: 14px 0; gap: 12px; }
+.counter-add-reference .counter-add-cart-item > div:first-child { min-width: 0; }
+.counter-add-reference .counter-add-cart-item strong { font-size: 14px; font-weight: 600; line-height: 1.5; }
+.counter-add-reference .counter-add-cart-item small { margin-top: 4px; font-size: 13px; color: #17533f; }
+.counter-add-reference .counter-add-quantity { margin: 0; }
