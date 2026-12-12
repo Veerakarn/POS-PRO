@@ -290,3 +290,11 @@
 @media (max-width: 760px) {
  .pos-workspace.counter-reference > .pos-overview { grid-template-columns: repeat(3, minmax(0, 1fr)); height: auto; }
 }
+/* Scale the table grid and status tabs to the available board width. */
+.pos-workspace.counter-reference .table-board .table-grid { width: 100%; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.pos-workspace.counter-reference .table-board .table-card { width: 100%; min-width: 0; box-sizing: border-box; }
+.pos-workspace.counter-reference .table-board .filter-row { display: flex; width: 100%; gap: 0; }
+.pos-workspace.counter-reference .table-board .filter-row > .filter-button { flex: 1 0 auto; text-align: center; justify-content: center; font-size: 14px; padding-inline: 10px; }
+@media (max-width: 760px) {
+ .pos-workspace.counter-reference .table-board .table-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
