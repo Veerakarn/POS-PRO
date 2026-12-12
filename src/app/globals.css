@@ -1806,3 +1806,35 @@ h2 { margin-bottom: 0; font-size: 24px; letter-spacing: -0.035em; }
 @media (prefers-reduced-motion: reduce) {
   .login-page .access-eye-lids, .login-page .access-eye-pupil, .login-page .access-eye-closed-lid, .login-page .access-eye-slash { transition: none; }
 }
+
+/* Counter overview: three-column table cards and a full-height detail rail. */
+.counter-reference .table-grid .table-card { display: flex; flex-direction: column; min-height: 154px; }
+.counter-reference .table-card > strong { margin: 0 0 12px; padding-right: 64px; line-height: 1.25; font-weight: 600; }
+.counter-reference .counter-table-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; color: #7b867f; }
+.counter-reference .counter-table-meta small { font-size: 12px; font-weight: 400; }
+.counter-reference .counter-table-status-icon { flex-shrink: 0; color: #4b9878; }
+.counter-reference .waiting .counter-table-status-icon { color: #ff9800; }
+.counter-reference .check-requested .counter-table-status-icon { color: #ff3d45; }
+.counter-reference .occupied .counter-table-status-icon { color: #3188e8; }
+.counter-reference .partly-served .counter-table-status-icon { color: #9660cc; }
+.counter-reference .served .counter-table-status-icon { color: #008c80; }
+.counter-reference .pos-table-amount { width: 100%; margin-top: auto; padding-right: 62px; min-height: 32px; }
+.counter-reference .table-card.available .pos-table-amount::after { content: "+"; position: absolute; right: 16px; color: #17533f; font-size: 20px; font-weight: 500; }
+.counter-reference .table-card.check-requested em { color: #ff3d45; }
+.counter-reference .table-card.occupied em { color: #3188e8; }
+.counter-reference .table-card.partly-served em { color: #9660cc; }
+.counter-reference .table-card.served em { color: #008c80; }
+.counter-reference .pos-order-panel { min-height: calc(100dvh - 118px); }
+.counter-reference .pos-overview > div:nth-child(3) > svg { color: #cc4545; }
+.counter-reference .pos-overview > div:nth-child(4) > svg { color: #948a70; }
+.counter-reference .pos-overview > div:nth-child(5) > svg { color: #a56a18; }
+.counter-reference .pos-overview > div:nth-child(6) > svg { color: #3875ba; }
+.counter-reference .table-card:focus-visible { outline: 2px solid #17533f; outline-offset: 3px; }
+@media (max-width: 1100px) and (min-width: 761px) {
+  .app-shell .counter-reference { grid-template-columns: minmax(0,1fr) 275px; padding: 16px; gap: 14px; }
+  .counter-reference > .pos-overview { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .counter-reference .table-grid .table-card { padding: 15px 12px; }
+  .counter-reference .table-card > strong { font-size: 26px; }
+  .counter-reference .table-status { font-size: 10px; padding: 3px 5px; }
+}
+@media (max-width: 760px) { .counter-reference .pos-order-panel { min-height: 380px; } }

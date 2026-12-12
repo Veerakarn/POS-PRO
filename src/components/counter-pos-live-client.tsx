@@ -307,7 +307,7 @@ export function CounterPosLiveClient({
 
       <div className={`pos-layout pos-view-${tableView}`}>
         <section className="table-board" aria-label="ผังโต๊ะ">
-          <div className="pos-board-heading"><div><h2>เลือกโต๊ะ</h2><span>{visibleTables.length} จาก {tables.length} โต๊ะ</span></div><div className="pos-board-tools"><label className="pos-search"><PosIcon name="search" /><input aria-label="ค้นหาโต๊ะ" placeholder="ค้นหาชื่อ / เลขโต๊ะ" type="search" value={search} onChange={(event) => setSearch(event.target.value)} /></label><button className={`pos-filter-toggle${filtersOpen ? " active" : ""}`} aria-label="กรองสถานะโต๊ะ" aria-expanded={filtersOpen} aria-controls="pos-status-filters" type="button" onClick={() => setFiltersOpen(!filtersOpen)}><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round"><path d="M4 6h16M7 12h13m-10 6h10" /></svg></button></div></div>
+          <div className="pos-board-heading"><div><h2>เลือกโต๊ะ</h2><span>{visibleTables.length} จาก {tables.length} โต๊ะ</span></div><div className="pos-board-tools"><label className="pos-search"><PosIcon name="search" /><input aria-label="ค้นหาโต๊ะ" placeholder="ค้นหาเลขโต๊ะ…" type="search" value={search} onChange={(event) => setSearch(event.target.value)} /></label><button className={`pos-filter-toggle${filtersOpen ? " active" : ""}`} aria-label="กรองสถานะโต๊ะ" aria-expanded={filtersOpen} aria-controls="pos-status-filters" type="button" onClick={() => setFiltersOpen(!filtersOpen)}><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round"><path d="M4 6h16M7 12h13m-10 6h10" /></svg></button></div></div>
           <div className={`filter-row${filtersOpen ? " is-filter-open" : ""}`} id="pos-status-filters" aria-label="กรองสถานะโต๊ะ">
             {(["ทั้งหมด", "ว่าง", "จองโต๊ะ", "มีลูกค้า", "กำลังสั่งอาหาร", "รออาหาร", "เสิร์ฟแล้ว", "เสิร์ฟครบแล้ว", "ขอเช็กบิล", "เก็บโต๊ะ"] as const).map((status) => (
               <button
@@ -332,8 +332,8 @@ export function CounterPosLiveClient({
               >
                 <div className="pos-table-card-top"><span className="table-status">{table.status}</span><span className="pos-table-selected" aria-hidden="true">{selectedTable.id === table.id ? "✓" : <PosIcon name="tables" />}</span></div>
                 <strong>{table.name}</strong>
-                <small><PosIcon name="guests" />{table.capacity} ที่นั่ง <span>· {table.code}</span></small>
-                <span className="pos-table-amount">{table.totalSatang ? formatBaht(table.totalSatang) : table.hasOpenSession ? "ยังไม่มีรายการ" : "พร้อมรับลูกค้า"}</span>
+                <div className="counter-table-meta"><small>{table.code} · {table.capacity} ที่นั่ง</small><svg className="counter-table-status-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{table.status === "ว่าง" || table.status === "เสิร์ฟครบแล้ว" ? <><circle cx="12" cy="12" r="9" /><path d="m8 12 3 3 5-6" /></> : table.status === "ขอเช็กบิล" ? <><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3Z" /><path d="M9 8h6m-6 4h6" /></> : table.status === "มีลูกค้า" ? <><circle cx="12" cy="8" r="3" /><path d="M5 21v-3a7 7 0 0 1 14 0v3" /></> : <><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></>}</svg></div>
+                <span className="pos-table-amount">{table.totalSatang ? formatBaht(table.totalSatang) : table.hasOpenSession ? "ยังไม่มีรายการ" : "เปิดโต๊ะ"}</span>
                 {table.updatedAtLabel ? <em>{table.updatedAtLabel}</em> : null}
               </button>
             ))}
