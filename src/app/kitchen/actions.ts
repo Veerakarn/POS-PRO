@@ -9,11 +9,7 @@ type KitchenResult = { error?: string; success?: string };
 const activeSessions = ["OPEN", "CHECK_REQUESTED", "PAYMENT_IN_PROGRESS"] as const;
 
 export async function updateKitchenOrder(input: {
-<<<<<<< HEAD
   branchId: string; orderId: string; stationId: string | null; status: "ACKNOWLEDGED" | "READY" | "SERVED"; area: ProductionArea; itemId?: string;
-=======
-  branchId: string; orderId: string; stationId: string | null; status: "ACKNOWLEDGED" | "READY" | "SERVED"; itemId?: string; area: ProductionArea;
->>>>>>> 0108adecf2abaaca5fb127e32c891914769d3c26
 }): Promise<KitchenResult> {
   if (!input.branchId || !input.orderId || !["ACKNOWLEDGED", "READY", "SERVED"].includes(input.status) || !["KITCHEN", "BAR"].includes(input.area)) return { error: "ข้อมูลออเดอร์ไม่ถูกต้อง" };
   const user = await requirePermission(productionPermission(input.area), input.branchId);

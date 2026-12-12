@@ -1638,8 +1638,6 @@ h2 { margin-bottom: 0; font-size: 24px; letter-spacing: -0.035em; }
   .app-shell .counter-add-reference .counter-add-menu-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
   .counter-add-reference .counter-add-cart-panel { position: static; width: 100%; min-height: 360px; max-height: none; }
 }
-<<<<<<< HEAD
-=======
 /* State-specific counter detail panels. */
 .app-shell .counter-reference > .pos-layout > .pos-order-panel { display: flex; flex-direction: column; min-height: calc(100dvh - 110px); }
 .counter-reference .pos-order-panel > .panel-heading { flex: 0 0 auto; border-radius: 16px 16px 0 0; }
@@ -1782,9 +1780,6 @@ h2 { margin-bottom: 0; font-size: 24px; letter-spacing: -0.035em; }
 .counter-cart-confirm .primary-button { background: #155442; border-color: #155442; color: #fff; }
 .counter-cart-confirm .danger-button { background: #f43f43; border-color: #f43f43; color: #fff; }
 @media (prefers-reduced-motion: reduce) { .counter-add-reference .counter-add-menu-item { transition: none; } }
-<<<<<<< HEAD
->>>>>>> 0108adecf2abaaca5fb127e32c891914769d3c26
-=======
 .access-secret-field { display: grid; gap: 7px; }
 .login-card .access-secret-field { gap: 8px; }
 .access-secret-input { position: relative; }
@@ -1793,4 +1788,3 @@ h2 { margin-bottom: 0; font-size: 24px; letter-spacing: -0.035em; }
 .access-secret-toggle:hover { color: #193d2c; background: #193d2c0d; }
 .access-secret-toggle:focus-visible { outline: 2px solid #193d2c; outline-offset: -2px; }
 .login-card .primary-button:disabled { color: #fff; background: #17533f; border-color: #17533f; opacity: .45; cursor: not-allowed; box-shadow: none; }
->>>>>>> 1d804922c94f9282167f810d3a83bed2bffd62da
