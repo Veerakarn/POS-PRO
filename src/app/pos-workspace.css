@@ -251,3 +251,7 @@
  .pos-workspace.counter-reference .pos-board-tools { width: 100%; }
  .pos-workspace.counter-reference > .pos-layout > .pos-order-panel { min-height: 550px; }
 }
+/* Counter detail width on desktop; smaller screens retain their responsive layout. */
+@media (min-width: 1101px) {
+  .app-shell .pos-workspace.counter-reference { grid-template-columns: minmax(0, 1fr) 450px; }
+}
