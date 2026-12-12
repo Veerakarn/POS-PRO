@@ -256,5 +256,8 @@
   .app-shell .pos-workspace.counter-reference { grid-template-columns: minmax(0, 1fr) 450px; }
 }
 /* QR in the counter detail panel. */
-.pos-workspace.counter-reference .pos-order-panel .counter-active-qr-image { width: 80px; height: 80px; flex: 0 0 80px; }
-.pos-workspace.counter-reference .pos-order-panel .counter-active-qr-image img { width: 80px; height: 80px; }
+.pos-workspace.counter-reference .pos-order-panel .counter-active-qr-image { width: 120px; height: 120px; flex: 0 0 120px; }
+.pos-workspace.counter-reference .pos-order-panel .counter-active-qr-image img { width: 120px; height: 120px; }
+.pos-workspace.counter-reference .counter-item-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 16px 0; padding-bottom: 12px; }
+.pos-workspace.counter-reference .counter-item-actions > :is(a,button) { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 30px; padding: 5px 12px; border-radius: 6px; border: 1px solid #dfe6e1; background: white; color: #17533f; font-size: 12px; box-shadow: none; }
+.pos-workspace.counter-reference .counter-item-actions > .danger-button { color: #f43f43; }

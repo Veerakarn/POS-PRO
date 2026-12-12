@@ -411,7 +411,7 @@ export function CounterPosLiveClient({
                 </div>
               ) : <div className="empty-order pos-empty-items"><PosIcon name={selectedTable.status === "กำลังสั่งอาหาร" ? "food" : "receipt"} /><p>{selectedTable.status === "กำลังสั่งอาหาร" ? "ลูกค้ากำลังเลือกเมนู" : "ยังไม่มีรายการอาหาร"}</p><small>รอลูกค้าสแกน QR สั่งอาหาร<br />หรือกด “เพิ่มรายการ” เพื่อสั่งแทนลูกค้า</small></div>}
 
-              <div className="pos-order-quick-action"><div><span>ยอดรายการอาหาร</span><strong>{formatBaht(selectedTable.totalSatang)}</strong></div>{selectedTable.status !== "ขอเช็กบิล" ? <Link className="primary-button" href={`/pos/${branchId}/add-items/${selectedTable.id}`}><span aria-hidden="true">+</span> เพิ่มรายการ</Link> : <span className="pos-check-note">รอชำระเงิน</span>}</div>
+
 
               {selectedTable.hasOpenSession ? <CounterBillingControls branchId={branchId} canReceivePayments={canReceivePayments} canSplitBills={canSplitBills} canDiscountBills={canDiscountBills} canCancelOrders={canCancelOrders} canVoidBills={canVoidBills} canManageTables={canManageTables} canConfigurePayments={canConfigurePayments} hasOpenCashShift={hasOpenCashShift} paymentMethods={paymentMethods} table={selectedTable} tables={tables} /> : null}
             </>
