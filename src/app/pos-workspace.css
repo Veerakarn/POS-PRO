@@ -275,3 +275,8 @@
 .pos-workspace.counter-reference .billing-controls > .billing-footer-summary { order: 2; margin: 0; border-top: 1px solid #e7ede9; border-bottom: 0; }
 .pos-workspace.counter-reference .billing-controls > .billing-section-heading { order: 3; margin: 0; padding-top: 12px; border-top: 1px solid #e0e8e2; }
 .pos-workspace.counter-reference .billing-controls > .counter-bill-list { order: 4; }
+/* Leave room for the action buttons above the KPI cards. */
+@media (min-width: 761px) {
+  .app-shell .pos-workspace.counter-reference { grid-template-rows: 44px 76px auto; row-gap: 20px; }
+  .pos-workspace.counter-reference > .pos-header { min-height: 44px; }
+}
