@@ -1777,3 +1777,10 @@ h2 { margin-bottom: 0; font-size: 24px; letter-spacing: -0.035em; }
 .counter-cart-confirm .primary-button { background: #155442; border-color: #155442; color: #fff; }
 .counter-cart-confirm .danger-button { background: #f43f43; border-color: #f43f43; color: #fff; }
 @media (prefers-reduced-motion: reduce) { .counter-add-reference .counter-add-menu-item { transition: none; } }
+.access-secret-field { display: grid; gap: 7px; }
+.login-card .access-secret-field { gap: 8px; }
+.access-secret-input { position: relative; }
+.access-form .access-secret-input input { padding-right: 48px; }
+.access-secret-toggle { position: absolute; right: 4px; top: 50%; transform: translateY(-50%); display: grid; place-items: center; width: 40px; height: 40px; padding: 0; color: #527467; background: transparent; border: 0; border-radius: 7px; cursor: pointer; }
+.access-secret-toggle:hover { color: #193d2c; background: #193d2c0d; }
+.access-secret-toggle:focus-visible { outline: 2px solid #193d2c; outline-offset: -2px; }
