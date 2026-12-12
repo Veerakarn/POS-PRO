@@ -984,12 +984,12 @@ h2 { margin-bottom: 0; font-size: 24px; letter-spacing: -0.035em; }
 .login-brand { display: inline-flex; align-items: center; align-self: flex-start; gap: 11px; color: #fff; font-size: 19px; letter-spacing: -.03em; }
 .login-brand > img { width: 40px; height: 40px; flex-shrink: 0; object-fit: contain; border-radius: 8px; }
 .login-story-content { max-width: 430px; margin-block: auto; padding-block: 36px; }
-.login-story .eyebrow { margin-bottom: 17px; color: #b4e9c3; font-size: 11px; }
+.login-story .eyebrow { margin-bottom: 17px; color: #b4e9c3; font-size: 12px; }
 .login-story h2 { margin-bottom: 20px; font-weight: 600; color: #fff; font-size: clamp(35px, 3.7vw, 50px); line-height: 1.16; letter-spacing: -.045em; }
 .login-story-content > p:not(.eyebrow) { max-width: 370px; color: #d1e9d9; font-size: 15px; line-height: 1.8; }
 .login-story-points { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 26px; }
-.login-story-points span { padding: 8px 11px; color: #ddf6e5; background: rgba(255, 255, 255, .11); border: 1px solid rgba(255, 255, 255, .13); border-radius: 999px; font-size: 11px; font-weight: 700; }
-.login-story > small { color: #b8d9c2; font-size: 10px; }
+.login-story-points span { padding: 8px 11px; color: #ddf6e5; background: rgba(255, 255, 255, .11); border: 1px solid rgba(255, 255, 255, .13); border-radius: 999px; font-size: 12px; font-weight: 700; }
+.login-story > small { color: #b8d9c2; font-size: 12px; }
 .login-card { align-self: center; width: 100%; padding: clamp(30px, 5vw, 64px); background: #fff; border: 0; border-radius: 0; box-shadow: none; }
 .login-card .eyebrow { margin-bottom: 12px; }
 .login-card h1 { margin-bottom: 12px; color: #153d2a; font-size: clamp(30px, 3vw, 39px); }
