@@ -321,3 +321,6 @@
 .counter-extras-dialog .bill-action-form label { display: grid; gap: 5px; font-size: 12px; }
 .counter-extras-dialog .bill-action-form :is(input,select) { width: 100%; min-height: 36px; font-size: 12px; }
 .counter-extras-dialog .secondary-button { width: 100%; min-height: 36px; padding: 6px 10px; color: #17533f; background: white; border: 1px solid #dfe6e1; border-radius: 7px; font-size: 13px; font-weight: 600; box-shadow: none; }
+/* Empty table details use the same white surface as the panel. */
+.pos-workspace.counter-reference .pos-order-panel > .empty-order { background: #fff; }
+.pos-workspace.counter-reference .pos-order-panel .pos-empty-items { background: #fff; }
