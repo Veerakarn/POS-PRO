@@ -325,3 +325,38 @@
 .pos-workspace.counter-reference .pos-order-panel > .empty-order { background: #fff; }
 .pos-workspace.counter-reference .pos-order-panel .pos-empty-items { background: #fff; }
 .pos-workspace.counter-reference .pos-order-panel .pos-empty-items { border: 0; box-shadow: none; }
+/* Add-items catalog: compact rows and a receipt scaled like the counter panel. */
+.app-shell .counter-add-items-page.counter-add-reference { width: 100%; max-width: 1600px; margin-inline: auto; display: grid; grid-template-columns: minmax(0, 1fr) 450px; grid-template-rows: 38px 52px minmax(0, 1fr); grid-template-areas: "heading cart" "categories cart" "menus cart"; align-content: start; align-items: start; gap: 14px 20px; padding: 18px 28px 28px; }
+.counter-add-reference .counter-add-items-header { min-height: 38px; margin: 0; padding: 0 6px; }
+.counter-add-reference > .counter-add-category-row { margin: 0; padding: 8px; gap: 4px; }
+.counter-add-reference > .counter-add-category-row .filter-button { flex: 1 0 auto; font-size: 13px; }
+.counter-add-reference .counter-add-menu-panel { padding: 20px; margin: 0; box-shadow: none; }
+.counter-add-reference .counter-menu-toolbar { margin-bottom: 18px; }
+.counter-add-reference .counter-menu-toolbar > div { display: flex; align-items: center; gap: 10px; }
+.app-shell .counter-add-reference .counter-add-menu-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px 14px; }
+.counter-add-reference .counter-add-menu-item { border-radius: 13px; }
+.counter-add-reference .counter-add-menu-item > img, .counter-add-reference .counter-add-menu-placeholder { height: 132px; width: 100%; object-fit: cover; }
+.counter-add-reference .counter-add-menu-copy { width: 100%; gap: 3px; padding: 10px 12px 12px; }
+.counter-add-reference .counter-add-menu-copy strong { font-size: 15px; font-weight: 600; }
+.counter-add-reference .counter-add-menu-copy b { font-size: 22px; color: #111; padding-right: 30px; }
+.counter-add-reference .counter-add-menu-plus { width: 28px; height: 28px; right: 11px; bottom: 12px; background: #17533f; color: white; border: 0; border-radius: 6px; }
+.counter-add-reference .counter-add-cart-panel { padding: 0; top: 100px; height: calc(100dvh - 128px); min-height: 540px; max-height: none; border-radius: 16px; }
+.counter-add-reference .counter-add-cart-panel > .panel-heading { padding: 16px 18px; margin: 0; background: #17533f; border: 0; }
+.counter-add-reference .counter-add-cart-panel .panel-heading .eyebrow { color: white; font-size: 14px; margin: 0 0 6px; }
+.counter-add-reference .counter-add-cart-panel .panel-heading h2 { color: white; font-size: 30px; font-weight: 600; margin: 0; }
+.counter-add-reference .counter-add-cart-panel .panel-heading h2 svg { color: white; width: 28px; height: 30px; }
+.counter-add-reference .counter-add-cart-list { padding: 12px 18px; min-height: 0; }
+.counter-add-reference .counter-add-cart-empty { min-height: 0; gap: 8px; background: white; border: 0; }
+.counter-add-reference .counter-add-cart-empty strong { font-size: 14px; font-weight: 500; }
+.counter-add-reference .counter-cart-footer { padding: 16px 18px; }
+.counter-add-reference .counter-cart-footer > .primary-button { font-size: 14px; font-weight: 600; min-height: 40px; background: #17533f; }
+@media (min-width: 761px) and (max-width: 1200px) {
+ .app-shell .counter-add-items-page.counter-add-reference { grid-template-columns: minmax(0, 1fr) 330px; padding-inline: 18px; gap: 14px; }
+ .app-shell .counter-add-reference .counter-add-menu-grid { grid-template-columns: repeat(3, minmax(0,1fr)); }
+ .counter-add-reference .counter-add-menu-panel { padding: 16px; }
+}
+@media (max-width: 760px) {
+ .app-shell .counter-add-items-page.counter-add-reference { display: flex; padding: 16px; }
+ .app-shell .counter-add-reference .counter-add-menu-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+ .counter-add-reference .counter-add-cart-panel { position: static; width: 100%; height: 540px; min-height: 0; }
+}
