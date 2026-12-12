@@ -6,6 +6,7 @@ import { ConfirmSubmitButton } from "@/components/confirm-submit-button";
 
 import {
   addRoleAssignment,
+  createDefaultRoles,
   createRole,
   deleteStaffRole,
   createStaff,
@@ -17,7 +18,7 @@ import {
   updateStaffProfile,
   type StaffActionState,
 } from "@/app/settings/staff/actions";
-import { permissionCatalog, roleTemplates, type PermissionKey } from "@/lib/permissions";
+import { missingRoleTemplates, operationalRoleTemplates, permissionCatalog, roleTemplates, type PermissionKey } from "@/lib/permissions";
 
 type BranchOption = {
   id: string;
@@ -282,6 +283,7 @@ function AddAssignmentForm({
     <form action={action} className="staff-form staff-assignment-add" onSubmit={(event) => submitPreservingScope(event, action)}>
       <input name="userId" type="hidden" value={memberId} />
       <label htmlFor={`assignment-role-${memberId}`}><span>เพิ่มบทบาท</span><select disabled={!activeRoles.length} id={`assignment-role-${memberId}`} name="roleId" onChange={(event) => setRoleId(event.target.value)} required value={selectedRole?.id ?? ""}>{activeRoles.map((role) => <option key={role.id} value={role.id}>{role.name}</option>)}</select></label>
+      {!activeRoles.length ? <p className="staff-inline-note">ยังไม่มีบทบาทที่เปิดใช้งาน สร้างบทบาทมาตรฐานหรือเพิ่มบทบาทใหม่จากส่วน “บทบาททั้งหมด” ก่อน</p> : null}
       <ScopeFields branches={branches} containsOrganizationPermissions={roleContainsOrganizationPermissions(selectedRole)} idPrefix={`assignment-${memberId}`} initialBranchId={savedAssignment?.branchId} key={selectedRole?.id ?? "no-role"} />
       {hasGlobalAssignment ? <small className="staff-scope-note">บทบาทนี้มีสิทธิ์ทุกสาขาอยู่แล้ว หากเลือกเฉพาะสาขา ระบบจะเปลี่ยนขอบเขตเดิมให้เหลือสาขาที่เลือก</small> : null}
       <Feedback state={state} />
@@ -424,6 +426,20 @@ function CreateRoleForm() {
   );
 }
 
+function CreateDefaultRolesForm({ roles }: { roles: RoleOption[] }) {
+  const [state, action, pending] = useActionState(createDefaultRoles, initialState);
+  const missing = missingRoleTemplates(roles.map((role) => role.name)).filter((template) => operationalRoleTemplates.some((standard) => standard.name === template.name));
+  if (!missing.length) return null;
+
+  return <form action={action} className="staff-default-roles-form">
+    <button className="secondary-button" disabled={pending} type="submit">
+      {pending ? "กำลังเพิ่มตำแหน่ง…" : `เพิ่มตำแหน่งมาตรฐานที่ขาด (${missing.length})`}
+    </button>
+    <span>จะเพิ่ม {missing.map((role) => role.name).join(" · ")}</span>
+    <Feedback state={state} />
+  </form>;
+}
+
 function RoleEditor({ role }: { role: RoleOption }) {
   const [state, action, pending] = useActionState(updateRole, initialState);
   const [permissions, setPermissions] = useState<PermissionKey[]>(
@@ -479,7 +495,7 @@ function RoleCard({ role }: { role: RoleOption }) {
   const permissions = permissionCatalog.filter((permission) => role.permissions.includes(permission.key));
   return <tr className={role.isActive ? "" : "role-row-inactive"}>
     <td><strong>{role.name}</strong><small>{role.description || "ไม่มีคำอธิบาย"}</small></td>
-    <td><div className="staff-permission-chips">{permissions.slice(0, 3).map((permission) => <span key={permission.key}>{permission.label}</span>)}{permissions.length > 3 ? <details><summary>+ {permissions.length - 3} สิทธิ์</summary>{permissions.slice(3).map((permission) => <p key={permission.key}>{permission.label}</p>)}</details> : null}</div></td>
+    <td><div className="staff-permission-chips">{permissions.slice(0, 3).map((permission) => <span key={permission.key}>{permission.label}</span>)}{permissions.length > 3 ? <details><summary>+ {permissions.length - 3} สิทธิ์</summary>{permissions.slice(3).map((permission) => <p key={permission.key}>{permission.label}</p>)}</details> : null}{role.permissions.includes("payment.manage") ? <span className="legacy-permission-tag">สิทธิ์การเงินเดิม · กว้าง</span> : null}</div></td>
     <td>{role.assignmentCount} การมอบหมาย</td>
     <td><span className={`staff-status-badge ${role.isActive ? "active" : "inactive"}`}>{role.isActive ? "เปิดใช้งาน" : "ปิดใช้งาน"}</span></td>
     <td>{role.isSystem ? <small>บทบาทระบบถูกล็อก</small> : <details className="staff-role-menu"><summary aria-label={`จัดการบทบาท ${role.name}`}>⋯</summary><div className="staff-role-actions">
@@ -523,7 +539,11 @@ export function StaffManagement({
 
       <section hidden={tab !== "roles"} aria-labelledby="role-list-heading" className="staff-section">
         <div className="staff-section-heading"><div className="staff-list-title"><h2 id="role-list-heading">บทบาททั้งหมด</h2><span className="staff-count-badge">{roles.length} บทบาท</span></div><p>สร้างบทบาทตามตำแหน่งงาน แล้วนำไปมอบหมายแบบทุกสาขาหรือเฉพาะสาขา</p></div>
+<<<<<<< HEAD
+        <div className="staff-create-toolbar"><CreateDefaultRolesForm roles={roles} /><MenuDialog title="+ เพิ่มบทบาทใหม่" primary><CreateRoleForm /></MenuDialog></div>
+=======
         <div className="staff-create-toolbar"><input className="staff-role-search" aria-label="ค้นหาบทบาท" placeholder="ค้นหาชื่อบทบาท..." value={roleQuery} onChange={event => setRoleQuery(event.target.value)} /><MenuDialog title="+ เพิ่มบทบาทใหม่" primary><CreateRoleForm /></MenuDialog></div>
+>>>>>>> 0108adecf2abaaca5fb127e32c891914769d3c26
         <div className="staff-role-layout">
           <div className="staff-role-table-wrap"><table className="staff-role-table"><thead><tr><th>บทบาท</th><th>สิทธิ์การใช้งาน</th><th>ผู้ใช้งาน</th><th>สถานะ</th><th>จัดการ</th></tr></thead><tbody>
             {visibleRoles.length ? visibleRoles.map((role) => <RoleCard key={role.id} role={role} />) : <tr><td colSpan={5}>ยังไม่มีบทบาท</td></tr>}

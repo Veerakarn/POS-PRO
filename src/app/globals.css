@@ -1467,6 +1467,9 @@ h2 { margin-bottom: 0; font-size: 24px; letter-spacing: -0.035em; }
 .staff-list-title { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
 .staff-count-badge { display: inline-block; padding: 3px 10px; border-radius: 5px; background: #e0eee5; color: #155442; font-size: 14px; white-space: nowrap; }
 .staff-create-toolbar { display: flex; justify-content: flex-end; margin: 0 0 16px; }
+.staff-default-roles-form { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-right: auto; }
+.staff-default-roles-form > span { color: #617168; font-size: 12px; }
+.staff-default-roles-form .staff-feedback { flex-basis: 100%; }
 .staff-page .staff-admin-layout { grid-template-columns: minmax(0, 1fr); }
 .staff-page .primary-button { background: #155442; border-color: #155442; color: #fff; }
 .staff-page .primary-button:hover { background: #103f32; border-color: #103f32; }

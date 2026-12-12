@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache";
 
 import { hashPin, requireOrganizationPermission } from "@/lib/auth";
 import { db } from "@/lib/db";
-import { normalizePermissions } from "@/lib/permissions";
+import { missingRoleTemplates, normalizePermissions, operationalRoleTemplates } from "@/lib/permissions";
 
 export type StaffActionState = {
   error?: string;
@@ -465,6 +465,49 @@ export async function createRole(
     return { success: `สร้างบทบาท ${role.name} แล้ว` };
   } catch (error) {
     return { error: mutationError(error, "ชื่อบทบาทนี้ถูกใช้แล้ว") };
+  }
+}
+
+export async function createDefaultRoles(_: StaffActionState): Promise<StaffActionState> {
+  const actor = await requireOrganizationPermission("user.manage");
+  const existing = await db.role.findMany({
+    where: { organizationId: actor.organizationId, name: { in: operationalRoleTemplates.map((template) => template.name) } },
+    select: { name: true },
+  });
+  const missing = missingRoleTemplates(existing.map((role) => role.name)).filter((template) => operationalRoleTemplates.some((standard) => standard.name === template.name));
+  if (!missing.length) return { success: "มีบทบาทมาตรฐานครบแล้ว" };
+
+  try {
+    const created = await db.$transaction(async (tx) => {
+      const result = [];
+      for (const template of missing) {
+        const permissions = normalizePermissions([...template.permissions]);
+        const role = await tx.role.create({
+          data: {
+            organizationId: actor.organizationId,
+            name: template.name,
+            description: template.description,
+            permissions,
+          },
+        });
+        await tx.auditLog.create({
+          data: {
+            organizationId: actor.organizationId,
+            actorId: actor.id,
+            action: "role.created_from_template",
+            entityType: "Role",
+            entityId: role.id,
+            after: { name: role.name, permissions, template: true },
+          },
+        });
+        result.push(role);
+      }
+      return result;
+    }, { maxWait: 10_000, timeout: 30_000 });
+    refreshStaffPages();
+    return { success: `เพิ่มบทบาทมาตรฐาน ${created.length} ตำแหน่งแล้ว` };
+  } catch (error) {
+    return { error: mutationError(error, "มีบางบทบาทมาตรฐานอยู่แล้ว กรุณาโหลดหน้าใหม่") };
   }
 }
 
