@@ -114,3 +114,57 @@
     background: #347e64;
   }
 }
+/* Collapsible desktop/iPad navigation and category accordions. */
+.workspace-shell .workspace-menu-toggle{display:inline-flex!important}.workspace-shell.navigation-open .sidebar-toggle{display:flex;align-items:center;justify-content:center;min-width:32px;width:32px;height:36px;padding:0;background:transparent;border:0;color:#b2d3c3;font-size:0}.workspace-shell.navigation-open .sidebar-toggle>span{font-size:20px}.workspace-shell.navigation-open .sidebar-heading{padding:22px 14px;gap:6px}.workspace-shell.navigation-open .brand{min-width:0;gap:10px}.sidebar-restaurant-logo{width:42px;height:42px;object-fit:cover;border-radius:7px;flex-shrink:0}.workspace-shell.navigation-open .brand-copy strong{font-size:21px;letter-spacing:0;color:#fff}.workspace-shell.navigation-open .brand-copy small{font-size:10px;letter-spacing:0;color:#fff}.workspace-shell.navigation-open .app-sidebar{background:linear-gradient(145deg,#175b46,#092b22);height:100dvh}.workspace-shell.navigation-open .sidebar-group{margin:0 0 9px}.sidebar-group-toggle{width:100%;display:flex;align-items:center;gap:10px;padding:10px 12px;border:0;background:none;color:#b5d3c6;font:inherit;font-size:13px;text-align:left;cursor:pointer}.sidebar-group-toggle[aria-expanded=true]{color:white;font-weight:600}.sidebar-group-toggle>.group-chevron{margin-left:auto;transition:transform .15s}.sidebar-group-toggle[aria-expanded=true]>.group-chevron{transform:rotate(180deg)}.workspace-shell.navigation-open .sidebar-group>div[hidden]{display:none}.workspace-shell.navigation-open .sidebar-link{min-height:36px;padding:8px 12px 8px 30px;font-size:13px;color:#b8d3c7;font-weight:400;margin:3px 0}.workspace-shell.navigation-open .sidebar-link.active{background:#499c7b;color:white;font-weight:600;border-radius:5px;box-shadow:inset 3px 0 #b1e6cb}.workspace-shell.navigation-open .sidebar-nav{padding:0 12px 20px}.sidebar-group-toggle:hover{color:white;background:#ffffff08;border-radius:6px}@media(min-width:1001px){.app-shell.workspace-shell.navigation-open{grid-template-columns:230px minmax(0,1fr)}}
+/* Shared reference header with route-aware page title. */
+.workspace-shell .workspace-header-brand{display:flex;align-items:center;gap:10px;flex:1;min-width:0}.workspace-shell .workspace-menu-toggle{background:transparent;border:0;box-shadow:none;padding:0;min-width:36px;width:36px;min-height:40px;color:#7c847f;border-radius:6px}.workspace-shell .workspace-menu-toggle:hover{background:#f0f5f2}.workspace-shell .topbar-restaurant-logo{width:40px;height:40px;object-fit:cover;border-radius:8px;flex-shrink:0}.workspace-shell .workspace-header-brand .topbar-page-brand{display:flex;flex-direction:column;min-width:0;gap:0}.workspace-shell .workspace-header-brand .topbar-page-brand strong{font-size:26px;line-height:1.05;letter-spacing:-.5px;color:#175440;max-width:none;font-weight:700}.workspace-shell .workspace-header-brand .topbar-page-brand small{font-size:13px;line-height:1.4;color:#121a15;max-width:none;white-space:normal;font-weight:500}.workspace-shell .topbar-context{display:none}.workspace-shell .topbar{min-height:66px;gap:12px}.workspace-shell .workspace-menu-toggle:focus-visible{outline:2px solid #499c7b;outline-offset:2px}@media(max-width:600px){.workspace-shell .workspace-header-brand{gap:8px}.workspace-shell .workspace-header-brand .topbar-page-brand strong{font-size:22px}.workspace-shell .workspace-header-brand .topbar-page-brand small{font-size:11px;max-width:180px}.workspace-shell .topbar-restaurant-logo{width:36px;height:36px}.workspace-shell .workspace-menu-toggle{min-width:32px;width:32px}}
+/* Sidebar typography: 16px, semibold headings and selected entries. */
+.workspace-shell.navigation-open .sidebar-group-toggle{font-size:16px;font-weight:600}
+.workspace-shell.navigation-open .sidebar-link{font-size:16px;font-weight:400}
+.workspace-shell.navigation-open .sidebar-link.active{font-size:16px;font-weight:600}
+/* Restaurant logo size on desktop and tablet. */
+.workspace-shell .sidebar-restaurant-logo,.workspace-shell .topbar-restaurant-logo{width:65px;height:65px;flex-shrink:0;object-fit:cover}
+.workspace-shell .topbar{min-height:81px}
+/* Sidebar medium headings and current page, shared across devices. */
+.workspace-shell.navigation-open .sidebar-group-toggle,
+.workspace-shell.navigation-open .sidebar-group-toggle[aria-expanded=true],
+.workspace-shell.navigation-open .sidebar-link.active{font-size:16px;font-weight:500}
+/* Sidebar category icons: 20 by 20 pixels. */
+.sidebar-group-toggle>span:first-child{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;flex:0 0 20px;font-size:20px;line-height:1}
+.sidebar-group-toggle>.sidebar-group-icon{width:20px;height:20px;flex:0 0 20px}
+.sidebar-group-toggle>.group-chevron{width:20px;height:20px;flex:0 0 20px}
+/* Noto Sans Thai is limited to the left navigation menu. */
+@font-face{font-family:"Noto Sans Thai", "Noto Sans Thai Fallback", sans-serif;src:url("/fonts/noto-sans-thai.ttf") format("truetype");font-style:normal;font-weight:100 900;font-display:swap}
+.workspace-shell .sidebar-nav,.workspace-shell .sidebar-group-toggle,.workspace-shell .sidebar-link{font-family:"Noto Sans Thai", "Noto Sans Thai Fallback", sans-serif}
+/* Sidebar brand typography. */
+.workspace-shell.navigation-open .brand-copy strong{font-size:30px;line-height:1.2}
+.workspace-shell.navigation-open .brand-copy small{font-size:15px;line-height:1.4}
+/* Topbar brand typography across desktop and tablet. */
+.workspace-shell .workspace-header-brand .topbar-page-brand strong{font-size:30px}
+.workspace-shell .workspace-header-brand .topbar-page-brand small{font-size:15px}
+/* Match sidebar heading specificity so the brand sizes apply. */
+.workspace-shell.navigation-open .sidebar-heading .brand-copy strong{font-size:30px;line-height:1.2}
+.workspace-shell.navigation-open .sidebar-heading .brand-copy small{font-size:15px;line-height:1.4;letter-spacing:0;font-weight:500;margin-top:2px;white-space:nowrap}
+/* Sidebar brand: medium weight. */
+.workspace-shell.navigation-open .sidebar-heading .brand-copy strong,
+.workspace-shell.navigation-open .sidebar-heading .brand-copy small{font-weight:500}
+/* Shared brand sizes: sidebar and topbar. */
+.workspace-shell.navigation-open .sidebar-heading .brand-copy strong,
+.workspace-shell .workspace-header-brand .topbar-page-brand strong{font-size:25px;font-weight:500}
+.workspace-shell.navigation-open .sidebar-heading .brand-copy small,
+.workspace-shell .workspace-header-brand .topbar-page-brand small{font-size:12px;font-weight:500}
+/* Brand logo size and bold restaurant name, all viewports. */
+.workspace-shell .sidebar-restaurant-logo,
+.workspace-shell .topbar-restaurant-logo{width:55px;height:55px;flex:0 0 55px}
+.workspace-shell.navigation-open .sidebar-heading .brand-copy strong,
+.workspace-shell .workspace-header-brand .topbar-page-brand strong{font-weight:700}
+/* Borderless account trigger; preserve avatar, name and dropdown indicator. */
+.workspace-shell .account-trigger{border:0;background:transparent;box-shadow:none}
+.workspace-shell .account-trigger:hover{background:transparent;box-shadow:none}
+.workspace-shell .account-trigger-name{display:inline}
+.workspace-shell .account-trigger>svg{display:block}
+.workspace-shell .account-trigger:focus-visible{outline:2px solid #499c7b;outline-offset:3px}
+/* Topbar user name size. */
+.workspace-shell .account-trigger-name{font-size:14px}
+/* Topbar current page label. */
+.workspace-shell .workspace-header-brand .topbar-page-brand small{font-size:14px}

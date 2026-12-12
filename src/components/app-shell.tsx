@@ -10,8 +10,8 @@ const navigation = [
   { href: "/dashboard", label: "ภาพรวมร้าน", permission: "report.view", group: "ภาพรวม" },
   { href: "/reports", label: "รายงาน", permission: "report.view", group: "ภาพรวม" },
   { href: "/audit", label: "ประวัติการใช้งานระบบ", permission: "report.view", group: "ภาพรวม" },
-  { href: "/pos", label: "Counter POS", permission: "pos.use", group: "หน้าร้าน" },
-  { href: "/kitchen", label: "ครัว", permission: "kitchen.view", group: "หน้าร้าน" },
+  { href: "/pos", label: "เคาน์เตอร์", permission: "pos.use", group: "หน้าร้าน" },
+  { href: "/kitchen", label: "ครัวและบาร์", permission: "kitchen.view", group: "หน้าร้าน" },
   { href: "/bar", label: "บาร์", permission: "bar.view", group: "หน้าร้าน" },
   { href: "/requests", label: "คำขอจากโต๊ะ", permission: "service.manage", group: "หน้าร้าน" },
   { href: "/shifts", label: "กะ / การชำระ", permission: "cashshift.operate", group: "หน้าร้าน" },
@@ -46,11 +46,13 @@ export async function AppShell({
         userHasPermission(currentUser.roleAssignments, item.permission),
       )
     : [];
+  const combinedNavigation = allowedNavigation.filter((item) => item.href !== "/bar");
+  if (!combinedNavigation.some((item) => item.href === "/kitchen") && allowedNavigation.some((item) => item.href === "/bar")) combinedNavigation.splice(3, 0, { ...navigation.find((item) => item.href === "/bar")!, label: "ครัวและบาร์" });
   const resolvedUserName = currentUser?.displayName ?? userName;
 
   return (
     <WorkspaceNavigation>
-      <AppNavigation homeHref={currentUser ? defaultLandingRoute(currentUser) : "/"} items={allowedNavigation} organizationName={organizationName} />
+      <AppNavigation homeHref={currentUser ? defaultLandingRoute(currentUser) : "/"} items={combinedNavigation} organizationName={organizationName} />
       <div className="app-shell-content">
         <header className="topbar">
           <WorkspaceHeaderBrand organizationName={organizationName} branchName={branchName} />

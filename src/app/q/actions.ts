@@ -31,6 +31,7 @@ export type QrServiceRequestInput = {
   qrSecret: string;
   sessionNonce: string;
   type: "STAFF_CALL" | "CHECK_BILL";
+  note?: string;
 };
 
 export type QrServiceRequestResult = {
@@ -221,7 +222,8 @@ export async function requestQrService(input: QrServiceRequestInput): Promise<Qr
     !isSafeSegment(input.tableCode, 12) ||
     !isSafeSegment(input.qrSecret, 128) ||
     !isSafeSegment(input.sessionNonce, 128) ||
-    !["STAFF_CALL", "CHECK_BILL"].includes(input.type)
+    !["STAFF_CALL", "CHECK_BILL"].includes(input.type) ||
+    (input.note !== undefined && (typeof input.note !== "string" || input.note.length > 200))
   ) {
     return { error: "ข้อมูลคำขอไม่ถูกต้อง" };
   }
@@ -315,6 +317,7 @@ export async function requestQrService(input: QrServiceRequestInput): Promise<Qr
 
         const request = await tx.serviceRequest.create({
           data: {
+            note: input.note?.trim() || null,
             branchId: table.branch.id,
             tableId: table.id,
             tableSessionId: session.id,

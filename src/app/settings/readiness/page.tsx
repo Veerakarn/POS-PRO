@@ -7,7 +7,7 @@ import { isThaiTaxId } from "@/lib/commerce-rules";
 
 function Check({ ready, title, detail }: { ready: boolean; title: string; detail: string; href: string }) {
   return <li className="readiness-check">
-    <span className={ready ? "readiness-ok" : "readiness-attention"}>{ready ? "พร้อม" : "ตรวจสอบ"}</span>
+    <span className={ready ? "readiness-ok" : "readiness-attention"}>{ready ? "พร้อม" : "ต้องตรวจสอบ"}</span>
     <div><strong>{title}</strong><p>{detail}</p></div>
 
   </li>;
@@ -52,8 +52,8 @@ export default async function ReadinessPage({ searchParams }: { searchParams: Pr
     if (url.protocol === "https:" && !["localhost", "127.0.0.1", "[::1]"].includes(url.hostname) && !url.username && !url.password) publicUrl = url.origin;
   } catch { /* Missing configuration is displayed below. */ }
   return <AppShell branchName={selectedBranch?.name} organizationName={organization.name} userName={user.displayName}>
-    <main className="branch-page readiness-page">
-      <header className="dashboard-header"><div><p className="eyebrow">สถานะระบบและสาขา</p><h1>ความพร้อมร้าน</h1><p className="page-description">ข้อมูล ณ {now.toLocaleString("th-TH", { timeZone: "Asia/Bangkok" })} · โหลดหน้าใหม่เพื่ออัปเดตสถานะ</p></div><form action="/settings/readiness" method="get">{selectedBranch ? <input name="branch" type="hidden" value={selectedBranch.id} /> : null}<button className="primary-button" type="submit">อัปเดตสถานะ</button></form></header>
+    <main className="branch-page readiness-page readiness-reference">
+      <header className="dashboard-header"><div><p className="eyebrow">สถานะระบบและสาขา</p><h1>ความพร้อมร้าน</h1><p className="page-description">ข้อมูล ณ {now.toLocaleString("th-TH", { timeZone: "Asia/Bangkok" })} · โหลดหน้าใหม่เพื่ออัปเดตสถานะ</p></div><form action="/settings/readiness" method="get">{selectedBranch ? <input name="branch" type="hidden" value={selectedBranch.id} /> : null}<button className="primary-button" type="submit"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M20 7V3l-3 3a8 8 0 1 0 3 9 M20 3h-4" /></svg>อัปเดตสถานะ</button></form></header>
       <nav className="branch-switcher" aria-label="เลือกสาขา">{organization.branches.map((branch) => <Link className={branch.id === selectedBranch?.id ? "filter-button active" : "filter-button"} href={`/settings/readiness?branch=${encodeURIComponent(branch.id)}`} key={branch.id}>{branch.name}</Link>)}</nav>
       <section className="branch-panel readiness-panel">
         <h2>ระบบกลาง</h2>

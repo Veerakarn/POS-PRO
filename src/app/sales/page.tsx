@@ -74,10 +74,15 @@ export default async function SalesPage({ searchParams }: { searchParams: Promis
     return value.toString();
   };
   return <AppShell branchName={selected.name} organizationName={selected.organization.name} userName={user.displayName}>
-    <main className="branch-page sales-page">
+    <main className="branch-page sales-page sales-reference">
       <header className="dashboard-header"><div><p className="eyebrow">ประวัติการขายและการคืนเงิน</p><h1>รายการขายและคืนเงิน</h1><p className="page-description">ค้นบิลย้อนหลัง ตรวจการชำระ ส่วนลด และคืนเงินพร้อมเก็บเหตุผลกับผู้ทำรายการ</p></div><div className="sales-header-total"><span>ยอดสุทธิจากหน้าที่แสดง</span><strong>{new Intl.NumberFormat("th-TH", { style: "currency", currency: "THB" }).format(netSales / 100)}</strong></div></header>
       {branches.length > 1 ? <nav className="branch-switcher" aria-label="เลือกสาขา">{branches.map((item) => <Link className={item.id === selected.id ? "filter-button active" : "filter-button"} href={`/sales?${params({ branch: item.id })}`} key={item.id}>{item.name}</Link>)}</nav> : null}
+<<<<<<< HEAD
       <form className="report-filter sales-filter" method="get"><input name="branch" type="hidden" value={selected.id} /><label><span>เลขบิลหรือชื่อโต๊ะ</span><input defaultValue={q} maxLength={80} name="q" placeholder="เช่น 125 หรือ โต๊ะ A1" /></label><label><span>ตั้งแต่วันที่</span><input defaultValue={from} name="from" type="date" /></label><label><span>ถึงวันที่</span><input defaultValue={to} name="to" type="date" /></label><button className="primary-button" type="submit">ค้นหา</button><Link className="secondary-button" href={`/sales?branch=${encodeURIComponent(selected.id)}`}>ล้างตัวกรอง</Link></form>
+=======
+      <form className="report-filter sales-filter" method="get"><input name="branch" type="hidden" value={selected.id} /><input name="status" type="hidden" value={statusQuery} /><label><span>ค้นหาบิล</span><input defaultValue={q} maxLength={80} name="q" placeholder="เลขบิลหรือชื่อโต๊ะ" /></label><label><span>ตั้งแต่วันที่</span><input defaultValue={from} name="from" type="date" /></label><label><span>ถึงวันที่</span><input defaultValue={to} name="to" type="date" /></label><button className="primary-button" type="submit">ค้นหา</button><Link className="secondary-button" href={`/sales?branch=${encodeURIComponent(selected.id)}`}>ล้างตัวกรอง</Link></form>
+      <div className="sales-list-heading"><h2>ประวัติรายการขาย</h2><SalesStatusFilter selected={statusQuery ? statuses.length ? statuses : ["none"] : []} branch={selected.id} query={q} from={from} to={to} /></div>
+>>>>>>> 0108adecf2abaaca5fb127e32c891914769d3c26
       <SalesManagement bills={bills} branchId={selected.id} canRefund={userHasPermission(user.roleAssignments, "payment.refund", selected.id)} />
       <nav className="audit-pagination" aria-label="หน้ารายการขาย">{page > 1 ? <Link className="secondary-button" href={`/sales?${params({ nextPage: page - 1 })}`}>ก่อนหน้า</Link> : <span /> }<span>หน้า {page} · ทั้งหมด {count} บิล</span>{page * PAGE_SIZE < count ? <Link className="secondary-button" href={`/sales?${params({ nextPage: page + 1 })}`}>ถัดไป</Link> : <span />}</nav>
     </main>

@@ -1,5 +1,6 @@
 "use client";
 
+import { ConfirmSubmitButton } from "@/components/confirm-submit-button";
 import { useActionState, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { saveIngredient, toggleIngredient, saveStockMovement, saveStockThreshold, saveRecipe, type InventoryState } from "@/app/inventory/actions";
@@ -36,7 +37,7 @@ export function IngredientToggle({ id, active }: { id: string; active: boolean }
   const [state, action, pending] = useActionState(toggleIngredient, initial);
   return <form action={action} className="stock-form">
     <input type="hidden" name="id" value={id} /><input type="hidden" name="active" value={String(!active)} />
-    <button type="submit" className={active ? "danger-button" : "secondary-button"} disabled={pending}>{pending ? "กำลังบันทึก…" : active ? "ปิดใช้งานวัตถุดิบ" : "เปิดใช้งานอีกครั้ง"}</button>
+    <ConfirmSubmitButton className={active ? "danger-button" : "secondary-button"} disabled={pending} title={active ? "ปิดใช้งานวัตถุดิบ" : "เปิดใช้งานวัตถุดิบ"} titleText={active ? "ยืนยันปิดใช้งานวัตถุดิบ" : "ยืนยันเปิดใช้งานวัตถุดิบ"} message={active ? "ยืนยันปิดใช้งานวัตถุดิบนี้ใช่หรือไม่? ประวัติสต็อกยังคงอยู่" : "ยืนยันเปิดใช้งานวัตถุดิบนี้อีกครั้งใช่หรือไม่?"} tone={active ? "danger" : "success"}>{pending ? "กำลังบันทึก…" : active ? "ปิดใช้งาน" : "เปิดใช้งานอีกครั้ง"}</ConfirmSubmitButton>
     <Feedback state={state} />
   </form>;
 }

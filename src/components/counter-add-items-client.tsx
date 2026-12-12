@@ -80,7 +80,8 @@ export function CounterAddItemsClient({
 
   function changeQuantity(itemId: string, delta: number) {
     const item = cart.find((line) => line.id === itemId);
-    if (item && delta < 0 && item.quantity === 1) {
+    if (isPending || !item || (delta > 0 && item.quantity >= 20)) return;
+    if (delta < 0 && item.quantity === 1) {
       setConfirmation({ type: "remove", id: item.id, name: item.name });
       return;
     }
@@ -140,7 +141,7 @@ export function CounterAddItemsClient({
         <aside className="counter-add-cart-panel" aria-label="สรุปออเดอร์ใหม่" aria-busy={isPending}>
           <div className="panel-heading"><div><p className="eyebrow">รายการอาหาร</p><h2><PosIcon name="receipt" />{tableName}</h2></div><span className="counter-cart-count" aria-live="polite">{itemCount} รายการ</span></div>
           {cart.length ? <div className="counter-add-cart-list">
-            {cart.map((item) => <article className="counter-add-cart-item" key={item.id}><div><strong>{item.name}</strong><small>{formatBaht(item.priceSatang * item.quantity)}</small></div><div className="counter-add-quantity"><button aria-label={`ลดจำนวน ${item.name}`} disabled={isPending} onClick={() => changeQuantity(item.id, -1)} type="button">−</button><span>{item.quantity}</span><button aria-label={`เพิ่มจำนวน ${item.name}`} disabled={isPending || item.quantity >= 20} onClick={() => changeQuantity(item.id, 1)} type="button">+</button><button className="counter-cart-remove" aria-label={`ลบ ${item.name}`} disabled={isPending} onClick={() => setConfirmation({ type: "remove", id: item.id, name: item.name })} type="button">×</button></div></article>)}
+            {cart.map((item) => <article className="counter-add-cart-item" key={item.id}><div><strong>{item.name}</strong><small>{formatBaht(item.priceSatang)}</small></div><div className="counter-add-quantity"><button aria-label={`ลดจำนวน ${item.name}`} disabled={isPending} onClick={() => changeQuantity(item.id, -1)} type="button">−</button><span>{item.quantity}</span><button aria-label={`เพิ่มจำนวน ${item.name}`} disabled={isPending || item.quantity >= 20} onClick={() => changeQuantity(item.id, 1)} type="button">+</button></div></article>)}
           </div> : <div className="counter-add-cart-empty"><PosIcon name="receipt" /><strong>เริ่มออเดอร์ใหม่</strong><p>แตะเมนูที่ต้องการ<br />รายการอาหารจะแสดงที่นี่</p></div>}
           <div className="counter-cart-footer">
           <div className="counter-add-cart-total"><span>ยอดรวม</span><strong>{formatBaht(cartTotal)}</strong></div>

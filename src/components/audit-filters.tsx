@@ -53,8 +53,7 @@ export function AuditFilters({ branch, query, period, actor, entities, actors }:
           {auditCategories.map((category) => {
             const values = category.pages.map((page) => page.value);
             return <details key={category.label}>
-              <summary>{category.label}</summary>
-              <label><input type="checkbox" checked={all || values.every((value) => selected.includes(value))} onChange={(event) => toggle(values, event.target.checked)} />ทั้งหมดในหมวดนี้</label>
+              <summary><input aria-label={`เลือกหมวด${category.label}`} type="checkbox" checked={all || values.every((value) => selected.includes(value))} onClick={(event) => event.stopPropagation()} onChange={(event) => toggle(values, event.target.checked)} />{category.label}</summary>
               {category.pages.map((page) => <label key={page.value}><input type="checkbox" checked={all || selected.includes(page.value)} onChange={(event) => toggle([page.value], event.target.checked)} />{page.label}</label>)}
             </details>;
           })}

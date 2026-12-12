@@ -29,12 +29,17 @@ export async function createPromoCode(_: CommerceState, data: FormData): Promise
   if (usageLimit !== null && (!Number.isInteger(usageLimit) || usageLimit < 1 || usageLimit > 1_000_000)) return { error: "จำนวนครั้งที่ใช้ได้ต้องเป็นจำนวนเต็มบวก" };
   if ((startsAt && Number.isNaN(startsAt.valueOf())) || (endsAt && Number.isNaN(endsAt.valueOf())) || (startsAt && endsAt && startsAt > endsAt)) return { error: "ช่วงวันใช้โปรโมชั่นไม่ถูกต้อง" };
   try {
-    await db.promoCode.create({ data: {
+    const values = {
       organizationId: user.organizationId, code, name, kind: kind as "FIXED" | "PERCENT",
       value: kind === "PERCENT" ? Math.round(inputValue * 100) : Math.round(inputValue * 100),
       minimumSatang: Math.round(minimum * 100), maximumDiscountSatang: maxDiscount === null ? null : Math.round(maxDiscount * 100),
       usageLimit, startsAt, endsAt,
-    } });
+    };
+    const id = text(data, "promoCodeId");
+    if (id) {
+      const changed = await db.promoCode.updateMany({ where: { id, organizationId: user.organizationId, isActive: true }, data: values });
+      if (!changed.count) return { error: "ไม่พบโปรโมชั่นที่แก้ไขได้" };
+    } else await db.promoCode.create({ data: values });
     revalidatePath("/settings/promotions");
     return { success: `สร้างโปรโมชั่น ${code} แล้ว` };
   } catch (error) {

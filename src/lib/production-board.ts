@@ -12,6 +12,7 @@ export type ProductionTicket = {
   tableCode: string;
   orderNumber: number;
   createdAtLabel: string;
+  createdAt?: string;
 };
 
 export type ProductionStationBoard = {
@@ -103,6 +104,7 @@ export async function loadProductionBoard(branchId: string, organizationId: stri
       tableCode: item.order.tableSession.table.code,
       orderNumber: item.order.orderNumber,
       createdAtLabel: formatTicketTime(item.order.createdAt),
+      createdAt: item.order.createdAt.toISOString(),
     };
     if (!item.menuItem.stationRoutes.length) {
       if (area === "KITCHEN") unroutedTickets.push(ticket);

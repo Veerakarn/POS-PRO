@@ -140,3 +140,23 @@ export async function setRestaurantTableActive(_: TableState, formData: FormData
     return { error: isActive ? "กู้คืนโต๊ะไม่สำเร็จ กรุณาลองอีกครั้ง" : "ลบโต๊ะไม่สำเร็จ กรุณาลองอีกครั้ง" };
   }
 }
+
+export async function updateRestaurantTable(_: TableState, formData: FormData): Promise<TableState> {
+  const branchId = readText(formData, "branchId");
+  const user = await requirePermission("table.manage", branchId);
+  const id = readText(formData, "tableId");
+  const name = readText(formData, "name");
+  const code = readText(formData, "code").toUpperCase();
+  const capacity = Number(readText(formData, "capacity"));
+  if (!id || !name || name.length > 100 || !/^[A-Z0-9_-]{1,12}$/.test(code) || !Number.isInteger(capacity) || capacity < 1 || capacity > 50) return { error: "กรอกชื่อ รหัสโต๊ะ และจำนวนที่นั่ง 1–50 ให้ถูกต้อง" };
+  try {
+    await db.$transaction(async tx => {
+      const before = await tx.restaurantTable.findFirst({ where: { id, branchId, branch: { organizationId: user.organizationId } }, select: { name: true, code: true, capacity: true } });
+      if (!before) throw new Error("TABLE_NOT_FOUND");
+      await tx.restaurantTable.update({ where: { id }, data: { name, code, capacity } });
+      await tx.auditLog.create({ data: { organizationId: user.organizationId, branchId, actorId: user.id, action: "table.updated", entityType: "RestaurantTable", entityId: id, before, after: { name, code, capacity } } });
+    });
+    revalidatePath("/settings/tables"); revalidatePath(`/pos/${branchId}`);
+    return { success: "บันทึกข้อมูลโต๊ะแล้ว" };
+  } catch { return { error: "บันทึกไม่สำเร็จ กรุณาตรวจสอบรหัสโต๊ะซ้ำและลองอีกครั้ง" }; }
+}
