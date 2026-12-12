@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { connection } from "next/server";
 
@@ -13,8 +14,8 @@ export default async function LoginPage() {
   return (
     <main className="access-page login-page">
       <div className="login-layout">
-        <section aria-label="เกี่ยวกับ POS@PRO" className="login-story">
-          <Link className="login-brand" href="/"><span className="brand-mark">P</span><strong>POS@PRO</strong></Link>
+        <section aria-label="เกี่ยวกับ F.A.A Fun And Alcohol" className="login-story">
+          <Link className="login-brand" href="/"><Image src="/restaurant-logo.png" alt="โลโก้ร้าน F.A.A" width={40} height={40} /><strong>F.A.A Fun And Alcohol</strong></Link>
           <div className="login-story-content">
             <p className="eyebrow">RESTAURANT WORKSPACE</p>
             <h2>ทุกจังหวะของร้าน<br />อยู่ในหน้าจอเดียว</h2>
@@ -23,7 +24,6 @@ export default async function LoginPage() {
               <span>โต๊ะและออเดอร์</span><span>ครัวและบาร์</span><span>ยอดขายและสต็อก</span>
             </div>
           </div>
-          <small>POS@PRO · ระบบจัดการร้านอาหาร</small>
         </section>
         <section className="access-card login-card">
           <p className="eyebrow">ยินดีต้อนรับกลับ</p>
