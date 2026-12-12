@@ -470,3 +470,7 @@
  .pos-workspace.counter-reference > .pos-overview { display: grid; margin: 0; padding: 0; }
  .app-shell .pos-workspace.counter-reference { row-gap: 12px; }
 }
+/* Checkout starts directly with the bill, without duplicated status and total bars. */
+.pos-workspace.counter-reference .pos-order-panel[data-table-state="ขอเช็กบิล"] .counter-item-actions > .pos-check-note { display: none; }
+.pos-workspace.counter-reference .pos-order-panel[data-table-state="ขอเช็กบิล"] .counter-item-actions:not(:has(> a, > button)) { display: none; }
+.pos-workspace.counter-reference .pos-order-panel[data-table-state="ขอเช็กบิล"] .billing-controls > .billing-footer-summary { display: none; }
