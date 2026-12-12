@@ -395,3 +395,12 @@
  .pos-workspace.counter-reference .counter-item-actions > :is(a,button),
  .pos-workspace.counter-reference .pos-operation-buttons > .cancel-table-trigger { transition: none; }
 }
+/* Align QR details to the top and match the add-item hover treatment. */
+.pos-workspace.counter-reference .pos-order-panel .counter-active-qr-content { align-items: flex-start; }
+.pos-workspace.counter-reference .pos-order-panel .counter-active-qr-details { padding: 4px 0 0; gap: 10px; }
+.pos-workspace.counter-reference .pos-order-panel .counter-active-qr-details p { font-size: 16px; line-height: 1.5; margin: 0 0 4px; }
+.pos-workspace.counter-reference .pos-order-panel .counter-active-qr-details button { min-height: 40px; padding: 8px 10px; font-size: 14px; font-weight: 600; transition: background-color 180ms ease, border-color 180ms ease; }
+.pos-workspace.counter-reference .pos-order-panel .counter-active-qr-details button:hover:not(:disabled) { background: #eff7f1; border-color: #a6d4ba; color: #17533f; }
+@media (prefers-reduced-motion: reduce) {
+ .pos-workspace.counter-reference .pos-order-panel .counter-active-qr-details button { transition: none; }
+}
