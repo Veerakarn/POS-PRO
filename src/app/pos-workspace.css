@@ -324,3 +324,4 @@
 /* Empty table details use the same white surface as the panel. */
 .pos-workspace.counter-reference .pos-order-panel > .empty-order { background: #fff; }
 .pos-workspace.counter-reference .pos-order-panel .pos-empty-items { background: #fff; }
+.pos-workspace.counter-reference .pos-order-panel .pos-empty-items { border: 0; box-shadow: none; }
