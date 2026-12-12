@@ -331,6 +331,7 @@ function BillCard({
   const [paymentAmount, setPaymentAmount] = useState(() => (Math.max(0, bill.totalSatang - bill.paidSatang) / 100).toFixed(2));
   const [paymentKey, setPaymentKey] = useState(createIdempotencyKey);
   const [voidReason, setVoidReason] = useState("");
+  const [voidDialogOpen, setVoidDialogOpen] = useState(false);
   const remaining = Math.max(0, bill.totalSatang - bill.paidSatang);
   const paymentAmountSatang = Math.round(Number(paymentAmount) * 100);
   const selectedPaymentMethod = paymentMethods.find((method) => method.code === paymentMethod);
@@ -416,11 +417,14 @@ function BillCard({
       ) : null}
 
       {canVoidBills && bill.paidSatang === 0 ? (
-        <details className="void-bill-control">
-          <summary>ยกเลิกบิลนี้</summary>
+        <>
+        <button className="danger-button counter-void-button" disabled={isPending} type="button" onClick={() => setVoidDialogOpen(true)}>ยกเลิกบิล</button>
+        {voidDialogOpen ? <CounterOperationDialog title="ยืนยันยกเลิกบิล" onClose={() => setVoidDialogOpen(false)}>
+          <p>ระบุเหตุผลในการยกเลิกบิล #{bill.billNumber}</p>
           <input maxLength={200} minLength={3} onChange={(event) => setVoidReason(event.target.value)} placeholder="ระบุเหตุผล" value={voidReason} />
           <button className="danger-button" disabled={isPending || voidReason.trim().length < 3} onClick={() => run(() => voidCounterBill({ branchId, billId: bill.id, reason: voidReason }))} type="button">ยืนยันยกเลิกบิล</button>
-        </details>
+        </CounterOperationDialog> : null}
+        </>
       ) : null}
     </article>
   );
