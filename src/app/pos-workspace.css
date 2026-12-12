@@ -367,3 +367,31 @@
 .counter-add-reference .counter-add-cart-item strong { font-size: 14px; font-weight: 600; line-height: 1.5; }
 .counter-add-reference .counter-add-cart-item small { margin-top: 4px; font-size: 13px; color: #17533f; }
 .counter-add-reference .counter-add-quantity { margin: 0; }
+.counter-add-reference .counter-add-cart-list > .counter-add-cart-item { grid-template-columns: 56px minmax(0, 1fr) auto; gap: 10px; }
+.counter-add-reference .counter-cart-thumbnail { display: block; width: 56px; height: 56px; object-fit: cover; border-radius: 8px; }
+.counter-add-reference .counter-cart-thumbnail-empty { display: grid; place-items: center; background: #eef5f0; color: #729784; }
+.counter-add-reference .counter-add-cart-item > div { min-width: 0; }
+/* Align QR labels and actions near the lower divider. */
+.pos-workspace.counter-reference .pos-order-panel .counter-active-qr-content { align-items: stretch; }
+.pos-workspace.counter-reference .pos-order-panel .counter-active-qr-details { align-content: end; padding-bottom: 0; gap: 8px; }
+.pos-workspace.counter-reference .pos-order-panel .counter-active-qr-details p { font-size: 14px; line-height: 1.5; margin: 0; }
+.pos-workspace.counter-reference .pos-order-panel .counter-active-qr-details button { min-height: 36px; font-size: 14px; font-weight: 600; padding: 6px 8px; }
+/* QR text and actions sit just above the section divider. */
+.pos-workspace.counter-reference .pos-order-panel .counter-active-qr-content { align-items: flex-end; }
+.pos-workspace.counter-reference .pos-order-panel .counter-active-qr-details { padding-bottom: 2px; gap: 8px; }
+.pos-workspace.counter-reference .pos-order-panel .counter-active-qr-details p { font-size: 14px; margin: 0 0 4px; }
+.pos-workspace.counter-reference .pos-order-panel .counter-active-qr-details button { min-height: 34px; font-size: 13px; font-weight: 600; }
+.pos-workspace.counter-reference .pos-order-panel .counter-active-qr-details button:hover:not(:disabled) { color: #17533f; background: #fff; border-color: #a7bfb2; box-shadow: none; }
+/* Match table-action feedback across add and cancel buttons. */
+.pos-workspace.counter-reference .counter-item-actions > :is(a,button),
+.pos-workspace.counter-reference .pos-operation-buttons > .cancel-table-trigger { transition: background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease, transform 120ms ease; }
+.pos-workspace.counter-reference .counter-item-actions > a:hover { background: #eff7f1; border-color: #a6d4ba; color: #17533f; }
+.pos-workspace.counter-reference .counter-item-actions > .danger-button:hover:not(:disabled),
+.pos-workspace.counter-reference .pos-operation-buttons > .cancel-table-trigger:hover:not(:disabled) { background: #fff0f0; border-color: #f5b7bb; color: #ef4444; }
+.pos-workspace.counter-reference .counter-item-actions > a:active,
+.pos-workspace.counter-reference .counter-item-actions > button:active:not(:disabled),
+.pos-workspace.counter-reference .pos-operation-buttons > .cancel-table-trigger:active:not(:disabled) { transform: translateY(1px); }
+@media (prefers-reduced-motion: reduce) {
+ .pos-workspace.counter-reference .counter-item-actions > :is(a,button),
+ .pos-workspace.counter-reference .pos-operation-buttons > .cancel-table-trigger { transition: none; }
+}
