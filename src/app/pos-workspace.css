@@ -255,3 +255,6 @@
 @media (min-width: 1101px) {
   .app-shell .pos-workspace.counter-reference { grid-template-columns: minmax(0, 1fr) 450px; }
 }
+/* QR in the counter detail panel. */
+.pos-workspace.counter-reference .pos-order-panel .counter-active-qr-image { width: 80px; height: 80px; flex: 0 0 80px; }
+.pos-workspace.counter-reference .pos-order-panel .counter-active-qr-image img { width: 80px; height: 80px; }
