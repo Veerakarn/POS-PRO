@@ -1879,3 +1879,10 @@ h2 { margin-bottom: 0; font-size: 24px; letter-spacing: -0.035em; }
 /* Center checklist markers against the title and helper text together. */
 .app-shell .dashboard-page.dashboard-reference .setup-checklist > li { align-items: center; }
 .app-shell .dashboard-page.dashboard-reference .setup-checklist > li > span { width: 34px; height: 34px; flex: 0 0 34px; }
+/* Recent activity layout; icons will be added separately. */
+.app-shell .dashboard-page.dashboard-reference .activity-panel .activity-list { display: grid; gap: 20px; margin-top: 18px; }
+.app-shell .dashboard-page.dashboard-reference .activity-panel .activity-item { display: flex; align-items: center; gap: 12px; padding: 0; border: 0; }
+.app-shell .dashboard-page.dashboard-reference .activity-icon-placeholder { display: block; width: 40px; height: 40px; flex: 0 0 40px; margin: 0; border-radius: 10px; background: #e6f4e9; }
+.app-shell .dashboard-page.dashboard-reference .activity-item > div { min-width: 0; }
+.app-shell .dashboard-page.dashboard-reference .activity-item strong { font-size: 16px; font-weight: 600; line-height: 1.5; }
+.app-shell .dashboard-page.dashboard-reference .activity-item small { margin-top: 3px; font-size: 12px; font-weight: 400; color: #888; }

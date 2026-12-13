@@ -203,7 +203,7 @@ export default async function DashboardPage() {
             <div className="activity-list">
               {activity.length ? activity.map((item) => (
                 <div className="activity-item" key={item.id}>
-                  <span className="activity-dot success" />
+                  <span className="activity-icon-placeholder" aria-hidden="true" />
                   <div><strong>{activityTitle(item.action, item.branch?.name ?? null, item.actor?.displayName ?? null)}</strong><small>{formatActivityTime(item.createdAt)}</small></div>
                 </div>
               )) : <p className="empty-state">ยังไม่มีกิจกรรมในระบบ</p>}
