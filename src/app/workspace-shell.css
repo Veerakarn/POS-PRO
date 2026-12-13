@@ -170,3 +170,6 @@
 .workspace-shell .workspace-header-brand .topbar-page-brand small{font-size:14px}
 /* Align submenu text with the group heading after its 20px icon and 10px gap. */
 .workspace-shell.navigation-open .sidebar-link { padding-left: 42px; }
+/* Selected submenu: rounded highlight and marker aligned to the heading icon. */
+.workspace-shell.navigation-open .sidebar-link.active { position: relative; min-height: 42px; background: #499c7b; border-color: transparent; border-radius: 9px; box-shadow: none; color: #fff; }
+.workspace-shell.navigation-open .sidebar-link.active::before { content: ""; position: absolute; left: 20px; top: 50%; transform: translateY(-50%); width: 4px; height: 24px; border-radius: 3px; background: #a4edb8; }
