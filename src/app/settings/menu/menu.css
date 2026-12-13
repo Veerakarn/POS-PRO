@@ -102,3 +102,7 @@
 .menu-reference .menu-card-copy > .menu-card-meta { height: auto; min-height: 20px; transform: none; }
 /* Lift menu metadata slightly without moving the price or action dots. */
 .menu-reference .menu-card-copy > .menu-card-meta { transform: translateY(-4px); }
+/* Medium weight for category names, menu names and prices. */
+.menu-reference .category-summary strong,
+.menu-reference .menu-card-name-price h3,
+.menu-reference .menu-card-price-actions > strong { font-weight: 500; }
