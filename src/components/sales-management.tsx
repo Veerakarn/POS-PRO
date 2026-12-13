@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useState } from "react";
+import { useActionState, useState, useEffect, useRef, useId, type ReactNode } from "react";
 
 import { refundSalePayment, type RefundState } from "@/app/sales/actions";
 
@@ -17,6 +17,27 @@ function RefundForm({ branchId, payment }: { branchId: string; payment: Payment 
 }
 const statusText: Record<string,string> = { OPEN: "รอชำระ", PARTIALLY_PAID: "ชำระบางส่วน", PAID: "ชำระแล้ว", VOIDED: "ยกเลิกบิล", REFUNDED: "คืนเงินแล้ว" };
 
-export function SalesManagement({ bills, branchId, canRefund }: { bills: SaleBill[]; branchId: string; canRefund: boolean }) {
-  return <div className="sales-list">{bills.length ? bills.map((bill) => <article className="sale-card" key={bill.id}><header><div><span className={`sale-status ${bill.status.toLowerCase()}`}>{statusText[bill.status] ?? bill.status}</span><h2>บิล #{bill.billNumber} · {bill.tableName}</h2><small>{time(bill.createdAt)}</small></div><strong>{money(bill.totalSatang)}</strong></header><details><summary>ดูรายละเอียด {bill.lines.length} รายการ</summary><div className="sale-lines">{bill.lines.map((line) => <div key={line.id}><span>{line.quantity}× {line.name}</span><strong>{money(line.subtotalSatang)}</strong></div>)}</div><div className="sale-totals"><span>ก่อนส่วนลด <b>{money(bill.subtotalSatang)}</b></span><span>ส่วนลด <b>−{money(bill.discountSatang)}</b></span><span>คืนแล้ว <b>−{money(bill.refundedSatang)}</b></span><span>ยอดสุทธิ <b>{money(bill.totalSatang)}</b></span></div>{bill.discounts.length ? <div className="discount-history">{bill.discounts.map((discount) => <p key={discount.id}>ส่วนลด {money(discount.amountSatang)} · {discount.reason}</p>)}</div> : null}</details><div className="sale-payments">{bill.payments.map((payment) => <article key={payment.id}><div><strong>{payment.method}</strong><span>{money(payment.amountSatang)} · {payment.status === "REFUNDED" ? "คืนครบแล้ว" : "รับชำระสำเร็จ"}</span></div>{canRefund && payment.refundableSatang > 0 ? <details><summary>คืนเงิน</summary><RefundForm branchId={branchId} key={`${payment.id}:${payment.refundableSatang}`} payment={payment} /></details> : null}</article>)}</div></article>) : <p className="empty-state">ยังไม่มีบิลในสาขานี้</p>}</div>;
+function paymentLabel(method: string) {
+  return ({ CASH: "เงินสด", CARD: "บัตรเครดิต / เดบิต", QR_PAYMENT: "สแกนจ่าย / พร้อมเพย์", BANK_TRANSFER: "โอนเงินผ่านธนาคาร", OTHER: "อื่น ๆ" } as Record<string, string>)[method] ?? method;
+}
+function RefundDialog({ branchId, payment, bill }: { branchId: string; payment: Payment; bill: SaleBill }) {
+  const [open, setOpen] = useState(false);
+  const dialog = useRef<HTMLDialogElement>(null);
+  const titleId = useId();
+  useEffect(() => { if (open) dialog.current?.showModal(); else dialog.current?.close(); }, [open]);
+  return <><button className="danger-button sale-refund-trigger" type="button" onClick={() => setOpen(true)}>คืนเงิน</button><dialog ref={dialog} className="sale-refund-dialog" aria-labelledby={titleId} onCancel={() => setOpen(false)}><header><h2 id={titleId}>รายละเอียดการคืนเงิน บิล#{bill.billNumber} · {bill.tableName}</h2><button type="button" aria-label="ปิดหน้าต่าง" onClick={() => setOpen(false)}>×</button></header><RefundForm key={`${payment.id}:${payment.refundableSatang}`} branchId={branchId} payment={payment} /></dialog></>;
+}
+
+export function SalesManagement({ bills, branchId, canRefund, listHeader }: { bills: SaleBill[]; branchId: string; canRefund: boolean; listHeader?: ReactNode }) {
+  const [selectedId, setSelectedId] = useState(bills[0]?.id);
+  const selected = bills.find(bill => bill.id === selectedId) ?? bills[0];
+  function exportBills() {
+    const rows = [["เลขบิล", "โต๊ะ", "สถานะ", "วันเวลา", "ยอดรวม", "คืนเงิน", "ยอดสุทธิ"], ...bills.map(bill => [bill.billNumber, bill.tableName, statusText[bill.status] ?? bill.status, time(bill.createdAt), (bill.totalSatang / 100).toFixed(2), (bill.refundedSatang / 100).toFixed(2), ((bill.totalSatang - bill.refundedSatang) / 100).toFixed(2)])];
+    const csv = "\uFEFF" + rows.map(row => row.map(value => { const text = String(value); return '"' + (/^[=+@-]/.test(text) ? "'" : "") + text.replaceAll('"', '""') + '"'; }).join(",")).join("\r\n");
+    const url = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8;" }));
+    const link = document.createElement("a"); link.href = url; link.download = "รายการขาย.csv"; link.click(); URL.revokeObjectURL(url);
+  }
+  return <div className="sales-reference-layout"><section className="sales-history-column"><div className="sales-list-heading"><h2>ประวัติรายการขาย</h2><div className="sales-history-actions">{listHeader}<button className="primary-button" type="button" disabled={!bills.length} onClick={exportBills}>ส่งออก</button></div></div><div className="sales-list">{bills.length ? bills.map(bill => <button type="button" className={`sale-select${selected?.id === bill.id ? " selected" : ""}`} aria-pressed={selected?.id === bill.id} key={bill.id} onClick={() => setSelectedId(bill.id)}><span className={`sale-status ${bill.status.toLowerCase()}`}>{statusText[bill.status] ?? bill.status}</span><div><h2>บิล#{bill.billNumber} · {bill.tableName}</h2><strong>{money(bill.totalSatang)}</strong></div><small>{time(bill.createdAt)}</small></button>) : <p className="empty-state">ไม่พบรายการขายตามเงื่อนไข</p>}</div></section>
+    {selected ? <aside className="sale-detail"><h2>บิล#{selected.billNumber} · โต๊ะ {selected.tableName}</h2><p className="sale-detail-time">{time(selected.createdAt)}</p><span className={`sale-status ${selected.status.toLowerCase()}`}>{selected.status === "PAID" ? "✓ " : ""}{statusText[selected.status] ?? selected.status}</span><div className="sale-lines">{selected.lines.map(line => <div key={line.id}><span>{line.quantity}× {line.name}</span><strong>{money(line.subtotalSatang)}</strong></div>)}</div><div className="sale-detail-totals"><p><span>ยอดรวม</span><span>{money(selected.subtotalSatang)}</span></p><p><span>ส่วนลด</span><span>{money(selected.discountSatang)}</span></p>{selected.taxSatang > 0 ? <p><span>ภาษี</span><span>{money(selected.taxSatang)}</span></p> : null}{selected.refundedSatang > 0 ? <p><span>คืนเงินแล้ว</span><span>{money(selected.refundedSatang)}</span></p> : null}<p><strong>ยอดสุทธิหลังคืนเงิน</strong><strong>{money(selected.totalSatang - selected.refundedSatang)}</strong></p></div>{selected.discounts.length ? <div className="discount-history">{selected.discounts.map(discount => <p key={discount.id}>{discount.reason} · {money(discount.amountSatang)}</p>)}</div> : null}{selected.payments.length ? <div className="sale-payments"><h3>ช่องทางการชำระเงิน</h3>{selected.payments.map(payment => <article key={payment.id}><div><strong>{paymentLabel(payment.method)}</strong><small>{money(payment.amountSatang)} · {payment.status === "REFUNDED" ? "คืนเงินครบแล้ว" : "รับชำระสำเร็จ"}</small></div>{canRefund && payment.refundableSatang > 0 ? <RefundDialog branchId={branchId} payment={payment} bill={selected} /> : null}</article>)}</div> : <p className="sale-unpaid-note">ยังไม่มีรายการรับชำระเงิน</p>}</aside> : null}
+  </div>;
 }
