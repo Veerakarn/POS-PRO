@@ -30,3 +30,10 @@
 .home-reference a:focus-visible { outline: 2px solid #499c7b; outline-offset: 3px; }
 @media (max-width: 1000px) { .home-reference { padding: 20px; } .home-welcome > div { padding: 42px 32px; } .home-module { padding: 16px; } .home-module h2 { font-size: 22px; } .home-modules { gap: 14px; } .home-bottom-grid { grid-template-columns: 1fr 1fr; gap: 16px; } }
 @media (max-width: 700px) { .home-reference { padding: 16px; } .home-welcome { min-height: 180px; } .home-welcome h1 { font-size: 25px; } .home-welcome > div { padding: 40px 24px; } .home-modules,.home-bottom-grid { grid-template-columns: 1fr; } .home-modules { margin: 18px 0; } }
+
+/* Home typography and vertically centered welcome copy. */
+.home-welcome { display: flex; align-items: center; }
+.home-welcome > div { width: 100%; box-sizing: border-box; }
+.home-welcome h1 { font-size: 32px; }
+.home-welcome p, .home-module p, .home-summary-grid span, .home-shortcuts a span { font-size: 16px; }
+.home-bottom-grid h2 { font-size: 20px; }

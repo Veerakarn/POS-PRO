@@ -31,7 +31,7 @@ export default function HomePage() {
         <Link href="/reports"><PosIcon name="receipt" /><span>ยอดขายวันนี้</span><strong>—</strong></Link>
         <Link href="/requests"><PosIcon name="food" /><span>คำขอจากโต๊ะ</span><strong>— <small>รายการ</small></strong></Link>
         <Link href="/settings/printers"><PosIcon name="qr" /><span>Print Agent</span><strong>— <small>เครื่อง</small></strong></Link>
-      </div><p className="home-summary-note">เข้าสู่ระบบเพื่อดูข้อมูลล่าสุดของร้าน</p></section>
+      </div></section>
       <section className="home-shortcuts"><h2>ตั้งค่าด่วน</h2><div>{shortcuts.map(item => <Link href={item.href} key={item.title}><PosIcon name={item.icon} /><span>{item.title}</span><b aria-hidden="true">›</b></Link>)}</div></section>
     </div>
   </main></AppShell>;
