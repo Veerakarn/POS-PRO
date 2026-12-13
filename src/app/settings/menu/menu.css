@@ -90,3 +90,13 @@
 .menu-reference .menu-card-copy > .menu-card-meta { align-self: start; transform: translateY(-6px); }
 /* Tighten the space between the category action divider and trash icon. */
 .menu-reference .menu-category-actions { gap: 4px; }
+/* Menu typography from the marked reference. */
+.menu-reference .category-summary strong { font-size: 16px; }
+.menu-reference .category-summary span,
+.menu-reference .category-restore-button,
+.menu-reference .menu-card-meta small,
+.menu-reference .menu-card-meta span { font-size: 14px; }
+.menu-reference .menu-card-name-price h3,
+.menu-reference .menu-card-price-actions > strong { font-size: 16px; line-height: 24px; }
+.menu-reference .menu-admin-grid > .branch-panel > .primary-button { font-size: 16px; }
+.menu-reference .menu-card-copy > .menu-card-meta { height: auto; min-height: 20px; transform: none; }
