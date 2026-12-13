@@ -1871,3 +1871,6 @@ h2 { margin-bottom: 0; font-size: 24px; letter-spacing: -0.035em; }
 .dashboard-reference .setup-checklist > li > div > strong { font-size: 16px; font-weight: 600; }
 /* Setup checklist titles only; retain the helper-text styling. */
 .dashboard-reference .setup-checklist > li > div > strong { font-size: 16px; font-weight: 600; }
+/* Dashboard checklist and activity rows without dividers. */
+.dashboard-reference .setup-checklist > li,
+.dashboard-reference .activity-panel .activity-item { border: 0; }
