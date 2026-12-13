@@ -45,3 +45,5 @@
 .register-reference .setup-form .form-grid > label > small { margin: 0; }
 
 .register-reference .setup-form button { font-size: 16px; }
+.register-reference .setup-card-heading > .eyebrow,
+.register-reference .setup-form button { font-weight: 500; }
