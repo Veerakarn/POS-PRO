@@ -38,3 +38,8 @@
 .setup-form-footer > p a { color: #17533f; font-weight: 600; }
 @media (max-width: 1000px) { .register-reference { grid-template-columns: minmax(300px,.8fr) minmax(430px,1.2fr); } .register-reference .setup-intro { padding: 32px 26px; } .register-reference .setup-card { width: calc(100% - 40px); padding: 28px 24px; } .register-reference .setup-form-footer { flex-wrap: wrap; } }
 @media (max-width: 760px) { .register-reference { display: block; } .register-reference .setup-intro { min-height: 0; padding: 26px; } .register-story { padding: 28px 0; } .register-reference .register-story h1 { font-size: 32px; } .register-steps,.register-steps-title,.register-intro-footer { display: none; } .register-reference .setup-card { margin: 24px auto; width: calc(100% - 32px); } .register-reference .form-grid { grid-template-columns: 1fr; } .register-reference .setup-submit { width: 100%; } }
+/* Align paired fields from their labels, independent of helper-text height. */
+.register-reference .setup-form .form-grid { align-items: start; }
+.register-reference .setup-form .form-grid > label { display: grid; align-content: start; grid-template-rows: auto 44px; gap: 7px; }
+.register-reference .setup-form .form-grid > label > input { width: 100%; height: 44px; min-height: 44px; box-sizing: border-box; margin: 0; }
+.register-reference .setup-form .form-grid > label > small { margin: 0; }
