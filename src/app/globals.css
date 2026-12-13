@@ -1864,3 +1864,7 @@ h2 { margin-bottom: 0; font-size: 24px; letter-spacing: -0.035em; }
 .dashboard-reference .setup-progress-panel > .panel-heading { display: flex; flex-wrap: nowrap; align-items: center; justify-content: space-between; gap: 16px; }
 .dashboard-reference .setup-progress-panel > .panel-heading h2 { margin: 0; }
 .dashboard-reference .setup-progress-panel > .panel-heading > .metric-highlight { font-size: 16px; font-weight: 600; white-space: nowrap; }
+.dashboard-reference .setup-checklist > li > span { display: grid; place-items: center; width: 32px; height: 32px; flex: 0 0 32px; border: 1px solid #dce2de; border-radius: 50%; background: white; color: white; box-sizing: border-box; }
+.dashboard-reference .setup-checklist > li > span svg { visibility: hidden; }
+.dashboard-reference .setup-checklist > li.complete > span { background: #499c7b; border-color: #499c7b; color: white; }
+.dashboard-reference .setup-checklist > li.complete > span svg { visibility: visible; }

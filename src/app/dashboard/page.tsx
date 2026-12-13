@@ -192,10 +192,10 @@ export default async function DashboardPage() {
             </div>
             <progress max={4} value={setupCompleted} aria-label="ความคืบหน้าการตั้งค่าสาขา" />
             <ol className="setup-checklist">
-              <li className="complete"><span>1</span><div><strong>สร้างร้านและสาขา</strong><small>บันทึกลงฐานข้อมูลกลางแล้ว</small></div></li>
-              <li className={hasTables ? "complete" : undefined}><span>2</span><div><strong>เพิ่มโต๊ะและคิวอาร์โค้ด</strong><small>สร้างรหัสโต๊ะและลิงก์สั่งอาหารของสาขา</small></div></li>
-              <li className={hasMenu ? "complete" : undefined}><span>3</span><div><strong>สร้างหมวดหมู่และเมนู</strong><small>กำหนดราคา เส้นทางครัว และต้นทุน</small></div></li>
-              <li className={hasProduction ? "complete" : undefined}><span>4</span><div><strong>กำหนดจุดผลิตและเครื่องพิมพ์</strong><small>เชื่อมเครื่องพิมพ์ผ่านสายหรือเครือข่าย</small></div></li>
+              <li className="complete"><span aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="m5 12 4 4 10-10" /></svg></span><div><strong>สร้างร้านและสาขา</strong><small>บันทึกลงฐานข้อมูลกลางแล้ว</small></div></li>
+              <li className={hasTables ? "complete" : undefined}><span aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="m5 12 4 4 10-10" /></svg></span><div><strong>เพิ่มโต๊ะและคิวอาร์โค้ด</strong><small>สร้างรหัสโต๊ะและลิงก์สั่งอาหารของสาขา</small></div></li>
+              <li className={hasMenu ? "complete" : undefined}><span aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="m5 12 4 4 10-10" /></svg></span><div><strong>สร้างหมวดหมู่และเมนู</strong><small>กำหนดราคา เส้นทางครัว และต้นทุน</small></div></li>
+              <li className={hasProduction ? "complete" : undefined}><span aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="m5 12 4 4 10-10" /></svg></span><div><strong>กำหนดจุดผลิตและเครื่องพิมพ์</strong><small>เชื่อมเครื่องพิมพ์ผ่านสายหรือเครือข่าย</small></div></li>
             </ol>
           </article>
           <article className="dashboard-panel activity-panel">
