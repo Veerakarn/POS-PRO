@@ -88,3 +88,5 @@
 .menu-reference .menu-card-copy > .menu-card-price-actions { align-items: center; }
 /* Place menu metadata immediately beneath the name without moving price actions. */
 .menu-reference .menu-card-copy > .menu-card-meta { align-self: start; transform: translateY(-6px); }
+/* Tighten the space between the category action divider and trash icon. */
+.menu-reference .menu-category-actions { gap: 4px; }
