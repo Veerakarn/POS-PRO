@@ -74,3 +74,6 @@
 .menu-reference .menu-card-price-actions > .menu-card-actions > summary { display: grid; place-items: center; width: 24px; height: 18px; margin: 0; padding: 0; font-size: 20px; line-height: 18px; text-align: center; }
 /* Widen the price column to move its left grid boundary inward. */
 .menu-reference .admin-menu-card > .menu-card-copy { grid-template-columns: minmax(0, 1fr) 40px; }
+/* Align the first action dot with the currency symbol above it. */
+.menu-reference .menu-card-copy > .menu-card-price-actions { align-items: flex-start; justify-self: end; }
+.menu-reference .menu-card-price-actions > .menu-card-actions > summary { display: block; text-align: left; }
