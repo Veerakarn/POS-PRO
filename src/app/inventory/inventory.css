@@ -1,0 +1,41 @@
+.inventory-reference .inventory-toolbar { display: flex; flex-direction: row-reverse; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 22px; }
+.inventory-reference .inventory-toolbar .dashboard-header { margin: 0; }
+.inventory-reference .inventory-toolbar .dashboard-header > div:first-child { display: none; }
+.inventory-reference .inventory-toolbar .branch-switcher { margin: 0; }
+.inventory-reference .inventory-toolbar .inventory-actions > a { color: #17533f; background: white; border: 1px solid #dde6e0; box-shadow: none; }
+.inventory-reference .inventory-metrics article { position: relative; padding: 22px; min-height: 140px; }
+.inventory-metric-icon { position: absolute; right: 18px; top: 16px; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: #cbefe3; color: #17533f; }
+.inventory-metric-icon.low { background: #ffe0e2; color: #f43f43; }
+.inventory-metric-icon.value { background: #c9f8ef; color: #08786d; }
+.inventory-reference .inventory-metrics article > span:not(.inventory-metric-icon) { padding-right: 40px; font-size: 18px; font-weight: 600; }
+.inventory-reference .inventory-metrics article > strong { font-size: 34px; }
+.inventory-reference .inventory-metrics small { font-size: 12px; color: #89948d; }
+.inventory-reference .configuration-notice { padding: 8px 12px; font-size: 12px; line-height: 1.6; }
+.inventory-reference .inventory-section-heading { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
+.inventory-reference .inventory-section-heading h2 { margin: 0 auto 0 0; font-size: 20px; font-weight: 600; }
+.inventory-reference .inventory-section-heading .inventory-search { display: flex; flex: 0 1 300px; gap: 6px; margin: 0; }
+.inventory-reference .inventory-search input:not([type=hidden]) { width: 100%; min-width: 0; min-height: 36px; font-size: 13px; background: #f7f8f7; }
+.inventory-reference .inventory-search button { min-height: 36px; padding: 5px 10px; font-size: 12px; box-shadow: none; }
+.inventory-reference .inventory-section-heading .inventory-actions { gap: 8px; }
+.inventory-reference .ingredient-list { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 16px; }
+.inventory-reference .ingredient-card { position: relative; min-height: 110px; padding: 16px; border: 1px solid #e5e9e6; border-radius: 9px; box-shadow: 0 2px 8px #173b2112; }
+.inventory-reference .ingredient-heading { display: flex; flex-direction: column; align-items: flex-start; gap: 5px; padding: 0; border: 0; }
+.inventory-reference .ingredient-heading h3 { margin: 0; padding-right: 85px; font-size: 14px; font-weight: 600; }
+.inventory-reference .ingredient-heading > small { font-size: 11px; font-weight: 400; color: #8a948d; line-height: 1.5; }
+.inventory-reference .stock-quantity { display: flex; flex-direction: row; align-items: center; gap: 4px; color: #17533f; }
+.inventory-reference .stock-quantity strong,.inventory-reference .stock-quantity span { font-size: 14px; }
+.inventory-reference .ingredient-low .stock-quantity { color: #f43f43; }
+.inventory-reference .ingredient-status { position: absolute; top: 14px; right: 40px; padding: 2px 6px; border-radius: 4px; background: #d2efe2; color: #39856a; font-size: 10px; }
+.inventory-reference .ingredient-low .ingredient-status { background: #ffdcde; color: #f43f43; }
+.inventory-reference .ingredient-card > details { position: absolute; top: 10px; right: 12px; border: 0; padding: 0; margin: 0; }
+.inventory-reference .ingredient-card > details > summary { list-style: none; color: #9ba69f; cursor: pointer; }
+.inventory-reference .ingredient-card > details > summary::-webkit-details-marker { display: none; }
+.inventory-reference .ingredient-settings { position: absolute; right: 0; top: 26px; z-index: 5; min-width: 160px; background: white; padding: 10px; border: 1px solid #e0e8e2; border-radius: 9px; box-shadow: 0 5px 15px #173b2120; }
+.inventory-reference .inventory-history { margin-top: 24px; }
+.inventory-reference .inventory-table thead { background: #eff5f1; color: #17533f; }
+.inventory-reference .inventory-table th { font-size: 12px; font-weight: 600; }
+.inventory-reference .inventory-table td { font-size: 13px; }
+.inventory-reference .stock-out { color: #f43f43; }
+.inventory-reference .stock-in { color: #17533f; }
+@media (max-width: 1100px) { .inventory-reference .ingredient-list { grid-template-columns: repeat(2,minmax(0,1fr)); } .inventory-reference .inventory-toolbar { flex-wrap: wrap; } }
+@media (max-width: 600px) { .inventory-reference .ingredient-list { grid-template-columns: 1fr; } .inventory-reference .inventory-section-heading .inventory-search { flex-basis: 100%; } }

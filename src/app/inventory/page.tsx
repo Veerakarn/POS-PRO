@@ -1,5 +1,6 @@
 import { randomUUID } from "node:crypto";
 import Link from "next/link";
+import "./inventory.css";
 import { connection } from "next/server";
 import { redirect } from "next/navigation";
 import { Prisma } from "@prisma/client";
@@ -42,23 +43,24 @@ export default async function InventoryPage({ searchParams }: { searchParams: Pr
 
   return <AppShell branchName={branch.name} organizationName={organization.name} userName={user.displayName}>
     <main className="branch-page inventory-page inventory-reference">
-      <header className="dashboard-header"><div><p className="eyebrow">วัตถุดิบและสต็อก</p><h1>คลังของ {branch.name}</h1><p className="page-description">รับสินค้า ตรวจนับ และติดตามวัตถุดิบที่ใช้ไป</p></div><div className="inventory-actions"><InventoryRefreshButton /><Link className="primary-button compact" href={`/inventory/recipes?branch=${branch.id}`}>สูตรอาหารและต้นทุน</Link></div></header>
+      <div className="inventory-toolbar">      <header className="dashboard-header"><div><p className="eyebrow">วัตถุดิบและสต็อก</p><h1>คลังของ {branch.name}</h1><p className="page-description">รับสินค้า ตรวจนับ และติดตามวัตถุดิบที่ใช้ไป</p></div><div className="inventory-actions"><InventoryRefreshButton /><Link className="primary-button compact" href={`/inventory/recipes?branch=${branch.id}`}>สูตรอาหารและต้นทุน</Link></div></header>
       <nav className="branch-switcher" aria-label="เลือกสาขาสต็อก">{branches.map((item) => <Link key={item.id} href={`/inventory?branch=${item.id}`} className={`filter-button ${item.id === branch.id ? "active" : ""}`}>{item.name}</Link>)}</nav>
+</div>
       <section className="inventory-metrics" aria-label="ภาพรวมสต็อก">
-        <article><span>วัตถุดิบที่ใช้งาน</span><strong>{active.length}</strong><small>ทั้งหมด {ingredients.length} รายการ · ปิดใช้งาน {ingredients.length - active.length} รายการ</small></article>
-        <article><span>ถึงจุดเตือน / ติดลบ</span><strong>{lowStock.length}</strong><small>{lowStock.length ? "ควรตรวจสอบและเติมวัตถุดิบในสาขานี้" : "ยอดคงเหลือสูงกว่าจุดเตือนทุกรายการ"}</small></article>
-        <article><span>มูลค่าคงเหลือที่มีต้นทุน</span><strong>{costBaht(stockValue.toString())}</strong><small>คำนวณจาก {active.length - unknown.length} รายการที่มีต้นทุน · ไม่รวมยอดติดลบ</small><small>ยังไม่มีต้นทุน {unknown.length} รายการ</small></article>
+        <article><InventoryMetricIcon tone="active" /><span>วัตถุดิบที่ใช้งาน</span><strong>{active.length}</strong><small>ทั้งหมด {ingredients.length} รายการ · ปิดใช้งาน {ingredients.length - active.length} รายการ</small></article>
+        <article><InventoryMetricIcon tone="low" /><span>ถึงจุดเตือน / ติดลบ</span><strong>{lowStock.length}</strong><small>{lowStock.length ? "ควรตรวจสอบและเติมวัตถุดิบในสาขานี้" : "ยอดคงเหลือสูงกว่าจุดเตือนทุกรายการ"}</small></article>
+        <article><InventoryMetricIcon tone="value" /><span>มูลค่าคงเหลือที่มีต้นทุน</span><strong>{costBaht(stockValue.toString())}</strong><small>คำนวณจาก {active.length - unknown.length} รายการที่มีต้นทุน · ไม่รวมยอดติดลบ</small><small>ยังไม่มีต้นทุน {unknown.length} รายการ</small></article>
       </section>
       <p className="configuration-notice">เมนูที่ผูกสูตรจะตัดสต็อกทันทีเมื่อส่งออเดอร์ใหม่จาก QR หรือเคาน์เตอร์ แม้ยอดไม่พอก็ยังขายได้และจะแสดงสต็อกติดลบให้ตรวจสอบ · ยังมีเมนูไม่มีสูตร {missingRecipes} รายการ</p>
       <div className="inventory-layout">
         <div className="inventory-main-column">
         <section className="inventory-panel">
-          <header className="inventory-section-heading"><h2>วัตถุดิบคงเหลือ</h2><div className="inventory-actions">
+          <header className="inventory-section-heading"><h2>วัตถุดิบคงเหลือ</h2>          <form className="inventory-search" method="get"><input type="hidden" name="branch" value={branch.id} /><input type="hidden" name="archived" value={params.archived ?? ""} /><label className="sr-only" htmlFor="ingredient-search">ค้นหาวัตถุดิบ</label><input id="ingredient-search" name="q" defaultValue={params.q} placeholder="ค้นหาชื่อวัตถุดิบ" maxLength={100} /><button className="secondary-button" type="submit">ค้นหา</button></form><div className="inventory-actions">
             <Link href={`${branchUrl}${params.archived === "1" ? "" : "&archived=1"}`}>{params.archived === "1" ? "ดูที่ใช้งาน" : "ดูที่ปิดใช้งาน"}</Link>
             <InventoryDialog title="บันทึกสต็อก"><p>สาขา {branch.name} · ใช้หน่วยหลักเดียวกับสูตรอาหาร</p><StockMovementForm key={branch.id} branchId={branch.id} ingredients={options} requestId={randomUUID()} /></InventoryDialog>
             {scope.canManageShared ? <InventoryDialog title="เพิ่มวัตถุดิบ" primary><p>ชื่อและหน่วยใช้ร่วมกันทุกสาขา ส่วนยอดและราคาทุนแยกตามสาขา</p><IngredientForm /></InventoryDialog> : null}
           </div></header>
-          <form className="inventory-search" method="get"><input type="hidden" name="branch" value={branch.id} /><input type="hidden" name="archived" value={params.archived ?? ""} /><label className="sr-only" htmlFor="ingredient-search">ค้นหาวัตถุดิบ</label><input id="ingredient-search" name="q" defaultValue={params.q} placeholder="ค้นหาชื่อวัตถุดิบ" maxLength={100} /><button className="secondary-button" type="submit">ค้นหา</button></form>
+
           {visible.length === 0 && <div className="inventory-empty-state">
             <span aria-hidden="true">+</span>
             <strong>{params.q ? "ไม่พบวัตถุดิบที่ตรงกับคำค้น" : params.archived === "1" ? "ยังไม่มีวัตถุดิบที่ปิดใช้งาน" : "ยังไม่มีวัตถุดิบในคลัง"}</strong>
@@ -70,10 +72,9 @@ export default async function InventoryPage({ searchParams }: { searchParams: Pr
             const quantity = balance?.quantity ?? new Prisma.Decimal(0);
             const low = quantity.lte(balance?.lowStockThreshold ?? 0);
             const priceUnit = item.unit === "PIECE" ? 1 : 1000;
-            return <article className="ingredient-card" key={item.id}>
-              <div className="ingredient-heading"><div><h3>{item.name}</h3><small>{balance?.averageCostSatang != null ? `ทุนเฉลี่ย ${costBaht(balance.averageCostSatang.times(priceUnit).toString())} / ${priceUnit === 1000 ? "1,000 " : "1 "}${unitLabels[item.unit]}` : "ยังไม่มีราคาทุน · รับเข้าพร้อมต้นทุนเพื่อเริ่มคำนวณ"}</small></div>
-                <div className={low ? "stock-quantity low" : "stock-quantity"}><strong>{stockNumber(quantity.toString())}</strong><span>{unitLabels[item.unit]}</span>{low && <small>{quantity.lt(0) ? "ยอดติดลบ" : "ถึงจุดเตือน"}</small>}</div>
-              </div>
+            return <article className={`ingredient-card${low ? " ingredient-low" : ""}`} key={item.id}>
+              <span className="ingredient-status">{low ? quantity.lt(0) ? "ยอดติดลบ" : "ถึงจุดเตือน" : "ปกติ"}</span>
+              <div className="ingredient-heading"><h3>{item.name}</h3><div className={low ? "stock-quantity low" : "stock-quantity"}><strong>{stockNumber(quantity.toString())}</strong><span>{unitLabels[item.unit]}</span></div><small>{balance?.averageCostSatang != null ? `ทุนเฉลี่ย ${costBaht(balance.averageCostSatang.times(priceUnit).toString())} / ${priceUnit === 1000 ? "1,000 " : "1 "}${unitLabels[item.unit]}` : "ยังไม่มีราคาทุน · รับเข้าพร้อมต้นทุนเพื่อเริ่มคำนวณ"}</small></div>
               <details><summary aria-label={`จัดการวัตถุดิบ ${item.name}`}>⋯</summary><div className="ingredient-settings">
                 {item.isActive && <InventoryDialog title="ตั้งจุดเตือน"><StockThresholdForm key={balance?.lowStockThreshold.toString() ?? "0"} branchId={branch.id} ingredientId={item.id} threshold={balance?.lowStockThreshold.toString() ?? "0"} unit={unitLabels[item.unit]} /></InventoryDialog>}
                 {scope.canManageShared ? <><InventoryDialog title="แก้ไขข้อมูล"><IngredientForm key={item.name} ingredient={{ id: item.id, name: item.name, unit: item.unit }} /></InventoryDialog><IngredientToggle id={item.id} active={item.isActive} /></> : <small>ชื่อและสถานะวัตถุดิบเป็นข้อมูลกลาง ให้ผู้ดูแลทุกสาขาแก้ไข</small>}
@@ -89,7 +90,7 @@ export default async function InventoryPage({ searchParams }: { searchParams: Pr
             <td>{movement.createdAt.toLocaleString("th-TH", { timeZone: branch.timezone, dateStyle: "short", timeStyle: "short" })}<small>{movement.actorName ?? "ระบบออเดอร์"}</small></td>
             <td>{movement.ingredient.name}<small>{unitLabels[movement.ingredient.unit]}</small></td>
             <td>{movementLabels[movement.type]}<small>{movement.reason}</small></td>
-            <td>{movement.quantity.gt(0) ? "+" : ""}{stockNumber(movement.quantity.toString())}</td>
+            <td className={movement.quantity.lt(0) ? "stock-out" : "stock-in"}>{movement.quantity.gt(0) ? "+" : ""}{stockNumber(movement.quantity.toString())}</td>
             <td>{stockNumber(movement.balanceAfter.toString())}</td>
             <td>{movement.receiptCostSatang != null ? costBaht(movement.receiptCostSatang) : movement.unitCostSatang != null ? costBaht(movement.quantity.abs().times(movement.unitCostSatang).toString()) : "ยังไม่ทราบ"}</td>
           </tr>)}
@@ -98,4 +99,8 @@ export default async function InventoryPage({ searchParams }: { searchParams: Pr
       </section>
     </main>
   </AppShell>;
+}
+
+function InventoryMetricIcon({ tone }: { tone: "active" | "low" | "value" }) {
+ return <span className={`inventory-metric-icon ${tone}`}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{tone === "value" ? <><rect x="3" y="5" width="18" height="15" rx="2" /><path d="M3 8h18M16 12h5v5h-5zM6 3h12" /></> : <><path d="m12 3 9 5v9l-9 5-9-5V8l9-5ZM3 8l9 5 9-5M12 13v9M7 5.8l9 5" />{tone === "low" ? <path d="M15 16h5" /> : null}</>}</svg></span>;
 }
