@@ -77,7 +77,7 @@ export default async function MenuPage({ searchParams }: { searchParams: Promise
               {organization.categories.length ? organization.categories.map((category) => (
                 <div className={category.isActive ? "category-summary" : "category-summary is-inactive"} key={category.id}>
                   <div><strong>{category.name}</strong><span>{category._count.menuItems} เมนู{category.isActive ? "" : " · ปิดใช้งาน"}</span></div>
-                  <div className="menu-category-actions">{category.isActive ? <MenuDialog title="แก้ไขหมวดหมู่" trigger={<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m16 3 5 5-12 12-6 1 1-6L16 3ZM14 5l5 5" /></svg>}><CategoryForm category={{ id: category.id, name: category.name }} /></MenuDialog> : null}
+                  <div className="menu-category-actions">{category.isActive ? <MenuDialog title="แก้ไขหมวดหมู่" trigger={<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 3H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7" /><path d="M18.375 2.625a1 1 0 013 3l-9.013 9.014a2 2 0 01-.853.505l-2.873.84a.5.5 0 01-.62-.62l.84-2.873a2 2 0 01.506-.852z" /></svg>}><CategoryForm category={{ id: category.id, name: category.name }} /></MenuDialog> : null}
                   <CategoryDeleteButton categoryId={category.id} categoryName={category.name} isActive={category.isActive} /></div>
                 </div>
               )) : <p className="empty-state">ยังไม่มีหมวดหมู่ เริ่มเพิ่มหมวดแรกได้ด้านล่าง</p>}
