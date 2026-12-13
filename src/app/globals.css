@@ -1856,3 +1856,8 @@ h2 { margin-bottom: 0; font-size: 24px; letter-spacing: -0.035em; }
 .dashboard-reference .setup-progress-panel .panel-heading h2,
 .dashboard-reference .activity-panel .panel-heading h2 { font-size: 20px; font-weight: 600; }
 .dashboard-reference .setup-progress-panel progress { height: 10px; }
+/* Setup progress linear fill across browser engines. */
+.dashboard-reference .setup-progress-panel progress { appearance: none; -webkit-appearance: none; border: 0; border-radius: 6px; overflow: hidden; background: #e4e7e5; }
+.dashboard-reference .setup-progress-panel progress::-webkit-progress-bar { background: #e4e7e5; border-radius: 6px; }
+.dashboard-reference .setup-progress-panel progress::-webkit-progress-value { background: linear-gradient(90deg, #16533f, #3ca27e); border-radius: 6px; }
+.dashboard-reference .setup-progress-panel progress::-moz-progress-bar { background: linear-gradient(90deg, #16533f, #3ca27e); border-radius: 6px; }
