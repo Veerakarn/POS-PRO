@@ -100,3 +100,5 @@
 .menu-reference .menu-card-price-actions > strong { font-size: 16px; line-height: 24px; }
 .menu-reference .menu-admin-grid > .branch-panel > .primary-button { font-size: 16px; }
 .menu-reference .menu-card-copy > .menu-card-meta { height: auto; min-height: 20px; transform: none; }
+/* Lift menu metadata slightly without moving the price or action dots. */
+.menu-reference .menu-card-copy > .menu-card-meta { transform: translateY(-4px); }
