@@ -1853,3 +1853,5 @@ h2 { margin-bottom: 0; font-size: 24px; letter-spacing: -0.035em; }
 @media (min-width: 1001px) {
   .dashboard-reference .dashboard-sales-layout { grid-template-columns: minmax(0, 1fr) 200px; }
 }
+.dashboard-reference .setup-progress-panel .panel-heading h2,
+.dashboard-reference .activity-panel .panel-heading h2 { font-size: 20px; font-weight: 600; }
