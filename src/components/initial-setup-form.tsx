@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
+import Link from "next/link";
 
 import { createInitialOrganization, registerOrganization, type SetupState } from "@/app/setup/actions";
 
@@ -73,9 +74,12 @@ export function InitialSetupForm({ requiresSetupToken = false, mode = "setup" }:
         </label>
       ) : null}
       {state.error ? <p className="form-error" role="alert">{state.error}</p> : null}
+      <div className="setup-form-footer">
       <button className="primary-button setup-submit" disabled={isPending} type="submit">
         {isPending ? "กำลังสร้างบัญชีและร้าน…" : mode === "register" ? "สร้างบัญชีและร้านใหม่" : "สร้างร้านและสาขาแรก"}
       </button>
+      {mode === "register" ? <p>มีบัญชีแล้ว? <Link href="/login">เข้าสู่ระบบ</Link></p> : null}
+      </div>
     </form>
   );
 }

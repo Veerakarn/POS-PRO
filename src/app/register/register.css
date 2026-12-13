@@ -1,0 +1,40 @@
+.register-reference { grid-template-columns: minmax(360px, .8fr) minmax(520px, 1.2fr); background: #edf4ef; }
+.register-reference .setup-intro { position: relative; justify-content: flex-start; overflow: hidden; padding: 44px clamp(32px,4.5vw,70px); background: linear-gradient(155deg,#0e2e24,#195840); }
+.register-reference .setup-intro::after { content: ""; position: absolute; width: 600px; height: 600px; right: -430px; bottom: -240px; border: 1px solid #aad7b51c; border-radius: 50%; box-shadow: 0 0 0 55px #aad7b509,0 0 0 110px #aad7b509,0 0 0 165px #aad7b509; pointer-events: none; }
+.register-brand { display: flex; align-items: center; gap: 12px; color: white; position: relative; z-index: 1; }
+.register-brand img { border-radius: 7px; }
+.register-brand strong { font-size: 16px; font-weight: 600; }
+.register-story { position: relative; z-index: 1; margin-block: auto; padding: 65px 0; }
+.register-story > .eyebrow { color: #d6bf7d; font-size: 12px; display: flex; align-items: center; gap: 10px; }
+.register-story > .eyebrow::before { content: ""; width: 20px; height: 1px; background: #d6bf7d; }
+.register-reference .register-story h1 { font-size: clamp(32px,3.3vw,48px); font-weight: 600; line-height: 1.25; letter-spacing: -.02em; margin: 18px 0 22px; }
+.register-story h1 span { color: #a8dfbd; }
+.register-story > p:not(.eyebrow) { color: #c6dfd0; font-size: 14px; line-height: 1.8; margin: 0; }
+.register-steps-title { display: flex; align-items: center; gap: 12px; font-size: 13px; font-weight: 500; color: #bdd8c8; margin: 36px 0 14px; }
+.register-steps-title::after { content: ""; height: 1px; flex: 1; background: #ffffff20; }
+.register-steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.register-steps li { display: flex; align-items: center; gap: 13px; padding: 12px 10px; border: 1px solid transparent; border-radius: 10px; }
+.register-steps li.current { background: #b1e3c01a; border-color: #b1e3c044; }
+.register-steps li > b { display: grid; place-items: center; width: 34px; height: 34px; flex-shrink: 0; border-radius: 50%; background: #ffffff12; color: #d3e6d9; font-size: 12px; font-weight: 500; }
+.register-steps li.current > b { background: #a8dfbd; color: #174a35; }
+.register-steps strong { display: block; font-size: 14px; font-weight: 600; }
+.register-steps small { display: block; font-size: 12px; color: #bdd8c8; margin-top: 3px; }
+.register-steps li > span { margin-left: auto; white-space: nowrap; padding: 3px 6px; border-radius: 4px; background: #ffffff10; color: #c9e5d4; font-size: 11px; }
+.register-intro-footer { position: relative; z-index: 1; padding-top: 18px; border-top: 1px solid #ffffff22; color: #adcbbc; font-size: 10px; letter-spacing: .16em; }
+.register-reference .setup-card { width: min(calc(100% - 80px),660px); padding: 34px 38px; margin: 50px auto; border-radius: 22px; border-color: #d9e6dd; }
+.register-reference .setup-card-heading { margin-bottom: 26px; }
+.register-reference .setup-card-heading > .eyebrow { display: inline-block; padding: 4px 9px; background: #e7f3e9; color: #17533f; border-radius: 5px; font-size: 12px; letter-spacing: 0; margin: 0 0 10px; }
+.register-reference .setup-card-heading h2 { color: #193d2c; font-size: 30px; font-weight: 600; }
+.register-reference .setup-card-heading > p:not(.eyebrow) { font-size: 13px; color: #647d6e; }
+.register-reference .setup-form { gap: 22px; }
+.register-reference .setup-form section > .eyebrow { display: flex; align-items: center; gap: 12px; color: #17533f; font-size: 13px; font-weight: 600; letter-spacing: 0; margin: 0 0 5px; }
+.register-reference .setup-form section > .eyebrow::after { content: ""; height: 1px; flex: 1; background: #e1ebe4; }
+.register-reference .setup-form label { font-size: 13px; font-weight: 600; }
+.register-reference .setup-form input { background: #f6faf7; border-color: #cfdfd5; border-radius: 7px; font-size: 13px; font-weight: 400; }
+.register-reference .setup-form small { color: #758a7d; font-size: 12px; }
+.register-reference .setup-form-footer { display: flex; align-items: center; justify-content: space-between; gap: 16px; border-top: 1px solid #e1ebe4; padding-top: 18px; }
+.register-reference .setup-submit { width: auto; min-width: 205px; min-height: 44px; background: #17533f; border-color: #17533f; font-size: 14px; font-weight: 600; box-shadow: none; }
+.setup-form-footer > p { font-size: 13px; margin: 0; color: #647d6e; }
+.setup-form-footer > p a { color: #17533f; font-weight: 600; }
+@media (max-width: 1000px) { .register-reference { grid-template-columns: minmax(300px,.8fr) minmax(430px,1.2fr); } .register-reference .setup-intro { padding: 32px 26px; } .register-reference .setup-card { width: calc(100% - 40px); padding: 28px 24px; } .register-reference .setup-form-footer { flex-wrap: wrap; } }
+@media (max-width: 760px) { .register-reference { display: block; } .register-reference .setup-intro { min-height: 0; padding: 26px; } .register-story { padding: 28px 0; } .register-reference .register-story h1 { font-size: 32px; } .register-steps,.register-steps-title,.register-intro-footer { display: none; } .register-reference .setup-card { margin: 24px auto; width: calc(100% - 32px); } .register-reference .form-grid { grid-template-columns: 1fr; } .register-reference .setup-submit { width: 100%; } }
