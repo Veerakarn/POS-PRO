@@ -69,7 +69,6 @@ export default async function MenuPage({ searchParams }: { searchParams: Promise
           </div>
           <MenuDialog title="+ เพิ่มเมนูใหม่" primary><MenuItemForm categories={activeCategories} /></MenuDialog>
         </header>
-        <p className="menu-image-credit">ภาพตัวอย่างต้มยำสำหรับเมนูที่ยังไม่มีรูป จาก <a href="https://www.phuket.net/directory/profile/green-tamarind-kitchen/" target="_blank" rel="noreferrer">Phuket.net</a> · สามารถอัปโหลดรูปอาหารของร้านแทนได้</p>
         <section className="menu-admin-grid">
           <article className="branch-panel">
             <div className="panel-heading"><div><h2>หมวดหมู่ทั้งหมด</h2></div></div>
