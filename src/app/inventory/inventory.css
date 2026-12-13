@@ -39,3 +39,7 @@
 .inventory-reference .stock-in { color: #17533f; }
 @media (max-width: 1100px) { .inventory-reference .ingredient-list { grid-template-columns: repeat(2,minmax(0,1fr)); } .inventory-reference .inventory-toolbar { flex-wrap: wrap; } }
 @media (max-width: 600px) { .inventory-reference .ingredient-list { grid-template-columns: 1fr; } .inventory-reference .inventory-section-heading .inventory-search { flex-basis: 100%; } }
+/* Branch selection uses compact rounded rectangles. */
+.inventory-reference .inventory-toolbar .branch-switcher { display: flex; gap: 8px; }
+.inventory-reference .inventory-toolbar .branch-switcher > .filter-button { display: inline-flex; align-items: center; justify-content: center; min-height: 34px; padding: 6px 16px; border: 1px solid #dce6df; border-radius: 7px; background: #fff; color: #17533f; font-size: 14px; font-weight: 600; box-shadow: none; }
+.inventory-reference .inventory-toolbar .branch-switcher > .filter-button.active { color: #fff; background: #17533f; border-color: #17533f; }

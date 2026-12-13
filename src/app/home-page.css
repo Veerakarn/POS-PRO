@@ -37,3 +37,7 @@
 .home-welcome h1 { font-size: 32px; }
 .home-welcome p, .home-module p, .home-summary-grid span, .home-shortcuts a span { font-size: 16px; }
 .home-bottom-grid h2 { font-size: 20px; }
+/* Desktop module actions; preserve tablet and mobile sizes. */
+@media (min-width: 1001px) and (pointer: fine) {
+  .home-module > a { font-size: 16px; }
+}
