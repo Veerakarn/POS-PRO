@@ -99,11 +99,11 @@ export default async function MenuPage({ searchParams }: { searchParams: Promise
                   // eslint-disable-next-line @next/next/no-img-element
                   <img alt={item.name} src={item.imageUrl || "https://cdn.phuket.net/bucket/directory/size/600/400/2016/01/100741-003.jpg"} loading="lazy" width={360} height={180} />
                 ) : "🍽️"}</div>
-                <div className="menu-card-copy"><div className="menu-card-name-price"><h3>{item.name}</h3><strong>{formatBaht(item.priceSatang)}</strong></div><div className="menu-card-meta"><small>{item.sku || "—"}</small><span>{item.category.name}</span></div>
-                <MenuItemEditor
+                <div className="menu-card-copy"><div className="menu-card-name-price"><h3>{item.name}</h3></div><div className="menu-card-meta"><small>{item.sku || "—"}</small><span>{item.category.name}</span></div>
+                <div className="menu-card-price-actions"><strong>{formatBaht(item.priceSatang)}</strong><MenuItemEditor
                   categories={organization.categories.filter((category) => category.isActive).map(({ id, name }) => ({ id, name }))}
                   item={item}
-                />
+                /></div>
                 </div>
               </article>
             ))}
