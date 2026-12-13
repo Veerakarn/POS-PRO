@@ -154,7 +154,7 @@ export default async function DashboardPage() {
   const hasProduction = organization.branches.some((branch) => branch._count.stations > 0 && branch._count.printers > 0);
   const setupCompleted = [true, hasTables, hasMenu, hasProduction].filter(Boolean).length;
   const metrics = [
-    { label: "สาขาที่ดูแล", value: String(organization.branches.length), change: scope.allBranches ? "ทุกสาขาในองค์กร" : "ตามสิทธิ์ที่ได้รับ", href: "#managed-branches" },
+    { label: "สาขาที่ดูแล", value: String(organization.branches.length), change: scope.allBranches ? "ทุกสาขาในองค์กร" : "ตามสิทธิ์ที่ได้รับ", href: userHasPermission(user.roleAssignments, "branch.manage") ? "/settings/branches" : undefined },
 
     { label: "โต๊ะที่ตั้งค่าแล้ว", value: String(tableCount), change: "พร้อมเปิดใช้งานหน้าขาย", href: userHasPermission(user.roleAssignments, "table.manage") ? "/settings/tables" : userHasPermission(user.roleAssignments, "pos.use") ? "/pos" : null },
     { label: "คำขอจากโต๊ะ", value: String(pendingServiceRequests), change: "เรียกพนักงานและเช็กบิล", href: userHasPermission(user.roleAssignments, "service.manage") ? "/requests" : null },
@@ -184,21 +184,6 @@ export default async function DashboardPage() {
           })}
         </section>
         </div>
-        <details className="dashboard-panel managed-branches-details"><summary>สาขาที่ดูแล</summary><section id="managed-branches" aria-labelledby="managed-branches-title">
-          <h2 id="managed-branches-title">สาขาที่ดูแล</h2>
-          {organization.branches.length ? organization.branches.map((branch) => (
-            <article key={branch.id} className="dashboard-panel">
-              <h3>{branch.name}</h3>
-              <div className="inventory-actions">
-                {userHasPermission(user.roleAssignments, "pos.use", branch.id) ? <Link className="secondary-button" href={`/pos/${branch.id}`}>Counter POS</Link> : null}
-                {userHasPermission(user.roleAssignments, "kitchen.view", branch.id) ? <Link className="secondary-button" href={`/kitchen/${branch.id}`}>ครัวและบาร์</Link> : null}
-                {userHasPermission(user.roleAssignments, "inventory.manage", branch.id) ? <Link className="secondary-button" href={`/inventory?branch=${encodeURIComponent(branch.id)}`}>วัตถุดิบ / ต้นทุน</Link> : null}
-                {userHasPermission(user.roleAssignments, "branch.manage") ? <Link className="secondary-button" href="/settings/branches">จัดการสาขา</Link> : null}
-              </div>
-            </article>
-          )) : <p>ยังไม่มีสาขาที่ได้รับสิทธิ์</p>}
-        </section>
-        </details>
         <section className="dashboard-grid">
           <article className="dashboard-panel setup-progress-panel">
             <div className="panel-heading">
