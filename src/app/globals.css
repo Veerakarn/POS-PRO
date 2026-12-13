@@ -1868,3 +1868,6 @@ h2 { margin-bottom: 0; font-size: 24px; letter-spacing: -0.035em; }
 .dashboard-reference .setup-checklist > li > span svg { visibility: hidden; }
 .dashboard-reference .setup-checklist > li.complete > span { background: #499c7b; border-color: #499c7b; color: white; }
 .dashboard-reference .setup-checklist > li.complete > span svg { visibility: visible; }
+.dashboard-reference .setup-checklist > li > div > strong { font-size: 16px; font-weight: 500; }
+/* Setup checklist titles only; retain the helper-text styling. */
+.dashboard-reference .setup-checklist > li > div > strong { font-size: 16px; font-weight: 500; }
