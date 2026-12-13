@@ -1896,3 +1896,81 @@ h2 { margin-bottom: 0; font-size: 24px; letter-spacing: -0.035em; }
 .app-shell .dashboard-page.dashboard-reference .metric-card > p { padding-right: 30px; }
 .app-shell .dashboard-page.dashboard-reference .metric-card .dashboard-metric-icon-frame { display: grid; place-items: center; color: #17533f; }
 .app-shell .dashboard-page.dashboard-reference .metric-card .dashboard-metric-icon-frame.is-alert { color: #ff3f46; }
+/* Reusable filled branch selector: use branch-fill-button or the existing branch-switcher. */
+.app-shell .branch-switcher > .filter-button,
+.branch-fill-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 7px 18px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: #e7f3ec;
+  color: #17533f;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: none;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+.app-shell .branch-switcher > .filter-button:hover,
+.branch-fill-button:hover { background: #d4eadd; color: #17533f; }
+.app-shell .branch-switcher > .filter-button.active,
+.app-shell .branch-switcher > .filter-button[aria-current="page"],
+.branch-fill-button.active,
+.branch-fill-button[aria-pressed="true"] { background: #17533f; border-color: #17533f; color: #fff; }
+.app-shell .branch-switcher > .filter-button:focus-visible,
+.branch-fill-button:focus-visible { outline: 2px solid #499c7b; outline-offset: 3px; }
+.branch-fill-button:disabled { opacity: .45; cursor: not-allowed; }
+@media (prefers-reduced-motion: reduce) {
+ .app-shell .branch-switcher > .filter-button, .branch-fill-button { transition: none; }
+}
+/* Shared branch filter buttons. Use .branch-filter-button and .active (or aria-pressed/current). */
+.branch-filter-button,
+.app-shell .branch-switcher > .filter-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 7px 18px;
+  box-sizing: border-box;
+  border: 1px solid #dce6df;
+  border-radius: 7px;
+  background: #fff;
+  color: #17533f;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+  text-decoration: none;
+  box-shadow: none;
+  cursor: pointer;
+  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+}
+.branch-filter-button:is(.active,[aria-pressed="true"],[aria-current="page"]),
+.app-shell .branch-switcher > .filter-button.active {
+  background: #17533f;
+  border-color: #17533f;
+  color: #fff;
+}
+.branch-filter-button:not(.active):not([aria-pressed="true"]):not([aria-current="page"]):hover:not(:disabled),
+.app-shell .branch-switcher > .filter-button:not(.active):hover {
+  background: #eff7f1;
+  border-color: #a6d4ba;
+  color: #17533f;
+}
+.branch-filter-button:focus-visible,
+.app-shell .branch-switcher > .filter-button:focus-visible { outline: 2px solid #499c7b; outline-offset: 3px; }
+.branch-filter-button:disabled { opacity: .45; cursor: not-allowed; }
+.app-shell .branch-switcher { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+@media (prefers-reduced-motion: reduce) {
+  .branch-filter-button, .app-shell .branch-switcher > .filter-button { transition: none; }
+}
