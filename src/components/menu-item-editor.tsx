@@ -47,7 +47,7 @@ export function MenuItemEditor({
 
   if (!isEditing) {
     return (
-      <details className="menu-card-actions"><summary aria-label={`จัดการเมนู ${item.name}`}>⋯</summary><div className="menu-card-action-popover">
+      <details className="menu-card-actions"><summary aria-label={`จัดการเมนู ${item.name}`}><svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><circle cx="3" cy="9" r="1.5" /><circle cx="9" cy="9" r="1.5" /><circle cx="15" cy="9" r="1.5" /></svg></summary><div className="menu-card-action-popover">
         <button className="secondary-button compact" onClick={() => setIsEditing(true)} type="button">แก้ไข</button>
         <form action={archiveAction}>
           <input name="menuItemId" type="hidden" value={item.id} />
