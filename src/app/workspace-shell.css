@@ -173,3 +173,7 @@
 /* Selected submenu: rounded highlight and marker aligned to the heading icon. */
 .workspace-shell.navigation-open .sidebar-link.active { position: relative; min-height: 42px; background: #499c7b; border-color: transparent; border-radius: 9px; box-shadow: none; color: #fff; }
 .workspace-shell.navigation-open .sidebar-link.active::before { content: ""; position: absolute; left: 20px; top: 50%; transform: translateY(-50%); width: 4px; height: 24px; border-radius: 3px; background: #a4edb8; }
+/* The landing page has no workspace sidebar. */
+.app-shell.workspace-shell.landing-shell { display: block; grid-template-columns: minmax(0, 1fr); }
+.workspace-shell.landing-shell > .app-sidebar, .workspace-shell.landing-shell > .workspace-menu-backdrop { display: none; }
+.workspace-shell.landing-shell > .app-shell-content { width: 100%; margin-left: 0; }
