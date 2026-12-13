@@ -52,7 +52,7 @@
 .menu-reference .admin-menu-card > .menu-card-actions { right: 12px; }
 .menu-reference .admin-menu-card > .menu-card-actions > summary { justify-items: end; }
 /* Compact two-row menu caption matching the reference card. */
-.menu-reference .admin-menu-card > .menu-card-copy { min-height: 64px; padding: 9px 12px 10px; }
+.menu-reference .admin-menu-card > .menu-card-copy { min-height: 70px; padding: 9px 12px 10px; }
 .menu-reference .menu-card-name-price { gap: 8px; }
 .menu-reference .menu-card-name-price h3,
 .menu-reference .menu-card-name-price > strong { font-size: 14px; line-height: 20px; }
