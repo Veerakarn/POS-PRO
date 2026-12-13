@@ -86,3 +86,5 @@
 .app-shell .menu-reference .admin-menu-card .menu-card-price-actions > details.menu-card-actions > summary { display: flex; align-items: center; justify-content: center; width: 24px; height: 18px; min-height: 0; padding: 0; margin: 0; border: 0; box-sizing: border-box; }
 /* Keep dots centered under the price without the legacy forced padding. */
 .menu-reference .menu-card-copy > .menu-card-price-actions { align-items: center; }
+/* Place menu metadata immediately beneath the name without moving price actions. */
+.menu-reference .menu-card-copy > .menu-card-meta { align-self: start; transform: translateY(-6px); }
