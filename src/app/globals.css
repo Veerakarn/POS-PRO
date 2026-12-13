@@ -1886,3 +1886,7 @@ h2 { margin-bottom: 0; font-size: 24px; letter-spacing: -0.035em; }
 .app-shell .dashboard-page.dashboard-reference .activity-item > div { min-width: 0; }
 .app-shell .dashboard-page.dashboard-reference .activity-item strong { font-size: 16px; font-weight: 600; line-height: 1.5; }
 .app-shell .dashboard-page.dashboard-reference .activity-item small { margin-top: 3px; font-size: 12px; font-weight: 400; color: #888; }
+/* Timeline connectors between recent-activity icon containers. */
+.app-shell .dashboard-page.dashboard-reference .activity-panel .activity-item { position: relative; }
+.app-shell .dashboard-page.dashboard-reference .activity-panel .activity-item:not(:last-child)::before { content: ""; position: absolute; left: 19px; top: 50%; bottom: calc(-20px - 50%); width: 2px; background: #e1e7e3; pointer-events: none; }
+.app-shell .dashboard-page.dashboard-reference .activity-icon-placeholder { position: relative; z-index: 1; }
