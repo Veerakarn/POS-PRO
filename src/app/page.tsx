@@ -1,76 +1,38 @@
+import Image from "next/image";
 import Link from "next/link";
-
 import { AppShell } from "@/components/app-shell";
+import { PosIcon } from "@/components/pos-icon";
+import "./home-page.css";
 
 const modules = [
-  {
-    href: "/pos",
-    eyebrow: "Front of house",
-    title: "Counter POS",
-    description: "เปิดโต๊ะ รับออเดอร์ เช็กบิล และรับชำระเงินจากจุดเดียว",
-    icon: "▦",
-  },
-  {
-    href: "/q/demo/a01",
-    eyebrow: "Customer experience",
-    title: "QR Ordering",
-    description: "ประสบการณ์สั่งอาหารที่ตอบสนองทั้งโทรศัพท์และแท็บเล็ต",
-    icon: "⌁",
-  },
-  {
-    href: "/dashboard",
-    eyebrow: "Owner & manager",
-    title: "Back office",
-    description: "ภาพรวมสาขา เมนู จุดผลิต และความพร้อมของระบบ",
-    icon: "◒",
-  },
+  { href: "/pos", title: "Counter", description: "เปิดโต๊ะ รับออเดอร์ เช็กบิล และรับชำระเงิน", action: "เปิดหน้าเคาน์เตอร์", icon: "tables" as const },
+  { href: "/q/demo/a01", title: "QR Ordering", description: "ระบบสั่งอาหารบนสมาร์ตโฟนและแท็บเล็ต", action: "เปิดหน้ารายการ", icon: "qr" as const },
+  { href: "/dashboard", title: "Back Office", description: "ภาพรวมสาขา เมนู จุดผลิต และความพร้อมของระบบ", action: "เปิดภาพรวมร้าน", icon: "receipt" as const },
+];
+const shortcuts = [
+  { href: "/settings/menu", title: "จัดการเมนูและราคา", icon: "food" as const },
+  { href: "/settings/tables", title: "จัดการโต๊ะและ QR", icon: "qr" as const },
+  { href: "/settings/staff", title: "พนักงานและสิทธิ์", icon: "guests" as const },
+  { href: "/reports", title: "รายงานยอดขาย", icon: "receipt" as const },
 ];
 
 export default function HomePage() {
-  return (
-    <AppShell>
-      <main className="home-page">
-        <section className="hero">
-          <div>
-            <p className="eyebrow">Restaurant operations, built to scale </p>
-            <h1>ทุกจังหวะของร้าน<br />อยู่ในระบบเดียว</h1>
-            <p className="hero-copy">
-              POS@PRO เชื่อมการสั่งอาหารจาก QR หน้าร้าน ครัว บาร์ งานพิมพ์ และข้อมูลของทุกสาขาเข้าด้วยกัน
-            </p>
-            <div className="hero-actions">
-              <Link className="primary-button" href="/pos">เปิด Counter POS</Link>
-              <Link className="secondary-button" href="/q/demo/a01">ดู QR Ordering</Link>
-            </div>
-          </div>
-          <div className="hero-stat-card">
-            <div className="stat-label"><span className="live-dot" /> ระบบออนไลน์</div>
-            <div className="hero-stat"><strong>3</strong><span>ช่องทางการทำงาน</span></div>
-            <div className="hero-stat"><strong>∞</strong><span>สาขาและจุดผลิต</span></div>
-            <p>ออกแบบสำหรับ Neon, realtime events และเครื่องพิมพ์ภายในร้าน</p>
-          </div>
-        </section>
-
-        <section className="module-section">
-          <div className="section-heading">
-            <div>
-              <p className="eyebrow">Milestone 1</p>
-              <h2>จุดเริ่มต้นของการทำงานจริง</h2>
-            </div>
-            <p>โครงหน้าจอและ schema พร้อมขยายสู่ข้อมูลจริงจาก Neon</p>
-          </div>
-          <div className="module-grid">
-            {modules.map((module) => (
-              <Link className="module-card" href={module.href} key={module.title}>
-                <span className="module-icon">{module.icon}</span>
-                <p className="eyebrow">{module.eyebrow}</p>
-                <h3>{module.title}</h3>
-                <p>{module.description}</p>
-                <span className="card-arrow">เปิดหน้าจอ →</span>
-              </Link>
-            ))}
-          </div>
-        </section>
-      </main>
-    </AppShell>
-  );
+  return <AppShell><main className="home-reference">
+    <section className="home-welcome">
+      <Image src="/restaurant-welcome.webp" alt="บรรยากาศภายในร้าน" fill priority sizes="(max-width: 760px) 100vw, 1400px" />
+      <div><h1>ยินดีต้อนรับสู่ F.A.A</h1><p>ทุกจังหวะของร้านอยู่ในระบบเดียว</p></div>
+    </section>
+    <section className="home-modules" aria-label="เลือกส่วนการทำงาน">{modules.map(module => <article className="home-module" key={module.href}>
+      <div className="home-module-title"><span className="home-icon"><PosIcon name={module.icon} /></span><h2>{module.title}</h2></div>
+      <p>{module.description}</p><Link href={module.href}>{module.action}<PosIcon name="arrow" /></Link>
+    </article>)}</section>
+    <div className="home-bottom-grid">
+      <section className="home-summary"><h2>ภาพรวมร้านวันนี้</h2><div className="home-summary-grid">
+        <Link href="/reports"><PosIcon name="receipt" /><span>ยอดขายวันนี้</span><strong>—</strong></Link>
+        <Link href="/requests"><PosIcon name="food" /><span>คำขอจากโต๊ะ</span><strong>— <small>รายการ</small></strong></Link>
+        <Link href="/settings/printers"><PosIcon name="qr" /><span>Print Agent</span><strong>— <small>เครื่อง</small></strong></Link>
+      </div><p className="home-summary-note">เข้าสู่ระบบเพื่อดูข้อมูลล่าสุดของร้าน</p></section>
+      <section className="home-shortcuts"><h2>ตั้งค่าด่วน</h2><div>{shortcuts.map(item => <Link href={item.href} key={item.title}><PosIcon name={item.icon} /><span>{item.title}</span><b aria-hidden="true">›</b></Link>)}</div></section>
+    </div>
+  </main></AppShell>;
 }
