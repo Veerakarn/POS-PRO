@@ -1874,3 +1874,5 @@ h2 { margin-bottom: 0; font-size: 24px; letter-spacing: -0.035em; }
 /* Dashboard checklist and activity rows without dividers. */
 .dashboard-reference .setup-checklist > li,
 .dashboard-reference .activity-panel .activity-item { border: 0; }
+/* Override the older dashboard typography rule for checklist titles. */
+.app-shell .dashboard-page.dashboard-reference .setup-checklist > li > div > strong { font-size: 16px; font-weight: 600; }
