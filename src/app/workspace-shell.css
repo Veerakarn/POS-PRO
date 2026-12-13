@@ -168,3 +168,5 @@
 .workspace-shell .account-trigger-name{font-size:14px}
 /* Topbar current page label. */
 .workspace-shell .workspace-header-brand .topbar-page-brand small{font-size:14px}
+/* Align submenu text with the group heading after its 20px icon and 10px gap. */
+.workspace-shell.navigation-open .sidebar-link { padding-left: 42px; }
