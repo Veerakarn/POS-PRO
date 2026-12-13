@@ -1847,3 +1847,5 @@ h2 { margin-bottom: 0; font-size: 24px; letter-spacing: -0.035em; }
 .login-page .login-card .access-link,
 .login-page .login-card .form-error,
 .login-page .login-card .form-success { font-size: 14px; }
+/* Requested sales-card width, constrained by the available dashboard column. */
+.dashboard-reference .dashboard-sales-card { width: 1195px; max-width: 100%; box-sizing: border-box; }
