@@ -48,3 +48,6 @@
 .menu-reference .menu-card-meta span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .menu-reference .admin-menu-card > .menu-card-actions { display: block; inset: auto 10px 8px auto; width: 24px; height: 24px; margin: 0; }
 .menu-reference .admin-menu-card > .menu-card-actions > summary { display: grid; place-items: center; width: 24px; height: 24px; padding: 0; margin: 0; }
+/* Align the action dots with the price's right edge. */
+.menu-reference .admin-menu-card > .menu-card-actions { right: 12px; }
+.menu-reference .admin-menu-card > .menu-card-actions > summary { justify-items: end; }
