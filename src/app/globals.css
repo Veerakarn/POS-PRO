@@ -1838,3 +1838,12 @@ h2 { margin-bottom: 0; font-size: 24px; letter-spacing: -0.035em; }
   .counter-reference .table-status { font-size: 10px; padding: 3px 5px; }
 }
 @media (max-width: 760px) { .counter-reference .pos-order-panel { min-height: 380px; } }
+/* Login: raise small copy and form labels to a 14px minimum. */
+.login-page .login-story .eyebrow,
+.login-page .login-story-points span,
+.login-page .login-story > small,
+.login-page .login-card .eyebrow,
+.login-page .login-card .access-form label,
+.login-page .login-card .access-link,
+.login-page .login-card .form-error,
+.login-page .login-card .form-success { font-size: 14px; }
