@@ -1890,3 +1890,9 @@ h2 { margin-bottom: 0; font-size: 24px; letter-spacing: -0.035em; }
 .app-shell .dashboard-page.dashboard-reference .activity-panel .activity-item { position: relative; }
 .app-shell .dashboard-page.dashboard-reference .activity-panel .activity-item:not(:last-child)::before { content: ""; position: absolute; left: 19px; top: 50%; bottom: calc(-20px - 50%); width: 2px; background: #e1e7e3; pointer-events: none; }
 .app-shell .dashboard-page.dashboard-reference .activity-icon-placeholder { position: relative; z-index: 1; }
+/* Small icon containers in dashboard summary cards. */
+.app-shell .dashboard-page.dashboard-reference .metric-card .dashboard-metric-icon-frame { position: absolute; top: 14px; right: 14px; display: block; width: 30px; height: 30px; padding: 0; border-radius: 8px; background: #e6f4e9; }
+.app-shell .dashboard-page.dashboard-reference .metric-card .dashboard-metric-icon-frame.is-alert { background: #ffdcde; }
+.app-shell .dashboard-page.dashboard-reference .metric-card > p { padding-right: 30px; }
+.app-shell .dashboard-page.dashboard-reference .metric-card .dashboard-metric-icon-frame { display: grid; place-items: center; color: #17533f; }
+.app-shell .dashboard-page.dashboard-reference .metric-card .dashboard-metric-icon-frame.is-alert { color: #ff3f46; }
