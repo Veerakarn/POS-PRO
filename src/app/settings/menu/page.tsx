@@ -1,3 +1,4 @@
+import "./menu.css";
 import { redirect } from "next/navigation";
 import { connection } from "next/server";
 
@@ -71,12 +72,12 @@ export default async function MenuPage({ searchParams }: { searchParams: Promise
         <p className="menu-image-credit">ภาพตัวอย่างต้มยำสำหรับเมนูที่ยังไม่มีรูป จาก <a href="https://www.phuket.net/directory/profile/green-tamarind-kitchen/" target="_blank" rel="noreferrer">Phuket.net</a> · สามารถอัปโหลดรูปอาหารของร้านแทนได้</p>
         <section className="menu-admin-grid">
           <article className="branch-panel">
-            <div className="panel-heading"><div><p className="eyebrow">หมวดหมู่</p><h2>{organization.categories.filter((category) => category.isActive).length} หมวดที่ใช้งาน</h2></div></div>
+            <div className="panel-heading"><div><h2>หมวดหมู่ทั้งหมด</h2></div></div>
             <div className="category-summary-list">
               {organization.categories.length ? organization.categories.map((category) => (
                 <div className={category.isActive ? "category-summary" : "category-summary is-inactive"} key={category.id}>
                   <div><strong>{category.name}</strong><span>{category._count.menuItems} เมนู{category.isActive ? "" : " · ปิดใช้งาน"}</span></div>
-                  <div className="menu-category-actions">{category.isActive ? <MenuDialog title="แก้ไขหมวดหมู่"><CategoryForm category={{ id: category.id, name: category.name }} /></MenuDialog> : null}
+                  <div className="menu-category-actions">{category.isActive ? <MenuDialog title="แก้ไขหมวดหมู่" trigger={<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m16 3 5 5-12 12-6 1 1-6L16 3ZM14 5l5 5" /></svg>}><CategoryForm category={{ id: category.id, name: category.name }} /></MenuDialog> : null}
                   <CategoryDeleteButton categoryId={category.id} categoryName={category.name} isActive={category.isActive} /></div>
                 </div>
               )) : <p className="empty-state">ยังไม่มีหมวดหมู่ เริ่มเพิ่มหมวดแรกได้ด้านล่าง</p>}
@@ -85,7 +86,7 @@ export default async function MenuPage({ searchParams }: { searchParams: Promise
           </article>
 
         <section className="menu-admin-list">
-          <div className="panel-heading"><div><p className="eyebrow">เมนูในระบบ</p><h2>{visibleItems.length} รายการ</h2></div></div>
+          <div className="panel-heading"><div><p className="eyebrow">เมนูทั้งหมด</p><h2>{visibleItems.length} รายการ</h2></div></div>
           <div className="menu-list-tools">
             <form action="/settings/menu" method="get" className="menu-search-form"><input type="hidden" name="categories" value={categoryQuery} /><label className="sr-only" htmlFor="menu-search">ค้นหาชื่อเมนู</label><input id="menu-search" name="q" defaultValue={q} placeholder="ค้นหาชื่อเมนู…" maxLength={100} /><button className="secondary-button" type="submit">ค้นหา</button></form>
             <MenuCategoryFilter categories={activeCategories} selected={categoryQuery ? selectedCategories.length ? selectedCategories : ["none"] : []} query={q} />
@@ -98,8 +99,7 @@ export default async function MenuPage({ searchParams }: { searchParams: Promise
                   // eslint-disable-next-line @next/next/no-img-element
                   <img alt={item.name} src={item.imageUrl || "https://cdn.phuket.net/bucket/directory/size/600/400/2016/01/100741-003.jpg"} loading="lazy" width={360} height={180} />
                 ) : "🍽️"}</div>
-                <div><span>{item.category.name}</span><h3>{item.name}</h3><p>{item.description || "ไม่มีคำอธิบาย"}</p></div>
-                <footer><small>{item.sku || "ไม่มีรหัสเมนู"}</small><strong>{formatBaht(item.priceSatang)}</strong></footer>
+                <div className="menu-card-copy"><div className="menu-card-name-price"><h3>{item.name}</h3><strong>{formatBaht(item.priceSatang)}</strong></div><div className="menu-card-meta"><small>{item.sku || "—"}</small><span>{item.category.name}</span></div></div>
                 <MenuItemEditor
                   categories={organization.categories.filter((category) => category.isActive).map(({ id, name }) => ({ id, name }))}
                   item={item}

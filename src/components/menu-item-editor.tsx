@@ -47,7 +47,7 @@ export function MenuItemEditor({
 
   if (!isEditing) {
     return (
-      <div className="menu-card-actions">
+      <details className="menu-card-actions"><summary aria-label={`จัดการเมนู ${item.name}`}>⋯</summary><div className="menu-card-action-popover">
         <button className="secondary-button compact" onClick={() => setIsEditing(true)} type="button">แก้ไข</button>
         <form action={archiveAction}>
           <input name="menuItemId" type="hidden" value={item.id} />
@@ -56,7 +56,7 @@ export function MenuItemEditor({
           </ConfirmSubmitButton>
         </form>
         {archiveState.error ? <p className="form-error" role="alert">{archiveState.error}</p> : null}
-      </div>
+      </div></details>
     );
   }
 
@@ -72,7 +72,7 @@ export function MenuItemEditor({
       <MenuImageFields currentUrl={item.imageUrl} editing disabled={isUpdating} />
       {updateState.error ? <p className="form-error" role="alert">{updateState.error}</p> : null}
       {updateState.success ? <p className="form-success" role="status">{updateState.success}</p> : null}
-      <div className="menu-card-actions"><button className="primary-button compact" disabled={isUpdating} type="submit">{isUpdating ? "กำลังบันทึก…" : "บันทึก"}</button><button className="secondary-button compact" disabled={isUpdating} onClick={() => setIsEditing(false)} type="button">ยกเลิก</button></div>
+      <div className="menu-edit-actions"><button className="primary-button compact" disabled={isUpdating} type="submit">{isUpdating ? "กำลังบันทึก…" : "บันทึก"}</button><button className="secondary-button compact" disabled={isUpdating} onClick={() => setIsEditing(false)} type="button">ยกเลิก</button></div>
       </form>
     </dialog>
   );
