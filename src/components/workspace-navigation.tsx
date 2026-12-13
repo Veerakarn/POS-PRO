@@ -25,7 +25,7 @@ export function WorkspaceNavigation({ children }: { children: ReactNode }) {
     return () => media.removeEventListener("change", update);
   }, []);
   const desktop = useSyncExternalStore(subscribe, desktopSnapshot, serverDesktopSnapshot);
-  const open = !isHome && (menuOpen ?? desktop);
+  const open = menuOpen ?? (isHome ? false : desktop);
   const setOpen = (value: boolean) => setMenuOpen(value);
   const frame = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -58,7 +58,7 @@ export function WorkspaceNavigation({ children }: { children: ReactNode }) {
       if (media.matches) root?.querySelector<HTMLButtonElement>(".workspace-menu-toggle")?.focus();
     };
   }, [open]);
-  return <NavigationContext.Provider value={{ open, pinned: false, setOpen }}><div ref={frame} className={`app-shell workspace-shell${open ? " navigation-open" : ""}${isHome ? " landing-shell" : ""}`}>
+  return <NavigationContext.Provider value={{ open, pinned: false, setOpen }}><div ref={frame} className={`app-shell workspace-shell${open ? " navigation-open" : ""}`}>
     {children}
     <button className="workspace-menu-backdrop" aria-label="ปิดเมนูด้านข้าง" type="button" tabIndex={-1} onClick={() => { setOpen(false); frame.current?.querySelector<HTMLButtonElement>(".workspace-menu-toggle")?.focus(); }} />
   </div></NavigationContext.Provider>;
@@ -78,7 +78,7 @@ export function WorkspaceHeaderBrand({ organizationName, branchName }: { organiz
   ];
   const title = pathname === "/" ? "หน้าหลัก" : pages.find(([path]) => pathname === path || pathname.startsWith(`${path}/`))?.[1] ?? "พื้นที่ทำงาน";
   return <div className="workspace-header-brand" title={`${organizationName} · ${branchName}`}>
-    {pathname !== "/" ? <button className="workspace-menu-toggle" aria-controls="app-sidebar-nav" aria-expanded={open} aria-label={open ? "ปิดเมนูหลัก" : "เปิดเมนูหลัก"} onClick={() => setOpen(!open)} type="button"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"><path d="M3 6h18M3 12h18M3 18h18" /></svg></button> : null}
+    <button className="workspace-menu-toggle" aria-controls="app-sidebar-nav" aria-expanded={open} aria-label={open ? "ปิดเมนูหลัก" : "เปิดเมนูหลัก"} onClick={() => setOpen(!open)} type="button"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"><path d="M3 6h18M3 12h18M3 18h18" /></svg></button>
     {/* eslint-disable-next-line @next/next/no-img-element */}
     <img className="topbar-restaurant-logo" src="/restaurant-logo.png" alt="โลโก้ร้าน F.A.A" width={40} height={40} />
     <div className="topbar-page-brand"><strong>F.A.A</strong><small aria-live="polite">{title}</small></div>
