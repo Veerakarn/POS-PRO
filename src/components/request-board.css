@@ -26,3 +26,13 @@
 .app-shell .requests-reference .request-search-empty {
   width: 100%;
 }
+.app-shell .requests-reference .request-list-tools {
+  justify-content: flex-start;
+}
+.app-shell .requests-reference .request-list-tools > span {
+  margin-right: 8px;
+}
+.app-shell .requests-reference .request-list-tools .request-search-input {
+  flex: 0 1 210px;
+  width: 210px;
+}
