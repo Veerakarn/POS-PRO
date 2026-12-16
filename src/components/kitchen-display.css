@@ -67,3 +67,15 @@
 .app-shell .kitchen-reference .ticket-meta time {
   font-size: 16px;
 }
+.workspace-shell .topbar:has(.kitchen-topbar-tabs) .workspace-header-brand {
+  flex: 0 0 auto;
+}
+.workspace-shell .topbar .kitchen-topbar-tabs {
+  margin-left: 36px;
+  margin-right: auto;
+}
+@media (max-width: 700px) {
+  .workspace-shell .topbar .kitchen-topbar-tabs {
+    margin-left: 8px;
+  }
+}
