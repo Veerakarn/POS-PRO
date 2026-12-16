@@ -150,3 +150,11 @@
   flex-shrink: 0;
   color: #16533f;
 }
+.app-shell .sales-reference .sale-payment-label svg {
+  width: 30px;
+  height: 30px;
+}
+.app-shell .sales-reference .sale-payments .sale-payment-label,
+.app-shell .sales-reference .sale-payments article small {
+  font-size: 14px;
+}
