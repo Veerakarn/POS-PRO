@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 
 const statuses = [
   { value: "PAID", label: "ชำระแล้ว" },
@@ -14,6 +14,29 @@ export function SalesStatusFilter({ selected, branch, query, from, to }: {
   selected: string[]; branch: string; query: string; from: string; to: string;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    const modal = dialog.current;
+    if (!modal) return;
+    let restore: (() => void) | undefined;
+    const sync = () => {
+      if (modal.open && !restore) {
+        const root = document.documentElement;
+        const body = document.body;
+        const rootOverflow = root.style.overflow;
+        const bodyOverflow = body.style.overflow;
+        root.style.overflow = "hidden";
+        body.style.overflow = "hidden";
+        restore = () => { root.style.overflow = rootOverflow; body.style.overflow = bodyOverflow; };
+      } else if (!modal.open && restore) {
+        restore();
+        restore = undefined;
+      }
+    };
+    const observer = new MutationObserver(sync);
+    observer.observe(modal, { attributes: true, attributeFilter: ["open"] });
+    sync();
+    return () => { observer.disconnect(); restore?.(); };
+  }, []);
   const titleId = useId();
   const [checked, setChecked] = useState(selected);
   const all = checked.length === 0;

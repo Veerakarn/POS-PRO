@@ -24,7 +24,19 @@ function RefundDialog({ branchId, payment, bill }: { branchId: string; payment: 
   const [open, setOpen] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
   const titleId = useId();
-  useEffect(() => { if (open) dialog.current?.showModal(); else dialog.current?.close(); }, [open]);
+  useEffect(() => {
+    if (!open) { dialog.current?.close(); return; }
+    const rootOverflow = document.documentElement.style.overflow;
+    const bodyOverflow = document.body.style.overflow;
+    document.documentElement.style.overflow = "hidden";
+    document.body.style.overflow = "hidden";
+    dialog.current?.showModal();
+    return () => {
+      dialog.current?.close();
+      document.documentElement.style.overflow = rootOverflow;
+      document.body.style.overflow = bodyOverflow;
+    };
+  }, [open]);
   return <><button className="danger-button sale-refund-trigger" type="button" onClick={() => setOpen(true)}>คืนเงิน</button><dialog ref={dialog} className="sale-refund-dialog" aria-labelledby={titleId} onCancel={() => setOpen(false)}><header><h2 id={titleId}>รายละเอียดการคืนเงิน บิล#{bill.billNumber} · {bill.tableName}</h2><button type="button" aria-label="ปิดหน้าต่าง" onClick={() => setOpen(false)}>×</button></header><RefundForm key={`${payment.id}:${payment.refundableSatang}`} branchId={branchId} payment={payment} /></dialog></>;
 }
 
