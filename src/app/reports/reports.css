@@ -50,8 +50,11 @@
 .app-shell .reports-reference .report-table th:nth-child(2),
 .app-shell .reports-reference .report-table td:nth-child(2) {
   width: 40%;
-  text-align: center;
+  text-align: left;
   overflow-wrap: anywhere;
+}
+.app-shell .reports-reference .report-table th:nth-child(2) {
+  text-align: center;
 }
 .app-shell .reports-reference .report-table th:nth-child(3),
 .app-shell .reports-reference .report-table td:nth-child(3),
