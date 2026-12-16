@@ -63,6 +63,7 @@
   display: inline-block;
   width: min(100%, 180px);
   text-align: left;
+  transform: translateX(-8px);
 }
 .app-shell .reports-reference .report-table th:nth-child(3),
 .app-shell .reports-reference .report-table td:nth-child(3),
