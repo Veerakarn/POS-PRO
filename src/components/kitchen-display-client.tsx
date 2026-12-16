@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, useTransition } from "react";
+import { useEffect, useRef, useState, useTransition } from "react";
 import { createPortal } from "react-dom";
 import "./kitchen-display.css";
 import Link from "next/link";
@@ -33,6 +33,22 @@ export function KitchenDisplayClient({
   canManageStations: boolean;
 }) {
   const router = useRouter();
+  const trackingDialog = useRef<HTMLDialogElement>(null);
+  const [trackingDialogOpen, setTrackingDialogOpen] = useState(false);
+  useEffect(() => {
+    const modal = trackingDialog.current;
+    if (!modal || !trackingDialogOpen) return;
+    const rootOverflow = document.documentElement.style.overflow;
+    const bodyOverflow = document.body.style.overflow;
+    document.documentElement.style.overflow = "hidden";
+    document.body.style.overflow = "hidden";
+    modal.showModal();
+    return () => {
+      modal.close();
+      document.documentElement.style.overflow = rootOverflow;
+      document.body.style.overflow = bodyOverflow;
+    };
+  }, [trackingDialogOpen]);
   const [pending, startTransition] = useTransition();
   const [tab, setTab] = useState("ทั้งหมด");
   const [tabHost, setTabHost] = useState<Element | null>(null);
@@ -81,11 +97,16 @@ export function KitchenDisplayClient({
   const columns = [{ key: "waiting", label: "รอรับออเดอร์" }, { key: "preparing", label: "กำลังทำ" }, { key: "ready", label: "พร้อมเสิร์ฟ" }];
 
   return <main className="kitchen-page kitchen-reference">
+    <dialog ref={trackingDialog} className="kitchen-tracking-dialog" aria-labelledby="tracking-dialog-title" onCancel={() => setTrackingDialogOpen(false)} onClose={() => setTrackingDialogOpen(false)}>
+      <header><h2 id="tracking-dialog-title">{trackingEnabled ? "ปิด" : "เปิด"}การติดตามสถานะ</h2><button type="button" aria-label="ปิดหน้าต่าง" onClick={() => setTrackingDialogOpen(false)}>×</button></header>
+      <p>{trackingEnabled ? "เมื่อปิดการติดตามสถานะ รายการจะแสดงจนกว่าจะปิดโต๊ะ" : "เมื่อเปิดการติดตามสถานะ สามารถรับออเดอร์ ทำเครื่องหมายพร้อมเสิร์ฟ และยืนยันเสิร์ฟแล้วได้"}</p>
+      <footer><button className="secondary-button" type="button" onClick={() => setTrackingDialogOpen(false)}>ยกเลิก</button><button className="primary-button" type="button" disabled={pending} onClick={() => { setTrackingDialogOpen(false); run(() => setKitchenTracking({ branchId, enabled: !trackingEnabled })); }}>ยืนยัน{trackingEnabled ? "ปิด" : "เปิด"}การติดตาม</button></footer>
+    </dialog>
     <header className="kitchen-header">
       {tabHost ? createPortal(<nav className="kitchen-tabs" aria-label="จุดผลิต">{["ทั้งหมด", ...new Set(stations.map((station) => station.kind))].map((kind) => <button key={kind} type="button" aria-pressed={tab === kind} className={tab === kind ? "active" : ""} onClick={() => setTab(kind)}>{kind === "บาร์" ? "บาร์น้ำ" : kind}</button>)}</nav>, tabHost) : null}
       <span className="sr-only">{branchName}</span>
       {canManageStations ? <Link className="secondary-button" href="/settings/stations"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 22v-8.3a4 4 0 00-1.172-2.872L3 3" /><path d="m15 9 6-6M16 3h5v5M8 3H3v5" /></svg>ตั้งค่าจุดผลิต</Link> : null}
-      {area === "KITCHEN" && canManageTracking ? <button className="secondary-button kitchen-tracking-button" role="switch" aria-checked={trackingEnabled} disabled={pending} type="button" onClick={() => run(() => setKitchenTracking({ branchId, enabled: !trackingEnabled }))}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{trackingEnabled ? <><path d="M19.08 19.08A10 10 0 114.92 4.92" /><path d="m2 2 20 20" /><path d="M8.35 2.69A10 10 0 0121.3 15.65" /></> : <circle cx="12" cy="12" r="10" />}</svg>{trackingEnabled ? "ปิดการติดตามสถานะ" : "เปิดการติดตามสถานะ"}</button> : null}
+      {area === "KITCHEN" && canManageTracking ? <button className="secondary-button kitchen-tracking-button" role="switch" aria-checked={trackingEnabled} disabled={pending} type="button" onClick={() => setTrackingDialogOpen(true)}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{trackingEnabled ? <><path d="M19.08 19.08A10 10 0 114.92 4.92" /><path d="m2 2 20 20" /><path d="M8.35 2.69A10 10 0 0121.3 15.65" /></> : <circle cx="12" cy="12" r="10" />}</svg>{trackingEnabled ? "ปิดการติดตามสถานะ" : "เปิดการติดตามสถานะ"}</button> : null}
     </header>
     {feedback.error ? <p className="form-error" role="alert">{feedback.error}</p> : null}
     {feedback.success ? <p className="form-success" role="status">{feedback.success}</p> : null}

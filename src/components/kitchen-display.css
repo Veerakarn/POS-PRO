@@ -142,3 +142,11 @@
   margin-left: 0;
   margin-right: 0;
 }
+.kitchen-tracking-dialog { width: min(460px, calc(100vw - 32px)); padding: 24px; border: 1px solid #e0e7e2; border-radius: 18px; color: #17211d; }
+.kitchen-tracking-dialog::backdrop { background: #0008; }
+.kitchen-tracking-dialog header { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.kitchen-tracking-dialog h2 { margin: 0; font-size: 20px; font-weight: 600; }
+.kitchen-tracking-dialog header button { width: 32px; height: 32px; padding: 0; border: 0; border-radius: 6px; background: transparent; font-size: 24px; cursor: pointer; }
+.kitchen-tracking-dialog p { font-size: 16px; line-height: 1.7; margin: 20px 0; }
+.kitchen-tracking-dialog footer { display: flex; justify-content: flex-end; gap: 10px; }
+.kitchen-tracking-dialog footer button { font-size: 16px; font-weight: 500; }
