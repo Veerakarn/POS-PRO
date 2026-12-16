@@ -141,3 +141,34 @@
 .app-shell .reports-reference .report-net-card strong {
   font-weight: 700;
 }
+.report-settings-dialog.report-settings-reference .report-settings-form select {
+  appearance: none;
+  padding-right: 48px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23414843' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 20px center;
+  background-size: 16px 16px;
+}
+.report-settings-dialog.report-settings-reference .report-settings-heading h2 {
+  font-size: 20px;
+}
+.report-settings-dialog.report-settings-reference .report-settings-form > button.primary-button {
+  font-size: 16px;
+  font-weight: 500;
+}
+.report-settings-dialog.report-settings-reference .report-settings-close,
+.report-settings-dialog.report-settings-reference .report-settings-close:hover,
+.report-settings-dialog.report-settings-reference .report-settings-close:active {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  min-height: 36px;
+  padding: 0;
+  line-height: 1;
+  transform: none;
+}
+.report-settings-dialog.report-settings-reference .report-settings-close svg {
+  display: block;
+  margin: 0;
+}
