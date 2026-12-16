@@ -134,3 +134,11 @@
 .app-shell .kitchen-reference .kitchen-ticket.ready footer button {
   font-size: 16px;
 }
+.app-shell .kitchen-reference .kitchen-header {
+  gap: 10px;
+}
+.app-shell .kitchen-reference .kitchen-header > a.secondary-button,
+.app-shell .kitchen-reference .kitchen-header > .kitchen-tracking-button {
+  margin-left: 0;
+  margin-right: 0;
+}
