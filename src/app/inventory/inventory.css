@@ -43,3 +43,44 @@
 .inventory-reference .inventory-toolbar .branch-switcher { display: flex; gap: 8px; }
 .inventory-reference .inventory-toolbar .branch-switcher > .filter-button { display: inline-flex; align-items: center; justify-content: center; min-height: 34px; padding: 6px 16px; border: 1px solid #dce6df; border-radius: 7px; background: #fff; color: #17533f; font-size: 14px; font-weight: 600; box-shadow: none; }
 .inventory-reference .inventory-toolbar .branch-switcher > .filter-button.active { color: #fff; background: #17533f; border-color: #17533f; }
+.app-shell .inventory-reference .inventory-actions > button,
+.app-shell .inventory-reference .inventory-actions > a,
+.app-shell .inventory-reference .inventory-search button {
+  font-size: 16px;
+  font-weight: 500;
+}
+.app-shell .inventory-reference .inventory-metrics article > span:not(.inventory-metric-icon),
+.app-shell .inventory-reference .inventory-section-heading h2,
+.app-shell .inventory-reference .inventory-history h2 {
+  font-size: 20px;
+  font-weight: 500;
+}
+.app-shell .inventory-reference .inventory-metrics small {
+  font-size: 14px;
+  font-weight: 400;
+}
+.app-shell .inventory-reference .ingredient-heading small,
+.app-shell .inventory-reference .ingredient-status,
+.app-shell .inventory-reference .ingredient-settings button,
+.app-shell .inventory-reference .inventory-table small,
+.app-shell .inventory-reference .stock-quantity small {
+  font-size: 12px;
+}
+.app-shell .inventory-reference .inventory-table {
+  table-layout: fixed;
+  width: 100%;
+}
+.app-shell .inventory-reference .inventory-table th,
+.app-shell .inventory-reference .inventory-table td {
+  width: 16.6667%;
+  padding: 12px;
+  overflow-wrap: anywhere;
+  vertical-align: middle;
+}
+.app-shell .inventory-reference .inventory-table th:nth-child(n+4),
+.app-shell .inventory-reference .inventory-table td:nth-child(n+4) {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.inventory-form-dialog small,
+.inventory-form-dialog > p { font-size: 12px; }
