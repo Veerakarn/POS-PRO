@@ -274,3 +274,12 @@
   border-color: #b8dac5;
   box-shadow: none;
 }
+.app-shell .inventory-reference .ingredient-settings > button {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+}
+.app-shell .inventory-reference .ingredient-settings > button svg {
+  flex-shrink: 0;
+}
