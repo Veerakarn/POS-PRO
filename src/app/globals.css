@@ -1974,3 +1974,5 @@ h2 { margin-bottom: 0; font-size: 24px; letter-spacing: -0.035em; }
 @media (prefers-reduced-motion: reduce) {
   .branch-filter-button, .app-shell .branch-switcher > .filter-button { transition: none; }
 }
+/* Dashboard summary cards without colored top accents. */
+.app-shell .dashboard-page.dashboard-reference .metric-card::before { display: none; }
