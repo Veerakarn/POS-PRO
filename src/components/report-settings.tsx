@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 
 type ReportSettingsProps = {
   branches: { id: string; name: string }[];
@@ -11,6 +11,32 @@ type ReportSettingsProps = {
 
 export function ReportSettings({ branches, selectedBranchId, from, to }: ReportSettingsProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    const modal = dialogRef.current;
+    if (!modal) return;
+    let restore: (() => void) | undefined;
+    const syncScroll = () => {
+      if (modal.open && !restore) {
+        const root = document.documentElement;
+        const body = document.body;
+        const rootOverflow = root.style.overflow;
+        const bodyOverflow = body.style.overflow;
+        root.style.overflow = "hidden";
+        body.style.overflow = "hidden";
+        restore = () => {
+          root.style.overflow = rootOverflow;
+          body.style.overflow = bodyOverflow;
+        };
+      } else if (!modal.open && restore) {
+        restore();
+        restore = undefined;
+      }
+    };
+    const observer = new MutationObserver(syncScroll);
+    observer.observe(modal, { attributes: true, attributeFilter: ["open"] });
+    syncScroll();
+    return () => { observer.disconnect(); restore?.(); };
+  }, []);
   const titleId = useId();
   const [startDate, setStartDate] = useState(from);
   const [endDate, setEndDate] = useState(to);
