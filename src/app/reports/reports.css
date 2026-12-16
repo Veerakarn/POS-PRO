@@ -1,0 +1,63 @@
+.app-shell .reports-reference .report-payment-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  color: #000;
+}
+.app-shell .reports-reference .report-payment-icon {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  border-radius: 8px;
+  background: #e7f4e9;
+  color: #16523e;
+}
+.app-shell .reports-reference .report-ranking > div {
+  align-items: center;
+  padding: 5px 0;
+}
+.app-shell .reports-reference .report-ranking strong {
+  color: #000;
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.app-shell .reports-reference .top-menu-panel header h2 {
+  color: #000;
+}
+.app-shell .reports-reference .report-table {
+  table-layout: fixed;
+  font-size: 14px;
+  color: #000;
+}
+.app-shell .reports-reference .report-table th,
+.app-shell .reports-reference .report-table td {
+  font-size: 14px;
+  padding: 8px 22px;
+}
+.app-shell .reports-reference .report-table th {
+  white-space: nowrap;
+  background: #eff5f2;
+}
+.app-shell .reports-reference .report-table th:first-child,
+.app-shell .reports-reference .report-table td:first-child {
+  width: 10%;
+  text-align: center;
+}
+.app-shell .reports-reference .report-table th:nth-child(2),
+.app-shell .reports-reference .report-table td:nth-child(2) {
+  width: 40%;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.app-shell .reports-reference .report-table th:nth-child(3),
+.app-shell .reports-reference .report-table td:nth-child(3),
+.app-shell .reports-reference .report-table th:last-child,
+.app-shell .reports-reference .report-table td:last-child {
+  width: 25%;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}

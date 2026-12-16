@@ -1,4 +1,5 @@
 import { ReportChart } from "@/components/report-chart";
+import "./reports.css";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { connection } from "next/server";
@@ -11,6 +12,11 @@ import { bangkokDateKey, reportPeriod } from "@/lib/report-period";
 
 function money(satang: number) {
   return new Intl.NumberFormat("th-TH", { style: "currency", currency: "THB" }).format(satang / 100);
+}
+
+function PaymentMethodIcon({ method }: { method: string }) {
+  const shape = method === "CASH" ? <><rect x="2" y="5" width="20" height="14" rx="2" /><circle cx="12" cy="12" r="3" /><path d="M5 12h1m12 0h1" /></> : method === "CARD" ? <><rect x="2" y="5" width="20" height="14" rx="2" /><path d="M2 10h20M6 15h3" /></> : ["TRANSFER", "BANK_TRANSFER"].includes(method) ? <><path d="m2 9 10-7 10 7H2Zm0 13h20M5 10v9m7-9v9m7-9v9M3 19h18" /></> : ["QR", "QR_PAYMENT", "PROMPTPAY"].includes(method) ? <><rect x="3" y="3" width="6" height="6" rx="1" /><rect x="15" y="3" width="6" height="6" rx="1" /><rect x="3" y="15" width="6" height="6" rx="1" /><path d="M15 15h3v3h3m-6 3h3m3-6v-3M12 3v3M3 12h3" /></> : <><rect x="3" y="5" width="18" height="15" rx="2" /><path d="M3 8V5l15-2v2m-2 7h5v5h-5z" /></>;
+  return <span className="report-payment-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{shape}</svg></span>;
 }
 
 export default async function ReportsPage({ searchParams }: { searchParams: Promise<{ branch?: string; from?: string; to?: string }> }) {
@@ -77,7 +83,7 @@ export default async function ReportsPage({ searchParams }: { searchParams: Prom
   }
   const dailyRows = [...daily.entries()].sort(([a], [b]) => a.localeCompare(b));
   const chartData = dailyRows.map(([date, amount]) => ({ label: new Intl.DateTimeFormat("th-TH", { day: "numeric", month: "short", timeZone: "Asia/Bangkok" }).format(new Date(`${date}T12:00:00+07:00`)), value: amount / 100 }));
-  const paymentLabels: Record<string, string> = { CASH: "เงินสด", CARD: "บัตรเครดิต / เดบิต", PROMPTPAY: "สแกนจ่าย / พร้อมเพย์", QR: "สแกนจ่าย", TRANSFER: "โอนเงินผ่านธนาคาร", BANK_TRANSFER: "โอนเงินผ่านธนาคาร", EWALLET: "กระเป๋าเงินอิเล็กทรอนิกส์" };
+  const paymentLabels: Record<string, string> = { CASH: "เงินสด", CARD: "บัตรเครดิต / เดบิต", PROMPTPAY: "สแกนจ่าย / พร้อมเพย์", QR: "สแกนจ่าย", QR_PAYMENT: "สแกนคิวอาร์โค้ด / พร้อมเพย์", TRANSFER: "โอนเงินผ่านธนาคาร", BANK_TRANSFER: "โอนเงินผ่านธนาคาร", EWALLET: "กระเป๋าเงินอิเล็กทรอนิกส์" };
   const topMenus = [...menuSales.entries()].sort((a, b) => b[1].amount - a[1].amount).slice(0, 10);
   const exportQuery = new URLSearchParams({ branch: selectedBranchId, from: period.from, to: period.to });
   const selectedName = selectedBranchId === "all" ? "ทุกสาขา" : branches.find((branch) => branch.id === selectedBranchId)?.name ?? branches[0].name;
@@ -90,8 +96,8 @@ export default async function ReportsPage({ searchParams }: { searchParams: Prom
         <article><span>ต้นทุนและของเสีย</span><div className="report-paired-values"><div><small>ต้นทุนตามสูตร</small><b>{money(costSatang)}</b></div><div><small>ต้นทุนของเสีย</small><b>{money(wasteCostSatang)}</b></div></div></article>
         <article><span>ส่วนลดและคืนเงิน</span><div className="report-paired-values report-red-values"><div><small>ส่วนลด</small><b>{money(discountSatang)}</b></div><div><small>คืนเงิน</small><b>{money(refundSatang)}</b></div></div></article>
       </section>
-      <section className="report-grid"><article className="report-panel"><header><div><p className="eyebrow">สรุปยอดขาย</p><h2>ยอดขายสุทธิรายวัน</h2></div></header>{dailyRows.length ? <ReportChart data={chartData} /> : <p className="empty-state">ยังไม่มียอดขายในช่วงนี้</p>}</article><article className="report-panel"><header><div><p className="eyebrow">ช่องทางรับเงิน</p><h2>ยอดรับตามช่องทาง</h2></div></header><div className="report-ranking">{[...paymentSales.entries()].sort((a, b) => b[1] - a[1]).map(([method, amount]) => <div key={method}><span>{paymentLabels[method] ?? "ช่องทางอื่น"}</span><strong>{money(amount)}</strong></div>)}{!paymentSales.size ? <p className="empty-state">ยังไม่มีการชำระเงิน</p> : null}</div></article></section>
-      <section className="report-panel top-menu-panel"><header><div><p className="eyebrow">อันดับยอดขาย</p><h2>เมนูขายดี</h2></div></header>{topMenus.length ? <div className="report-table-wrap"><table className="report-table"><thead><tr><th>อันดับ</th><th>เมนู</th><th>จำนวน</th><th>ยอดก่อนส่วนลด</th></tr></thead><tbody>{topMenus.map(([name, sale], index) => <tr key={name}><td>{index + 1}</td><td>{name}</td><td>{sale.quantity}</td><td>{money(sale.amount)}</td></tr>)}</tbody></table></div> : <p className="empty-state">ยังไม่มีรายการขาย</p>}</section>
+      <section className="report-grid"><article className="report-panel"><header><div><p className="eyebrow">สรุปยอดขาย</p><h2>ยอดขายสุทธิรายวัน</h2></div></header>{dailyRows.length ? <ReportChart data={chartData} /> : <p className="empty-state">ยังไม่มียอดขายในช่วงนี้</p>}</article><article className="report-panel"><header><div><p className="eyebrow">ช่องทางรับเงิน</p><h2>ช่องทางการรับเงิน</h2></div></header><div className="report-ranking">{[...paymentSales.entries()].sort((a, b) => b[1] - a[1]).map(([method, amount]) => <div key={method}><span className="report-payment-label"><PaymentMethodIcon method={method} />{paymentLabels[method] ?? "ช่องทางอื่น"}</span><strong>{money(amount)}</strong></div>)}{!paymentSales.size ? <p className="empty-state">ยังไม่มีการชำระเงิน</p> : null}</div></article></section>
+      <section className="report-panel top-menu-panel"><header><div><p className="eyebrow">อันดับยอดขาย</p><h2>เมนูขายดี</h2></div></header>{topMenus.length ? <div className="report-table-wrap"><table className="report-table"><thead><tr><th>อันดับ</th><th>เมนู</th><th>จำนวน</th><th>ยอดขายรวม</th></tr></thead><tbody>{topMenus.map(([name, sale], index) => <tr key={name}><td>{index + 1}</td><td>{name}</td><td>{sale.quantity}</td><td>{money(sale.amount)}</td></tr>)}</tbody></table></div> : <p className="empty-state">ยังไม่มีรายการขาย</p>}</section>
     </main>
   </AppShell>;
 }
