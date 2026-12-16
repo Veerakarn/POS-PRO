@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { auditCategories } from "@/lib/audit-categories";
 
 type AuditFiltersProps = {
@@ -14,6 +14,32 @@ type AuditFiltersProps = {
 
 export function AuditFilters({ branch, query, period, actor, entities, actors }: AuditFiltersProps) {
   const dialog = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    const modal = dialog.current;
+    if (!modal) return;
+    let restore: (() => void) | undefined;
+    const syncScroll = () => {
+      if (modal.open && !restore) {
+        const root = document.documentElement;
+        const body = document.body;
+        const rootOverflow = root.style.overflow;
+        const bodyOverflow = body.style.overflow;
+        root.style.overflow = "hidden";
+        body.style.overflow = "hidden";
+        restore = () => {
+          root.style.overflow = rootOverflow;
+          body.style.overflow = bodyOverflow;
+        };
+      } else if (!modal.open && restore) {
+        restore();
+        restore = undefined;
+      }
+    };
+    const observer = new MutationObserver(syncScroll);
+    observer.observe(modal, { attributes: true, attributeFilter: ["open"] });
+    syncScroll();
+    return () => { observer.disconnect(); restore?.(); };
+  }, []);
   const titleId = useId();
   const [selected, setSelected] = useState(entities);
   const [all, setAll] = useState(entities.length === 0);
