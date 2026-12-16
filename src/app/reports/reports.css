@@ -4,6 +4,7 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
+  box-shadow: none;
   font-size: 16px;
   font-weight: 500;
 }
@@ -131,4 +132,9 @@
 .app-shell .reports-reference .report-header-actions > a.secondary-button:hover {
   background: #f4f8f5;
   border-color: #cbd6cf;
+}
+.app-shell .reports-reference .report-header-actions > a.primary-button,
+.app-shell .reports-reference .report-header-actions > a.primary-button:hover,
+.app-shell .reports-reference .report-header-actions > a.primary-button:active {
+  box-shadow: none;
 }
