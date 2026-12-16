@@ -88,9 +88,32 @@
 .app-shell .reports-reference .report-metrics > article > .report-cost-heading {
   display: flex;
   align-items: center;
+  flex-direction: row-reverse;
+  justify-content: space-between;
   gap: 10px;
 }
 .app-shell .reports-reference .report-cost-heading svg {
   flex-shrink: 0;
   color: #16523e;
+}
+.app-shell .reports-reference .report-metric-icon {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  border-radius: 8px;
+  background: #e7f4e9;
+  color: #16523e;
+}
+.app-shell .reports-reference .report-header-actions > a.primary-button,
+.app-shell .reports-reference .report-header-actions > a.secondary-button {
+  background: #fff;
+  border: 1px solid #dfe4e1;
+  color: #175440;
+}
+.app-shell .reports-reference .report-header-actions > a.primary-button:hover,
+.app-shell .reports-reference .report-header-actions > a.secondary-button:hover {
+  background: #f4f8f5;
+  border-color: #cbd6cf;
 }
