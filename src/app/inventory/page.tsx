@@ -44,7 +44,7 @@ export default async function InventoryPage({ searchParams }: { searchParams: Pr
 
   return <AppShell branchName={branch.name} organizationName={organization.name} userName={user.displayName}>
     <main className="branch-page inventory-page inventory-reference">
-      <div className="inventory-toolbar">      <header className="dashboard-header"><div><p className="eyebrow">วัตถุดิบและสต็อก</p><h1>คลังของ {branch.name}</h1><p className="page-description">รับสินค้า ตรวจนับ และติดตามวัตถุดิบที่ใช้ไป</p></div><div className="inventory-actions"><InventoryRefreshButton /><Link className="primary-button compact" href={`/inventory/recipes?branch=${branch.id}`}>สูตรอาหารและต้นทุน</Link></div></header>
+      <div className="inventory-toolbar">      <header className="dashboard-header"><div><p className="eyebrow">วัตถุดิบและสต็อก</p><h1>คลังของ {branch.name}</h1><p className="page-description">รับสินค้า ตรวจนับ และติดตามวัตถุดิบที่ใช้ไป</p></div><div className="inventory-actions"><InventoryRefreshButton /><Link className="primary-button compact" href={`/inventory/recipes?branch=${branch.id}`}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 016.5 2H19a1 1 0 011 1v18a1 1 0 01-1 1H6.5a1 1 0 010-5H20" /><path d="M8 11h8M8 7h6" /></svg>สูตรอาหารและต้นทุน</Link></div></header>
       <nav className="branch-switcher" aria-label="เลือกสาขาสต็อก">{branches.map((item) => <Link key={item.id} href={`/inventory?branch=${item.id}`} className={`filter-button ${item.id === branch.id ? "active" : ""}`}>{item.name}</Link>)}</nav>
 </div>
       <section className="inventory-metrics" aria-label="ภาพรวมสต็อก">

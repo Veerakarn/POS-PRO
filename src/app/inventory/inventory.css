@@ -216,3 +216,8 @@
   line-height: 1;
   font-size: 20px;
 }
+.app-shell .inventory-reference .inventory-toolbar .inventory-actions > button,
+.app-shell .inventory-reference .inventory-toolbar .inventory-actions > a { gap: 8px; }
+.app-shell .inventory-reference .inventory-toolbar .inventory-actions svg { flex-shrink: 0; }
+.app-shell .inventory-reference .inventory-section-heading .inventory-actions > button { gap: 8px; }
+.app-shell .inventory-reference .inventory-section-heading .inventory-actions > button svg { flex-shrink: 0; }
