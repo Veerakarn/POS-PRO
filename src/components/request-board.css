@@ -18,13 +18,19 @@
 .request-list-tools .request-search-input { flex: 1; width: 0; min-width: 45px; padding: 6px 8px; font-size: 14px; }
 .request-list-tools button { flex-shrink: 0; }
 .app-shell .requests-reference .request-reference-board:has(.request-search-empty) {
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(280px, 1fr) minmax(0, 1.9fr);
 }
 .app-shell .requests-reference .request-reference-board:has(.request-search-empty) .request-reference-list {
   max-width: 100%;
 }
 .app-shell .requests-reference .request-search-empty {
   width: 100%;
+  grid-column: 1 / -1;
+}
+@media (max-width: 750px) {
+  .app-shell .requests-reference .request-reference-board:has(.request-search-empty) {
+    grid-template-columns: 1fr;
+  }
 }
 .app-shell .requests-reference .request-list-tools {
   justify-content: flex-start;
