@@ -87,6 +87,15 @@
 }
 .app-shell .shifts-reference .shift-grid > .shift-panel {
   align-self: stretch;
+  height: auto;
+  min-height: 100%;
+}
+.app-shell .shifts-reference .shift-grid > .shift-panel:has(.method-list) {
+  display: flex;
+  flex-direction: column;
+}
+.app-shell .shifts-reference .shift-grid > .shift-panel:has(.method-list) > .method-details {
+  margin-top: auto;
 }
 .app-shell .shifts-reference .shift-grid > .shift-panel:first-child {
   display: flex;
@@ -100,4 +109,33 @@
 }
 .app-shell .shifts-reference .shift-grid > .shift-panel:first-child > .shift-form > button {
   margin-top: auto;
+}
+.app-shell .shifts-reference .shift-history .printer-job-table-wrap,
+.app-shell .shifts-reference .shift-history .printer-job-table {
+  border: 0;
+  box-shadow: none;
+}
+.app-shell .shifts-reference .shift-history .printer-job-table-wrap {
+  border-radius: 0;
+}
+.app-shell .shifts-reference .shift-history .printer-job-table th:first-child {
+  border-radius: 12px 0 0 0;
+}
+.app-shell .shifts-reference .shift-history .printer-job-table th:last-child {
+  border-radius: 0 12px 0 0;
+}
+.app-shell .shifts-reference .shift-employee {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+.app-shell .shifts-reference .shift-employee-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #e7e7e7;
+  color: #a3a3a3;
 }
