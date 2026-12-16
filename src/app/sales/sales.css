@@ -57,3 +57,6 @@
   font-size: 16px;
   font-weight: 500;
 }
+.app-shell .sales-reference .sales-list-heading {
+  margin-top: 0;
+}
