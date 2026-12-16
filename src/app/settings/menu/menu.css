@@ -107,3 +107,5 @@
 .menu-reference .menu-card-name-price h3,
 .menu-reference .menu-card-price-actions > strong { font-weight: 500; }
 .menu-reference .menu-card-meta span { font-weight: 400; }
+/* Menu category badge font size. */
+.app-shell .menu-reference .menu-card-meta span { font-size: 14px; font-weight: 400; }
