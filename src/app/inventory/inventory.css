@@ -178,3 +178,19 @@
   padding: 8px 14px;
   line-height: 1.5;
 }
+.app-shell .inventory-reference .inventory-section-heading .inventory-actions,
+.app-shell .inventory-reference .inventory-section-heading .inventory-search {
+  margin-top: 0;
+  margin-bottom: 0;
+  align-self: center;
+}
+.app-shell .inventory-reference .inventory-toolbar .inventory-actions > button,
+.app-shell .inventory-reference .inventory-toolbar .inventory-actions > a {
+  height: 44px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  padding: 8px 14px;
+}
