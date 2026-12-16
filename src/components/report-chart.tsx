@@ -13,7 +13,7 @@ export function ReportChart({ data, compact = false }: { data: { label: string; 
       const yr = xy.AxisRendererY.new(root, {}); yr.labels.template.set("forceHidden", true); yr.grid.template.set("forceHidden", true);
       const x = chart.xAxes.push(xy.CategoryAxis.new(root, { categoryField: "label", renderer: xr }));
       const y = chart.yAxes.push(xy.ValueAxis.new(root, { renderer: yr }));
-      const series = chart.series.push(xy.SmoothedXLineSeries.new(root, { xAxis: x, yAxis: y, categoryXField: "label", valueYField: "value", stroke: am5.color(0x72b799), fill: am5.color(0xb7d3a5) }));
+      const series = chart.series.push(xy.SmoothedXLineSeries.new(root, { xAxis: x, yAxis: y, categoryXField: "label", valueYField: "value", tension: 0.5, stroke: am5.color(0x72b799), fill: am5.color(0xb7d3a5) }));
       series.strokes.template.set("strokeWidth", 2.5); series.fills.template.setAll({ visible: true, fillGradient: am5.LinearGradient.new(root, { rotation: 90, stops: [{ opacity: .4 }, { opacity: 0 }] }) });
       x.data.setAll(data); series.data.setAll(data);
     } else {
