@@ -50,3 +50,6 @@
 .app-shell .sales-reference .sale-payments small {
   font-size: 12px;
 }
+.app-shell .sales-reference .sales-list-heading > h2 {
+  font-size: 20px;
+}
