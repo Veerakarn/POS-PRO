@@ -2008,7 +2008,7 @@ h2 { margin-bottom: 0; font-size: 24px; letter-spacing: -0.035em; }
 .app-shell .audit-reference .audit-filter input,
 .app-shell .audit-reference .audit-filter select,
 .app-shell .audit-reference .audit-filter input::placeholder {
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 400;
 }
 .app-shell .audit-reference .audit-filter select {
@@ -2024,4 +2024,46 @@ h2 { margin-bottom: 0; font-size: 24px; letter-spacing: -0.035em; }
 }
 .app-shell .audit-reference .audit-expand svg {
   display: block;
+}
+.report-settings-dialog.audit-filter-dialog .report-settings-heading h2 {
+  font-size: 20px;
+}
+.report-settings-dialog.audit-filter-dialog .report-settings-form > label > span,
+.report-settings-dialog.audit-filter-dialog .audit-category-options > legend {
+  font-size: 18px;
+}
+.report-settings-dialog.audit-filter-dialog .report-settings-form select,
+.report-settings-dialog.audit-filter-dialog .report-settings-form option,
+.report-settings-dialog.audit-filter-dialog .audit-category-options label,
+.report-settings-dialog.audit-filter-dialog .audit-category-options summary,
+.report-settings-dialog.audit-filter-dialog .audit-category-options details label {
+  font-size: 16px;
+}
+.app-shell .audit-reference .audit-expand {
+  transition: transform 200ms ease;
+}
+.app-shell .audit-reference .audit-event::details-content {
+  overflow: hidden;
+  block-size: 0;
+  opacity: 0;
+  interpolate-size: allow-keywords;
+  transition: block-size 240ms ease, opacity 200ms ease, content-visibility 240ms allow-discrete;
+}
+.app-shell .audit-reference .audit-event[open]::details-content {
+  block-size: auto;
+  opacity: 1;
+}
+.report-settings-dialog.audit-filter-dialog .report-settings-form select {
+  appearance: none;
+  padding-right: 48px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2317211d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 20px center;
+  background-size: 20px 20px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .app-shell .audit-reference .audit-expand,
+  .app-shell .audit-reference .audit-event::details-content {
+    transition: none;
+  }
 }
