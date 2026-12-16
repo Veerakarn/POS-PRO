@@ -138,3 +138,6 @@
 .app-shell .reports-reference .report-header-actions > a.primary-button:active {
   box-shadow: none;
 }
+.app-shell .reports-reference .report-net-card strong {
+  font-weight: 700;
+}
