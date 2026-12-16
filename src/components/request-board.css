@@ -73,3 +73,7 @@
 .app-shell .requests-reference .request-actions > button {
   font-weight: 500;
 }
+.app-shell .requests-reference .request-status-badge.waiting {
+  color: #287fd0;
+  background: #e0efff;
+}
