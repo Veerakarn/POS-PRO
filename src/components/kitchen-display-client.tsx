@@ -109,8 +109,6 @@ export function KitchenDisplayClient({
       {area === "KITCHEN" && canManageTracking ? <button className="secondary-button kitchen-tracking-button" role="switch" aria-checked={trackingEnabled} disabled={pending} type="button" onClick={() => setTrackingDialogOpen(true)}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{trackingEnabled ? <><path d="M19.08 19.08A10 10 0 114.92 4.92" /><path d="m2 2 20 20" /><path d="M8.35 2.69A10 10 0 0121.3 15.65" /></> : <circle cx="12" cy="12" r="10" />}</svg>{trackingEnabled ? "ปิดการติดตามสถานะ" : "เปิดการติดตามสถานะ"}</button> : null}
     </header>
     {feedback.error ? <p className="form-error" role="alert">{feedback.error}</p> : null}
-    {feedback.success ? <p className="form-success" role="status">{feedback.success}</p> : null}
-    {!trackingEnabled ? <p className="configuration-notice">ปิดการติดตามสถานะอยู่ · รายการจะแสดงจนกว่าจะปิดโต๊ะ</p> : null}
     <section className="kitchen-status-board">{columns.map((column) => {
       const visible = tickets.filter((ticket) => ticket.stage === column.key);
       return <section className={`kitchen-status-column ${column.key}`} key={column.key} aria-label={column.label}>
@@ -118,7 +116,7 @@ export function KitchenDisplayClient({
         <div className="kitchen-ticket-list">{visible.map((ticket) => <article className={`kitchen-ticket ${ticket.stage}${ticket.overdue && ticket.stage === "preparing" ? " overdue" : ""}`} key={`${ticket.stationId ?? "unrouted"}-${ticket.orderId}`}>
           <header className="ticket-top"><strong>โต๊ะ {ticket.tableName}</strong><div className="ticket-meta"><span>#{ticket.orderNumber}</span><time>◷ {ticket.elapsed === null ? ticket.createdAtLabel : `${ticket.elapsed} นาที`}</time></div></header>
           <ul className="kitchen-order-lines">{ticket.lines.map((line) => <li className={line.status === "READY" || line.status === "SERVED" ? "line-ready" : ""} key={line.id}><label>{ticket.stage !== "waiting" && trackingEnabled ? <input type="checkbox" checked={line.status === "READY" || line.status === "SERVED"} disabled={pending || line.status === "SERVED"} aria-label={`${line.name} พร้อมเสิร์ฟ`} onChange={(event) => run(() => updateKitchenOrder({ branchId, orderId: ticket.orderId, stationId: ticket.stationId, area: ticket.area, itemId: line.id, status: event.target.checked ? "READY" : "ACKNOWLEDGED" }))} /> : null}<span><strong>{line.quantity}×</strong> {line.name}</span></label>{line.note ? <p>{line.note}</p> : null}</li>)}</ul>
-          {trackingEnabled ? <footer><button disabled={pending} type="button" onClick={() => {
+          {trackingEnabled ? <footer><button disabled={pending || (ticket.stage === "preparing" && !ticket.lines.every((line) => line.status === "READY" || line.status === "SERVED"))} type="button" onClick={() => {
             if (ticket.stage === "ready" && !window.confirm(`ยืนยันเสิร์ฟออเดอร์ #${ticket.orderNumber} โต๊ะ ${ticket.tableName} แล้ว?`)) return;
             run(() => updateKitchenOrder({ branchId, orderId: ticket.orderId, stationId: ticket.stationId, area: ticket.area, status: ticket.stage === "waiting" ? "ACKNOWLEDGED" : ticket.stage === "preparing" ? "READY" : "SERVED" }));
           }}>{ticket.stage === "waiting" ? "รับออเดอร์" : ticket.stage === "preparing" ? "พร้อมเสิร์ฟ" : "เสิร์ฟแล้ว"}</button></footer> : null}

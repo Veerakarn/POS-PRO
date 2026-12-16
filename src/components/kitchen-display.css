@@ -150,3 +150,9 @@
 .kitchen-tracking-dialog p { font-size: 16px; line-height: 1.7; margin: 20px 0; }
 .kitchen-tracking-dialog footer { display: flex; justify-content: flex-end; gap: 10px; }
 .kitchen-tracking-dialog footer button { font-size: 16px; font-weight: 500; }
+.app-shell .kitchen-reference .kitchen-ticket.preparing footer button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
+}
