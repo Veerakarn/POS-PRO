@@ -22,3 +22,31 @@
 .sale-refund-dialog > header button { background: none; border: 0; font-size: 26px; cursor: pointer; }
 .sale-unpaid-note { color: #87968c; font-size: 13px; padding-top: 12px; }
 @media (max-width: 850px) { .sales-reference-layout { grid-template-columns: 1fr; } .sales-reference .sale-detail { position: static; } }
+.app-shell .sales-reference .sales-filter label > span {
+  font-size: 16px;
+  font-weight: 500;
+}
+.app-shell .sales-reference .sales-filter input,
+.app-shell .sales-reference .sales-filter input::placeholder {
+  font-size: 14px;
+  font-weight: 400;
+}
+.app-shell .sales-reference .sales-filter > button,
+.app-shell .sales-reference .sales-filter > a,
+.app-shell .sales-reference .audit-pagination > a {
+  font-size: 16px;
+  font-weight: 500;
+}
+.app-shell .sales-reference .sale-status {
+  font-weight: 400;
+  font-size: 12px;
+}
+.app-shell .sales-reference .sales-header-total > span {
+  font-size: 20px;
+  font-weight: 600;
+}
+.app-shell .sales-reference .sale-select small,
+.app-shell .sales-reference .sale-detail-time,
+.app-shell .sales-reference .sale-payments small {
+  font-size: 12px;
+}
