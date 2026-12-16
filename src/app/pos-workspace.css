@@ -484,3 +484,31 @@
 .pos-workspace.counter-reference .pos-order-panel[data-table-state="ขอเช็กบิล"]:has(.has-unbilled-items) .billing-controls > .billing-footer-summary {
   display: flex;
 }
+.counter-checkout-total { display: none; }
+.pos-workspace.counter-reference .counter-payment-heading { margin: 0; font-size: 16px; font-weight: 600; }
+.pos-workspace.counter-reference .pos-order-panel[data-table-state="ขอเช็กบิล"] .counter-checkout-card {
+  position: relative;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  min-height: 640px;
+}
+.pos-workspace.counter-reference .pos-order-panel[data-table-state="ขอเช็กบิล"] .counter-bill-header {
+  border: 1px solid #e2e7e3;
+  border-bottom: 0;
+  border-radius: 8px 8px 0 0;
+  padding: 10px;
+  margin: 0;
+}
+.pos-workspace.counter-reference .pos-order-panel[data-table-state="ขอเช็กบิล"] .counter-bill-header > div { display: flex; flex-direction: row-reverse; align-items: center; gap: 8px; }
+.pos-workspace.counter-reference .pos-order-panel[data-table-state="ขอเช็กบิล"] .counter-bill-header > strong { display: none; }
+.pos-workspace.counter-reference .pos-order-panel[data-table-state="ขอเช็กบิล"] .counter-bill-lines { padding: 8px 10px; border: 1px solid #e2e7e3; border-bottom: 0; margin: 0; }
+.pos-workspace.counter-reference .pos-order-panel[data-table-state="ขอเช็กบิล"] .counter-bill-summary { padding: 8px 10px; border: 1px solid #e2e7e3; margin: 0; border-radius: 0 0 8px 8px; }
+.pos-workspace.counter-reference .pos-order-panel[data-table-state="ขอเช็กบิล"] .counter-bill-summary > span:not(.remaining) { display: none; }
+.pos-workspace.counter-reference .pos-order-panel[data-table-state="ขอเช็กบิล"] .bill-extras-trigger { margin: 8px 0 14px; }
+.pos-workspace.counter-reference .pos-order-panel[data-table-state="ขอเช็กบิล"] .bill-control-grid { flex: 1; display: flex; }
+.pos-workspace.counter-reference .pos-order-panel[data-table-state="ขอเช็กบิล"] .payment-form { display: flex; flex-direction: column; width: 100%; gap: 10px; }
+.pos-workspace.counter-reference .pos-order-panel[data-table-state="ขอเช็กบิล"] .counter-payment-options { grid-template-columns: repeat(3,minmax(0,1fr)); }
+.pos-workspace.counter-reference .pos-order-panel[data-table-state="ขอเช็กบิล"] .counter-checkout-total { display: flex; justify-content: space-between; margin-top: auto; padding: 14px 0; border-bottom: 1px solid #e2e7e3; }
+.pos-workspace.counter-reference .pos-order-panel[data-table-state="ขอเช็กบิล"] .counter-checkout-submit { width: 100%; }
+.pos-workspace.counter-reference .pos-order-panel[data-table-state="ขอเช็กบิล"] .counter-void-button { order: -1; align-self: flex-end; width: auto; min-height: 28px; padding: 4px 10px; margin: 0 0 6px; font-size: 12px; }

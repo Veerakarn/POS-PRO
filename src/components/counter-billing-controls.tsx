@@ -376,7 +376,7 @@ function BillCard({
   }
 
   return (
-    <article className="counter-bill-card">
+    <article className="counter-bill-card counter-checkout-card">
       <header className="counter-bill-header">
         <div>
           <span className={`sale-status ${bill.status.toLowerCase()}`}>{statusText[bill.status] ?? bill.status}</span>
@@ -426,14 +426,14 @@ function BillCard({
         <div className="bill-control-grid">
           {canReceivePayments ? <div className="bill-action-form payment-form">
             <label className="payment-select-label"><span>ช่องทางการชำระเงิน</span><select onChange={(event) => setPaymentMethod(event.target.value)} value={paymentMethod}>{paymentOptions.map((method) => <option key={method.code} value={method.code}>{paymentMethodLabel(method)}</option>)}</select></label>
-            <div className="counter-payment-options" aria-label="ช่องทางการชำระเงิน">{paymentOptions.map((method) => <button className={paymentMethod === method.code ? "active" : ""} type="button" key={method.code} disabled={isPending} aria-pressed={paymentMethod === method.code} onClick={() => setPaymentMethod(method.code)}>
+            <h4 className="counter-payment-heading">ช่องทางชำระเงิน</h4><div className="counter-payment-options" aria-label="ช่องทางการชำระเงิน">{paymentOptions.map((method) => <button className={paymentMethod === method.code ? "active" : ""} type="button" key={method.code} disabled={isPending} aria-pressed={paymentMethod === method.code} onClick={() => setPaymentMethod(method.code)}>
               <span aria-hidden="true">{method.isCash ? "฿" : method.code === "CARD" ? "▤" : "▦"}</span>{paymentMethodLabel(method)}
             </button>)}</div>
             {selectedPaymentHint ? <small className="payment-method-hint">{selectedPaymentHint}</small> : null}
             <label><span>{selectedPaymentMethod?.isCash ? "รับเงินมา (บาท)" : "รับชำระ (บาท)"}</span><input max={selectedPaymentMethod?.isCash ? undefined : (remaining / 100).toFixed(2)} min="0.01" onChange={(event) => setPaymentAmount(event.target.value)} step="0.01" type="number" value={paymentAmount} /></label>
             {selectedPaymentMethod?.isCash ? <><div className="counter-cash-presets">{[remaining, 50000, 100000].map((amount, index) => <button type="button" key={index} disabled={isPending} onClick={() => setPaymentAmount((amount / 100).toFixed(2))}>{index === 0 ? "พอดี" : money(amount)}</button>)}</div><div className="counter-cash-change"><span>เงินทอน</span><strong>{money(Number.isFinite(paymentAmountSatang) ? Math.max(0, paymentAmountSatang - remaining) : 0)}</strong></div></> : null}
             {selectedPaymentMethod?.isCash && !hasOpenCashShift ? <small className="cash-shift-warning">ต้องเปิดกะเงินสดก่อนรับช่องทางนี้</small> : null}
-            <button className="primary-button" disabled={isPending || remaining < 1 || !Number.isInteger(paymentAmountSatang) || paymentAmountSatang < 1 || (!selectedPaymentMethod?.isCash && paymentAmountSatang > remaining) || !paymentMethod || (Boolean(selectedPaymentMethod?.isCash) && !hasOpenCashShift)} onClick={submitPayment} type="button">รับชำระ</button>
+            <div className="counter-checkout-total"><span>ยอดรวม ({bill.lines.reduce((sum, line) => sum + line.quantity, 0)} รายการ)</span><strong>{money(remaining)}</strong></div><button className="primary-button counter-checkout-submit" disabled={isPending || remaining < 1 || !Number.isInteger(paymentAmountSatang) || paymentAmountSatang < 1 || (!selectedPaymentMethod?.isCash && paymentAmountSatang > remaining) || !paymentMethod || (Boolean(selectedPaymentMethod?.isCash) && !hasOpenCashShift)} onClick={submitPayment} type="button">รับชำระเงิน</button>
           </div> : null}
         </div>
       ) : null}
