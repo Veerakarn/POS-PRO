@@ -1,7 +1,22 @@
 .app-shell .reports-reference .report-header-actions > button,
 .app-shell .reports-reference .report-header-actions > a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
   font-size: 16px;
   font-weight: 500;
+}
+.app-shell .reports-reference .report-header-actions > button > svg,
+.app-shell .reports-reference .report-header-actions > a > svg {
+  flex-shrink: 0;
+}
+.app-shell .reports-reference .report-cost-heading .report-discount-icon {
+  background: #ffe1e4;
+  color: #ff3e49;
+}
+.app-shell .reports-reference .report-cost-heading .report-discount-icon svg {
+  color: inherit;
 }
 .app-shell .reports-reference .report-metrics > article > span,
 .app-shell .reports-reference .report-net-card > div > span {

@@ -18,6 +18,12 @@ export function ReportSettings({ branches, selectedBranchId, from, to }: ReportS
   return (
     <>
       <button className="primary-button" type="button" onClick={() => dialogRef.current?.showModal()}>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M15 8a1 1 0 01-1-1V2a2.4 2.4 0 011.704.706l3.588 3.588A2.4 2.4 0 0120 8z" />
+          <path d="M20 8v12a2 2 0 01-2 2h-4.182M4 10.592V4a2 2 0 012-2h8" />
+          <path d="m3.305 19.53.923-.382m0-2.296-.924-.383m2.548-1.241-.383-.923m.383 6.467-.383.924m2.679-6.468.383-.923m-.001 7.391-.382-.924m1.625-3.92.922-.383m-.922 2.679.922.383" />
+          <circle cx="7" cy="18" r="3" />
+        </svg>
         ตั้งค่ารายงาน
       </button>
       <dialog className="report-settings-dialog report-settings-reference" aria-labelledby={titleId} ref={dialogRef}>
