@@ -48,3 +48,19 @@
   opacity: 0;
   pointer-events: none;
 }
+.app-shell .requests-reference .request-list-tools > span {
+  margin-right: auto;
+}
+.app-shell .requests-reference .request-list-tools .request-search-input {
+  flex: 0 1 210px;
+  width: 0;
+  min-width: 0;
+  animation: request-search-open 180ms ease-out;
+}
+@keyframes request-search-open {
+  from { flex-basis: 0; opacity: 0; }
+  to { flex-basis: 210px; opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .app-shell .requests-reference .request-list-tools .request-search-input { animation: none; }
+}
