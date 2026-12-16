@@ -50,8 +50,7 @@ export default async function RequestsPage() {
 
   if (!organization) return null;
   const sortedRequests = [...requests].sort((a, b) =>
-    Number(a.status === "RESOLVED") - Number(b.status === "RESOLVED")
-    || (a.status === "RESOLVED" ? b.updatedAt.getTime() - a.updatedAt.getTime() : a.createdAt.getTime() - b.createdAt.getTime()));
+    b.createdAt.getTime() - a.createdAt.getTime() || b.id.localeCompare(a.id));
 
   return (
     <AppShell branchName={organization.branches[0]?.name} organizationName={organization.name} userName={user.displayName}>
