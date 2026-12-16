@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useState, useTransition } from "react";
+import { createPortal } from "react-dom";
+import "./kitchen-display.css";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { setKitchenTracking, updateKitchenOrder } from "@/app/kitchen/actions";
@@ -33,6 +35,16 @@ export function KitchenDisplayClient({
   const router = useRouter();
   const [pending, startTransition] = useTransition();
   const [tab, setTab] = useState("ทั้งหมด");
+  const [tabHost, setTabHost] = useState<Element | null>(null);
+  useEffect(() => {
+    const topbar = document.querySelector(".topbar");
+    if (!topbar) return;
+    const host = document.createElement("div");
+    host.className = "kitchen-topbar-tabs";
+    topbar.insertBefore(host, topbar.querySelector(".topbar-context"));
+    setTabHost(host);
+    return () => host.remove();
+  }, []);
   const [now, setNow] = useState<number | null>(null);
   const [feedback, setFeedback] = useState<{ error?: string; success?: string }>({});
 
@@ -70,7 +82,7 @@ export function KitchenDisplayClient({
 
   return <main className="kitchen-page kitchen-reference">
     <header className="kitchen-header">
-      <nav className="kitchen-tabs" aria-label="จุดผลิต">{["ทั้งหมด", ...new Set(stations.map((station) => station.kind))].map((kind) => <button key={kind} type="button" aria-pressed={tab === kind} className={tab === kind ? "active" : ""} onClick={() => setTab(kind)}>{kind === "บาร์" ? "บาร์น้ำ" : kind}</button>)}</nav>
+      {tabHost ? createPortal(<nav className="kitchen-tabs" aria-label="จุดผลิต">{["ทั้งหมด", ...new Set(stations.map((station) => station.kind))].map((kind) => <button key={kind} type="button" aria-pressed={tab === kind} className={tab === kind ? "active" : ""} onClick={() => setTab(kind)}>{kind === "บาร์" ? "บาร์น้ำ" : kind}</button>)}</nav>, tabHost) : null}
       <span className="sr-only">{branchName}</span>
       {canManageStations ? <Link className="secondary-button" href="/settings/stations">ตั้งค่าจุดผลิต</Link> : null}
       {area === "KITCHEN" && canManageTracking ? <details className="kitchen-options"><summary>การติดตามสถานะ</summary><button className="secondary-button" role="switch" aria-checked={trackingEnabled} disabled={pending} type="button" onClick={() => run(() => setKitchenTracking({ branchId, enabled: !trackingEnabled }))}>{trackingEnabled ? "ปิดการติดตามสถานะ" : "เปิดการติดตามสถานะ"}</button></details> : null}
