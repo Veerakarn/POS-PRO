@@ -76,3 +76,9 @@
   .app-shell .shifts-reference .method-toggle > .payment-method-switch::after,
   .app-shell .shifts-reference .method-row { transition: none; }
 }
+.app-shell .shifts-reference .shift-toolbar > a.secondary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
