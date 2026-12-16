@@ -49,6 +49,15 @@ export default async function RequestsPage() {
   ]);
 
   if (!organization) return null;
+  const acknowledgements = requests.length ? await db.auditLog.findMany({
+    where: { organizationId: user.organizationId, entityType: "ServiceRequest", entityId: { in: requests.map(request => request.id) }, action: "service_request.acknowledged" },
+    orderBy: { createdAt: "asc" },
+    select: { entityId: true, createdAt: true },
+  }) : [];
+  const acknowledgedTimes = new Map<string, string>();
+  for (const entry of acknowledgements) {
+    if (!acknowledgedTimes.has(entry.entityId)) acknowledgedTimes.set(entry.entityId, entry.createdAt.toISOString());
+  }
   const statusPriority: Record<string, number> = { OPEN: 0, ACKNOWLEDGED: 1, RESOLVED: 2 };
   const sortedRequests = [...requests].sort((a, b) =>
     (statusPriority[a.status] ?? 3) - (statusPriority[b.status] ?? 3)
@@ -59,7 +68,7 @@ export default async function RequestsPage() {
     <AppShell branchName={organization.branches[0]?.name} organizationName={organization.name} userName={user.displayName}>
       <main className="branch-page requests-page requests-reference">
         <RequestAutoRefresh />
-        {requests.length ? <RequestBoard requests={sortedRequests.map(request => ({ ...request, createdAt: request.createdAt.toISOString(), updatedAt: request.updatedAt.toISOString() }))} /> : <section className="empty-request-state"><span>✓</span><h2>ไม่มีคำขอค้างอยู่</h2><p>คำขอจาก QR ของลูกค้าจะแสดงในหน้านี้ทันที</p></section>}
+        {requests.length ? <RequestBoard requests={sortedRequests.map(request => ({ ...request, acknowledgedAt: acknowledgedTimes.get(request.id) ?? null, createdAt: request.createdAt.toISOString(), updatedAt: request.updatedAt.toISOString() }))} /> : <section className="empty-request-state"><span>✓</span><h2>ไม่มีคำขอค้างอยู่</h2><p>คำขอจาก QR ของลูกค้าจะแสดงในหน้านี้ทันที</p></section>}
       </main>
     </AppShell>
   );
