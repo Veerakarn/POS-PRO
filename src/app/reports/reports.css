@@ -85,3 +85,12 @@
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
+.app-shell .reports-reference .report-metrics > article > .report-cost-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.app-shell .reports-reference .report-cost-heading svg {
+  flex-shrink: 0;
+  color: #16523e;
+}
