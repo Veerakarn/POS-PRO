@@ -36,3 +36,15 @@
   flex: 0 1 210px;
   width: 210px;
 }
+.app-shell .requests-reference .request-date-filter {
+  position: relative;
+  height: 0;
+  overflow: hidden;
+}
+.app-shell .requests-reference .request-date-filter input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
