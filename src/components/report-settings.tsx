@@ -49,7 +49,16 @@ export function ReportSettings({ branches, selectedBranchId, from, to }: ReportS
             <span>ถึงวันที่</span>
             <input value={endDate} onChange={(event) => setEndDate(event.target.value)} min={startDate || undefined} name="to" type="date" required />
           </label>
-          <button className="primary-button" type="submit">ดูรายงาน</button>
+          <button className="primary-button" type="submit">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M12 18v-6" />
+              <path d="M14 2v5a1 1 0 001 1h5" />
+              <path d="M16 18v-3" />
+              <path d="M6 22a2 2 0 01-2-2V4a2 2 0 012-2h8a2.4 2.4 0 011.704.706l3.588 3.588A2.4 2.4 0 0120 8v12a2 2 0 01-2 2z" />
+              <path d="M8 18v-1" />
+            </svg>
+            ดูรายงาน
+          </button>
         </form>
       </dialog>
     </>

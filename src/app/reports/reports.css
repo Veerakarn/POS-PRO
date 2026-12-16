@@ -153,6 +153,10 @@
   font-size: 20px;
 }
 .report-settings-dialog.report-settings-reference .report-settings-form > button.primary-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
   font-size: 16px;
   font-weight: 500;
 }
