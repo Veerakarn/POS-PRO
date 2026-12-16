@@ -194,3 +194,25 @@
   box-sizing: border-box;
   padding: 8px 14px;
 }
+.app-shell .inventory-reference .ingredient-card > .ingredient-status {
+  top: 12px;
+  right: 40px;
+  min-height: 22px;
+  line-height: 18px;
+  padding: 2px 6px;
+}
+.app-shell .inventory-reference .ingredient-card > details {
+  top: 12px;
+  right: 12px;
+}
+.app-shell .inventory-reference .ingredient-card > details > summary {
+  position: static;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  line-height: 1;
+  font-size: 20px;
+}
