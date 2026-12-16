@@ -28,5 +28,5 @@ export function ReportChart({ data, compact = false }: { data: { label: string; 
     }
     return () => root.dispose();
   }, [data, compact]);
-  return <div ref={element} className={compact ? "report-sparkline" : "report-amchart"} role="img" aria-label={compact ? "แนวโน้มยอดขายสุทธิ" : "กราฟยอดขายสุทธิรายวัน"} />;
+  return <div ref={element} className={compact ? "report-sparkline" : "report-amchart"} style={compact ? undefined : { height: Math.max(80, data.length * 32 + 20) }} role="img" aria-label={compact ? "แนวโน้มยอดขายสุทธิ" : "กราฟยอดขายสุทธิรายวัน"} />;
 }
