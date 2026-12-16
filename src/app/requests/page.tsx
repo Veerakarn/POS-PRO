@@ -49,8 +49,11 @@ export default async function RequestsPage() {
   ]);
 
   if (!organization) return null;
+  const statusPriority: Record<string, number> = { OPEN: 0, ACKNOWLEDGED: 1, RESOLVED: 2 };
   const sortedRequests = [...requests].sort((a, b) =>
-    b.createdAt.getTime() - a.createdAt.getTime() || b.id.localeCompare(a.id));
+    (statusPriority[a.status] ?? 3) - (statusPriority[b.status] ?? 3)
+    || b.createdAt.getTime() - a.createdAt.getTime()
+    || b.id.localeCompare(a.id));
 
   return (
     <AppShell branchName={organization.branches[0]?.name} organizationName={organization.name} userName={user.displayName}>
