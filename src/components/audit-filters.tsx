@@ -35,7 +35,7 @@ export function AuditFilters({ branch, query, period, actor, entities, actors }:
       setPeriodValue(period);
       setActorValue(actor);
       dialog.current?.showModal();
-    }}>ตัวกรอง</button>
+    }}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M10 8h4M12 21v-9M12 8V3M17 16h4M19 12V3M19 21v-5M3 14h4M5 10V3M5 21v-7" /></svg>ตัวกรอง</button>
     <dialog className="report-settings-dialog audit-filter-dialog" aria-labelledby={titleId} ref={dialog}>
       <header className="report-settings-heading"><h2 id={titleId}>ตัวกรอง</h2><button className="report-settings-close" type="button" aria-label="ปิดตัวกรอง" onClick={() => dialog.current?.close()}>×</button></header>
       <form action="/audit" method="get" className="report-settings-form">
