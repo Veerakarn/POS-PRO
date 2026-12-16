@@ -71,7 +71,7 @@ export function StockMovementForm({ branchId, ingredients, requestId }: { branch
     {type === "COUNT" && <small>ระบบจะปรับยอดคงเหลือเป็นจำนวนนี้ ใช้สำหรับตั้งยอดเริ่มต้นหรือแก้ยอดผิด หากยังไม่มีราคาทุน ให้รับเข้าพร้อมต้นทุนก่อน</small>}
     <label>เหตุผล / เอกสารอ้างอิง<input name="reason" maxLength={250} required value={reason} onChange={(event) => setReason(event.target.value)} placeholder={type === "COUNT" ? "เช่น ตรวจนับก่อนเปิดร้าน / แก้ยอดรับเข้า" : "เช่น ใบส่งของ 001 / สินค้าหมดอายุ"} /></label>
     <Feedback state={state} />
-    <button type="submit" className="primary-button" disabled={pending}>{pending ? "กำลังบันทึก…" : "บันทึกสต็อก"}</button>
+    <button type="submit" className="primary-button" disabled={pending}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15.2 3a2 2 0 011.4.6l3.8 3.8a2 2 0 01.6 1.4V19a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2z" /><path d="M17 21v-7a1 1 0 00-1-1H8a1 1 0 00-1 1v7" /><path d="M7 3v4a1 1 0 001 1h7" /></svg>{pending ? "กำลังบันทึก…" : "บันทึกสต็อก"}</button>
   </form>;
 }
 

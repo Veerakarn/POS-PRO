@@ -262,3 +262,9 @@
   font-size: 16px;
   font-weight: 500;
 }
+.report-settings-dialog.stock-movement-dialog .stock-form > button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
