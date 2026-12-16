@@ -96,6 +96,11 @@
 }
 .app-shell .shifts-reference .shift-grid > .shift-panel:has(.method-list) > .method-details {
   margin-top: auto;
+  position: relative;
+  top: 0;
+}
+.app-shell .shifts-reference .shift-grid > .shift-panel:has(.method-list) > .method-list {
+  margin-bottom: 16px;
 }
 .app-shell .shifts-reference .shift-grid > .shift-panel:first-child {
   display: flex;
