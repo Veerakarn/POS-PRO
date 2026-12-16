@@ -12,3 +12,8 @@
 .request-detail[hidden] { display: none; }
 @keyframes request-reveal { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
 @media (prefers-reduced-motion: reduce) { .app-shell .requests-reference .request-select { transition: none; } .request-detail { animation: none; } }
+.app-shell .requests-reference > .auto-refresh-note { display: none; }
+.request-list-tools { min-width: 0; }
+.request-list-tools h2, .request-list-tools > span { white-space: nowrap; flex-shrink: 0; }
+.request-list-tools .request-search-input { flex: 1; width: 0; min-width: 45px; padding: 6px 8px; font-size: 14px; }
+.request-list-tools button { flex-shrink: 0; }
