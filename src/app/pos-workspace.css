@@ -512,3 +512,21 @@
 .pos-workspace.counter-reference .pos-order-panel[data-table-state="ขอเช็กบิล"] .counter-checkout-total { display: flex; justify-content: space-between; margin-top: auto; padding: 14px 0; border-bottom: 1px solid #e2e7e3; }
 .pos-workspace.counter-reference .pos-order-panel[data-table-state="ขอเช็กบิล"] .counter-checkout-submit { width: 100%; }
 .pos-workspace.counter-reference .pos-order-panel[data-table-state="ขอเช็กบิล"] .counter-void-button { order: -1; align-self: flex-end; width: auto; min-height: 28px; padding: 4px 10px; margin: 0 0 6px; font-size: 12px; }
+.pos-workspace.counter-reference .pos-order-panel.counter-before-bill {
+  min-height: calc(100dvh - 120px);
+}
+.pos-workspace.counter-reference .pos-order-panel.counter-before-bill .pos-qr-details { display: block; }
+.pos-workspace.counter-reference .pos-order-panel.counter-before-bill .counter-active-qr-content { display: flex; gap: 12px; align-items: center; }
+.pos-workspace.counter-reference .pos-order-panel.counter-before-bill .counter-active-qr-image,
+.pos-workspace.counter-reference .pos-order-panel.counter-before-bill .counter-active-qr-image img { width: 80px; height: 80px; min-width: 80px; }
+.pos-workspace.counter-reference .pos-order-panel.counter-before-bill .counter-active-qr-details { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; flex: 1; }
+.pos-workspace.counter-reference .pos-order-panel.counter-before-bill .counter-active-qr-details p { grid-column: 1 / -1; font-size: 14px; }
+.pos-workspace.counter-reference .pos-order-panel.counter-before-bill .counter-active-qr-details button { min-height: 32px; font-size: 12px; }
+.pos-workspace.counter-reference .pos-order-panel.counter-before-bill > .billing-controls { flex: 1; }
+.pos-workspace.counter-reference .pos-order-panel.counter-before-bill .counter-item-actions { margin-top: 12px; }
+.pos-workspace.counter-reference .pos-order-panel.counter-before-bill .pos-operation-buttons { display: flex; flex-wrap: wrap; }
+.pos-workspace.counter-reference .pos-order-panel.counter-before-bill .cancel-table-trigger { display: block; }
+.pos-workspace.counter-reference .pos-order-panel.counter-before-bill .billing-controls > .billing-footer-summary { display: flex; margin-top: auto; }
+.pos-workspace.counter-reference .pos-order-panel.counter-before-bill .billing-section-heading.has-unbilled-items { display: grid; grid-template-columns: 1fr 1fr; }
+.pos-workspace.counter-reference .pos-order-panel.counter-before-bill .billing-section-heading.has-unbilled-items > div { display: contents; }
+.pos-workspace.counter-reference .pos-order-panel.counter-before-bill .billing-section-heading h3 { grid-column: 1 / -1; }

@@ -341,7 +341,7 @@ export function CounterPosLiveClient({
           {!visibleTables.length ? <div className="pos-table-empty"><PosIcon name="search" /><h3>ไม่พบโต๊ะที่ค้นหา</h3><p>ลองเปลี่ยนคำค้นหรือเลือกสถานะอื่น</p><button type="button" className="secondary-button" onClick={() => { setSearch(""); setFilter("ทั้งหมด"); }}>แสดงโต๊ะทั้งหมด</button></div> : null}
         </section>
 
-        <aside className="pos-order-panel" data-table-state={selectedTable.status} aria-label={`รายละเอียด ${selectedTable.name}`}>
+        <aside className={`pos-order-panel${selectedTable.bills.length === 0 ? " counter-before-bill" : ""}`} data-table-state={selectedTable.status} aria-label={`รายละเอียด ${selectedTable.name}`}>
           <div className="panel-heading">
             <div>
               <p className="eyebrow">รายละเอียดโต๊ะ</p>

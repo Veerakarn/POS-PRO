@@ -164,7 +164,7 @@ export function CounterBillingControls({
   return (
     <section className="billing-controls" aria-label="จัดการบิลและโต๊ะ">
       <div className="counter-item-actions">
-        {table.status !== "ขอเช็กบิล" ? <Link className="secondary-button" href={`/pos/${branchId}/add-items/${table.id}`}><span aria-hidden="true">+</span> เพิ่มรายการ</Link> : <span className="pos-check-note">รอชำระเงิน</span>}
+        {table.status !== "ขอเช็กบิล" || table.bills.length === 0 ? <Link className="secondary-button" href={`/pos/${branchId}/add-items/${table.id}`}><span aria-hidden="true">+</span> เพิ่มรายการ</Link> : <span className="pos-check-note">รอชำระเงิน</span>}
         {canCancelOrders && cancelableLines.length ? <button className="danger-button" disabled={isPending} onClick={() => { setFeedback(null); setActiveOperation("cancel"); }} type="button"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7" /></svg>ยกเลิกรายการ</button> : null}
       </div>
       <div className="billing-footer-summary"><span>ยอดรวม ({table.orderLines.reduce((sum, item) => sum + item.quantity, 0)} รายการ)</span><strong>{money(table.totalSatang)}</strong></div>
