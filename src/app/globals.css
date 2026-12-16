@@ -2070,3 +2070,6 @@ h2 { margin-bottom: 0; font-size: 24px; letter-spacing: -0.035em; }
 .app-shell .audit-reference .audit-pagination > a.secondary-button {
   font-size: 16px;
 }
+.report-settings-dialog.audit-filter-dialog .audit-filter-actions > button {
+  font-size: 16px;
+}
