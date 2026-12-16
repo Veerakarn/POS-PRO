@@ -33,6 +33,22 @@ export function KitchenDisplayClient({
   canManageStations: boolean;
 }) {
   const router = useRouter();
+  const servedDialog = useRef<HTMLDialogElement>(null);
+  const [servedTicket, setServedTicket] = useState<{ orderId: string; orderNumber: number; tableName: string; stationId: string | null; area: ProductionArea } | null>(null);
+  useEffect(() => {
+    const modal = servedDialog.current;
+    if (!modal || !servedTicket) return;
+    const rootOverflow = document.documentElement.style.overflow;
+    const bodyOverflow = document.body.style.overflow;
+    document.documentElement.style.overflow = "hidden";
+    document.body.style.overflow = "hidden";
+    modal.showModal();
+    return () => {
+      modal.close();
+      document.documentElement.style.overflow = rootOverflow;
+      document.body.style.overflow = bodyOverflow;
+    };
+  }, [servedTicket]);
   const trackingDialog = useRef<HTMLDialogElement>(null);
   const [trackingDialogOpen, setTrackingDialogOpen] = useState(false);
   useEffect(() => {
@@ -97,6 +113,16 @@ export function KitchenDisplayClient({
   const columns = [{ key: "waiting", label: "รอรับออเดอร์" }, { key: "preparing", label: "กำลังทำ" }, { key: "ready", label: "พร้อมเสิร์ฟ" }];
 
   return <main className="kitchen-page kitchen-reference">
+    <dialog ref={servedDialog} className="kitchen-tracking-dialog" aria-labelledby="served-dialog-title" onCancel={() => setServedTicket(null)} onClose={() => setServedTicket(null)}>
+      <header><h2 id="served-dialog-title">ยืนยันเสิร์ฟแล้ว</h2><button type="button" aria-label="ปิดหน้าต่าง" onClick={() => setServedTicket(null)}>×</button></header>
+      <p>ยืนยันว่าเสิร์ฟอาหารออเดอร์ #{servedTicket?.orderNumber} โต๊ะ {servedTicket?.tableName} ครบทุกรายการแล้ว?</p>
+      <footer><button className="secondary-button" type="button" onClick={() => setServedTicket(null)}>ยกเลิก</button><button className="primary-button" type="button" disabled={pending || !servedTicket} onClick={() => {
+        if (!servedTicket) return;
+        const ticket = servedTicket;
+        setServedTicket(null);
+        run(() => updateKitchenOrder({ branchId, orderId: ticket.orderId, stationId: ticket.stationId, area: ticket.area, status: "SERVED" }));
+      }}>ยืนยันเสิร์ฟแล้ว</button></footer>
+    </dialog>
     <dialog ref={trackingDialog} className="kitchen-tracking-dialog" aria-labelledby="tracking-dialog-title" onCancel={() => setTrackingDialogOpen(false)} onClose={() => setTrackingDialogOpen(false)}>
       <header><h2 id="tracking-dialog-title">{trackingEnabled ? "ปิด" : "เปิด"}การติดตามสถานะ</h2><button type="button" aria-label="ปิดหน้าต่าง" onClick={() => setTrackingDialogOpen(false)}>×</button></header>
       <p>{trackingEnabled ? "เมื่อปิดการติดตามสถานะ รายการจะแสดงจนกว่าจะปิดโต๊ะ" : "เมื่อเปิดการติดตามสถานะ สามารถรับออเดอร์ ทำเครื่องหมายพร้อมเสิร์ฟ และยืนยันเสิร์ฟแล้วได้"}</p>
@@ -117,7 +143,7 @@ export function KitchenDisplayClient({
           <header className="ticket-top"><strong>โต๊ะ {ticket.tableName}</strong><div className="ticket-meta"><span>#{ticket.orderNumber}</span><time>◷ {ticket.elapsed === null ? ticket.createdAtLabel : `${ticket.elapsed} นาที`}</time></div></header>
           <ul className="kitchen-order-lines">{ticket.lines.map((line) => <li className={line.status === "READY" || line.status === "SERVED" ? "line-ready" : ""} key={line.id}><label>{ticket.stage !== "waiting" && trackingEnabled ? <input type="checkbox" checked={line.status === "READY" || line.status === "SERVED"} disabled={pending || line.status === "SERVED"} aria-label={`${line.name} พร้อมเสิร์ฟ`} onChange={(event) => run(() => updateKitchenOrder({ branchId, orderId: ticket.orderId, stationId: ticket.stationId, area: ticket.area, itemId: line.id, status: event.target.checked ? "READY" : "ACKNOWLEDGED" }))} /> : null}<span><strong>{line.quantity}×</strong> {line.name}</span></label>{line.note ? <p>{line.note}</p> : null}</li>)}</ul>
           {trackingEnabled ? <footer><button disabled={pending || (ticket.stage === "preparing" && !ticket.lines.every((line) => line.status === "READY" || line.status === "SERVED"))} type="button" onClick={() => {
-            if (ticket.stage === "ready" && !window.confirm(`ยืนยันเสิร์ฟออเดอร์ #${ticket.orderNumber} โต๊ะ ${ticket.tableName} แล้ว?`)) return;
+            if (ticket.stage === "ready") { setServedTicket(ticket); return; }
             run(() => updateKitchenOrder({ branchId, orderId: ticket.orderId, stationId: ticket.stationId, area: ticket.area, status: ticket.stage === "waiting" ? "ACKNOWLEDGED" : ticket.stage === "preparing" ? "READY" : "SERVED" }));
           }}>{ticket.stage === "waiting" ? "รับออเดอร์" : ticket.stage === "preparing" ? "พร้อมเสิร์ฟ" : "เสิร์ฟแล้ว"}</button></footer> : null}
         </article>)}</div>
