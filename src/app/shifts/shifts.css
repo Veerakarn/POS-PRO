@@ -54,3 +54,25 @@
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
+.app-shell .shifts-reference .method-toggle > .payment-method-switch {
+  transition: background-color 200ms ease, color 200ms ease;
+}
+.app-shell .shifts-reference .method-toggle > .payment-method-switch::after {
+  left: 4px;
+  right: auto;
+  transform: translateX(0);
+  transition: transform 200ms ease;
+}
+.app-shell .shifts-reference .method-toggle > .payment-method-switch.is-active::after {
+  left: 4px;
+  right: auto;
+  transform: translateX(31px);
+}
+.app-shell .shifts-reference .method-row {
+  transition: background-color 200ms ease, opacity 200ms ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  .app-shell .shifts-reference .method-toggle > .payment-method-switch,
+  .app-shell .shifts-reference .method-toggle > .payment-method-switch::after,
+  .app-shell .shifts-reference .method-row { transition: none; }
+}
