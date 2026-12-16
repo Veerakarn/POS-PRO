@@ -283,3 +283,23 @@
 .app-shell .inventory-reference .ingredient-settings > button svg {
   flex-shrink: 0;
 }
+.app-shell .inventory-reference .ingredient-settings > button.secondary-button {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  width: 100%;
+  padding: 8px 10px;
+}
+.app-shell .inventory-reference .ingredient-settings > button.secondary-button > svg {
+  display: block;
+  visibility: visible;
+  opacity: 1;
+  width: 20px;
+  height: 20px;
+  min-width: 20px;
+  flex: 0 0 20px;
+  color: #16533f;
+  stroke: currentColor;
+}
