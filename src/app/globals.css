@@ -1978,3 +1978,15 @@ h2 { margin-bottom: 0; font-size: 24px; letter-spacing: -0.035em; }
 .app-shell .dashboard-page.dashboard-reference .metric-card::before { display: none; }
 /* Dashboard KPI helper text. */
 .app-shell .dashboard-page.dashboard-reference .metric-card > span:not(.dashboard-metric-icon-frame) { font-size: 12px; font-weight: 400; }
+/* Audit page typography. */
+.app-shell .audit-reference button,
+.app-shell .audit-reference a.primary-button,
+.app-shell .audit-reference a.secondary-button,
+.audit-filter-dialog .audit-filter-actions button {
+  font-weight: 500;
+}
+.app-shell .audit-reference .audit-time span,
+.app-shell .audit-reference .audit-main p,
+.app-shell .audit-reference .audit-main small {
+  font-size: 12px;
+}
