@@ -50,6 +50,6 @@ export function ShiftManagement({ branchId, canOperate, canManageMethods, curren
   </div>;
 }
 
-function PaymentIcon({ code }: { code: string }) {
+export function PaymentIcon({ code }: { code: string }) {
   return <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{code === "CASH" ? <><rect x="2" y="5" width="20" height="14" rx="2" /><circle cx="12" cy="12" r="3" /><path d="M6 12h.01M18 12h.01" /></> : code === "QR_PAYMENT" ? <><rect x="6" y="2" width="12" height="20" rx="2" /><path d="M10 18h4M9 6h6v7H9z" /></> : code === "BANK_TRANSFER" ? <><path d="m3 9 9-6 9 6H3Zm0 12h18M5 10v8m5-8v8m4-8v8m5-8v8M3 18h18" /></> : <><rect x="2" y="5" width="20" height="14" rx="2" /><path d="M2 10h20M6 15h4" /></>}</svg>;
 }

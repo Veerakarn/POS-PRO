@@ -141,3 +141,12 @@
 .app-shell .sales-reference .sales-history-actions > button > svg {
   flex-shrink: 0;
 }
+.app-shell .sales-reference .sale-payments .sale-payment-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.app-shell .sales-reference .sale-payment-label svg {
+  flex-shrink: 0;
+  color: #16533f;
+}
