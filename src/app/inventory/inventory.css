@@ -303,3 +303,17 @@
   color: #16533f;
   stroke: currentColor;
 }
+.app-shell .inventory-reference .ingredient-settings .stock-form > button {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  width: 100%;
+  padding: 8px 10px;
+}
+.app-shell .inventory-reference .ingredient-settings .stock-form > button svg {
+  display: block;
+  width: 20px;
+  height: 20px;
+  flex: 0 0 20px;
+}

@@ -37,7 +37,7 @@ export function IngredientToggle({ id, active }: { id: string; active: boolean }
   const [state, action, pending] = useActionState(toggleIngredient, initial);
   return <form action={action} className="stock-form">
     <input type="hidden" name="id" value={id} /><input type="hidden" name="active" value={String(!active)} />
-    <ConfirmSubmitButton className={active ? "danger-button" : "secondary-button"} disabled={pending} title={active ? "ปิดใช้งานวัตถุดิบ" : "เปิดใช้งานวัตถุดิบ"} titleText={active ? "ยืนยันปิดใช้งานวัตถุดิบ" : "ยืนยันเปิดใช้งานวัตถุดิบ"} message={active ? "ยืนยันปิดใช้งานวัตถุดิบนี้ใช่หรือไม่? ประวัติสต็อกยังคงอยู่" : "ยืนยันเปิดใช้งานวัตถุดิบนี้อีกครั้งใช่หรือไม่?"} tone={active ? "danger" : "success"}>{pending ? "กำลังบันทึก…" : active ? "ปิดใช้งาน" : "เปิดใช้งานอีกครั้ง"}</ConfirmSubmitButton>
+    <ConfirmSubmitButton className={active ? "danger-button" : "secondary-button"} disabled={pending} title={active ? "ปิดใช้งานวัตถุดิบ" : "เปิดใช้งานวัตถุดิบ"} titleText={active ? "ยืนยันปิดใช้งานวัตถุดิบ" : "ยืนยันเปิดใช้งานวัตถุดิบ"} message={active ? "ยืนยันปิดใช้งานวัตถุดิบนี้ใช่หรือไม่? ประวัติสต็อกยังคงอยู่" : "ยืนยันเปิดใช้งานวัตถุดิบนี้อีกครั้งใช่หรือไม่?"} tone={active ? "danger" : "success"}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" />{active ? <path d="m5 5 14 14" /> : <path d="m8 12 3 3 5-6" />}</svg>{pending ? "กำลังบันทึก…" : active ? "ปิดใช้งาน" : "เปิดใช้งานอีกครั้ง"}</ConfirmSubmitButton>
     <Feedback state={state} />
   </form>;
 }
