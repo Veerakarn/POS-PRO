@@ -1,3 +1,4 @@
+import { InventoryExportButton } from "@/components/inventory-export-button";
 import { randomUUID } from "node:crypto";
 import Link from "next/link";
 import "./inventory.css";
@@ -84,10 +85,10 @@ export default async function InventoryPage({ searchParams }: { searchParams: Pr
         </section>
         </div>
       </div>
-      <section className="inventory-panel inventory-history"><h2>ประวัติการเคลื่อนไหว</h2><p>เรียงจากล่าสุด · แก้ยอดผ่านรายการตรวจนับพร้อมเหตุผล ประวัติเดิมจะยังอยู่</p>
-        {movements.length ? <div className="inventory-table-wrap"><table className="inventory-table"><thead><tr><th>เวลา / ผู้บันทึก</th><th>วัตถุดิบ</th><th>ประเภท / อ้างอิง</th><th>เปลี่ยนแปลง</th><th>คงเหลือหลังรายการ</th><th>ต้นทุนรายการ</th></tr></thead><tbody>
+      <section className="inventory-panel inventory-history"><InventoryExportButton /><h2>ประวัติการเคลื่อนไหว</h2><p>เรียงจากล่าสุด · แก้ยอดผ่านรายการตรวจนับพร้อมเหตุผล ประวัติเดิมจะยังอยู่</p>
+        {movements.length ? <div className="inventory-table-wrap"><table className="inventory-table"><thead><tr><th>วันเวลา</th><th>พนักงาน</th><th>รายการวัตถุดิบ</th><th>ประเภทรายการ</th><th>จำนวน</th><th>ยอดคงเหลือ</th><th>ต้นทุน</th></tr></thead><tbody>
           {movements.map((movement) => <tr key={movement.id}>
-            <td>{movement.createdAt.toLocaleString("th-TH", { timeZone: branch.timezone, dateStyle: "short", timeStyle: "short" })}<small>{movement.actorName ?? "ระบบออเดอร์"}</small></td>
+            <td>{movement.createdAt.toLocaleString("th-TH", { timeZone: branch.timezone, dateStyle: "short", timeStyle: "short" })}</td><td>{movement.actorName ?? "ระบบออเดอร์"}</td>
             <td>{movement.ingredient.name}<small>{unitLabels[movement.ingredient.unit]}</small></td>
             <td>{movementLabels[movement.type]}<small>{movement.reason}</small></td>
             <td className={movement.quantity.lt(0) ? "stock-out" : "stock-in"}>{movement.quantity.gt(0) ? "+" : ""}{stockNumber(movement.quantity.toString())}</td>
