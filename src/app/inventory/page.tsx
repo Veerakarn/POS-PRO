@@ -57,7 +57,6 @@ export default async function InventoryPage({ searchParams }: { searchParams: Pr
         <div className="inventory-main-column">
         <section className="inventory-panel">
           <header className="inventory-section-heading"><h2>วัตถุดิบคงเหลือ</h2>          <form className="inventory-search" method="get"><input type="hidden" name="branch" value={branch.id} /><input type="hidden" name="archived" value={params.archived ?? ""} /><label className="sr-only" htmlFor="ingredient-search">ค้นหาวัตถุดิบ</label><input id="ingredient-search" name="q" defaultValue={params.q} placeholder="ค้นหาชื่อวัตถุดิบ" maxLength={100} /><button className="secondary-button" type="submit">ค้นหา</button></form><div className="inventory-actions">
-            <Link href={`${branchUrl}${params.archived === "1" ? "" : "&archived=1"}`}>{params.archived === "1" ? "ดูที่ใช้งาน" : "ดูที่ปิดใช้งาน"}</Link>
             <InventoryDialog title="บันทึกสต็อก"><p>สาขา {branch.name} · ใช้หน่วยหลักเดียวกับสูตรอาหาร</p><StockMovementForm key={branch.id} branchId={branch.id} ingredients={options} requestId={randomUUID()} /></InventoryDialog>
             {scope.canManageShared ? <InventoryDialog title="เพิ่มวัตถุดิบ" primary><p>ชื่อและหน่วยใช้ร่วมกันทุกสาขา ส่วนยอดและราคาทุนแยกตามสาขา</p><IngredientForm /></InventoryDialog> : null}
           </div></header>
