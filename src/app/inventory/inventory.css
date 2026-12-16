@@ -84,3 +84,18 @@
 }
 .inventory-form-dialog small,
 .inventory-form-dialog > p { font-size: 12px; }
+.app-shell .inventory-reference .inventory-metrics .inventory-metric-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  line-height: 1;
+}
+.app-shell .inventory-reference .inventory-metric-icon svg {
+  display: block;
+  position: static;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  flex-shrink: 0;
+}
