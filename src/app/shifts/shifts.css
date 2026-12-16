@@ -82,3 +82,22 @@
   justify-content: center;
   gap: 8px;
 }
+.app-shell .shifts-reference .shift-grid {
+  align-items: stretch;
+}
+.app-shell .shifts-reference .shift-grid > .shift-panel {
+  align-self: stretch;
+}
+.app-shell .shifts-reference .shift-grid > .shift-panel:first-child {
+  display: flex;
+  flex-direction: column;
+}
+.app-shell .shifts-reference .shift-grid > .shift-panel:first-child > .shift-form {
+  flex: 1;
+  align-content: start;
+  display: flex;
+  flex-direction: column;
+}
+.app-shell .shifts-reference .shift-grid > .shift-panel:first-child > .shift-form > button {
+  margin-top: auto;
+}
