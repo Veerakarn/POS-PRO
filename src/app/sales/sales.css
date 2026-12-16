@@ -53,3 +53,7 @@
 .app-shell .sales-reference .sales-list-heading > h2 {
   font-size: 20px;
 }
+.app-shell .sales-reference .sales-history-actions > button {
+  font-size: 20px;
+  font-weight: 500;
+}
