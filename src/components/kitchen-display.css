@@ -79,3 +79,31 @@
     margin-left: 8px;
   }
 }
+.kitchen-topbar-tabs .kitchen-tabs button {
+  position: relative;
+  transition: color 180ms ease, background-color 180ms ease;
+}
+.kitchen-topbar-tabs .kitchen-tabs button::after {
+  content: "";
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: -2px;
+  height: 2px;
+  background: #16533f;
+  transform: scaleX(0);
+  transition: transform 220ms ease;
+}
+.kitchen-topbar-tabs .kitchen-tabs button.active {
+  border-bottom-color: transparent;
+}
+.kitchen-topbar-tabs .kitchen-tabs button.active::after {
+  transform: scaleX(1);
+}
+.kitchen-topbar-tabs .kitchen-tabs button:hover {
+  background: #eff7f1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .kitchen-topbar-tabs .kitchen-tabs button,
+  .kitchen-topbar-tabs .kitchen-tabs button::after { transition: none; }
+}

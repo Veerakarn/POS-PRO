@@ -85,7 +85,7 @@ export function KitchenDisplayClient({
       {tabHost ? createPortal(<nav className="kitchen-tabs" aria-label="จุดผลิต">{["ทั้งหมด", ...new Set(stations.map((station) => station.kind))].map((kind) => <button key={kind} type="button" aria-pressed={tab === kind} className={tab === kind ? "active" : ""} onClick={() => setTab(kind)}>{kind === "บาร์" ? "บาร์น้ำ" : kind}</button>)}</nav>, tabHost) : null}
       <span className="sr-only">{branchName}</span>
       {canManageStations ? <Link className="secondary-button" href="/settings/stations">ตั้งค่าจุดผลิต</Link> : null}
-      {area === "KITCHEN" && canManageTracking ? <details className="kitchen-options"><summary>การติดตามสถานะ</summary><button className="secondary-button" role="switch" aria-checked={trackingEnabled} disabled={pending} type="button" onClick={() => run(() => setKitchenTracking({ branchId, enabled: !trackingEnabled }))}>{trackingEnabled ? "ปิดการติดตามสถานะ" : "เปิดการติดตามสถานะ"}</button></details> : null}
+      {area === "KITCHEN" && canManageTracking ? <button className="secondary-button kitchen-tracking-button" role="switch" aria-checked={trackingEnabled} disabled={pending} type="button" onClick={() => run(() => setKitchenTracking({ branchId, enabled: !trackingEnabled }))}>{trackingEnabled ? "ปิดการติดตามสถานะ" : "เปิดการติดตามสถานะ"}</button> : null}
     </header>
     {feedback.error ? <p className="form-error" role="alert">{feedback.error}</p> : null}
     {feedback.success ? <p className="form-success" role="status">{feedback.success}</p> : null}
