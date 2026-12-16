@@ -154,3 +154,27 @@
 .app-shell .inventory-reference .inventory-panel.inventory-history {
   margin-top: 20px;
 }
+.app-shell .inventory-reference .inventory-section-heading,
+.app-shell .inventory-reference .inventory-section-heading .inventory-search,
+.app-shell .inventory-reference .inventory-section-heading .inventory-actions {
+  align-items: center;
+}
+.app-shell .inventory-reference .inventory-section-heading .inventory-search input:not([type="hidden"]),
+.app-shell .inventory-reference .inventory-section-heading .inventory-search button,
+.app-shell .inventory-reference .inventory-section-heading .inventory-actions > button,
+.app-shell .inventory-reference .inventory-section-heading .inventory-actions > a {
+  height: 40px;
+  min-height: 40px;
+  box-sizing: border-box;
+  margin-top: 0;
+  margin-bottom: 0;
+}
+.app-shell .inventory-reference .inventory-section-heading .inventory-actions > button,
+.app-shell .inventory-reference .inventory-section-heading .inventory-actions > a,
+.app-shell .inventory-reference .inventory-section-heading .inventory-search button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 14px;
+  line-height: 1.5;
+}
