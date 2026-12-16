@@ -2073,3 +2073,21 @@ h2 { margin-bottom: 0; font-size: 24px; letter-spacing: -0.035em; }
 .report-settings-dialog.audit-filter-dialog .audit-filter-actions > button {
   font-size: 16px;
 }
+/* Consistent, readable close controls in popups. */
+dialog .report-settings-close,
+dialog.report-settings-dialog .report-settings-close,
+dialog.kitchen-tracking-dialog > header > button,
+dialog.sale-refund-dialog > header > button {
+  display: grid;
+  place-items: center;
+  min-width: 36px;
+  min-height: 36px;
+  padding: 0;
+  font-size: 30px;
+  line-height: 1;
+}
+dialog .report-settings-close svg,
+dialog.report-settings-dialog .report-settings-close svg {
+  width: 24px;
+  height: 24px;
+}

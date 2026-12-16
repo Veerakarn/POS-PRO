@@ -225,3 +225,18 @@
 .app-shell .inventory-reference .inventory-metric-icon.low svg {
   color: #f43f43;
 }
+.report-settings-dialog.ingredient-create-dialog .report-settings-heading h2 { font-size: 20px; }
+.report-settings-dialog.ingredient-create-dialog .stock-form label,
+.report-settings-dialog.ingredient-create-dialog .stock-form label > span { font-size: 16px; }
+.report-settings-dialog.ingredient-create-dialog .stock-form input,
+.report-settings-dialog.ingredient-create-dialog .stock-form input::placeholder,
+.report-settings-dialog.ingredient-create-dialog .stock-form select { font-size: 14px; font-weight: 400; }
+.report-settings-dialog.ingredient-create-dialog .stock-form button { font-size: 16px; font-weight: 500; }
+.report-settings-dialog.ingredient-create-dialog .stock-form select {
+  appearance: none;
+  padding-right: 44px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23414843' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+  background-size: 18px 18px;
+}

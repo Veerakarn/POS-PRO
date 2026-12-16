@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useRef, type ReactNode } from "react";
+import { useEffect, useId, useRef, type ReactNode } from "react";
 
 export function InventoryDialog({ title, children, primary = false }: {
   title: string;
@@ -8,10 +8,33 @@ export function InventoryDialog({ title, children, primary = false }: {
   primary?: boolean;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    const modal = dialog.current;
+    if (!modal) return;
+    let restore: (() => void) | undefined;
+    const sync = () => {
+      if (modal.open && !restore) {
+        const root = document.documentElement;
+        const body = document.body;
+        const rootOverflow = root.style.overflow;
+        const bodyOverflow = body.style.overflow;
+        root.style.overflow = "hidden";
+        body.style.overflow = "hidden";
+        restore = () => { root.style.overflow = rootOverflow; body.style.overflow = bodyOverflow; };
+      } else if (!modal.open && restore) {
+        restore();
+        restore = undefined;
+      }
+    };
+    const observer = new MutationObserver(sync);
+    observer.observe(modal, { attributes: true, attributeFilter: ["open"] });
+    sync();
+    return () => { observer.disconnect(); restore?.(); };
+  }, []);
   const titleId = useId();
   return <>
     <button className={primary ? "primary-button" : "secondary-button"} type="button" onClick={() => dialog.current?.showModal()}>{title === "บันทึกสต็อก" ? <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15.2 3a2 2 0 011.4.6l3.8 3.8a2 2 0 01.6 1.4V19a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2z" /><path d="M17 21v-7a1 1 0 00-1-1H8a1 1 0 00-1 1v7" /><path d="M7 3v4a1 1 0 001 1h7" /></svg> : title === "เพิ่มวัตถุดิบ" ? <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 22V12" /><path d="M16 17h6M19 14v6" /><path d="M21 10.535V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.729l7 4a2 2 0 002 .001l1.675-.955" /><path d="M3.29 7 12 12l8.71-5m-13.21-2.73 8.997 5.148" /></svg> : primary ? "+ " : ""}{title}</button>
-    <dialog className="report-settings-dialog inventory-form-dialog" aria-labelledby={titleId} ref={dialog}>
+    <dialog className={`report-settings-dialog inventory-form-dialog${title === "เพิ่มวัตถุดิบ" ? " ingredient-create-dialog" : ""}`} aria-labelledby={titleId} ref={dialog}>
       <header className="report-settings-heading"><h2 id={titleId}>{title}</h2>
         <button className="report-settings-close" type="button" aria-label={`ปิด${title}`} onClick={() => dialog.current?.close()}>×</button>
       </header>
