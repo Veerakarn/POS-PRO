@@ -144,3 +144,10 @@
   background: #e7e7e7;
   color: #a3a3a3;
 }
+.app-shell .shifts-reference .shift-history .printer-job-table th,
+.app-shell .shifts-reference .shift-history .printer-job-table td {
+  vertical-align: middle;
+}
+.app-shell .shifts-reference .shift-employee {
+  vertical-align: middle;
+}
