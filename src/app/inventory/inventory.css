@@ -268,3 +268,9 @@
   justify-content: center;
   gap: 8px;
 }
+.app-shell .inventory-reference .inventory-toolbar .inventory-actions > a.primary-button:hover {
+  background: #eff7f1;
+  color: #17533f;
+  border-color: #b8dac5;
+  box-shadow: none;
+}
