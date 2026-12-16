@@ -1990,3 +1990,12 @@ h2 { margin-bottom: 0; font-size: 24px; letter-spacing: -0.035em; }
 .app-shell .audit-reference .audit-main small {
   font-size: 12px;
 }
+.app-shell .audit-reference .audit-actor-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.app-shell .audit-reference .audit-actor-icon svg {
+  display: block;
+}
