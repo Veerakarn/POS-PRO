@@ -70,3 +70,6 @@
 @media (prefers-reduced-motion: reduce) {
   .app-shell .requests-reference .request-list-tools .request-search-input { animation: none; }
 }
+.app-shell .requests-reference .request-actions > button {
+  font-weight: 500;
+}
