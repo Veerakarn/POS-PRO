@@ -42,7 +42,7 @@ export function SalesStatusFilter({ selected, branch, query, from, to }: {
   const all = checked.length === 0;
   const values = statuses.map((status) => status.value);
   return <>
-    <button className="secondary-button" type="button" onClick={() => { setChecked(selected); dialog.current?.showModal(); }}>กรองสถานะ</button>
+    <button className="secondary-button" type="button" onClick={() => { setChecked(selected); dialog.current?.showModal(); }}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M10 20a1 1 0 00.553.895l2 1A1 1 0 0014 21v-7a2 2 0 01.517-1.341L21.74 4.67A1 1 0 0021 3H3a1 1 0 00-.742 1.67l7.225 7.989A2 2 0 0110 14z" /></svg>กรองสถานะ</button>
     <dialog className="report-settings-dialog sales-status-dialog" ref={dialog} aria-labelledby={titleId}>
       <header className="report-settings-heading"><h2 id={titleId}>กรองสถานะ</h2><button className="report-settings-close" aria-label="ปิดตัวกรองสถานะ" type="button" onClick={() => dialog.current?.close()}>×</button></header>
       <form action="/sales" method="get">
