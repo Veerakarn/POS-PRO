@@ -1,3 +1,16 @@
+.app-shell .reports-reference .report-header-actions > button,
+.app-shell .reports-reference .report-header-actions > a {
+  font-size: 16px;
+  font-weight: 500;
+}
+.app-shell .reports-reference .report-metrics > article > span,
+.app-shell .reports-reference .report-net-card > div > span {
+  font-size: 20px;
+}
+.app-shell .reports-reference .report-panel header h2 {
+  font-size: 20px;
+  font-weight: 500;
+}
 .app-shell .reports-reference .report-payment-label {
   display: flex;
   align-items: center;
