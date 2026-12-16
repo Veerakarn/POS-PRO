@@ -107,3 +107,30 @@
   .kitchen-topbar-tabs .kitchen-tabs button,
   .kitchen-topbar-tabs .kitchen-tabs button::after { transition: none; }
 }
+.app-shell .kitchen-reference .kitchen-header > a.secondary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.app-shell .kitchen-reference .kitchen-tracking-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.app-shell .kitchen-reference .kitchen-tracking-button svg {
+  flex-shrink: 0;
+}
+.app-shell .kitchen-reference .kitchen-order-lines label > span,
+.app-shell .kitchen-reference .kitchen-order-lines label > span strong {
+  font-size: 20px;
+}
+.app-shell .kitchen-reference .kitchen-tracking-button {
+  font-size: 16px;
+  font-weight: 500;
+}
+.app-shell .kitchen-reference .kitchen-ticket.waiting footer button,
+.app-shell .kitchen-reference .kitchen-ticket.ready footer button {
+  font-size: 16px;
+}
