@@ -474,3 +474,13 @@
 .pos-workspace.counter-reference .pos-order-panel[data-table-state="ขอเช็กบิล"] .counter-item-actions > .pos-check-note { display: none; }
 .pos-workspace.counter-reference .pos-order-panel[data-table-state="ขอเช็กบิล"] .counter-item-actions:not(:has(> a, > button)) { display: none; }
 .pos-workspace.counter-reference .pos-order-panel[data-table-state="ขอเช็กบิล"] .billing-controls > .billing-footer-summary { display: none; }
+.pos-workspace.counter-reference .pos-order-panel[data-table-state="ขอเช็กบิล"] .billing-section-heading.has-unbilled-items {
+  display: flex;
+}
+.pos-workspace.counter-reference .pos-order-panel[data-table-state="ขอเช็กบิล"]:has(.has-unbilled-items) > .order-lines {
+  display: block;
+}
+.pos-workspace.counter-reference .pos-order-panel[data-table-state="ขอเช็กบิล"]:has(.has-unbilled-items) .pos-order-list-heading,
+.pos-workspace.counter-reference .pos-order-panel[data-table-state="ขอเช็กบิล"]:has(.has-unbilled-items) .billing-controls > .billing-footer-summary {
+  display: flex;
+}
