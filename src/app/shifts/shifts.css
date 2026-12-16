@@ -26,3 +26,11 @@
 .shifts-reference .shift-balanced { color: #499c7b; font-weight: 600; }
 .shifts-reference .shift-difference { color: #f33f43; font-weight: 600; }
 @media (max-width: 760px) { .shifts-reference .shift-toolbar { flex-wrap: wrap; } }
+.shifts-reference .method-toggle > .payment-method-switch::before {
+  content: none;
+}
+.shifts-reference .method-toggle > .payment-method-switch.is-active::after {
+  left: auto;
+  right: 4px;
+  transform: none;
+}

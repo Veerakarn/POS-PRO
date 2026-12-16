@@ -40,7 +40,7 @@ function MethodToggle({ branchId, method }: { branchId: string; method: Method }
       ? `ยืนยันปิดใช้งาน “${method.name}” ใช่หรือไม่? พนักงานจะไม่สามารถรับชำระผ่านช่องทางนี้ได้ แต่ประวัติเดิมยังคงอยู่`
       : `ยืนยันเปิดใช้งาน “${method.name}” ใช่หรือไม่? ช่องทางนี้จะแสดงให้เลือกที่หน้าเคาน์เตอร์ทันที`}
     tone={method.isActive ? "danger" : "success"}
-  >{pending ? "กำลังบันทึก…" : method.isActive ? "เปิด" : "ปิด"}</ConfirmSubmitButton><Feedback state={state} /></form>;
+  >{pending ? "กำลังบันทึก…" : method.isActive ? "เปิด" : "ปิด"}</ConfirmSubmitButton>{state.error ? <Feedback state={{ error: state.error }} /> : null}</form>;
 }
 
 export function ShiftManagement({ branchId, canOperate, canManageMethods, currentShift, methods, shifts }: { branchId: string; canOperate: boolean; canManageMethods: boolean; currentShift: Shift | null; methods: Method[]; shifts: Shift[] }) {
