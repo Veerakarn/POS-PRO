@@ -145,3 +145,12 @@
 }
 .app-shell .inventory-reference .inventory-history .inventory-export { float: right; display: inline-flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 500; margin-bottom: 10px; }
 .app-shell .inventory-reference .inventory-history .inventory-table-wrap { clear: both; }
+.app-shell .inventory-reference .inventory-layout {
+  margin-bottom: 0;
+}
+.app-shell .inventory-reference .inventory-main-column > .inventory-panel {
+  margin-bottom: 0;
+}
+.app-shell .inventory-reference .inventory-panel.inventory-history {
+  margin-top: 20px;
+}
