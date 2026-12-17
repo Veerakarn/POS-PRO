@@ -26,3 +26,10 @@
 .app-shell .recipes-page .recipe-editor-panel > p {
   font-size: 14px;
 }
+.app-shell .recipe-header-actions > button,
+.inventory-form-dialog .recipe-picker-popup > button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
