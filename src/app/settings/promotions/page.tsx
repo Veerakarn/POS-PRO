@@ -1,3 +1,4 @@
+import "./promotions.css";
 import { PromotionList } from "@/components/promotion-list";
 import { connection } from "next/server";
 import { AppShell } from "@/components/app-shell";
