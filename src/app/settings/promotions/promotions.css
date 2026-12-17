@@ -39,3 +39,20 @@
   border-radius: 8px;
   overflow: hidden;
 }
+.app-shell .promotions-reference .promotion-item progress {
+  appearance: none;
+  border: 0;
+  background: #edf0ee;
+}
+.app-shell .promotions-reference .promotion-item progress::-webkit-progress-bar {
+  background: #edf0ee;
+  border-radius: 8px;
+}
+.app-shell .promotions-reference .promotion-item progress::-webkit-progress-value {
+  background: #80bca5;
+  border-radius: 8px;
+}
+.app-shell .promotions-reference .promotion-item progress::-moz-progress-bar {
+  background: #80bca5;
+  border-radius: 8px;
+}
