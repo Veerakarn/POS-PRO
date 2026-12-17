@@ -365,3 +365,25 @@
 .report-settings-dialog.ingredient-edit-dialog .stock-form > button { grid-column: 1 / -1; display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 40px; margin: 0; padding: 8px 14px; border: 0; border-radius: 7px; background: #16533f; color: white; font-size: 16px; font-weight: 500; }
 .report-settings-dialog.ingredient-edit-dialog .report-settings-close { font-size: 28px; }
 @media(max-width:440px) { .report-settings-dialog.ingredient-edit-dialog .stock-form { grid-template-columns: 1fr; } }
+.app-shell .inventory-reference .ingredient-settings .ingredient-edit-dialog .stock-form > button.primary-button,
+.app-shell .inventory-reference .ingredient-settings .ingredient-edit-dialog .stock-form > button.primary-button:hover {
+  display: flex;
+  grid-column: 1 / -1;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 14px;
+  margin: 0;
+  border: 0;
+  border-radius: 7px;
+  background: #16533f;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 500;
+  gap: 8px;
+}
+.app-shell .inventory-reference .ingredient-settings .ingredient-edit-dialog .stock-form > button.primary-button svg {
+  color: #fff;
+  stroke: currentColor;
+}
