@@ -97,3 +97,19 @@
 .app-shell .promotions-reference .promotion-item-menu[open] > summary {
   display: none;
 }
+.app-shell .promotions-reference .promotion-edit-dialog .report-settings-heading h2 {
+  font-size: 20px;
+}
+.app-shell .promotions-reference .promotion-edit-dialog .promo-editor-form label > span {
+  font-size: 16px;
+}
+.app-shell .promotions-reference .promotion-edit-dialog .promo-editor-form input,
+.app-shell .promotions-reference .promotion-edit-dialog .promo-editor-form input::placeholder,
+.app-shell .promotions-reference .promotion-edit-dialog .promo-editor-form select {
+  font-size: 14px;
+  font-weight: 400;
+}
+.app-shell .promotions-reference .promotion-edit-dialog .promo-editor-form > button {
+  font-size: 16px;
+  font-weight: 500;
+}
