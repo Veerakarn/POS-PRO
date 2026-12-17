@@ -211,3 +211,6 @@
   background-position: right 16px center;
   background-size: 18px 18px;
 }
+.app-shell .menu-reference .category-edit-dialog .inline-form label > span {
+  color: #000;
+}
