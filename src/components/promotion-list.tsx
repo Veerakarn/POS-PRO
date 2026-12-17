@@ -1,5 +1,5 @@
 "use client";
-import { useActionState, useState } from "react";
+import { useActionState, useEffect, useState } from "react";
 import { PromoForm, type PromoDefaults } from "@/components/commerce-forms";
 import { MenuDialog } from "@/components/menu-dialog";
 import { ConfirmSubmitButton } from "@/components/confirm-submit-button";
@@ -11,6 +11,16 @@ function DeletePromo({ promo }: { promo: Promo }) {
  return <form action={action}><input type="hidden" name="promoCodeId" value={promo.id} /><ConfirmSubmitButton className="danger-button" disabled={pending || !promo.isActive} title={promo.isActive ? "ลบโปรโมชั่น" : "โปรโมชั่นนี้ปิดใช้งานแล้ว"} titleText="ยืนยันลบโปรโมชั่น" message={`ยืนยันลบโปรโมชั่น “${promo.name}” ใช่หรือไม่? ประวัติการใช้งานเดิมยังคงอยู่`}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M10 11v6m4-6v6M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6M3 6h18M8 6V4a2 2 0 012-2h4a2 2 0 012 2v2"/></svg>ลบโปรโมชั่น</ConfirmSubmitButton>{state.error ? <p className="form-error">{state.error}</p> : null}{state.success ? <p role="status">{state.success}</p> : null}</form>;
 }
 export function PromotionList({ promos, now }: { promos: Promo[]; now: number }) {
+ useEffect(() => {
+   function dismiss(event: PointerEvent) {
+     if (!(event.target instanceof Node) || document.querySelector("dialog:modal")) return;
+     document.querySelectorAll<HTMLDetailsElement>(".promotion-item-menu[open]").forEach(menu => {
+       if (!menu.contains(event.target as Node)) menu.open = false;
+     });
+   }
+   document.addEventListener("pointerdown", dismiss);
+   return () => document.removeEventListener("pointerdown", dismiss);
+ }, []);
  const [search, setSearch] = useState(""); const [filters, setFilters] = useState<string[]>([]); const [draft, setDraft] = useState<string[]>([]);
  function status(p: Promo) { return !p.isActive ? "ปิดใช้งาน" : p.endsAt && Date.parse(p.endsAt) < now ? "หมดอายุ" : p.usageLimit !== null && p.uses >= p.usageLimit ? "สิทธิ์เต็ม" : "เปิดใช้งาน"; }
  const visible = promos.filter(p => `${p.name} ${p.code}`.toLowerCase().includes(search.toLowerCase()) && (!filters.length || filters.includes(status(p))));

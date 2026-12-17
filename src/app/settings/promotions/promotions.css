@@ -69,3 +69,18 @@
 .app-shell .promotions-reference .promotion-item-menu > form > button { color: #ec2935; }
 .app-shell .promotions-reference .promotion-item-menu > button svg,
 .app-shell .promotions-reference .promotion-item-menu > form > button svg { flex: 0 0 20px; }
+.app-shell .promotions-reference .promotion-item-menu > summary {
+  display: block;
+  width: max-content;
+  margin-left: auto;
+  text-align: right;
+  list-style: none;
+  cursor: pointer;
+}
+.app-shell .promotions-reference .promotion-item-menu > summary::-webkit-details-marker { display: none; }
+.app-shell .promotions-reference .promotion-item-menu > form > button.danger-button,
+.app-shell .promotions-reference .promotion-item-menu > form > button.danger-button:disabled {
+  color: #ed1c24;
+  opacity: 1;
+}
+.app-shell .promotions-reference .promotion-item-menu > form > button.danger-button svg { color: inherit; }
