@@ -16,3 +16,13 @@
 .app-shell .recipe-metrics .recipe-metric-icon.cost { color: #b77c12; background: #fff1cf; }
 .app-shell .recipe-metrics .recipe-metric-icon.margin { color: #237b67; background: #d5f4eb; }
 .recipe-metric-icon svg { display: block; width: 24px; height: 24px; }
+.app-shell .recipes-page .recipe-metrics > article > span:not(.recipe-metric-icon) {
+  font-size: 20px;
+}
+.app-shell .recipes-page .recipe-editor-panel > h2 {
+  font-size: 20px;
+  font-weight: 600;
+}
+.app-shell .recipes-page .recipe-editor-panel > p {
+  font-size: 14px;
+}
