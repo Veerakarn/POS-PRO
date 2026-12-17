@@ -42,3 +42,9 @@
   font-size: 16px;
   font-weight: 500;
 }
+.app-shell .tables-reference .table-status-form .app-confirm-dialog.confirmation-success .app-confirm-dialog-actions > button {
+  min-width: 100px;
+  min-height: 44px;
+  padding: 10px 20px;
+  border-radius: 9px;
+}
