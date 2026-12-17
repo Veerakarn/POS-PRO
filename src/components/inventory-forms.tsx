@@ -80,7 +80,7 @@ export function StockThresholdForm({ branchId, ingredientId, threshold, unit }: 
   return <form action={action} className="stock-form">
     <input type="hidden" name="branchId" value={branchId} /><input type="hidden" name="ingredientId" value={ingredientId} />
     <label>เตือนเมื่อคงเหลือไม่เกิน ({unit})<input name="threshold" type="number" min="0" max="999999999" step="0.001" defaultValue={threshold} required /></label>
-    <button className="secondary-button" disabled={pending} type="submit">{pending ? "กำลังบันทึก…" : "บันทึกจุดเตือน"}</button><Feedback state={state} />
+    <button className="primary-button" disabled={pending} type="submit"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15.2 3a2 2 0 011.4.6l3.8 3.8a2 2 0 01.6 1.4V19a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2z" /><path d="M17 21v-7a1 1 0 00-1-1H8a1 1 0 00-1 1v7M7 3v4a1 1 0 001 1h7" /></svg>{pending ? "กำลังบันทึก…" : "บันทึก"}</button><Feedback state={state} />
   </form>;
 }
 

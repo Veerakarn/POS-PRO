@@ -404,3 +404,13 @@
   height: 24px;
   display: block;
 }
+.report-settings-dialog.inventory-form-dialog.stock-threshold-dialog { width: min(400px, calc(100vw - 32px)); padding: 24px; border-radius: 20px; }
+.stock-threshold-dialog .report-settings-heading h2 { font-size: 20px; }
+.report-settings-dialog.stock-threshold-dialog .stock-form label { font-size: 16px; }
+.report-settings-dialog.stock-threshold-dialog .stock-form input { min-height: 44px; font-size: 14px; font-weight: 400; }
+.app-shell .inventory-reference .ingredient-settings .stock-threshold-dialog .stock-form > button.primary-button,
+.app-shell .inventory-reference .ingredient-settings .stock-threshold-dialog .stock-form > button.primary-button:hover {
+  display: flex; align-items: center; justify-content: center; width: 100%; min-height: 44px; padding: 10px 14px; border: 0; border-radius: 9px; background: #16533f; color: #fff; font-size: 16px; font-weight: 500; gap: 8px;
+}
+.app-shell .inventory-reference .ingredient-settings .stock-threshold-dialog .stock-form > button svg { color: #fff; stroke: currentColor; }
+.stock-threshold-dialog .stock-form > [aria-live]:empty { display: none; }
