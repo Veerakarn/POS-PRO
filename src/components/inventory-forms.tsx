@@ -111,8 +111,8 @@ export function RecipeForm({ menuItemId, version, lines, ingredients }: {
       </div>;
     })}
     <div className="inventory-actions">
-      <button type="button" className="secondary-button" disabled={pending || !unused.length || rows.length >= 50} onClick={() => setRows([...rows, { key: crypto.randomUUID(), ingredientId: unused[0].id, quantity: "" }])}>+ เพิ่มวัตถุดิบ</button>
-      <button type="submit" className="primary-button" disabled={pending}>{pending ? "กำลังบันทึก…" : "บันทึกสูตรต่อ 1 ที่"}</button>
+      <button type="button" className="secondary-button" disabled={pending || !unused.length || rows.length >= 50} onClick={() => setRows([...rows, { key: crypto.randomUUID(), ingredientId: unused[0].id, quantity: "" }])}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 22V12M16 17h6M19 14v6" /><path d="M21 10.535V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.729l7 4a2 2 0 002 .001l1.675-.955" /><path d="M3.29 7 12 12l8.71-5" /><path d="m7.5 4.27 8.997 5.148" /></svg>เพิ่มวัตถุดิบ</button>
+      <button type="submit" className="primary-button" disabled={pending}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12.5 21H5a2 2 0 01-2-2V5a2 2 0 012-2h10.2a2 2 0 011.4.6l3.8 3.8a2 2 0 01.6 1.4V12" /><path d="M16 13H8a1 1 0 00-1 1v7M19 22v-6M22 19h-6M7 3v4a1 1 0 001 1h7" /></svg>{pending ? "กำลังบันทึก…" : "บันทึกสูตร"}</button>
     </div>
 
     <Feedback state={state} />

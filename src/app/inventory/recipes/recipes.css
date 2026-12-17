@@ -113,3 +113,10 @@
 .app-shell .recipes-page .recipe-form .form-success {
   font-weight: 500;
 }
+.app-shell .recipes-page .recipe-form > .inventory-actions > button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.app-shell .recipes-page .recipe-form > .inventory-actions > button svg { flex-shrink: 0; }
