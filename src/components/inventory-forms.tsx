@@ -1,7 +1,7 @@
 "use client";
 
 import { ConfirmSubmitButton } from "@/components/confirm-submit-button";
-import { useActionState, useState, useTransition } from "react";
+import { useActionState, useRef, useId, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { saveIngredient, toggleIngredient, saveStockMovement, saveStockThreshold, saveRecipe, type InventoryState } from "@/app/inventory/actions";
 import { unitLabels } from "@/lib/inventory-labels";
@@ -89,6 +89,10 @@ export function RecipeForm({ menuItemId, version, lines, ingredients }: {
   lines: Array<{ ingredientId: string; quantity: string }>;
   ingredients: IngredientOption[];
 }) {
+  const addDialog = useRef<HTMLDialogElement>(null);
+  const addTitleId = useId();
+  const [newIngredientId, setNewIngredientId] = useState("");
+  const [newQuantity, setNewQuantity] = useState("");
   const [rows, setRows] = useState(lines.map((line) => ({ ...line, key: line.ingredientId })));
   const [editingVersion, setEditingVersion] = useState(version);
   const [state, action, pending] = useActionState(async (previous: InventoryState, form: FormData) => {
@@ -111,9 +115,19 @@ export function RecipeForm({ menuItemId, version, lines, ingredients }: {
       </div>;
     })}
     <div className="inventory-actions">
-      <button type="button" className="secondary-button" disabled={pending || !unused.length || rows.length >= 50} onClick={() => setRows([...rows, { key: crypto.randomUUID(), ingredientId: unused[0].id, quantity: "" }])}>+ เพิ่มวัตถุดิบ</button>
+      <button type="button" className="secondary-button" disabled={pending || !unused.length || rows.length >= 50} onClick={() => { setNewIngredientId(unused[0].id); setNewQuantity(""); addDialog.current?.showModal(); }}>+ เพิ่มวัตถุดิบ</button>
       <button type="submit" className="primary-button" disabled={pending}>{pending ? "กำลังบันทึก…" : "บันทึกสูตรต่อ 1 ที่"}</button>
     </div>
+    <dialog ref={addDialog} className="report-settings-dialog recipe-add-dialog" aria-labelledby={addTitleId}>
+      <header className="report-settings-heading"><h2 id={addTitleId}>เพิ่มวัตถุดิบในสูตร</h2><button className="report-settings-close" type="button" aria-label="ปิดหน้าต่าง" onClick={() => addDialog.current?.close()}><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg></button></header>
+      <div className="recipe-add-fields"><label>วัตถุดิบ<select value={newIngredientId} onChange={event => setNewIngredientId(event.target.value)}>{unused.map(item => <option value={item.id} key={item.id}>{item.name} · {unitLabels[item.unit]}</option>)}</select></label>
+        <label>จำนวน ({unitLabels[ingredients.find(item => item.id === newIngredientId)?.unit ?? "GRAM"]})<input type="number" min="0.001" max="999999999" step="0.001" value={newQuantity} onChange={event => setNewQuantity(event.target.value)} /></label>
+        <button type="button" className="primary-button" disabled={!unused.some(item => item.id === newIngredientId) || !Number.isFinite(Number(newQuantity)) || Number(newQuantity) < 0.001 || Number(newQuantity) > 999999999} onClick={() => {
+          setRows(current => [...current, { key: crypto.randomUUID(), ingredientId: newIngredientId, quantity: newQuantity }]);
+          addDialog.current?.close();
+        }}>เพิ่มวัตถุดิบ</button>
+      </div>
+    </dialog>
     <Feedback state={state} />
   </form>;
 }
