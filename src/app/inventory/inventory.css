@@ -318,8 +318,9 @@
   flex: 0 0 20px;
 }
 .app-shell .inventory-reference .ingredient-settings {
-  min-width: 190px;
-  padding: 10px;
+  min-width: 0;
+  width: max-content;
+  padding: 6px;
   gap: 2px;
   border-radius: 14px;
 }
@@ -328,10 +329,10 @@
   border: 0;
   background: transparent;
   box-shadow: none;
-  font-size: 16px;
+  font-size: 14px;
   font-weight: 500;
-  min-height: 40px;
-  padding: 8px 10px;
+  min-height: 34px;
+  padding: 6px 8px;
   gap: 10px;
   color: #16533f;
 }
