@@ -11,6 +11,8 @@ const baht = (n: number) => new Intl.NumberFormat("th-TH", { style: "currency", 
 export default async function PromotionsPage() {
   await connection();
   const user = await requireOrganizationPermission("organization.manage");
+  const archived = await db.auditLog.findMany({ where: { organizationId: user.organizationId, entityType: "PromoCode", action: "promotion.archived" }, select: { entityId: true }, distinct: ["entityId"] });
+  const archivedIds = new Set(archived.map(entry => entry.entityId));
   const org = await db.organization.findUnique({ where: { id: user.organizationId }, select: { name: true, branches: { take: 1, select: { name: true } } } });
   const promos = await db.promoCode.findMany({ where: { organizationId: user.organizationId }, orderBy: { createdAt: "desc" }, select: { isActive: true, id: true, code: true, name: true, kind: true, value: true, minimumSatang: true, maximumDiscountSatang: true, usageLimit: true, startsAt: true, endsAt: true, _count: { select: { redemptions: true } } } });
   const today = new Date(bangkokDateKey(new Date()) + "T00:00:00+07:00");
@@ -39,6 +41,6 @@ export default async function PromotionsPage() {
         </span></div><strong>{metric.value}</strong>
       </article>)}
     </section>
-    <section className="promotion-reference-layout"><aside className="branch-create-card"><h2>สร้างโปรโมชั่น</h2><PromoForm /></aside><PromotionList now={new Date().getTime()} promos={promos.map(p=>({ ...p, startsAt:p.startsAt?.toISOString() ?? null, endsAt:p.endsAt?.toISOString() ?? null, uses:p._count.redemptions }))} /></section>
+    <section className="promotion-reference-layout"><aside className="branch-create-card"><h2>สร้างโปรโมชั่น</h2><PromoForm /></aside><PromotionList now={new Date().getTime()} promos={promos.filter(p => !archivedIds.has(p.id)).map(p=>({ ...p, startsAt:p.startsAt?.toISOString() ?? null, endsAt:p.endsAt?.toISOString() ?? null, uses:p._count.redemptions }))} /></section>
   </main></AppShell>;
 }
