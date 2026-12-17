@@ -414,3 +414,10 @@
 }
 .app-shell .inventory-reference .ingredient-settings .stock-threshold-dialog .stock-form > button svg { color: #fff; stroke: currentColor; }
 .stock-threshold-dialog .stock-form > [aria-live]:empty { display: none; }
+.app-shell .inventory-reference .ingredient-settings dialog.app-confirm-dialog > h2 {
+  font-size: 20px;
+}
+.app-shell .inventory-reference .ingredient-settings dialog.app-confirm-dialog .app-confirm-dialog-actions > button {
+  font-size: 16px;
+  font-weight: 500;
+}

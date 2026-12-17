@@ -2091,3 +2091,9 @@ dialog.report-settings-dialog .report-settings-close svg {
   width: 24px;
   height: 24px;
 }
+/* Keep the underlying page still while a modal is open. */
+html:has(dialog:modal),
+body:has(dialog:modal) {
+  overflow: hidden !important;
+  overscroll-behavior: none;
+}
