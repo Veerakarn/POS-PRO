@@ -7,7 +7,7 @@ export function MenuDialog({ title, children, primary = false, trigger }: { titl
   const titleId = useId();
   return <>
     <button className={primary ? "primary-button" : "secondary-button compact"} type="button" aria-label={title} onClick={() => dialog.current?.showModal()}>{trigger ?? title}</button>
-    <dialog className="report-settings-dialog menu-form-dialog" ref={dialog} aria-labelledby={titleId}>
+    <dialog className={`report-settings-dialog menu-form-dialog${title.includes("เพิ่มเมนูใหม่") ? " menu-item-create-dialog" : ""}`} ref={dialog} aria-labelledby={titleId}>
       <header className="report-settings-heading"><h2 id={titleId}>{title.replace(/^\+\s*/, "")}</h2><button className="report-settings-close" type="button" aria-label={`ปิด${title}`} onClick={() => dialog.current?.close()}>×</button></header>
       {children}
     </dialog>

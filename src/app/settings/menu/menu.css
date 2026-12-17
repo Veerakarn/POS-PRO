@@ -168,3 +168,21 @@
   font-size: 16px;
   font-weight: 500;
 }
+.app-shell .menu-reference .menu-item-create-dialog .report-settings-heading h2 {
+  font-size: 20px;
+}
+.app-shell .menu-reference .menu-item-create-dialog .branch-form label > span,
+.app-shell .menu-reference .menu-item-create-dialog .menu-image-fields legend {
+  font-size: 16px;
+}
+.app-shell .menu-reference .menu-item-create-dialog .branch-form input,
+.app-shell .menu-reference .menu-item-create-dialog .branch-form input::placeholder,
+.app-shell .menu-reference .menu-item-create-dialog .branch-form select,
+.app-shell .menu-reference .menu-item-create-dialog .branch-form textarea {
+  font-size: 14px;
+  font-weight: 400;
+}
+.app-shell .menu-reference .menu-item-create-dialog .branch-form > button.primary-button {
+  font-size: 16px;
+  font-weight: 500;
+}
