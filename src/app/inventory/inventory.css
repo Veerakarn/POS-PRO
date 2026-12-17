@@ -352,3 +352,16 @@
 .app-shell .inventory-reference .ingredient-settings .stock-form > [aria-live]:empty {
   display: none;
 }
+.report-settings-dialog.inventory-form-dialog.ingredient-edit-dialog { width: min(600px, calc(100vw - 32px)); padding: 20px; border-radius: 16px; }
+.ingredient-edit-dialog .report-settings-heading { margin-bottom: 12px; padding-bottom: 10px; }
+.ingredient-edit-dialog .report-settings-heading h2 { font-size: 20px; }
+.report-settings-dialog.ingredient-edit-dialog .stock-form { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+.report-settings-dialog.ingredient-edit-dialog .stock-form label { font-size: 16px; gap: 6px; }
+.report-settings-dialog.ingredient-edit-dialog .stock-form input,
+.report-settings-dialog.ingredient-edit-dialog .stock-form select { font-size: 14px; font-weight: 400; min-height: 40px; }
+.report-settings-dialog.ingredient-edit-dialog .stock-form > small { display: none; }
+.report-settings-dialog.ingredient-edit-dialog .stock-form > [aria-live] { grid-column: 1 / -1; }
+.report-settings-dialog.ingredient-edit-dialog .stock-form > [aria-live]:empty { display: none; }
+.report-settings-dialog.ingredient-edit-dialog .stock-form > button { grid-column: 1 / -1; display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 40px; margin: 0; padding: 8px 14px; border: 0; border-radius: 7px; background: #16533f; color: white; font-size: 16px; font-weight: 500; }
+.report-settings-dialog.ingredient-edit-dialog .report-settings-close { font-size: 28px; }
+@media(max-width:440px) { .report-settings-dialog.ingredient-edit-dialog .stock-form { grid-template-columns: 1fr; } }
