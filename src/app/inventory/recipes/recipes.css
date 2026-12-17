@@ -134,12 +134,12 @@
   padding: 12px;
   vertical-align: middle;
 }
-.app-shell .recipes-page .inventory-history .inventory-table td:nth-child(2),
 .app-shell .recipes-page .inventory-history .inventory-table td:nth-child(3),
 .app-shell .recipes-page .inventory-history .inventory-table th:nth-child(3) {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
-.app-shell .recipes-page .inventory-history .inventory-table th:nth-child(2) {
-  text-align: left;
+.app-shell .recipes-page .inventory-history .inventory-table th:nth-child(2),
+.app-shell .recipes-page .inventory-history .inventory-table td:nth-child(2) {
+  text-align: center;
 }
