@@ -94,3 +94,6 @@
 .app-shell .promotions-reference .promotion-item-menu > summary {
   margin-right: 10px;
 }
+.app-shell .promotions-reference .promotion-item-menu[open] > summary {
+  display: none;
+}
