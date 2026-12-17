@@ -90,3 +90,26 @@
     flex-wrap: wrap;
   }
 }
+.app-shell .recipes-page .recipe-line > label {
+  font-size: 16px;
+  font-weight: 500;
+}
+.app-shell .recipes-page .recipe-line select,
+.app-shell .recipes-page .recipe-line input {
+  font-size: 14px;
+  font-weight: 400;
+  height: 44px;
+  min-height: 44px;
+}
+.app-shell .recipes-page .recipe-line > button.danger-button {
+  height: 44px;
+  min-height: 44px;
+  box-sizing: border-box;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.app-shell .recipes-page .recipe-form .form-success {
+  font-weight: 500;
+}
