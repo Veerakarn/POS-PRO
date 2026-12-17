@@ -131,3 +131,17 @@
 .app-shell .menu-reference .menu-card-action-popover > form { margin: 0; }
 .app-shell .menu-reference .menu-card-action-popover > form > button { color: #ed2935; }
 .app-shell .menu-reference .menu-card-action-popover svg { flex: 0 0 20px; }
+.app-shell .menu-reference .menu-item-edit-dialog { width: min(600px, calc(100vw - 32px)); padding: 26px 30px; }
+.app-shell .menu-reference .menu-item-edit-dialog .report-settings-heading h2 { font-size: 20px; }
+.app-shell .menu-reference .menu-item-edit-dialog .menu-edit-form { border-top: 0; margin-top: 0; padding-top: 0; display: grid; gap: 16px; }
+.app-shell .menu-reference .menu-item-edit-dialog .menu-edit-form > label > span,
+.app-shell .menu-reference .menu-item-edit-dialog .form-grid label > span,
+.app-shell .menu-reference .menu-item-edit-dialog .menu-image-fields legend { font-size: 16px; font-weight: 500; color: #000; }
+.app-shell .menu-reference .menu-item-edit-dialog .menu-edit-form input,
+.app-shell .menu-reference .menu-item-edit-dialog .menu-edit-form select,
+.app-shell .menu-reference .menu-item-edit-dialog .menu-image-fields label > span { font-size: 14px; font-weight: 400; }
+.app-shell .menu-reference .menu-item-edit-dialog .form-grid { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 12px; }
+.app-shell .menu-reference .menu-item-edit-dialog .form-grid label { min-width: 0; }
+.app-shell .menu-reference .menu-item-edit-dialog .menu-edit-actions { display: block; }
+.app-shell .menu-reference .menu-item-edit-dialog .menu-edit-actions > button { width: 100%; min-height: 44px; font-size: 16px; font-weight: 500; }
+@media(max-width:440px) { .app-shell .menu-reference .menu-item-edit-dialog .form-grid { grid-template-columns: 1fr; } }

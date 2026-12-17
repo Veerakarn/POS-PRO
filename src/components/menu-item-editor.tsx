@@ -70,7 +70,7 @@ export function MenuItemEditor({
   }
 
   return (
-    <dialog className="report-settings-dialog menu-form-dialog" ref={dialog} aria-labelledby={titleId} onCancel={() => setIsEditing(false)}>
+    <dialog className="report-settings-dialog menu-form-dialog menu-item-edit-dialog" ref={dialog} aria-labelledby={titleId} onCancel={() => setIsEditing(false)}>
       <header className="report-settings-heading"><h2 id={titleId}>แก้ไขเมนู</h2><button className="report-settings-close" type="button" aria-label="ปิดแก้ไขเมนู" onClick={() => setIsEditing(false)}>×</button></header>
       <form action={updateAction} className="menu-edit-form">
       <input name="menuItemId" type="hidden" value={item.id} />
@@ -81,7 +81,7 @@ export function MenuItemEditor({
       <MenuImageFields currentUrl={item.imageUrl} editing disabled={isUpdating} />
       {updateState.error ? <p className="form-error" role="alert">{updateState.error}</p> : null}
       {updateState.success ? <p className="form-success" role="status">{updateState.success}</p> : null}
-      <div className="menu-edit-actions"><button className="primary-button compact" disabled={isUpdating} type="submit">{isUpdating ? "กำลังบันทึก…" : "บันทึก"}</button><button className="secondary-button compact" disabled={isUpdating} onClick={() => setIsEditing(false)} type="button">ยกเลิก</button></div>
+      <div className="menu-edit-actions"><button className="primary-button compact" disabled={isUpdating} type="submit">{isUpdating ? "กำลังบันทึก…" : "บันทึก"}</button></div>
       </form>
     </dialog>
   );
