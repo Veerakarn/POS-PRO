@@ -52,9 +52,9 @@ export async function disablePromoCode(_: CommerceState, data: FormData): Promis
   const user = await requireOrganizationPermission("organization.manage");
   const id = text(data, "promoCodeId");
   if (!id) return { error: "ไม่พบโปรโมชั่น" };
-  const changed = await db.promoCode.updateMany({ where: { id, organizationId: user.organizationId, isActive: true }, data: { isActive: false } });
+  const changed = await db.promoCode.updateMany({ where: { id, organizationId: user.organizationId }, data: { isActive: false } });
   if (changed.count) revalidatePath("/settings/promotions");
-  return changed.count ? { success: "ปิดโปรโมชั่นแล้ว รหัสที่ใช้ไปแล้วยังคงอยู่ในประวัติบิล" } : { error: "ไม่พบโปรโมชั่นที่เปิดใช้งาน" };
+  return changed.count ? { success: "ปิดโปรโมชั่นแล้ว รหัสที่ใช้ไปแล้วยังคงอยู่ในประวัติบิล" } : { error: "ไม่พบโปรโมชั่นนี้" };
 }
 
 export async function saveMembershipSettings(_: CommerceState, data: FormData): Promise<CommerceState> {
