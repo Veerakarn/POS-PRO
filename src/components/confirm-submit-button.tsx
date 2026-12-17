@@ -7,6 +7,8 @@ type ConfirmSubmitButtonProps = {
   children: ReactNode;
   className: string;
   confirmLabel?: string;
+  dialogClassName?: string;
+  icon?: ReactNode;
   disabled?: boolean;
   message: string;
   title: string;
@@ -19,6 +21,8 @@ export function ConfirmSubmitButton({
   children,
   className,
   confirmLabel = "ยืนยัน",
+  dialogClassName = "",
+  icon,
   disabled = false,
   message,
   title,
@@ -61,7 +65,7 @@ export function ConfirmSubmitButton({
       <dialog
         aria-describedby={messageId}
         aria-labelledby={titleId}
-        className={`app-confirm-dialog ${tone === "success" ? "confirmation-success" : ""}`}
+        className={`app-confirm-dialog ${tone === "success" ? "confirmation-success" : ""} ${dialogClassName}`}
         onCancel={(event) => {
           event.preventDefault();
           setIsOpen(false);
@@ -69,9 +73,9 @@ export function ConfirmSubmitButton({
         ref={dialogRef}
       >
         <div className="app-confirm-dialog-icon" aria-hidden="true">
-          {tone === "success"
+          {icon ?? (tone === "success"
             ? <svg fill="none" height="24" viewBox="0 0 24 24" width="24"><circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="1.8" /><path d="m8 12 3 3 5-6" stroke="currentColor" strokeWidth="1.8" /></svg>
-            : <svg fill="none" height="24" viewBox="0 0 24 24" width="24"><path d="M12 8v4m0 4h.01M10.3 3.86 1.82 18.5A2 2 0 0 0 3.55 21.5h16.9a2 2 0 0 0 1.73-3L13.7 3.86a2 2 0 0 0-3.46 0Z" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" /></svg>}
+            : <svg fill="none" height="24" viewBox="0 0 24 24" width="24"><path d="M12 8v4m0 4h.01M10.3 3.86 1.82 18.5A2 2 0 0 0 3.55 21.5h16.9a2 2 0 0 0 1.73-3L13.7 3.86a2 2 0 0 0-3.46 0Z" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" /></svg>)}
         </div>
         <h2 id={titleId}>{titleText}</h2>
         <p id={messageId}>{message}</p>
