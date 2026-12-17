@@ -123,3 +123,11 @@
   gap: 6px;
   font-size: 14px;
 }
+.app-shell .menu-reference .menu-card-action-popover { width: max-content; min-width: 0; padding: 6px; border-radius: 12px; }
+.app-shell .menu-reference .menu-card-action-popover > button,
+.app-shell .menu-reference .menu-card-action-popover > form > button {
+  display: flex; align-items: center; justify-content: flex-start; gap: 8px; width: 100%; padding: 7px 10px; min-height: 34px; border: 0; background: transparent; box-shadow: none; font-size: 14px; font-weight: 500; color: #16533f;
+}
+.app-shell .menu-reference .menu-card-action-popover > form { margin: 0; }
+.app-shell .menu-reference .menu-card-action-popover > form > button { color: #ed2935; }
+.app-shell .menu-reference .menu-card-action-popover svg { flex: 0 0 20px; }
