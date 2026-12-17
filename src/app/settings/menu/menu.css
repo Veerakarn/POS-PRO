@@ -153,3 +153,7 @@
 .app-shell .menu-reference .menu-delete-dialog .app-confirm-dialog-actions > button { width: auto; flex: 0 0 auto; min-width: 86px; min-height: 40px; padding: 8px 18px; border-radius: 8px; font-size: 16px; font-weight: 500; }
 .app-shell .menu-reference .menu-delete-dialog .app-confirm-dialog-actions > button.danger-button { background: #f43f43; color: #fff; border: 1px solid #f43f43; }
 .app-shell .menu-reference .menu-delete-dialog .app-confirm-dialog-actions > button.secondary-button { background: #fff; border: 1px solid #e1e5e2; color: #16533f; }
+.app-shell .menu-reference .menu-form-dialog .audit-filter-actions > button {
+  font-size: 16px;
+  font-weight: 500;
+}
