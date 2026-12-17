@@ -76,8 +76,9 @@ export default async function InventoryPage({ searchParams }: { searchParams: Pr
               <span className="ingredient-status">{low ? quantity.lt(0) ? "ยอดติดลบ" : "ถึงจุดเตือน" : "ปกติ"}</span>
               <div className="ingredient-heading"><h3>{item.name}</h3><div className={low ? "stock-quantity low" : "stock-quantity"}><strong>{stockNumber(quantity.toString())}</strong><span>{unitLabels[item.unit]}</span></div><small>{balance?.averageCostSatang != null ? `ทุนเฉลี่ย ${costBaht(balance.averageCostSatang.times(priceUnit).toString())} / ${priceUnit === 1000 ? "1,000 " : "1 "}${unitLabels[item.unit]}` : "ยังไม่มีราคาทุน · รับเข้าพร้อมต้นทุนเพื่อเริ่มคำนวณ"}</small></div>
               <details><summary aria-label={`จัดการวัตถุดิบ ${item.name}`}>⋯</summary><div className="ingredient-settings">
+                {scope.canManageShared ? <InventoryDialog title="แก้ไขข้อมูล"><IngredientForm key={item.name} ingredient={{ id: item.id, name: item.name, unit: item.unit }} /></InventoryDialog> : null}
                 {item.isActive && <InventoryDialog title="ตั้งจุดเตือน"><StockThresholdForm key={balance?.lowStockThreshold.toString() ?? "0"} branchId={branch.id} ingredientId={item.id} threshold={balance?.lowStockThreshold.toString() ?? "0"} unit={unitLabels[item.unit]} /></InventoryDialog>}
-                {scope.canManageShared ? <><InventoryDialog title="แก้ไขข้อมูล"><IngredientForm key={item.name} ingredient={{ id: item.id, name: item.name, unit: item.unit }} /></InventoryDialog><IngredientToggle id={item.id} active={item.isActive} /></> : <small>ชื่อและสถานะวัตถุดิบเป็นข้อมูลกลาง ให้ผู้ดูแลทุกสาขาแก้ไข</small>}
+                {scope.canManageShared ? <IngredientToggle id={item.id} active={item.isActive} /> : <small>ชื่อและสถานะวัตถุดิบเป็นข้อมูลกลาง ให้ผู้ดูแลทุกสาขาแก้ไข</small>}
               </div></details>
             </article>;
           })}</div>

@@ -317,3 +317,24 @@
   height: 20px;
   flex: 0 0 20px;
 }
+.app-shell .inventory-reference .ingredient-settings {
+  min-width: 190px;
+  padding: 10px;
+  gap: 2px;
+  border-radius: 14px;
+}
+.app-shell .inventory-reference .ingredient-settings > button.secondary-button,
+.app-shell .inventory-reference .ingredient-settings .stock-form > button {
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  font-size: 16px;
+  font-weight: 500;
+  min-height: 40px;
+  padding: 8px 10px;
+  gap: 10px;
+  color: #16533f;
+}
+.app-shell .inventory-reference .ingredient-settings .stock-form > button.danger-button { color: #eb292f; }
+.app-shell .inventory-reference .ingredient-settings > button.secondary-button:hover { background: #eff7f1; }
+.app-shell .inventory-reference .ingredient-settings .stock-form > button.danger-button:hover { background: #fff0f0; }
