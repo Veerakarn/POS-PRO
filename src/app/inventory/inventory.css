@@ -387,3 +387,20 @@
   color: #fff;
   stroke: currentColor;
 }
+.app-shell .inventory-reference .ingredient-settings .inventory-form-dialog .report-settings-close {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  min-width: 36px;
+  min-height: 36px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #17211d;
+}
+.app-shell .inventory-reference .ingredient-settings .inventory-form-dialog .report-settings-close svg {
+  width: 24px;
+  height: 24px;
+  display: block;
+}
