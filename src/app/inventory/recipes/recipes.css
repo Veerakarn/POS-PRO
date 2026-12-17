@@ -59,3 +59,34 @@
 }
 @media(max-width:540px) { .app-shell .recipes-page .recipe-line { grid-template-columns: 1fr; } }
 .app-shell .recipes-page > .dashboard-header { justify-content: flex-end; }
+.app-shell .recipes-page .recipe-editor-panel {
+  position: relative;
+}
+.app-shell .recipes-page .recipe-editor-panel > h2 {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  padding-right: 360px;
+  margin-top: 0;
+}
+.app-shell .recipes-page .recipe-editor-panel .recipe-form > .inventory-actions {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.app-shell .recipes-page .recipe-editor-panel .recipe-form > .inventory-actions > button {
+  font-size: 16px;
+  font-weight: 500;
+  min-height: 40px;
+}
+@media (max-width: 700px) {
+  .app-shell .recipes-page .recipe-editor-panel > h2 { padding-right: 0; }
+  .app-shell .recipes-page .recipe-editor-panel .recipe-form > .inventory-actions {
+    position: static;
+    flex-wrap: wrap;
+  }
+}
