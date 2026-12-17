@@ -157,3 +157,14 @@
   font-size: 16px;
   font-weight: 500;
 }
+.app-shell .menu-reference .app-confirm-dialog.confirmation-success .app-confirm-dialog-actions > button {
+  min-width: 100px;
+  min-height: 44px;
+  padding: 10px 20px;
+  font-size: 16px;
+  font-weight: 500;
+}
+.app-shell .menu-reference .menu-form-dialog form > button.primary-button {
+  font-size: 16px;
+  font-weight: 500;
+}
