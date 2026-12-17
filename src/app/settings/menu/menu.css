@@ -186,3 +186,16 @@
   font-size: 16px;
   font-weight: 500;
 }
+.app-shell .menu-reference .category-edit-dialog .report-settings-heading h2 { font-size: 20px; }
+.app-shell .menu-reference .category-edit-dialog .inline-form label > span { font-size: 16px; font-weight: 500; }
+.app-shell .menu-reference .category-edit-dialog .inline-form input,
+.app-shell .menu-reference .category-edit-dialog .inline-form input::placeholder { font-size: 14px; font-weight: 400; }
+.app-shell .menu-reference .category-edit-dialog .inline-form > button.primary-button { display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 16px; font-weight: 500; }
+.app-shell .menu-reference .category-summary .app-confirm-dialog .app-confirm-dialog-actions > button {
+  font-size: 16px;
+  font-weight: 500;
+  min-width: 100px;
+  min-height: 44px;
+  padding: 10px 20px;
+  border-radius: 9px;
+}

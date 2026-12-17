@@ -23,7 +23,7 @@ export function CategoryForm({ category }: { category?: { id: string; name: stri
       </label>
       {state.error ? <p className="form-error" role="alert">{state.error}</p> : null}
       {state.success ? <p className="form-success" role="status">{state.success}</p> : null}
-      <button className="primary-button compact" disabled={isPending} type="submit">{isPending ? "กำลังบันทึก…" : category ? "บันทึก" : "เพิ่มหมวดหมู่"}</button>
+      <button className="primary-button compact" disabled={isPending} type="submit">{category ? <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15.2 3a2 2 0 011.4.6l3.8 3.8a2 2 0 01.6 1.4V19a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2z" /><path d="M17 21v-7a1 1 0 00-1-1H8a1 1 0 00-1 1v7M7 3v4a1 1 0 001 1h7" /></svg> : null}{isPending ? "กำลังบันทึก…" : category ? "บันทึก" : "เพิ่มหมวดหมู่"}</button>
     </form>
   );
 }
