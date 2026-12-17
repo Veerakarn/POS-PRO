@@ -1,3 +1,4 @@
+import "./tables.css";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { connection } from "next/server";
@@ -61,7 +62,7 @@ export default async function TablesPage({
           <div className="tables-header-actions">
           <TableCreateDialog branch={{ id: selectedBranch.id, name: selectedBranch.name, code: selectedBranch.code }} />
           {userHasPermission(user.roleAssignments, "branch.manage") ? (
-            <Link className="secondary-button" href="/settings/branches">จัดการสาขา</Link>
+            <Link className="secondary-button" href="/settings/branches"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><rect x="9" y="2" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="16" y="16" width="6" height="6" rx="1"/><path d="M12 8v4H5v4m7-4h7v4"/></svg>จัดการสาขา</Link>
           ) : null}
           </div>
         </header>
