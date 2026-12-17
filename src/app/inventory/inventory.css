@@ -339,3 +339,16 @@
 .app-shell .inventory-reference .ingredient-settings .stock-form > button.danger-button { color: #eb292f; }
 .app-shell .inventory-reference .ingredient-settings > button.secondary-button:hover { background: #eff7f1; }
 .app-shell .inventory-reference .ingredient-settings .stock-form > button.danger-button:hover { background: #fff0f0; }
+.app-shell .inventory-reference .ingredient-settings > .stock-form {
+  margin: 0;
+  padding: 0;
+  gap: 0;
+  min-height: 0;
+}
+.app-shell .inventory-reference .ingredient-settings > .stock-form > .form-success:empty,
+.app-shell .inventory-reference .ingredient-settings > .stock-form > .form-error:empty {
+  display: none;
+}
+.app-shell .inventory-reference .ingredient-settings .stock-form > [aria-live]:empty {
+  display: none;
+}
