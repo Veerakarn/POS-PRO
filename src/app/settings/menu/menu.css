@@ -199,3 +199,7 @@
   padding: 10px 20px;
   border-radius: 9px;
 }
+.app-shell .menu-reference .menu-admin-list > .panel-heading .eyebrow {
+  font-size: 14px;
+  font-weight: 500;
+}
