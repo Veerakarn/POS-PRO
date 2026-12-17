@@ -91,3 +91,6 @@
 .app-shell .promotions-reference .promotion-delete-dialog .app-confirm-dialog-actions { display: flex; justify-content: flex-end; gap: 12px; }
 .app-shell .promotions-reference .promotion-delete-dialog .app-confirm-dialog-actions > button { width: auto; min-width: 86px; min-height: 40px; padding: 8px 18px; font-size: 16px; font-weight: 500; border-radius: 8px; }
 .app-shell .promotions-reference .promotion-delete-dialog .app-confirm-dialog-actions > button.danger-button { background: #f43f43; border: 1px solid #f43f43; color: white; }
+.app-shell .promotions-reference .promotion-item-menu > summary {
+  margin-right: 10px;
+}
