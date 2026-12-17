@@ -60,3 +60,12 @@
   font-size: 16px;
   font-weight: 500;
 }
+.app-shell .promotions-reference .promotion-item-menu[open] { min-width: 180px; padding: 6px; border-radius: 14px; background: white; border: 1px solid #e1e7e3; box-shadow: 0 5px 16px #163c2420; z-index: 5; }
+.app-shell .promotions-reference .promotion-item-menu > button,
+.app-shell .promotions-reference .promotion-item-menu > form > button {
+  display: flex; align-items: center; justify-content: flex-start; gap: 10px; width: 100%; min-height: 36px; margin: 0; padding: 8px 10px; border: 0; background: transparent; box-shadow: none; color: #16533f; font-size: 14px; font-weight: 500;
+}
+.app-shell .promotions-reference .promotion-item-menu > form { margin: 0; }
+.app-shell .promotions-reference .promotion-item-menu > form > button { color: #ec2935; }
+.app-shell .promotions-reference .promotion-item-menu > button svg,
+.app-shell .promotions-reference .promotion-item-menu > form > button svg { flex: 0 0 20px; }
