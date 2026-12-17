@@ -10,3 +10,9 @@
   font-size: 16px;
   font-weight: 500;
 }
+.recipe-metrics > article { position: relative; }
+.recipe-metrics > article > span:not(.recipe-metric-icon) { padding-right: 44px; }
+.app-shell .recipe-metrics .recipe-metric-icon { position: absolute; top: 16px; right: 16px; display: grid; place-items: center; width: 38px; height: 38px; padding: 0; border-radius: 50%; color: #16533f; background: #dff2e7; }
+.app-shell .recipe-metrics .recipe-metric-icon.cost { color: #b77c12; background: #fff1cf; }
+.app-shell .recipe-metrics .recipe-metric-icon.margin { color: #237b67; background: #d5f4eb; }
+.recipe-metric-icon svg { display: block; width: 24px; height: 24px; }
