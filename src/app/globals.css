@@ -2176,3 +2176,16 @@ body:has(dialog:modal) {
   color: #fff;
   opacity: 1;
 }
+.app-shell .members-reference .member-edit-dialog .report-settings-heading h2,
+.app-shell .members-reference .member-edit-dialog .member-editor label {
+  font-size: 16px;
+}
+.app-shell .members-reference .member-edit-dialog .member-editor input,
+.app-shell .members-reference .member-edit-dialog .member-editor input::placeholder {
+  font-size: 14px;
+  font-weight: 400;
+}
+.app-shell .members-reference .member-edit-dialog .member-editor > button {
+  font-size: 16px;
+  font-weight: 500;
+}
