@@ -2165,3 +2165,14 @@ body:has(dialog:modal) {
 .member-profile-details > footer { display: flex; align-items: center; gap: 8px; margin-top: 16px; }
 .member-profile-details > footer > form { margin-right: auto; }
 .member-profile-details > footer button { font-size: 14px; min-height: 38px; }
+.app-shell .members-reference .member-profile-details .member-points-card {
+  min-width: 210px;
+  min-height: 150px;
+  padding: 20px;
+}
+.app-shell .members-reference .member-profile-details .member-points-card > span,
+.app-shell .members-reference .member-profile-details .member-points-card > strong,
+.app-shell .members-reference .member-profile-details .member-points-card > small {
+  color: #fff;
+  opacity: 1;
+}
