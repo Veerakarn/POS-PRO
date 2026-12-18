@@ -11,6 +11,7 @@ type ConfirmSubmitButtonProps = {
   icon?: ReactNode;
   disabled?: boolean;
   form?: string;
+  onConfirm?: () => void;
   message: string;
   title: string;
   titleText: string;
@@ -26,6 +27,7 @@ export function ConfirmSubmitButton({
   icon,
   disabled = false,
   form,
+  onConfirm,
   message,
   title,
   titleText,
@@ -48,7 +50,8 @@ export function ConfirmSubmitButton({
     const form = buttonRef.current?.form;
     setIsOpen(false);
     dialogRef.current?.close();
-    form?.requestSubmit();
+    if (onConfirm) onConfirm();
+    else form?.requestSubmit();
   }
 
   return (
@@ -58,7 +61,10 @@ export function ConfirmSubmitButton({
         className={className}
         disabled={disabled}
         form={form}
-        onClick={() => setIsOpen(true)}
+        onClick={() => {
+          if (form && !buttonRef.current?.form?.reportValidity()) return;
+          setIsOpen(true);
+        }}
         ref={buttonRef}
         title={title}
         type="button"

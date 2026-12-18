@@ -1,7 +1,8 @@
 "use client";
 
-import { useActionState, useEffect, useState } from "react";
+import { startTransition, useActionState, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import { useRouter } from "next/navigation";
 import { ConfirmSubmitButton } from "@/components/confirm-submit-button";
 import { createPromoCode, saveMembershipSettings, saveTaxProfile, type CommerceState } from "@/app/settings/commerce/actions";
 
@@ -38,9 +39,15 @@ export function MembershipForm({ defaults }: { defaults: { earnEveryBaht: number
 }
 
 export function TaxProfileForm({ branchId, branchName, editable = true, defaults }: { branchId: string; branchName: string; editable?: boolean; defaults?: { legalName: string; taxpayerId: string; address: string; branchNumber: string; isVatRegistered: boolean; vatRatePercent: number; taxIncluded: boolean; documentPrefix: string } }) {
+  const formRef = useRef<HTMLFormElement>(null);
+  const router = useRouter();
   const [saveHost, setSaveHost] = useState<HTMLElement | null>(null);
   useEffect(() => { setSaveHost(document.getElementById("tax-save-action")); }, []);
-  const [state, action, pending] = useActionState(saveTaxProfile, {});
+  const [state, action, pending] = useActionState(async (previous: CommerceState, data: FormData) => {
+    const result = await saveTaxProfile(previous, data);
+    if (result.success) router.refresh();
+    return result;
+  }, {});
   const [values, setValues] = useState({
     legalName: defaults?.legalName ?? "",
     taxpayerId: defaults?.taxpayerId ?? "",
@@ -52,7 +59,7 @@ export function TaxProfileForm({ branchId, branchName, editable = true, defaults
     taxIncluded: defaults?.taxIncluded ?? true,
   });
 
-  return <form id={`tax-profile-${branchId}`} action={action} className="stacked-form">
+  return <form ref={formRef} id={`tax-profile-${branchId}`} action={action} className="stacked-form">
     <input name="branchId" type="hidden" value={branchId} />
     <fieldset className="tax-fields" disabled={!editable || pending}>
     <label><span>ชื่อผู้ประกอบการ/ร้าน</span><input autoComplete="organization" name="legalName" onChange={(event) => setValues((current) => ({ ...current, legalName: event.target.value }))} value={values.legalName} maxLength={200} placeholder="ชื่อร้านตามเอกสารภาษี" required type="text" /><small>กรอกได้ทั้งตัวอักษรและตัวเลข</small></label>
@@ -66,7 +73,12 @@ export function TaxProfileForm({ branchId, branchName, editable = true, defaults
     <p className="page-description">อัตราและวิธีคิดภาษีจะบันทึกลงบิลใหม่เท่านั้น การแก้ข้อมูลนี้ไม่เปลี่ยนบิลเก่า</p>
     </fieldset>
     <Feedback state={state} />
-    {editable && saveHost ? createPortal(<ConfirmSubmitButton form={`tax-profile-${branchId}`} className="primary-button" disabled={pending} title="บันทึกข้อมูล" titleText="ยืนยันบันทึกการแก้ไขข้อมูล" message={`ยืนยันบันทึกการแก้ไขข้อมูลของ “${branchName}” ใช่หรือไม่?`} tone="success">
+    {editable && saveHost ? createPortal(<ConfirmSubmitButton form={`tax-profile-${branchId}`} onConfirm={() => {
+      const form = formRef.current;
+      if (!form || !form.reportValidity()) return;
+      const data = new FormData(form);
+      startTransition(() => action(data));
+    }} className="primary-button" disabled={pending} title="บันทึกข้อมูล" titleText="ยืนยันบันทึกการแก้ไขข้อมูล" message={`ยืนยันบันทึกการแก้ไขข้อมูลของ “${branchName}” ใช่หรือไม่?`} tone="success">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" /><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7M7 3v4a1 1 0 0 0 1 1h7" /></svg>
       {pending ? "กำลังบันทึก…" : "บันทึกข้อมูล"}
     </ConfirmSubmitButton>, saveHost) : null}
