@@ -2236,3 +2236,25 @@ body:has(dialog:modal) {
 .app-shell .members-reference .member-create-dialog .member-editor input,
 .app-shell .members-reference .member-create-dialog .member-editor input::placeholder { font-size: 14px; font-weight: 400; }
 .app-shell .members-reference .member-create-dialog .member-editor > button { font-size: 16px; font-weight: 500; }
+.app-shell .members-reference .membership-settings-dialog .report-settings-heading h2 {
+  font-size: 20px;
+}
+.app-shell .members-reference .membership-settings-dialog .stacked-form label,
+.app-shell .members-reference .membership-settings-dialog .membership-history h3 {
+  font-size: 16px;
+  font-weight: 400;
+}
+.app-shell .members-reference .membership-settings-dialog .stacked-form input,
+.app-shell .members-reference .membership-settings-dialog .stacked-form input::placeholder {
+  font-size: 14px;
+  font-weight: 400;
+}
+.app-shell .members-reference .membership-settings-dialog .stacked-form > button {
+  font-size: 16px;
+  font-weight: 500;
+}
+.app-shell .members-reference .membership-settings-dialog .membership-history-list small,
+.app-shell .members-reference .membership-settings-dialog .membership-history-list p,
+.app-shell .members-reference .membership-settings-dialog .membership-history-list p span {
+  font-size: 12px;
+}
