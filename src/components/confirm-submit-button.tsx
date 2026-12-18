@@ -10,6 +10,7 @@ type ConfirmSubmitButtonProps = {
   dialogClassName?: string;
   icon?: ReactNode;
   disabled?: boolean;
+  form?: string;
   message: string;
   title: string;
   titleText: string;
@@ -24,6 +25,7 @@ export function ConfirmSubmitButton({
   dialogClassName = "",
   icon,
   disabled = false,
+  form,
   message,
   title,
   titleText,
@@ -55,6 +57,7 @@ export function ConfirmSubmitButton({
         aria-label={ariaLabel}
         className={className}
         disabled={disabled}
+        form={form}
         onClick={() => setIsOpen(true)}
         ref={buttonRef}
         title={title}

@@ -2281,6 +2281,9 @@ body:has(dialog:modal) {
 .tax-settings-page > .tax-page-toolbar > .branch-switcher { margin: 0; }
 .tax-settings-page > .tax-page-toolbar > .dashboard-header { margin: 0 0 0 auto; padding: 0; min-height: 0; }
 .app-shell .tax-settings-page .tax-page-toolbar .secondary-button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-size: 16px; font-weight: 500; }
+.app-shell .tax-settings-page .tax-page-toolbar .dashboard-header { display: flex; align-items: center; gap: 10px; }
+.app-shell .tax-settings-page #tax-save-action > .primary-button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; margin: 0; font-size: 16px; font-weight: 500; }
+.app-shell .tax-settings-page .tax-fields input[type="checkbox"] { accent-color: #175440; }
 .app-shell .tax-settings-page .tax-fields label,
 .app-shell .tax-settings-page .tax-fields label > span { font-size: 16px; font-weight: 500; }
 .app-shell .tax-settings-page .tax-fields input:not([type="checkbox"]),
