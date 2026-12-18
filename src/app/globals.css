@@ -2288,7 +2288,7 @@ body:has(dialog:modal) {
 .app-shell .tax-settings-page .tax-fields,
 .app-shell .tax-settings-page .tax-fields label,
 .app-shell .tax-settings-page .tax-branch-grid .stacked-form { min-width: 0; }
-.app-shell .tax-settings-page .tax-fields textarea { resize: vertical; }
+.app-shell .tax-settings-page .tax-fields textarea { resize: vertical; min-height: 82px; max-height: 200px; overflow-y: auto; }
 .app-shell .tax-settings-page .tax-fields input::placeholder,
 .app-shell .tax-settings-page .tax-fields textarea::placeholder { font-size: 14px; font-weight: 400; }
 .app-shell .tax-settings-page small,
