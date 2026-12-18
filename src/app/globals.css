@@ -2189,3 +2189,6 @@ body:has(dialog:modal) {
   font-size: 16px;
   font-weight: 500;
 }
+.app-shell .members-reference .member-edit-dialog .report-settings-heading h2 {
+  font-size: 20px;
+}
