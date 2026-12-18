@@ -2192,3 +2192,25 @@ body:has(dialog:modal) {
 .app-shell .members-reference .member-edit-dialog .report-settings-heading h2 {
   font-size: 20px;
 }
+.app-shell .members-reference .menu-form-dialog:has(> .member-profile-details) > .report-settings-heading {
+  margin-bottom: 6px;
+  padding-bottom: 0;
+  min-height: 36px;
+}
+.app-shell .members-reference .menu-form-dialog:has(> .member-profile-details) > .report-settings-heading h2 {
+  font-size: 16px;
+  margin: 0;
+}
+.app-shell .members-reference .member-profile-details > h2 {
+  margin-top: 0;
+  margin-bottom: 10px;
+}
+.app-shell .members-reference .member-profile-details > footer {
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.app-shell .members-reference .member-profile-details > footer > button,
+.app-shell .members-reference .member-profile-details > footer > form > button {
+  font-size: 16px;
+  font-weight: 500;
+}
