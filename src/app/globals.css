@@ -2166,7 +2166,7 @@ body:has(dialog:modal) {
 .member-profile-details > footer > form { margin-right: auto; }
 .member-profile-details > footer button { font-size: 14px; min-height: 38px; }
 .app-shell .members-reference .member-profile-details .member-points-card {
-  min-width: 210px;
+  min-width: 230px;
   min-height: 150px;
   padding: 20px;
 }
