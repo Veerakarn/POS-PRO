@@ -2097,3 +2097,49 @@ body:has(dialog:modal) {
   overflow: hidden !important;
   overscroll-behavior: none;
 }
+.app-shell .members-reference > .dashboard-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.app-shell .members-reference > .dashboard-header > button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  min-height: 44px;
+  padding: 10px 16px;
+  margin-top: 0;
+  margin-bottom: 0;
+  box-sizing: border-box;
+  line-height: 1.5;
+}
+.app-shell .members-reference .member-card-grid > article > details[open] { min-width: 180px; padding: 6px; border-radius: 12px; }
+.app-shell .members-reference .member-card-grid > article > details[open] > summary { display: none; }
+.app-shell .members-reference .member-card-grid > article > details > button,
+.app-shell .members-reference .member-card-grid > article > details > form > button {
+  display: flex; align-items: center; justify-content: flex-start; gap: 8px; width: 100%; min-height: 34px; margin: 0; padding: 7px 10px; border: 0; background: transparent; box-shadow: none; color: #16533f; font-size: 14px; font-weight: 500;
+}
+.app-shell .members-reference .member-card-grid > article > details > form { margin: 0; }
+.app-shell .members-reference .member-card-grid > article > details > form > button { color: #ed2935; }
+.member-details-data { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; font-size: 14px; }
+.member-details-data dd { margin: 0; }
+.app-shell .members-reference .membership-metrics h2,
+.app-shell .members-reference .member-list-panel > header h2 {
+  font-size: 20px;
+}
+.app-shell .members-reference .member-list-panel > header small {
+  font-size: 14px;
+}
+.app-shell .members-reference .member-card-grid > article > div > strong {
+  font-size: 16px;
+}
+.app-shell .members-reference .member-card-grid > article > div > p:first-of-type {
+  font-size: 14px;
+}
+.app-shell .members-reference .member-card-grid small,
+.app-shell .members-reference .member-tier,
+.app-shell .members-reference .membership-history-list small,
+.app-shell .members-reference .membership-history-empty {
+  font-size: 12px;
+}
