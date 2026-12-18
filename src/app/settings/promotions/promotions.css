@@ -159,3 +159,31 @@
 .app-shell .promotions-reference .promotion-item progress::-moz-progress-bar {
   background: linear-gradient(90deg, #16533f, #3ca27e);
 }
+.app-shell .promotions-reference .promotion-item {
+  position: relative;
+  border: 0;
+  background: transparent;
+  gap: 0;
+  overflow: visible;
+}
+.app-shell .promotions-reference .promotion-ticket {
+  position: relative;
+  flex: 0 0 116px;
+  border: 1px solid #e2e8e4;
+  border-right: 2px dotted #c4cfc7;
+  border-radius: 12px;
+  background: #eaf4ec;
+}
+.app-shell .promotions-reference .promotion-ticket svg { width: 56px; height: 56px; }
+.app-shell .promotions-reference .promotion-item > div {
+  border: 1px solid #e2e8e4;
+  border-left: 0;
+  border-radius: 12px;
+  background: #fff;
+  padding: 18px 24px;
+}
+@media(max-width:600px) {
+  .app-shell .promotions-reference .promotion-ticket { flex-basis: 70px; }
+  .app-shell .promotions-reference .promotion-ticket svg { width: 42px; height: 42px; }
+  .app-shell .promotions-reference .promotion-item > div { padding: 14px 16px; }
+}
