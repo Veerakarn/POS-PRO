@@ -2227,3 +2227,7 @@ body:has(dialog:modal) {
   color: #a5aaa7;
 }
 .app-shell .members-reference .member-card-grid .member-person svg { display: block; }
+.app-shell .members-reference .app-confirm-dialog .app-confirm-dialog-actions > button {
+  font-size: 16px;
+  font-weight: 500;
+}
