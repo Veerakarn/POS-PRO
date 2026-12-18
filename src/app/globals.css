@@ -2258,3 +2258,16 @@ body:has(dialog:modal) {
 .app-shell .members-reference .membership-settings-dialog .membership-history-list p span {
   font-size: 12px;
 }
+.app-shell .members-reference > .dashboard-header > .member-branch-switcher {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 auto 0 0;
+}
+.app-shell .members-reference .member-branch-switcher > a {
+  font-size: 14px;
+  font-weight: 500;
+  padding: 8px 18px;
+  border-radius: 7px;
+}
