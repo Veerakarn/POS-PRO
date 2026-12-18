@@ -2219,3 +2219,11 @@ body:has(dialog:modal) {
   padding-bottom: 10px;
   margin-bottom: 12px;
 }
+.app-shell .members-reference .member-card-grid .member-person {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  flex: 0 0 28px;
+  color: #a5aaa7;
+}
+.app-shell .members-reference .member-card-grid .member-person svg { display: block; }
