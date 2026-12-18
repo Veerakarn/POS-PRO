@@ -2280,6 +2280,7 @@ body:has(dialog:modal) {
 .tax-settings-page > .tax-page-toolbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; margin-bottom: 22px; }
 .tax-settings-page > .tax-page-toolbar > .branch-switcher { margin: 0; }
 .tax-settings-page > .tax-page-toolbar > .dashboard-header { margin: 0 0 0 auto; padding: 0; min-height: 0; }
+.app-shell .tax-settings-page .tax-page-toolbar .secondary-button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-size: 16px; font-weight: 500; }
 .app-shell .tax-settings-page .tax-fields label,
 .app-shell .tax-settings-page .tax-fields label > span { font-size: 16px; font-weight: 500; }
 .app-shell .tax-settings-page .tax-fields input:not([type="checkbox"]),
