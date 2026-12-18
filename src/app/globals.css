@@ -2283,7 +2283,12 @@ body:has(dialog:modal) {
 .app-shell .tax-settings-page .tax-fields label,
 .app-shell .tax-settings-page .tax-fields label > span { font-size: 16px; font-weight: 500; }
 .app-shell .tax-settings-page .tax-fields input:not([type="checkbox"]),
-.app-shell .tax-settings-page .tax-fields textarea { font-size: 14px; font-weight: 400; }
+.app-shell .tax-settings-page .tax-fields textarea { font-size: 14px; font-weight: 400; width: 100%; min-width: 0; max-width: 100%; box-sizing: border-box; }
+.app-shell .tax-settings-page .tax-branch-grid > .branch-panel,
+.app-shell .tax-settings-page .tax-fields,
+.app-shell .tax-settings-page .tax-fields label,
+.app-shell .tax-settings-page .tax-branch-grid .stacked-form { min-width: 0; }
+.app-shell .tax-settings-page .tax-fields textarea { resize: vertical; }
 .app-shell .tax-settings-page .tax-fields input::placeholder,
 .app-shell .tax-settings-page .tax-fields textarea::placeholder { font-size: 14px; font-weight: 400; }
 .app-shell .tax-settings-page small,
