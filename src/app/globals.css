@@ -2271,3 +2271,8 @@ body:has(dialog:modal) {
   padding: 8px 18px;
   border-radius: 7px;
 }
+.app-shell .members-reference .member-list-panel > header > input {
+  width: 300px;
+  max-width: 100%;
+  min-width: 0;
+}
