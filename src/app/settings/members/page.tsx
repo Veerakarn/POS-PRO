@@ -30,7 +30,7 @@ export default async function MembersPage() {
   const [org, settings, members, entries, settingsHistory] = await Promise.all([
     db.organization.findUnique({ where: { id: user.organizationId }, select: { name: true, branches: { take: 1, select: { name: true } } } }),
     db.membershipSettings.findUnique({ where: { organizationId: user.organizationId } }),
-    db.customerMember.findMany({ where: { organizationId: user.organizationId }, orderBy: { createdAt: "desc" }, take: 300, select: { id: true, name: true, phone: true, createdAt: true, isActive: true } }),
+    db.customerMember.findMany({ where: { organizationId: user.organizationId }, orderBy: { createdAt: "desc" }, take: 300, select: { id: true, name: true, phone: true, createdAt: true, isActive: true, loyaltyEntries: { orderBy: { createdAt: "desc" }, take: 10, select: { id: true, points: true, note: true, createdAt: true } } } }),
     db.loyaltyEntry.groupBy({ by: ["memberId"], where: { member: { organizationId: user.organizationId } }, _sum: { points: true } }),
     db.auditLog.findMany({ where: { organizationId: user.organizationId, action: "membership.settings_updated" }, orderBy: [{ createdAt: "desc" }, { id: "desc" }], take: 10, select: { id: true, before: true, after: true, createdAt: true, actor: { select: { displayName: true } } } }),
   ]);
@@ -59,6 +59,6 @@ export default async function MembersPage() {
           {metric.icon === "redeemed" ? <><circle cx="12" cy="12" r="9" /><path d="M10 6v12M8 8h5a2 2 0 0 1 0 4H8h5a2 2 0 0 1 0 4H8m4-10v12" /></> : null}
         </svg></span></div><strong>{metric.value}</strong></article>)}
     </section>
-    <MemberList members={members.map(m=>({...m,createdAt:m.createdAt.toISOString(),points:balance.get(m.id) ?? 0}))} />
+    <MemberList members={members.map(m=>({...m,loyaltyEntries:m.loyaltyEntries.map(entry=>({...entry,createdAt:entry.createdAt.toISOString()})),createdAt:m.createdAt.toISOString(),points:balance.get(m.id) ?? 0}))} />
   </main></AppShell>;
 }
