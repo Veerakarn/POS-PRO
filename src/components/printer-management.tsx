@@ -124,7 +124,7 @@ export function PrinterManagement({ agents, branchId, jobs, printers, routes, st
       <div className="printer-section-heading"><h2>อุปกรณ์เครื่องพิมพ์</h2><MenuDialog title="เพิ่มเครื่องพิมพ์ใหม่" primary trigger={<><PrinterIcon kind="plus" />เพิ่มเครื่องพิมพ์</>}><PrinterEditor agents={agents} branchId={branchId} /></MenuDialog></div>
       <div className="printer-card-list">{printers.length ? printers.map(printer => <article className={`printer-card device-card ${printer.isActive ? "" : "is-inactive"}`} key={printer.id}>
         <span className="printer-device-icon"><PrinterIcon /></span><span className={`printer-status ${printer.isActive ? "active" : "inactive"}`}>{printer.isActive ? "เปิดใช้งาน" : "ปิดใช้งาน"}</span>
-        <h3>{printer.name}</h3><p className="printer-device-paper"><PrinterIcon kind="document" />{printer.paperWidth} มม.</p><p className="printer-endpoint">{printer.connection === "NETWORK" ? "IP: " : "USB: "}{printer.endpoint ?? "ยังไม่ระบุ"}</p>
+        <h3>{printer.name}</h3><p className="printer-device-paper"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M7 12h10M7 16h6M7 8h8" /><rect x="3" y="3" width="18" height="18" rx="2" /></svg>{printer.paperWidth} มม.</p><p className="printer-endpoint">{printer.connection === "NETWORK" ? "IP: " : "USB: "}{printer.endpoint ?? "ยังไม่ระบุ"}</p>
         <p className="printer-agent-name">Agent: {printer.printAgentName ?? "ยังไม่ผูก"}</p><PrinterControls agents={agents} branchId={branchId} printer={printer} />
       </article>) : <p className="empty-state">ยังไม่มีเครื่องพิมพ์ในสาขานี้</p>}</div>
     </section>

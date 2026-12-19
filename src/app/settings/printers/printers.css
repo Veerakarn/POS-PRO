@@ -204,3 +204,4 @@
 .app-shell .printers-reference .agent-card .agent-toggle { justify-content: center; gap: 8px; padding: 4px 8px; }
 .app-shell .printers-reference .agent-card h3,
 .app-shell .printers-reference .device-card h3 { font-weight: 600; }
+.app-shell .printers-reference .printer-device-paper svg { width: 18px; height: 18px; flex: 0 0 18px; }
