@@ -173,3 +173,20 @@
 /* Selected submenu: rounded highlight and marker aligned to the heading icon. */
 .workspace-shell.navigation-open .sidebar-link.active { position: relative; min-height: 42px; background: #499c7b; border-color: transparent; border-radius: 9px; box-shadow: none; color: #fff; }
 .workspace-shell.navigation-open .sidebar-link.active::before { content: ""; position: absolute; left: 20px; top: 50%; transform: translateY(-50%); width: 4px; height: 24px; border-radius: 3px; background: #a4edb8; }
+/* Pin navigation independently of the page scroll container and modal locks. */
+@media (min-width: 1001px) {
+  .app-shell.workspace-shell.navigation-open > .app-sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: 230px;
+    height: 100dvh;
+    box-sizing: border-box;
+  }
+  .app-shell.workspace-shell.navigation-open > .app-shell-content {
+    grid-column: 2;
+  }
+}
+html:has(dialog:modal) .workspace-shell .sidebar-nav {
+  overflow-y: hidden;
+  overscroll-behavior: none;
+}
