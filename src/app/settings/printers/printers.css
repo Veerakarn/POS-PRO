@@ -202,3 +202,5 @@
 .app-shell .printers-reference .printer-reprint-dialog .app-confirm-dialog-actions > .primary-button { background: #175440; border: 1px solid #175440; color: white; }
 .app-shell .printers-reference .agent-card .agent-toggle { font-size: 14px; }
 .app-shell .printers-reference .agent-card .agent-toggle { justify-content: center; gap: 8px; padding: 4px 8px; }
+.app-shell .printers-reference .agent-card h3,
+.app-shell .printers-reference .device-card h3 { font-weight: 600; }
