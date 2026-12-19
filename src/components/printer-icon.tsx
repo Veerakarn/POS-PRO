@@ -1,0 +1,5 @@
+export function PrinterIcon({ kind = "printer" }: { kind?: "printer" | "document" | "plus" | "edit" | "delete" | "refresh" | "external" }) {
+  return <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    {kind === "printer" ? <><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" /><path d="M6 14h12v8H6zM18 12h.01" /></> : kind === "document" ? <><path d="M5 3h14v19l-3-2-4 2-4-2-3 2V3ZM8 7h8M8 11h8M8 15h5" /></> : kind === "plus" ? <path d="M12 5v14M5 12h14" /> : kind === "edit" ? <><path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" /><path d="m18 2 4 4-12 12-5 1 1-5Z" /></> : kind === "delete" ? <><path d="M3 6h18M9 6V3h6v3M5 6v15h14V6M10 10v7M14 10v7" /></> : kind === "refresh" ? <><path d="M3 3v5h5M21 21v-5h-5" /><path d="M21 12A9 9 0 0 0 5 6L3 8M3 12a9 9 0 0 0 16 6l2-2" /></> : <path d="M7 17 17 7M7 7h10v10" />}
+  </svg>;
+}

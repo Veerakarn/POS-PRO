@@ -1,4 +1,6 @@
 import Link from "next/link";
+import "./printers.css";
+import { PrinterIcon } from "@/components/printer-icon";
 import { redirect } from "next/navigation";
 import { connection } from "next/server";
 
@@ -37,8 +39,8 @@ export default async function PrintersPage({ searchParams }: { searchParams: Pro
 
   return <AppShell branchName={selected.name} organizationName={branch.organization.name} userName={user.displayName}>
     <main className="branch-page printers-page printers-reference">
-      <header className="dashboard-header"><div><p className="eyebrow">เครื่องพิมพ์และเส้นทางงานพิมพ์</p><h1>เครื่องพิมพ์และคิวงาน</h1><p className="page-description">เชื่อมเครื่องพิมพ์ความร้อน USB หรือ LAN แยกตามสาขา ครัว บาร์ และแคชเชียร์</p></div><Link className="secondary-button" href="/settings/stations">จัดการจุดผลิต</Link></header>
-      {branches.length > 1 ? <nav aria-label="เลือกสาขา" className="branch-switcher">{branches.map((branch) => <Link className={branch.id === selected.id ? "filter-button active" : "filter-button"} href={`/settings/printers?branch=${encodeURIComponent(branch.id)}`} key={branch.id}>{branch.name}</Link>)}</nav> : null}
+      <header className="dashboard-header">{branches.length > 1 ? <nav aria-label="เลือกสาขา" className="branch-switcher">{branches.map((branch) => <Link className={branch.id === selected.id ? "filter-button active" : "filter-button"} href={`/settings/printers?branch=${encodeURIComponent(branch.id)}`} key={branch.id}>{branch.name}</Link>)}</nav> : null}<div><p className="eyebrow">เครื่องพิมพ์และเส้นทางงานพิมพ์</p><h1>เครื่องพิมพ์และคิวงาน</h1><p className="page-description">เชื่อมเครื่องพิมพ์ความร้อน USB หรือ LAN แยกตามสาขา ครัว บาร์ และแคชเชียร์</p></div><Link className="secondary-button" href="/settings/stations">จัดการจุดผลิต<PrinterIcon kind="external" /></Link></header>
+
       <aside className="printer-install-note"><div><strong>ลำดับติดตั้งจริง</strong><span>สร้าง Agent → คัดลอก Token → เพิ่มและผูกเครื่องพิมพ์ → กำหนด Routing → กดทดสอบพิมพ์</span></div><code>print-agent/.env.example</code></aside>
       <PrinterManagement
         agents={branch.printAgents.map((agent) => ({ ...agent, lastSeenAt: agent.lastSeenAt?.toISOString() ?? null }))}
