@@ -205,3 +205,14 @@
 .app-shell .printers-reference .agent-card h3,
 .app-shell .printers-reference .device-card h3 { font-weight: 600; }
 .app-shell .printers-reference .printer-device-paper svg { width: 18px; height: 18px; flex: 0 0 18px; }
+.app-shell .printers-reference .printer-job-table { table-layout: fixed; }
+.app-shell .printers-reference .printer-job-table th:nth-child(1) { width: 14%; }
+.app-shell .printers-reference .printer-job-table th:nth-child(2) { width: 22%; }
+.app-shell .printers-reference .printer-job-table th:nth-child(3) { width: 19%; }
+.app-shell .printers-reference .printer-job-table th:nth-child(4) { width: 14%; }
+.app-shell .printers-reference .printer-job-table th:nth-child(5) { width: 20%; }
+.app-shell .printers-reference .printer-job-table th:nth-child(6) { width: 11%; }
+.app-shell .printers-reference .printer-job-table td { overflow-wrap: anywhere; }
+.app-shell .printers-reference .printer-job-table .printer-job-action { display: block; width: auto; margin: 0; }
+.app-shell .printers-reference .printer-job-table td > button,
+.app-shell .printers-reference .printer-job-table .printer-job-action > button { width: 96px; min-width: 96px; height: 38px; min-height: 38px; padding: 6px 10px; box-sizing: border-box; flex: 0 0 auto; }
