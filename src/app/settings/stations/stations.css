@@ -87,3 +87,28 @@
 .app-shell .stations-reference .station-route-delete-dialog .app-confirm-dialog-actions > .secondary-button { background: white; border: 1px solid #e5e7e5; color: #175440; }
 .app-shell .stations-reference .station-route-delete-dialog .app-confirm-dialog-actions > .danger-button { background: #f43e47; border: 1px solid #f43e47; color: white; }
 .app-shell .stations-reference .station-delete-dialog { width: min(340px,calc(100vw - 32px)); }
+.app-shell .stations-reference .station-card > div:first-child { column-gap: 12px; row-gap: 6px; }
+.app-shell .stations-reference .station-card .station-menu-count { position: static; margin: 0; font-size: 12px; font-weight: 500; line-height: 20px; }
+.app-shell .stations-reference .station-card h3 { font-size: 20px; font-weight: 500; line-height: 1.5; margin: 0; }
+.app-shell .stations-reference .station-card .station-kind { font-size: 12px; font-weight: 500; line-height: 20px; padding: 2px 8px; }
+.app-shell .stations-reference .station-card > p { margin-top: 8px; font-size: 14px; font-weight: 500; line-height: 1.5; }
+.app-shell .stations-reference .station-routing-panel h2,
+.app-shell .stations-reference .menu-form-dialog > header h2,
+.app-shell .stations-reference .app-confirm-dialog h2 { font-size: 20px; font-weight: 600; }
+.app-shell .stations-reference .station-route-form label,
+.app-shell .stations-reference .station-route-form label > span,
+.app-shell .stations-reference .menu-form-dialog .branch-form label > span { font-size: 16px; font-weight: 500; }
+.app-shell .stations-reference .branch-form input:not([type="checkbox"]):not([type="hidden"]),
+.app-shell .stations-reference .branch-form select,
+.app-shell .stations-reference .station-route-tools input,
+.app-shell .stations-reference .station-route-table td { font-size: 14px; font-weight: 400; }
+.app-shell .stations-reference .branch-form input::placeholder { font-size: 14px; font-weight: 400; }
+.app-shell .stations-reference .station-route-table th,
+.app-shell .stations-reference .station-route-table .station-kind,
+.app-shell .stations-reference .menu-form-dialog > p,
+.app-shell .stations-reference .branch-form small { font-size: 12px; font-weight: 400; }
+.app-shell .stations-reference .station-header-actions > button,
+.app-shell .stations-reference .station-route-tools > button,
+.app-shell .stations-reference .branch-form > button,
+.app-shell .stations-reference .audit-filter-actions > button,
+.app-shell .stations-reference .app-confirm-dialog-actions > button { font-size: 16px; font-weight: 500; }
