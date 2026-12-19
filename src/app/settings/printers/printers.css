@@ -135,17 +135,17 @@
 .app-shell .printers-reference .printer-device-menu > div > form > button > svg { width: 20px; height: 20px; flex: 0 0 20px; }
 @media(max-width:950px) { .app-shell .printers-reference .devices-section .printer-card-list { grid-template-columns: repeat(2,minmax(0,1fr)); } }
 @media(max-width:650px) { .app-shell .printers-reference .devices-section .printer-card-list { grid-template-columns: 1fr; } }
-.app-shell .printers-reference .menu-form-dialog:has(.printer-edit-form) { width: min(400px,calc(100vw - 32px)); padding: 24px; border-radius: 20px; }
-.app-shell .printers-reference .menu-form-dialog:has(.printer-edit-form) > header { margin-bottom: 16px; padding-bottom: 12px; }
-.app-shell .printers-reference .menu-form-dialog:has(.printer-edit-form) > header h2 { font-size: 20px; font-weight: 600; color: #111; }
-.app-shell .printers-reference .printer-edit-form { display: grid; gap: 14px; }
-.app-shell .printers-reference .printer-edit-form label { display: grid; gap: 7px; min-width: 0; }
-.app-shell .printers-reference .printer-edit-form label > span { color: #111; font-size: 16px; font-weight: 500; }
-.app-shell .printers-reference .printer-edit-form .printer-field-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
-.app-shell .printers-reference .printer-edit-form input,
-.app-shell .printers-reference .printer-edit-form select { width: 100%; min-width: 0; min-height: 42px; padding: 10px 14px; box-sizing: border-box; font-size: 14px; font-weight: 400; background-color: white; }
-.app-shell .printers-reference .printer-edit-form select { appearance: none; padding-right: 38px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23111' stroke-width='1.5'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 16px center; }
-.app-shell .printers-reference .printer-edit-form > button { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; margin: 0; font-size: 16px; font-weight: 500; }
+.app-shell .printers-reference .menu-form-dialog:has(.printer-edit-form, .printer-create-form) { width: min(400px,calc(100vw - 32px)); padding: 24px; border-radius: 20px; }
+.app-shell .printers-reference .menu-form-dialog:has(.printer-edit-form, .printer-create-form) > header { margin-bottom: 16px; padding-bottom: 12px; }
+.app-shell .printers-reference .menu-form-dialog:has(.printer-edit-form, .printer-create-form) > header h2 { font-size: 20px; font-weight: 600; color: #111; }
+.app-shell .printers-reference :is(.printer-edit-form, .printer-create-form) { display: grid; gap: 14px; }
+.app-shell .printers-reference :is(.printer-edit-form, .printer-create-form) label { display: grid; gap: 7px; min-width: 0; }
+.app-shell .printers-reference :is(.printer-edit-form, .printer-create-form) label > span { color: #111; font-size: 16px; font-weight: 500; }
+.app-shell .printers-reference :is(.printer-edit-form, .printer-create-form) .printer-field-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+.app-shell .printers-reference :is(.printer-edit-form, .printer-create-form) input,
+.app-shell .printers-reference :is(.printer-edit-form, .printer-create-form) select { width: 100%; min-width: 0; min-height: 42px; padding: 10px 14px; box-sizing: border-box; font-size: 14px; font-weight: 400; background-color: white; }
+.app-shell .printers-reference :is(.printer-edit-form, .printer-create-form) select { appearance: none; padding-right: 38px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23111' stroke-width='1.5'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 16px center; }
+.app-shell .printers-reference :is(.printer-edit-form, .printer-create-form) > button { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; margin: 0; font-size: 16px; font-weight: 500; }
 .app-shell .printers-reference .printer-toggle-dialog { width: min(560px,calc(100vw - 32px)); padding: 28px; border-radius: 20px; }
 .app-shell .printers-reference .printer-disable-dialog { width: min(640px,calc(100vw - 32px)); }
 .app-shell .printers-reference .printer-toggle-dialog .app-confirm-dialog-icon { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 12px; background: #dff0e5; color: #175440; }
@@ -157,3 +157,26 @@
 .app-shell .printers-reference .printer-toggle-dialog .app-confirm-dialog-actions > .secondary-button { background: white; border: 1px solid #dedfdf; color: #175440; }
 .app-shell .printers-reference .printer-toggle-dialog .app-confirm-dialog-actions > .primary-button { background: #175440; border: 1px solid #175440; color: white; }
 .app-shell .printers-reference .printer-toggle-dialog .app-confirm-dialog-actions > .danger-button { background: #f43e47; border: 1px solid #f43e47; color: white; }
+.app-shell .printers-reference .menu-form-dialog:has(.printer-agent-create-form) { width: min(380px,calc(100vw - 32px)); padding: 20px; border-radius: 16px; }
+.app-shell .printers-reference .menu-form-dialog:has(.printer-agent-create-form) > header { margin-bottom: 12px; padding-bottom: 10px; }
+.app-shell .printers-reference .menu-form-dialog:has(.printer-agent-create-form) > header h2 { font-size: 20px; font-weight: 600; color: #111; }
+.app-shell .printers-reference .printer-agent-create-form { display: grid; gap: 12px; }
+.app-shell .printers-reference .printer-agent-create-form label { display: grid; gap: 6px; font-size: 16px; font-weight: 500; }
+.app-shell .printers-reference .printer-agent-create-form input:not([type="hidden"]) { width: 100%; min-height: 40px; box-sizing: border-box; font-size: 14px; font-weight: 400; }
+.app-shell .printers-reference .printer-agent-create-form > button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 40px; margin: 0; font-size: 16px; font-weight: 500; }
+.app-shell .printers-reference .menu-form-dialog:has(.printer-route-create-form, .printer-route-edit-form) { width: min(390px,calc(100vw - 32px)); padding: 24px; border-radius: 20px; }
+.app-shell .printers-reference .menu-form-dialog:has(.printer-route-create-form, .printer-route-edit-form) > header { margin-bottom: 14px; padding-bottom: 12px; }
+.app-shell .printers-reference .menu-form-dialog:has(.printer-route-create-form, .printer-route-edit-form) > header h2 { font-size: 20px; font-weight: 600; color: #111; }
+.app-shell .printers-reference :is(.printer-route-create-form, .printer-route-edit-form) { display: grid; grid-template-columns: minmax(0,1fr); gap: 14px; }
+.app-shell .printers-reference :is(.printer-route-create-form, .printer-route-edit-form) label { display: grid; gap: 7px; font-size: 16px; font-weight: 500; color: #111; }
+.app-shell .printers-reference :is(.printer-route-create-form, .printer-route-edit-form) label > span { color: #111; }
+.app-shell .printers-reference :is(.printer-route-create-form, .printer-route-edit-form) select { width: 100%; min-width: 0; min-height: 42px; padding: 10px 40px 10px 14px; box-sizing: border-box; font-size: 14px; font-weight: 400; appearance: none; background: white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23111' stroke-width='1.5'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E") no-repeat right 16px center; }
+.app-shell .printers-reference :is(.printer-route-create-form, .printer-route-edit-form) > button { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 42px; margin: 0; font-size: 16px; font-weight: 500; }
+.app-shell .printers-reference .printer-delete-dialog { width: min(460px,calc(100vw - 32px)); padding: 24px; border-radius: 18px; }
+.app-shell .printers-reference .printer-delete-dialog .app-confirm-dialog-icon { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 9px; background: #ffe2e6; color: #ff2433; }
+.app-shell .printers-reference .printer-delete-dialog h2 { margin: 12px 0 6px; color: #111; font-size: 20px; font-weight: 600; }
+.app-shell .printers-reference .printer-delete-dialog > p { margin: 0; color: #888; font-size: 14px; font-weight: 400; line-height: 1.5; }
+.app-shell .printers-reference .printer-delete-dialog .app-confirm-dialog-actions { display: flex; justify-content: flex-end; gap: 12px; margin-top: 16px; }
+.app-shell .printers-reference .printer-delete-dialog .app-confirm-dialog-actions > button { display: inline-flex; align-items: center; justify-content: center; min-width: 82px; min-height: 38px; margin: 0; padding: 8px 16px; border-radius: 8px; font-size: 16px; font-weight: 500; box-shadow: none; }
+.app-shell .printers-reference .printer-delete-dialog .app-confirm-dialog-actions > .secondary-button { background: white; border: 1px solid #e5e7e5; color: #175440; }
+.app-shell .printers-reference .printer-delete-dialog .app-confirm-dialog-actions > .danger-button { background: #f43e47; border: 1px solid #f43e47; color: white; }
