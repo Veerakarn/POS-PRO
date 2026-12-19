@@ -38,13 +38,13 @@ export function MenuStationRouteForm({ stations, menuItems, route }: { stations:
   if (!stations.length || !menuItems.length) return <p className="empty-state">เพิ่มจุดผลิตและเมนูก่อนกำหนดเส้นทางการผลิต</p>;
 
   return (
-    <form action={formAction} className="branch-form station-route-form">
+    <form action={formAction} className={`branch-form station-route-form${route ? " station-route-edit-form" : ""}`}>
       {route ? <input type="hidden" name="routeId" value={route.id} /> : null}
       <label><span>เมนู</span><select name="menuItemId" defaultValue={route?.menuItemId} required>{menuItems.map((item) => <option key={item.id} value={item.id}>{item.name} · {item.category}</option>)}</select></label>
-      <label><span>ส่งไปที่</span><select name="stationId" defaultValue={route?.stationId} required>{stations.map((station) => <option key={station.id} value={station.id}>{station.name}</option>)}</select></label>
+      <label><span>{route ? "ประเภท" : "ส่งไปที่"}</span><select name="stationId" defaultValue={route?.stationId} required>{stations.map((station) => <option key={station.id} value={station.id}>{station.name}</option>)}</select></label>
       {state.error ? <p className="form-error" role="alert">{state.error}</p> : null}
       {state.success ? <p className="form-success" role="status">{state.success}</p> : null}
-      <button className="primary-button" disabled={isPending} type="submit"><StationActionIcon kind="check" />{isPending ? "กำลังบันทึก…" : "บันทึกเส้นทาง"}</button>
+      <button className="primary-button" disabled={isPending} type="submit">{route ? <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" /><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7M7 3v4a1 1 0 0 0 1 1h7" /></svg> : <StationActionIcon kind="check" />}{isPending ? "กำลังบันทึก…" : "บันทึกเส้นทาง"}</button>
     </form>
   );
 }
