@@ -135,3 +135,14 @@
 .app-shell .printers-reference .printer-device-menu > div > form > button > svg { width: 20px; height: 20px; flex: 0 0 20px; }
 @media(max-width:950px) { .app-shell .printers-reference .devices-section .printer-card-list { grid-template-columns: repeat(2,minmax(0,1fr)); } }
 @media(max-width:650px) { .app-shell .printers-reference .devices-section .printer-card-list { grid-template-columns: 1fr; } }
+.app-shell .printers-reference .menu-form-dialog:has(.printer-edit-form) { width: min(400px,calc(100vw - 32px)); padding: 24px; border-radius: 20px; }
+.app-shell .printers-reference .menu-form-dialog:has(.printer-edit-form) > header { margin-bottom: 16px; padding-bottom: 12px; }
+.app-shell .printers-reference .menu-form-dialog:has(.printer-edit-form) > header h2 { font-size: 20px; font-weight: 600; color: #111; }
+.app-shell .printers-reference .printer-edit-form { display: grid; gap: 14px; }
+.app-shell .printers-reference .printer-edit-form label { display: grid; gap: 7px; min-width: 0; }
+.app-shell .printers-reference .printer-edit-form label > span { color: #111; font-size: 16px; font-weight: 500; }
+.app-shell .printers-reference .printer-edit-form .printer-field-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+.app-shell .printers-reference .printer-edit-form input,
+.app-shell .printers-reference .printer-edit-form select { width: 100%; min-width: 0; min-height: 42px; padding: 10px 14px; box-sizing: border-box; font-size: 14px; font-weight: 400; background-color: white; }
+.app-shell .printers-reference .printer-edit-form select { appearance: none; padding-right: 38px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23111' stroke-width='1.5'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 16px center; }
+.app-shell .printers-reference .printer-edit-form > button { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; margin: 0; font-size: 16px; font-weight: 500; }
