@@ -109,3 +109,11 @@
 .app-shell .printers-reference .device-controls > form > button,
 .app-shell .printers-reference .printer-job-table td > button,
 .app-shell .printers-reference .printer-job-action > button { min-height: 38px; }
+.app-shell .printers-reference .agent-card .printer-card-controls { display: flex; flex-wrap: nowrap; align-items: center; gap: 10px; }
+.app-shell .printers-reference .agent-card .agent-toggle-form { flex: 0 0 66px; width: 66px; min-width: 66px; }
+.app-shell .printers-reference .agent-card .agent-toggle { display: flex; flex-direction: row; align-items: center; justify-content: space-between; gap: 4px; width: 66px; min-width: 66px; height: 28px; min-height: 28px; margin: 0; padding: 4px 6px; box-sizing: border-box; line-height: 20px; white-space: nowrap; }
+.app-shell .printers-reference .agent-card .agent-toggle.is-on { flex-direction: row-reverse; }
+.app-shell .printers-reference .agent-card .agent-toggle::before { flex: 0 0 18px; width: 18px; height: 18px; }
+.app-shell .printers-reference .agent-card .agent-toggle-form .form-success { display: none; }
+.app-shell .printers-reference .agent-card .token-rotate-button { white-space: nowrap; }
+.app-shell .printers-reference .agent-card > h3 { min-height: 24px; }
