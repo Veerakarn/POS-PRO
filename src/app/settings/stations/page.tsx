@@ -68,7 +68,7 @@ export default async function StationsPage({
             <h1>ครัว บาร์ และเส้นทางเมนู</h1>
             <p className="page-description">เพิ่มจุดผลิตได้ตามจริงของแต่ละสาขา แล้วกำหนดว่าเมนูใดต้องส่งไปจุดใด</p>
           </div>
-          <div className="station-row-actions"><MenuDialog title="+ เพิ่มจุดผลิต" primary><p>จุดผลิตหนึ่งจุดรับหลายเมนูได้ และเมนูหนึ่งรายการส่งได้มากกว่าหนึ่งจุด</p><StationForm branches={[selectedBranch]} selectedBranchId={selectedBranch.id} /></MenuDialog><Link className="secondary-button compact" href={`/kitchen/${selectedBranch.id}`}>เปิดหน้าจอครัว</Link></div>
+          <div className="station-row-actions station-header-actions"><MenuDialog title="+ เพิ่มจุดผลิต" primary><p>จุดผลิตหนึ่งจุดรับหลายเมนูได้ และเมนูหนึ่งรายการส่งได้มากกว่าหนึ่งจุด</p><StationForm branches={[selectedBranch]} selectedBranchId={selectedBranch.id} /></MenuDialog><Link className="secondary-button compact" href={`/kitchen/${selectedBranch.id}`}>เปิดหน้าจอครัว</Link></div>
         </header>
 
         {organization.branches.length > 1 ? <nav className="branch-switcher" aria-label="เลือกสาขา">{organization.branches.map((branch) => <Link className={branch.id === selectedBranch.id ? "filter-button active" : "filter-button"} href={`/settings/stations?branch=${encodeURIComponent(branch.id)}`} key={branch.id}>{branch.name}</Link>)}</nav> : null}
