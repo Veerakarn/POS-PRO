@@ -70,3 +70,42 @@
 .app-shell .printers-reference .printer-form select { font-size: 14px; font-weight: 400; }
 @media(max-width:1150px) { .app-shell .printers-reference .printer-card-list { grid-template-columns: repeat(2,minmax(0,1fr)); } .app-shell .printers-reference .devices-section .printer-card-list { grid-template-columns: repeat(2,minmax(0,1fr)); } }
 @media(max-width:650px) { .app-shell .printers-reference { padding: 18px; } .app-shell .printers-reference > .dashboard-header { flex-wrap: wrap; } .app-shell .printers-reference .printer-card-list, .app-shell .printers-reference .devices-section .printer-card-list { grid-template-columns: 1fr; } .app-shell .printers-reference .printer-section-heading { flex-wrap: wrap; } .app-shell .printers-reference .printer-route-table, .app-shell .printers-reference .printer-job-table { min-width: 680px; } }
+.app-shell .printers-reference .printer-section-heading h2,
+.app-shell .printers-reference .menu-form-dialog > header h2,
+.app-shell .printers-reference .app-confirm-dialog h2 { font-size: 20px; font-weight: 600; }
+.app-shell .printers-reference .printer-card h3,
+.app-shell .printers-reference .printer-form label,
+.app-shell .printers-reference .printer-form label > span { font-size: 16px; font-weight: 500; }
+.app-shell .printers-reference .printer-endpoint,
+.app-shell .printers-reference .printer-device-paper,
+.app-shell .printers-reference .printer-route-table td,
+.app-shell .printers-reference .printer-job-table td,
+.app-shell .printers-reference .printer-form input,
+.app-shell .printers-reference .printer-form select,
+.app-shell .printers-reference .printer-form textarea,
+.app-shell .printers-reference .app-confirm-dialog > p { font-size: 14px; font-weight: 400; }
+.app-shell .printers-reference .printer-form input::placeholder { font-size: 14px; font-weight: 400; }
+.app-shell .printers-reference .printer-status,
+.app-shell .printers-reference .job-status,
+.app-shell .printers-reference .printer-copy-count,
+.app-shell .printers-reference small,
+.app-shell .printers-reference .printer-agent-name,
+.app-shell .printers-reference .menu-form-dialog > p,
+.app-shell .printers-reference .printer-route-table th,
+.app-shell .printers-reference .printer-job-table th { font-size: 12px; font-weight: 400; }
+.app-shell .printers-reference > .dashboard-header > a,
+.app-shell .printers-reference .printer-section-heading > button,
+.app-shell .printers-reference .printer-card-controls .token-rotate-button,
+.app-shell .printers-reference .agent-toggle,
+.app-shell .printers-reference .device-controls > form > button,
+.app-shell .printers-reference .printer-job-table td > button,
+.app-shell .printers-reference .printer-job-action > button,
+.app-shell .printers-reference .printer-form > button,
+.app-shell .printers-reference .app-confirm-dialog-actions > button,
+.app-shell .printers-reference .printer-device-menu > div > button,
+.app-shell .printers-reference .printer-device-menu > div > form > button { font-size: 16px; font-weight: 500; }
+.app-shell .printers-reference .agent-toggle { min-width: 66px; min-height: 28px; }
+.app-shell .printers-reference .printer-card-controls .token-rotate-button,
+.app-shell .printers-reference .device-controls > form > button,
+.app-shell .printers-reference .printer-job-table td > button,
+.app-shell .printers-reference .printer-job-action > button { min-height: 38px; }
