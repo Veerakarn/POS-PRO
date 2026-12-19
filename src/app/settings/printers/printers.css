@@ -200,3 +200,4 @@
 .app-shell .printers-reference .printer-reprint-dialog .app-confirm-dialog-actions > button { display: inline-flex; flex: 0 0 auto; align-items: center; justify-content: center; width: auto; min-width: 80px; min-height: 38px; margin: 0; padding: 8px 16px; border-radius: 8px; font-size: 16px; font-weight: 500; box-shadow: none; }
 .app-shell .printers-reference .printer-reprint-dialog .app-confirm-dialog-actions > .secondary-button { background: white; border: 1px solid #e5e7e5; color: #175440; }
 .app-shell .printers-reference .printer-reprint-dialog .app-confirm-dialog-actions > .primary-button { background: #175440; border: 1px solid #175440; color: white; }
+.app-shell .printers-reference .agent-card .agent-toggle { font-size: 14px; }
