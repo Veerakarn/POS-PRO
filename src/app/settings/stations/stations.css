@@ -13,10 +13,13 @@
 .station-card-menu { position: absolute; top: 10px; right: 14px; z-index: 2; }
 .station-card-menu > summary { list-style: none; cursor: pointer; font-size: 24px; color: #8b918c; line-height: 28px; }
 .station-card-menu > summary::-webkit-details-marker { display: none; }
-.station-card-menu > div { position: absolute; right: 0; min-width: 175px; padding: 6px; background: white; border: 1px solid #e2e8e3; border-radius: 12px; box-shadow: 0 5px 20px #173f2520; }
+.station-card-menu > div { position: absolute; right: 0; width: 198px; padding: 12px; box-sizing: border-box; background: white; border: 1px solid #e2e8e3; border-radius: 16px; box-shadow: 0 5px 20px #173f2520; }
 .app-shell .stations-reference .station-card-menu > div > button,
-.app-shell .stations-reference .station-card-menu > div > form > button { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 36px; padding: 8px; margin: 0; border: 0; background: transparent; box-shadow: none; font-size: 14px; font-weight: 500; }
-.app-shell .stations-reference .station-card-menu > div > form > button { color: #ef343d; }
+.app-shell .stations-reference .station-card-menu > div > form > button { display: flex; align-items: center; justify-content: flex-start; gap: 12px; width: 100%; min-height: 36px; padding: 8px; margin: 0; border: 0; background: transparent; box-shadow: none; color: #175440; font-size: 14px; font-weight: 500; line-height: 20px; }
+.app-shell .stations-reference .station-card-menu > div > form > button { color: #ff242e; }
+.app-shell .stations-reference .station-card-menu > div > form > button > span { font: inherit; color: inherit; }
+.app-shell .stations-reference .station-card-menu > div > button > svg,
+.app-shell .stations-reference .station-card-menu > div > form > button > svg { width: 20px; height: 20px; flex: 0 0 20px; }
 .app-shell .stations-reference .station-routing-panel { position: relative; margin-top: 24px; padding: 24px; }
 .app-shell .stations-reference .station-routing-panel > .panel-heading { min-height: 40px; margin-bottom: 8px; }
 .app-shell .stations-reference .station-route-tools { position: absolute; top: 22px; right: 24px; display: flex; align-items: center; gap: 10px; margin: 0; }
