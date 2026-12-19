@@ -117,3 +117,21 @@
 .app-shell .printers-reference .agent-card .agent-toggle-form .form-success { display: none; }
 .app-shell .printers-reference .agent-card .token-rotate-button { white-space: nowrap; }
 .app-shell .printers-reference .agent-card > h3 { min-height: 24px; }
+.app-shell .printers-reference .devices-section .printer-card-list { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 18px; }
+.app-shell .printers-reference .device-card { min-height: 148px; padding: 14px 32px 14px 66px; }
+.app-shell .printers-reference .device-card .printer-device-icon { top: 16px; left: 14px; width: 40px; height: 40px; }
+.app-shell .printers-reference .device-card .printer-agent-name { display: none; }
+.app-shell .printers-reference .device-card h3 { margin: 5px 0; }
+.app-shell .printers-reference .device-card .printer-endpoint { margin-bottom: 8px; }
+.app-shell .printers-reference .printer-device-menu { top: 8px; right: 14px; margin: 0; padding: 0; border: 0; background: transparent; box-shadow: none; }
+.app-shell .printers-reference .printer-device-menu > summary { display: block; padding: 0; margin: 0; border: 0; background: transparent; line-height: 24px; }
+.app-shell .printers-reference .printer-device-menu > summary::before,
+.app-shell .printers-reference .printer-device-menu > summary::after { display: none; }
+.app-shell .printers-reference .printer-device-menu > div { width: 218px; padding: 12px; box-sizing: border-box; border-radius: 16px; }
+.app-shell .printers-reference .printer-device-menu > div > button,
+.app-shell .printers-reference .printer-device-menu > div > form > button { gap: 12px; min-height: 40px; padding: 8px; font-size: 16px; font-weight: 500; line-height: 24px; color: #175440; }
+.app-shell .printers-reference .printer-device-menu > div > form > .danger-button { color: #ff232d; }
+.app-shell .printers-reference .printer-device-menu > div > button > svg,
+.app-shell .printers-reference .printer-device-menu > div > form > button > svg { width: 20px; height: 20px; flex: 0 0 20px; }
+@media(max-width:950px) { .app-shell .printers-reference .devices-section .printer-card-list { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media(max-width:650px) { .app-shell .printers-reference .devices-section .printer-card-list { grid-template-columns: 1fr; } }
