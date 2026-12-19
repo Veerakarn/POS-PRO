@@ -21,14 +21,14 @@ export function StationForm({ branches, selectedBranchId, station }: { branches:
   const [state, formAction, isPending] = useActionState(station ? updateProductionStation : createProductionStation, initialState);
 
   return (
-    <form action={formAction} className="branch-form">
+    <form action={formAction} className={`branch-form${station ? " station-edit-form" : ""}`}>
       {station ? <input type="hidden" name="stationId" value={station.id} /> : null}
-      <label><span>สาขา</span><select defaultValue={selectedBranchId} name="branchId">{branches.map((branch) => <option key={branch.id} value={branch.id}>{branch.name} · {branch.code}</option>)}</select></label>
+      {station ? <input type="hidden" name="branchId" value={selectedBranchId} /> : <label><span>สาขา</span><select defaultValue={selectedBranchId} name="branchId">{branches.map((branch) => <option key={branch.id} value={branch.id}>{branch.name} · {branch.code}</option>)}</select></label>}
       <label><span>ชื่อจุดผลิต</span><input name="name" defaultValue={station?.name} maxLength={60} placeholder="เช่น ครัวร้อน, บาร์น้ำ" required /></label>
       <label><span>ประเภท</span><select defaultValue={station?.kind ?? "KITCHEN"} name="kind"><option value="KITCHEN">ครัว</option><option value="BAR">บาร์เครื่องดื่ม</option><option value="SERVICE">จุดบริการ</option><option value="OTHER">อื่น ๆ</option></select></label>
       {state.error ? <p className="form-error" role="alert">{state.error}</p> : null}
       {state.success ? <p className="form-success" role="status">{state.success}</p> : null}
-      <button className="primary-button" disabled={isPending} type="submit">{isPending ? "กำลังบันทึก…" : station ? "บันทึก" : "เพิ่มจุดผลิต"}</button>
+      <button className="primary-button" disabled={isPending} type="submit">{station ? <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" /><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7M7 3v4a1 1 0 0 0 1 1h7" /></svg> : null}{isPending ? "กำลังบันทึก…" : station ? "บันทึก" : "เพิ่มจุดผลิต"}</button>
     </form>
   );
 }
