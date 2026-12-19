@@ -180,3 +180,23 @@
 .app-shell .printers-reference .printer-delete-dialog .app-confirm-dialog-actions > button { display: inline-flex; align-items: center; justify-content: center; min-width: 82px; min-height: 38px; margin: 0; padding: 8px 16px; border-radius: 8px; font-size: 16px; font-weight: 500; box-shadow: none; }
 .app-shell .printers-reference .printer-delete-dialog .app-confirm-dialog-actions > .secondary-button { background: white; border: 1px solid #e5e7e5; color: #175440; }
 .app-shell .printers-reference .printer-delete-dialog .app-confirm-dialog-actions > .danger-button { background: #f43e47; border: 1px solid #f43e47; color: white; }
+.app-shell .printers-reference .printer-token-dialog { width: min(500px,calc(100vw - 32px)); padding: 22px; border-radius: 16px; }
+.app-shell .printers-reference .printer-token-dialog .app-confirm-dialog-icon { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 8px; background: #fff3c5; color: #e8ac00; }
+.app-shell .printers-reference .printer-token-dialog h2 { margin: 12px 0 6px; color: #111; font-size: 20px; font-weight: 600; }
+.app-shell .printers-reference .printer-token-dialog > p { margin: 0; color: #888; font-size: 14px; font-weight: 400; line-height: 1.6; white-space: pre-line; }
+.app-shell .printers-reference .printer-token-dialog .app-confirm-dialog-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 14px; }
+.app-shell .printers-reference .printer-token-dialog .app-confirm-dialog-actions > button { display: inline-flex; align-items: center; justify-content: center; min-width: 80px; min-height: 38px; margin: 0; padding: 8px 16px; border-radius: 8px; font-size: 16px; font-weight: 500; box-shadow: none; }
+.app-shell .printers-reference .printer-token-dialog .app-confirm-dialog-actions > .secondary-button { background: white; border: 1px solid #e5e7e5; color: #175440; }
+.app-shell .printers-reference .printer-token-dialog .app-confirm-dialog-actions > .primary-button { background: #175440; border: 1px solid #175440; color: white; }
+.app-shell .printers-reference .printer-route-delete-dialog { width: min(400px,calc(100vw - 32px)); padding: 22px; border-radius: 16px; }
+.app-shell .printers-reference .printer-route-delete-dialog .app-confirm-dialog-icon { width: 34px; height: 34px; border-radius: 8px; }
+.app-shell .printers-reference .printer-route-delete-dialog h2 { margin-top: 10px; }
+.app-shell .printers-reference .printer-route-delete-dialog .app-confirm-dialog-actions { margin-top: 14px; gap: 10px; }
+.app-shell .printers-reference .printer-reprint-dialog { width: min(340px,calc(100vw - 32px)); padding: 22px; border-radius: 16px; }
+.app-shell .printers-reference .printer-reprint-dialog .app-confirm-dialog-icon { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 8px; background: #dff0e7; color: #175440; }
+.app-shell .printers-reference .printer-reprint-dialog h2 { margin: 12px 0 6px; color: #111; font-size: 20px; font-weight: 600; }
+.app-shell .printers-reference .printer-reprint-dialog > p { margin: 0; color: #888; font-size: 14px; font-weight: 400; line-height: 1.5; }
+.app-shell .printers-reference .printer-reprint-dialog .app-confirm-dialog-actions { display: flex; grid-template-columns: none; justify-content: flex-end; gap: 10px; margin-top: 16px; }
+.app-shell .printers-reference .printer-reprint-dialog .app-confirm-dialog-actions > button { display: inline-flex; flex: 0 0 auto; align-items: center; justify-content: center; width: auto; min-width: 80px; min-height: 38px; margin: 0; padding: 8px 16px; border-radius: 8px; font-size: 16px; font-weight: 500; box-shadow: none; }
+.app-shell .printers-reference .printer-reprint-dialog .app-confirm-dialog-actions > .secondary-button { background: white; border: 1px solid #e5e7e5; color: #175440; }
+.app-shell .printers-reference .printer-reprint-dialog .app-confirm-dialog-actions > .primary-button { background: #175440; border: 1px solid #175440; color: white; }
