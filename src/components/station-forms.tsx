@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
+import { StationActionIcon } from "@/components/station-action-icon";
 
 import {
   createProductionStation,
@@ -43,7 +44,7 @@ export function MenuStationRouteForm({ stations, menuItems, route }: { stations:
       <label><span>ส่งไปที่</span><select name="stationId" defaultValue={route?.stationId} required>{stations.map((station) => <option key={station.id} value={station.id}>{station.name}</option>)}</select></label>
       {state.error ? <p className="form-error" role="alert">{state.error}</p> : null}
       {state.success ? <p className="form-success" role="status">{state.success}</p> : null}
-      <button className="primary-button" disabled={isPending} type="submit">{isPending ? "กำลังบันทึก…" : "บันทึกเส้นทาง"}</button>
+      <button className="primary-button" disabled={isPending} type="submit"><StationActionIcon kind="check" />{isPending ? "กำลังบันทึก…" : "บันทึกเส้นทาง"}</button>
     </form>
   );
 }

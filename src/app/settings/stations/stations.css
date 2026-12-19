@@ -1,0 +1,47 @@
+.app-shell .stations-reference > .dashboard-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 24px; }
+.app-shell .stations-reference > .dashboard-header > div:first-of-type { display: none; }
+.app-shell .stations-reference > .dashboard-header > .station-header-actions { display: flex; margin-left: auto; }
+.app-shell .stations-reference > .dashboard-header .branch-switcher { margin: 0; }
+.app-shell .stations-reference .station-list { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px; margin: 0; }
+.app-shell .stations-reference .station-card { position: relative; display: block; min-width: 0; min-height: 128px; padding: 22px 44px 22px 112px; border: 0; border-radius: 14px; background: white; box-shadow: 0 4px 14px #183f2e08; }
+.app-shell .stations-reference .station-card-icon { position: absolute; top: 22px; left: 18px; display: grid; place-items: center; width: 76px; height: 76px; border-radius: 8px; }
+.app-shell .stations-reference .station-card > div:first-child { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+.app-shell .stations-reference .station-card h3 { order: -1; flex: 0 0 100%; font-size: 18px; margin: 0 0 2px; }
+.app-shell .stations-reference .station-card .station-kind { position: static; font-size: 12px; color: #175440; background: #e3eee6; }
+.app-shell .stations-reference .station-menu-count { position: absolute; top: 52px; left: 180px; margin: 0; font-size: 14px; color: #777; }
+.app-shell .stations-reference .station-card > p { margin: 8px 0 0; font-size: 14px; color: #707770; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.station-card-menu { position: absolute; top: 10px; right: 14px; z-index: 2; }
+.station-card-menu > summary { list-style: none; cursor: pointer; font-size: 24px; color: #8b918c; line-height: 28px; }
+.station-card-menu > summary::-webkit-details-marker { display: none; }
+.station-card-menu > div { position: absolute; right: 0; min-width: 175px; padding: 6px; background: white; border: 1px solid #e2e8e3; border-radius: 12px; box-shadow: 0 5px 20px #173f2520; }
+.app-shell .stations-reference .station-card-menu > div > button,
+.app-shell .stations-reference .station-card-menu > div > form > button { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 36px; padding: 8px; margin: 0; border: 0; background: transparent; box-shadow: none; font-size: 14px; font-weight: 500; }
+.app-shell .stations-reference .station-card-menu > div > form > button { color: #ef343d; }
+.app-shell .stations-reference .station-routing-panel { position: relative; margin-top: 24px; padding: 24px; }
+.app-shell .stations-reference .station-routing-panel > .panel-heading { min-height: 40px; margin-bottom: 8px; }
+.app-shell .stations-reference .station-route-tools { position: absolute; top: 22px; right: 24px; display: flex; align-items: center; gap: 10px; margin: 0; }
+.station-route-tools > label { position: relative; }
+.station-route-tools > label > svg { position: absolute; left: 10px; top: 11px; width: 16px; height: 16px; color: #969d98; }
+.app-shell .stations-reference .station-route-tools input { padding-left: 32px; width: 240px; height: 38px; font-size: 14px; font-weight: 400; }
+.app-shell .stations-reference .station-route-tools > button { display: inline-flex; align-items: center; gap: 8px; height: 38px; margin: 0; font-size: 14px; font-weight: 500; }
+.app-shell .stations-reference .station-route-form { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr) 190px; align-items: end; gap: 14px; margin: 0 0 16px; }
+.app-shell .stations-reference .station-route-form label { min-width: 0; font-size: 16px; font-weight: 500; }
+.app-shell .stations-reference .station-route-form select { width: 100%; min-height: 40px; font-size: 14px; font-weight: 400; appearance: none; padding-right: 36px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23175440' stroke-width='1.5'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E") no-repeat right 14px center; }
+.app-shell .stations-reference .station-route-form > button { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 40px; margin: 0; font-size: 16px; font-weight: 500; }
+.app-shell .stations-reference .station-route-table { width: 100%; table-layout: fixed; }
+.app-shell .stations-reference .station-route-table th:nth-child(1) { width: 40%; }
+.app-shell .stations-reference .station-route-table th:nth-child(2) { width: 40%; }
+.app-shell .stations-reference .station-route-table th:nth-child(3) { width: 20%; }
+.app-shell .stations-reference .station-route-table td { padding: 10px 14px; font-size: 14px; vertical-align: middle; }
+.app-shell .stations-reference .station-route-table .station-row-actions { justify-content: flex-end; gap: 4px; }
+.app-shell .stations-reference .station-route-table .station-row-actions > button,
+.app-shell .stations-reference .station-route-table .station-row-actions > form > button { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; min-height: 32px; margin: 0; padding: 5px; border: 0; background: transparent; color: #9da49f; box-shadow: none; }
+.app-shell .stations-reference .station-route-table .station-row-actions > button:hover { color: #175440; }
+.app-shell .stations-reference .station-route-table .station-row-actions > form > button:hover { color: #ef343d; }
+.app-shell .stations-reference .menu-form-dialog .station-route-form { grid-template-columns: 1fr; }
+@media(max-width:800px) {
+  .app-shell .stations-reference .station-list { grid-template-columns: 1fr; gap: 16px; }
+  .app-shell .stations-reference .station-route-tools { position: static; margin-bottom: 16px; flex-wrap: wrap; }
+  .app-shell .stations-reference .station-route-form { grid-template-columns: 1fr; }
+  .app-shell .stations-reference > .dashboard-header { flex-wrap: wrap; }
+}
