@@ -800,3 +800,15 @@
 .app-shell .counter-move-table-options > button.selected { border-color: #175440; background: #175440; color: white; }
 .app-shell .counter-move-table-options > button:focus-visible { outline: 2px solid #499c7b; outline-offset: 2px; }
 .app-shell .counter-move-table-dialog .table-operation-row > .primary-button { width: 100%; min-height: 42px; font-size: var(--ui-font-label); font-weight: var(--ui-weight-medium); }
+
+.app-shell .counter-add-reference > .counter-add-category-row { position: relative; isolation: isolate; }
+.app-shell .counter-add-reference > .counter-add-category-row > .counter-category-indicator { position: absolute; top: 0; left: 0; z-index: 0; pointer-events: none; border-radius: 9px; background: #175440; box-shadow: 0 2px 5px #103f2a22; transition: transform 240ms ease, width 240ms ease, height 240ms ease; }
+.app-shell .counter-add-reference > .counter-add-category-row .filter-button { position: relative; z-index: 1; background: transparent; box-shadow: none; font-weight: var(--ui-weight-medium); transition: color 180ms ease; }
+.app-shell .counter-add-reference > .counter-add-category-row .filter-button.active { background: transparent; box-shadow: none; color: white; }
+.app-shell .counter-add-reference .counter-add-menu-grid { animation: counter-category-enter 200ms ease both; }
+@keyframes counter-category-enter { from { opacity: .4; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) {
+  .app-shell .counter-add-reference > .counter-add-category-row > .counter-category-indicator,
+  .app-shell .counter-add-reference > .counter-add-category-row .filter-button { transition: none; }
+  .app-shell .counter-add-reference .counter-add-menu-grid { animation: none; }
+}
