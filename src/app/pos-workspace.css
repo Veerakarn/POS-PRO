@@ -641,7 +641,7 @@
   margin-top: 0;
 }
 
-.app-shell .pos-workspace.counter-reference .counter-item-actions > .danger-button:only-of-type:last-child {
+.app-shell .pos-workspace.counter-reference .counter-item-actions:not(:has(> a)) > .danger-button {
   grid-column: 1 / -1;
 }
 .app-shell .pos-workspace.counter-reference .counter-item-actions:has(> a) > .danger-button {
