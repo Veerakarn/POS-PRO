@@ -2361,3 +2361,27 @@ body:has(dialog:modal) {
 .app-shell .branches-reference .branch-form > button,
 .app-shell .branches-reference .app-confirm-dialog-actions > button,
 .app-shell .branches-reference .branch-menu-items button:not(dialog button) { font-size: 16px; font-weight: 500; }
+.app-shell .readiness-reference { max-width: 1200px; padding: 24px 32px; }
+.app-shell .readiness-reference > .dashboard-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
+.app-shell .readiness-reference > .dashboard-header > div { display: none; }
+.app-shell .readiness-reference > .dashboard-header > .branch-switcher { margin: 0; }
+.app-shell .readiness-reference > .dashboard-header > form { margin: 0 0 0 auto; }
+.app-shell .readiness-reference .primary-button { min-height: 40px; margin: 0; font-size: 16px; font-weight: 500; }
+.app-shell .readiness-reference .readiness-panel { max-width: 1000px; margin: 0 auto 18px; padding: 18px 22px 10px; border-radius: 16px; box-sizing: border-box; box-shadow: none; }
+.app-shell .readiness-reference .readiness-panel h2 { margin: 0 0 8px; font-size: 20px; font-weight: 600; }
+.app-shell .readiness-reference .readiness-check { padding: 10px 0; gap: 16px; }
+.app-shell .readiness-reference .readiness-check strong { font-size: 16px; font-weight: 500; }
+.app-shell .readiness-reference .readiness-check p { margin: 3px 0 0; font-size: 14px; font-weight: 400; line-height: 1.5; }
+.app-shell .readiness-reference .readiness-check > div { min-width: 0; overflow-wrap: anywhere; }
+.app-shell .readiness-reference .readiness-ok,
+.app-shell .readiness-reference .readiness-attention { font-size: 12px; font-weight: 400; }
+.app-shell .readiness-reference > .printer-install-note { max-width: 1000px; margin: 0 auto; font-size: 12px; font-weight: 400; }
+@media(max-width:650px) {
+  .app-shell .readiness-reference { padding: 18px 16px; }
+  .app-shell .readiness-reference > .dashboard-header { flex-wrap: wrap; }
+  .app-shell .readiness-reference .readiness-panel { padding: 16px 18px 8px; }
+}
+.app-shell .readiness-reference .filter-button { font-size: 16px; font-weight: 500; }
+.app-shell .readiness-reference small,
+.app-shell .readiness-reference .eyebrow,
+.app-shell .readiness-reference .printer-install-note { font-size: 12px; font-weight: 400; }
