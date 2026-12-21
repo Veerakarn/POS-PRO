@@ -83,3 +83,4 @@
 .app-shell .staff-reference .staff-card-menu .staff-card-details > button:has(.staff-menu-disable) { color: #ff2433; }
 .app-shell .staff-reference .staff-card-menu .staff-card-details > button > span { font: inherit; color: inherit; }
 .app-shell .staff-reference .staff-card-menu .staff-card-details > button:hover { background: #f0f6f2; }
+.app-shell .staff-reference .staff-card-menu .staff-card-details > button > .staff-menu-disable { background: transparent; border: 0; border-radius: 0; padding: 0; margin: 0; box-shadow: none; }
