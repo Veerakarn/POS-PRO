@@ -11,6 +11,7 @@ import { MenuCategoryFilter } from "@/components/menu-category-filter";
 import { requireOrganizationPermission } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { formatBaht } from "@/lib/demo-data";
+import { readOptionGroups } from "@/lib/menu-options";
 
 export default async function MenuPage({ searchParams }: { searchParams: Promise<{ q?: string; categories?: string }> }) {
   await connection();
@@ -41,6 +42,7 @@ export default async function MenuPage({ searchParams }: { searchParams: Promise
           categoryId: true,
           name: true,
           description: true,
+          optionGroups: true,
           priceSatang: true,
           sku: true,
           imageUrl: true,
@@ -101,7 +103,7 @@ export default async function MenuPage({ searchParams }: { searchParams: Promise
                 <div className="menu-card-copy"><div className="menu-card-name-price"><h3>{item.name}</h3></div><div className="menu-card-meta"><small>{item.sku || "—"}</small><span>{item.category.name}</span></div>
                 <div className="menu-card-price-actions"><strong>{formatBaht(item.priceSatang)}</strong><MenuItemEditor
                   categories={organization.categories.filter((category) => category.isActive).map(({ id, name }) => ({ id, name }))}
-                  item={item}
+                  item={{ ...item, optionGroups: readOptionGroups(item.optionGroups) }}
                 /></div>
                 </div>
               </article>

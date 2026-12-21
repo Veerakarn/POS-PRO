@@ -5,6 +5,7 @@ import { revalidatePath } from "next/cache";
 import { requireOrganizationPermission } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { readMenuImage } from "@/lib/menu-image";
+import { optionGroupsSchema } from "@/lib/menu-options";
 
 export type MenuState = {
   error?: string;
@@ -13,6 +14,14 @@ export type MenuState = {
 
 function readText(formData: FormData, key: string) {
   return String(formData.get(key) ?? "").trim();
+}
+
+function readGroups(formData: FormData) {
+  try {
+    return optionGroupsSchema.safeParse(JSON.parse(readText(formData, "optionGroups") || "[]"));
+  } catch {
+    return optionGroupsSchema.safeParse(null);
+  }
 }
 
 function parsePriceSatang(value: string) {
@@ -116,6 +125,8 @@ export async function createMenuItem(_: MenuState, formData: FormData): Promise<
   const description = readText(formData, "description");
   const sku = readText(formData, "sku").toUpperCase();
   const priceSatang = parsePriceSatang(readText(formData, "price"));
+  const groups = readGroups(formData);
+  if (!groups.success) return { error: "ตัวเลือกไม่ถูกต้อง ใช้ไม่เกิน 6 กลุ่ม กลุ่มละ 1–12 ตัวเลือก และห้ามชื่อซ้ำ" };
 
   if (!categoryId || !name || name.length > 100 || !priceSatang) {
     return { error: "กรอกชื่อเมนูและราคาให้ถูกต้อง (มากกว่า 0 บาท)" };
@@ -150,6 +161,7 @@ export async function createMenuItem(_: MenuState, formData: FormData): Promise<
           imageUrl: image.kind === "keep" ? null : image.url,
           ...(image.kind === "upload" ? { uploadedImage: { create: { id: image.id, content: image.content } } } : {}),
           priceSatang,
+          optionGroups: groups.data,
         },
       });
       await tx.auditLog.create({
@@ -185,6 +197,8 @@ export async function updateMenuItem(_: MenuState, formData: FormData): Promise<
   const description = readText(formData, "description");
   const sku = readText(formData, "sku").toUpperCase();
   const priceSatang = parsePriceSatang(readText(formData, "price"));
+  const groups = readGroups(formData);
+  if (!groups.success) return { error: "ตัวเลือกไม่ถูกต้อง ใช้ไม่เกิน 6 กลุ่ม กลุ่มละ 1–12 ตัวเลือก และห้ามชื่อซ้ำ" };
 
   if (!menuItemId || !categoryId || !name || name.length > 100 || !priceSatang) {
     return { error: "กรอกชื่อเมนูและราคาให้ถูกต้อง (มากกว่า 0 บาท)" };
@@ -224,6 +238,7 @@ export async function updateMenuItem(_: MenuState, formData: FormData): Promise<
           ...(image.kind !== "keep" ? { imageUrl: image.url } : {}),
           ...(image.kind === "upload" ? { uploadedImage: { create: { id: image.id, content: image.content } } } : {}),
           priceSatang,
+          optionGroups: groups.data,
         },
       });
       await tx.auditLog.create({

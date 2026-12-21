@@ -6,6 +6,7 @@ import {
   type OrderingMenuItem,
 } from "@/components/ordering-client";
 import { db } from "@/lib/db";
+import { readOptionGroups } from "@/lib/menu-options";
 
 export default async function LiveCustomerOrderingPage({
   params,
@@ -52,6 +53,7 @@ export default async function LiveCustomerOrderingPage({
                   id: true,
                   name: true,
                   description: true,
+                  optionGroups: true,
                   priceSatang: true,
                   imageUrl: true,
                   category: {
@@ -74,6 +76,7 @@ export default async function LiveCustomerOrderingPage({
     id: item.id,
     name: item.name,
     description: item.description,
+    optionGroups: readOptionGroups(item.optionGroups),
     priceSatang: item.priceSatang,
     imageUrl: item.imageUrl,
     category: item.category.name,

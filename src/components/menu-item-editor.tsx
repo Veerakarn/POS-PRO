@@ -2,6 +2,8 @@
 
 import { useActionState, useEffect, useId, useRef, useState } from "react";
 import { MenuImageFields } from "@/components/menu-image-fields";
+import { MenuOptionFields } from "@/components/menu-option-fields";
+import type { OptionGroup } from "@/lib/menu-options";
 import { ConfirmSubmitButton } from "@/components/confirm-submit-button";
 
 import {
@@ -20,6 +22,7 @@ type EditableMenuItem = {
   priceSatang: number;
   sku: string | null;
   imageUrl: string | null;
+  optionGroups: OptionGroup[];
 };
 
 export function MenuItemEditor({
@@ -79,6 +82,7 @@ export function MenuItemEditor({
       <label><span>คำอธิบาย</span><input defaultValue={item.description ?? ""} name="description" /></label>
       <label><span>รหัสเมนู</span><input defaultValue={item.sku ?? ""} name="sku" /></label>
       <MenuImageFields currentUrl={item.imageUrl} editing disabled={isUpdating} />
+      <MenuOptionFields initial={item.optionGroups} />
       {updateState.error ? <p className="form-error" role="alert">{updateState.error}</p> : null}
       {updateState.success ? <p className="form-success" role="status">{updateState.success}</p> : null}
       <div className="menu-edit-actions"><button className="primary-button compact" disabled={isUpdating} type="submit">{isUpdating ? "กำลังบันทึก…" : "บันทึก"}</button></div>

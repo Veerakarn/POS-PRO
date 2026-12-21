@@ -2399,3 +2399,102 @@ body:has(dialog:modal) {
 .app-shell dialog.action-success-notice > button { display: inline-flex; justify-content: center; align-items: center; width: auto; min-width: 100px; min-height: 40px; margin: 0; padding: 8px 16px; font-size: var(--ui-font-label); font-weight: var(--ui-weight-medium); color: white; background: #175440; border: 1px solid #175440; border-radius: 8px; }
 html:has([role="dialog"][aria-modal="true"]),
 body:has([role="dialog"][aria-modal="true"]) { overflow: hidden !important; overscroll-behavior: none; }
+.menu-option-fields, .menu-option-group, .order-item-options, .order-item-options fieldset {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+.menu-option-fields, .menu-option-group, .order-item-options fieldset {
+  padding: 12px;
+  border: 1px solid #dce5df;
+  border-radius: 10px;
+}
+.menu-option-fields p { margin: 0; color: #65736b; font-size: 13px; }
+.menu-option-fields label, .order-item-options label { display: grid; gap: 5px; }
+.menu-option-fields label:has(input[type="checkbox"]), .order-item-options label:has(input[type="radio"]) {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.menu-option-fields input:not([type="checkbox"]), .menu-option-fields textarea, .order-item-options textarea {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #cdd9d0;
+  border-radius: 8px;
+  background: white;
+  color: inherit;
+  font: inherit;
+}
+.order-item-options textarea, .menu-option-fields textarea { min-height: 70px; resize: vertical; }
+.cart-edit-options { padding: 3px 0; border: 0; background: transparent; color: #175440; text-decoration: underline; font-size: 12px; }
+
+.customer-reference { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
+.customer-reference .ordering-layout { grid-template-columns: 150px minmax(0, 1fr); }
+.floating-cart-bar {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 20;
+  padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px));
+  background: white;
+  border-top: 1px solid #dce5df;
+  box-shadow: 0 -4px 20px #173b231a;
+}
+.customer-reference .floating-cart-button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  max-width: 720px;
+  min-height: 54px;
+  margin: 0 auto;
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 12px;
+  background: #175440;
+  color: white;
+  text-align: left;
+  cursor: pointer;
+}
+.floating-cart-icon { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 9px; background: #ffffff26; }
+.floating-cart-label { display: grid; gap: 1px; }
+.floating-cart-label small { color: #d6e8dd; font-size: 12px; }
+.floating-cart-price { margin-left: auto; font-weight: 700; white-space: nowrap; }
+.customer-reference .cart-popup {
+  width: min(480px, calc(100vw - 24px));
+  max-height: min(85dvh, 760px);
+  padding: 0;
+}
+.cart-popup-heading { display: flex; align-items: center; justify-content: space-between; padding: 16px; border-bottom: 1px solid #dce5df; }
+.cart-popup-heading h2 { margin: 0; }
+.cart-popup-close { border: 0; background: transparent; color: #175440; font-size: 28px; cursor: pointer; width: 36px; height: 36px; }
+.customer-reference .cart-popup .order-cart {
+  position: static;
+  display: flex;
+  min-height: 0;
+  max-height: min(72dvh, 650px);
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  overflow: hidden;
+}
+.cart-popup .cart-heading { display: none; }
+.customer-reference .cart-popup .cart-lines { margin: 0; overflow-y: auto; max-height: none; }
+.customer-reference .cart-popup .quantity-control button { width: 32px; height: 32px; }
+.cart-popup .customer-cart-footer { flex-shrink: 0; }
+@media (max-width: 1000px) and (min-width: 761px) {
+  .customer-reference .ordering-layout { grid-template-columns: 130px minmax(0, 1fr); }
+}
+@media (max-width: 760px) {
+  .customer-reference { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
+  .customer-reference .ordering-layout { grid-template-columns: 1fr; }
+  .customer-reference .cart-popup {
+    position: fixed;
+    inset: auto 0 0;
+    margin: 0 auto;
+    width: 100%;
+    max-width: 100%;
+    max-height: 88dvh;
+    border-radius: 20px 20px 0 0;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+}
