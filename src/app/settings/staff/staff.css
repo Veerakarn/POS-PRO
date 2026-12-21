@@ -308,3 +308,18 @@
     box-sizing: border-box;
   }
 }
+
+/* Keep role details full width and fit more permission choices per row. */
+@media (min-width: 641px) {
+  .app-shell .staff-reference .menu-form-dialog:has(.staff-role-edit-form, .staff-role-create-form) {
+    width: min(1060px, calc(100vw - 48px));
+  }
+  .app-shell .staff-reference :is(.staff-role-edit-form, .staff-role-create-form) .staff-field-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (min-width: 901px) {
+  .app-shell .staff-reference :is(.staff-role-edit-form, .staff-role-create-form) .staff-permission-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
