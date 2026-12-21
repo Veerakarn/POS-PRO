@@ -84,3 +84,53 @@
 .app-shell .staff-reference .staff-card-menu .staff-card-details > button > span { font: inherit; color: inherit; }
 .app-shell .staff-reference .staff-card-menu .staff-card-details > button:hover { background: #f0f6f2; }
 .app-shell .staff-reference .staff-card-menu .staff-card-details > button > .staff-menu-disable { background: transparent; border: 0; border-radius: 0; padding: 0; margin: 0; box-shadow: none; }
+.app-shell .staff-reference .menu-form-dialog:has(.staff-profile-edit-form, .staff-assignment-add) { width: min(380px,calc(100vw - 32px)); padding: 22px; border-radius: 18px; }
+.app-shell .staff-reference .menu-form-dialog:has(.staff-profile-edit-form, .staff-assignment-add) > header { margin-bottom: 14px; padding-bottom: 12px; }
+.app-shell .staff-reference .menu-form-dialog:has(.staff-profile-edit-form, .staff-assignment-add) > header h2 { font-size: 20px; font-weight: 600; color: #111; }
+.app-shell .staff-reference .staff-profile-edit-form,
+.app-shell .staff-reference .staff-assignment-add { display: grid; gap: 14px; }
+.app-shell .staff-reference .staff-profile-edit-form .staff-field-grid { display: grid; grid-template-columns: minmax(0,1fr); gap: 14px; }
+.app-shell .staff-reference :is(.staff-profile-edit-form, .staff-assignment-add) label { display: grid; gap: 6px; min-width: 0; }
+.app-shell .staff-reference :is(.staff-profile-edit-form, .staff-assignment-add) label > span,
+.app-shell .staff-reference .staff-assignment-add legend { font-size: 16px; font-weight: 500; color: #111; }
+.app-shell .staff-reference :is(.staff-profile-edit-form, .staff-assignment-add) input:not([type="radio"]):not([type="hidden"]),
+.app-shell .staff-reference .staff-assignment-add select { width: 100%; min-width: 0; min-height: 40px; box-sizing: border-box; padding: 9px 12px; font-size: 14px; font-weight: 400; background-color: white; }
+.app-shell .staff-reference .staff-assignment-add select { appearance: none; padding-right: 40px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23111' stroke-width='1.5'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 16px center; }
+.app-shell .staff-reference .menu-form-dialog:has(.staff-assignment-add) .staff-assignment-list { display: none; }
+.app-shell .staff-reference .staff-assignment-add .staff-fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+.app-shell .staff-reference .staff-assignment-add legend { margin-bottom: 8px; }
+.app-shell .staff-reference .staff-assignment-add .staff-radio-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; }
+.app-shell .staff-reference .staff-assignment-add .staff-radio-grid label { display: flex; flex-direction: column; align-items: flex-start; padding: 10px; border-radius: 8px; }
+.app-shell .staff-reference .staff-assignment-add .staff-radio-grid label > span { display: grid; gap: 4px; }
+.app-shell .staff-reference .staff-assignment-add .staff-radio-grid strong { font-size: 14px; font-weight: 500; }
+.app-shell .staff-reference .staff-assignment-add small { font-size: 12px; font-weight: 400; line-height: 1.4; }
+.app-shell .staff-reference :is(.staff-profile-edit-form, .staff-assignment-add) .staff-feedback:empty { display: none; }
+.app-shell .staff-reference :is(.staff-profile-edit-form, .staff-assignment-add) > button { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 42px; margin: 0; font-size: 16px; font-weight: 500; }
+.app-shell .staff-reference .menu-form-dialog:has(.staff-reset-pin-form) { width: min(360px,calc(100vw - 32px)); padding: 22px; border-radius: 16px; }
+.app-shell .staff-reference .menu-form-dialog:has(.staff-reset-pin-form) > header { margin-bottom: 14px; padding-bottom: 12px; }
+.app-shell .staff-reference .menu-form-dialog:has(.staff-reset-pin-form) > header h2 { font-size: 20px; font-weight: 600; color: #111; }
+.app-shell .staff-reference .staff-reset-pin-form { display: grid; gap: 12px; }
+.app-shell .staff-reference .staff-reset-pin-form .staff-field-grid { display: grid; grid-template-columns: minmax(0,1fr); gap: 12px; }
+.app-shell .staff-reference .staff-reset-pin-form label > span { font-size: 16px; font-weight: 500; color: #111; }
+.app-shell .staff-reference .staff-reset-pin-form input { min-height: 40px; box-sizing: border-box; font-size: 14px; font-weight: 400; }
+.app-shell .staff-reference .staff-reset-pin-form .staff-feedback:empty { display: none; }
+.app-shell .staff-reference .staff-reset-pin-form > button { width: 100%; min-height: 40px; margin: 0; font-size: 16px; font-weight: 500; }
+.app-shell .staff-reference .staff-card-details > .staff-account-status-form { display: block; width: 100%; margin: 0; }
+.app-shell .staff-reference .staff-card-details > .staff-account-status-form > .staff-inline-note,
+.app-shell .staff-reference .staff-card-details > .staff-account-status-form > .staff-feedback:empty { display: none; }
+.app-shell .staff-reference .staff-card-details > .staff-account-status-form > button { display: flex; align-items: center; justify-content: flex-start; gap: 10px; width: 100%; min-height: 34px; margin: 0; padding: 7px 8px; border: 0; border-radius: 6px; background: transparent; box-shadow: none; color: #175440; font-size: 14px; font-weight: 500; line-height: 20px; }
+.app-shell .staff-reference .staff-card-details > .staff-account-status-form > .danger-button { color: #ff2433; }
+.app-shell .staff-reference .staff-card-details > .staff-account-status-form > button svg { width: 18px; height: 18px; flex: 0 0 18px; }
+.app-shell .staff-reference .staff-account-confirm-dialog { width: min(400px,calc(100vw - 32px)); padding: 22px; border-radius: 16px; }
+.app-shell .staff-reference .staff-account-confirm-dialog .app-confirm-dialog-icon { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 8px; background: #ffe2e6; color: #ff2433; }
+.app-shell .staff-reference .staff-account-confirm-dialog.confirmation-success .app-confirm-dialog-icon { color: #175440; background: #dff0e6; }
+.app-shell .staff-reference .staff-account-confirm-dialog h2 { margin: 12px 0 6px; font-size: 20px; font-weight: 600; color: #111; }
+.app-shell .staff-reference .staff-account-confirm-dialog > p { margin: 0; font-size: 14px; font-weight: 400; line-height: 1.5; color: #888; }
+.app-shell .staff-reference .staff-account-confirm-dialog .app-confirm-dialog-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 14px; }
+.app-shell .staff-reference .staff-account-confirm-dialog .app-confirm-dialog-actions > button { display: inline-flex; align-items: center; justify-content: center; min-width: 80px; min-height: 38px; margin: 0; padding: 8px 16px; border-radius: 8px; font-size: 16px; font-weight: 500; box-shadow: none; }
+.app-shell .staff-reference .staff-account-confirm-dialog .app-confirm-dialog-actions > .secondary-button { background: white; border: 1px solid #e5e7e5; color: #175440; }
+.app-shell .staff-reference .staff-account-confirm-dialog .app-confirm-dialog-actions > .danger-button { background: #f43e47; border: 1px solid #f43e47; color: white; }
+.app-shell .staff-reference .staff-card-details > .staff-account-status-form > button,
+.app-shell .staff-reference .staff-card-details > .staff-account-status-form > button > .staff-account-action-label { background: transparent; background-image: none; border: 0; box-shadow: none; }
+.app-shell .staff-reference .staff-card-details > .staff-account-status-form > button > .staff-account-action-label { display: inline; width: auto; min-width: 0; padding: 0; margin: 0; border-radius: 0; font: inherit; color: inherit; }
+.app-shell .staff-reference .staff-account-confirm-dialog.confirmation-success .app-confirm-dialog-actions > .primary-button { background: #175440; border: 1px solid #175440; color: white; }

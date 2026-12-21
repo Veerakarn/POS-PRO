@@ -231,14 +231,14 @@ function ProfileForm({ member }: { member: StaffMember }) {
   const idPrefix = `staff-profile-${member.id}`;
 
   return (
-    <form action={action} className="staff-form staff-detail-form">
+    <form action={action} className="staff-form staff-detail-form staff-profile-edit-form">
       <input name="userId" type="hidden" value={member.id} />
       <div className="staff-field-grid">
         <label htmlFor={`${idPrefix}-name`}><span>ชื่อพนักงาน</span><input defaultValue={member.displayName} id={`${idPrefix}-name`} maxLength={100} name="displayName" required /></label>
         <label htmlFor={`${idPrefix}-email`}><span>อีเมล</span><input autoComplete="email" defaultValue={member.email} id={`${idPrefix}-email`} maxLength={180} name="email" required type="email" /></label>
       </div>
       <Feedback state={state} />
-      <button className="primary-button" disabled={pending} type="submit">{pending ? "กำลังบันทึก…" : "บันทึกข้อมูล"}</button>
+      <button className="primary-button" disabled={pending} type="submit"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" /><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7M7 3v4a1 1 0 0 0 1 1h7" /></svg>{pending ? "กำลังบันทึก…" : "บันทึก"}</button>
     </form>
   );
 }
@@ -285,12 +285,12 @@ function AddAssignmentForm({
   return (
     <form action={action} className="staff-form staff-assignment-add" onSubmit={(event) => submitPreservingScope(event, action)}>
       <input name="userId" type="hidden" value={memberId} />
-      <label htmlFor={`assignment-role-${memberId}`}><span>เพิ่มบทบาท</span><select disabled={!activeRoles.length} id={`assignment-role-${memberId}`} name="roleId" onChange={(event) => setRoleId(event.target.value)} required value={selectedRole?.id ?? ""}>{activeRoles.map((role) => <option key={role.id} value={role.id}>{role.name}</option>)}</select></label>
+      <label htmlFor={`assignment-role-${memberId}`}><span>บทบาท</span><select disabled={!activeRoles.length} id={`assignment-role-${memberId}`} name="roleId" onChange={(event) => setRoleId(event.target.value)} required value={selectedRole?.id ?? ""}>{activeRoles.map((role) => <option key={role.id} value={role.id}>{role.name}</option>)}</select></label>
       {!activeRoles.length ? <p className="staff-inline-note">ยังไม่มีบทบาทที่เปิดใช้งาน สร้างบทบาทมาตรฐานหรือเพิ่มบทบาทใหม่จากส่วน “บทบาททั้งหมด” ก่อน</p> : null}
       <ScopeFields branches={branches} containsOrganizationPermissions={roleContainsOrganizationPermissions(selectedRole)} idPrefix={`assignment-${memberId}`} initialBranchId={savedAssignment?.branchId} key={selectedRole?.id ?? "no-role"} />
       {hasGlobalAssignment ? <small className="staff-scope-note">บทบาทนี้มีสิทธิ์ทุกสาขาอยู่แล้ว หากเลือกเฉพาะสาขา ระบบจะเปลี่ยนขอบเขตเดิมให้เหลือสาขาที่เลือก</small> : null}
       <Feedback state={state} />
-      <button className="secondary-button" disabled={pending || !activeRoles.length} type="submit">{pending ? "กำลังบันทึก…" : hasGlobalAssignment ? "บันทึกขอบเขตบทบาท" : "เพิ่มสิทธิ์ให้พนักงาน"}</button>
+      <button className="primary-button" disabled={pending || !activeRoles.length} type="submit"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" /><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7M7 3v4a1 1 0 0 0 1 1h7" /></svg>{pending ? "กำลังบันทึก…" : "บันทึก"}</button>
     </form>
   );
 }
@@ -300,16 +300,16 @@ function ResetPinForm({ member, protectedAccount }: { member: StaffMember; prote
   const idPrefix = `staff-pin-${member.id}`;
 
   return (
-    <form action={action} className="staff-form staff-detail-form">
+    <form action={action} className="staff-form staff-detail-form staff-reset-pin-form">
       <input name="userId" type="hidden" value={member.id} />
       {protectedAccount ? <p className="staff-inline-note">บัญชีของคุณและบัญชีเจ้าของต้องเปลี่ยน PIN ด้วยตนเองจากเมนูชื่อผู้ใช้</p> : null}
-      <p className="staff-inline-note">เมื่อบันทึก ระบบจะให้ออกจากทุกอุปกรณ์ และต้องใช้ PIN ใหม่นี้ในการเข้าสู่ระบบครั้งถัดไป</p>
+      
       <div className="staff-field-grid">
-        <label htmlFor={`${idPrefix}-new`}><span>PIN ใหม่ 6 หลัก</span><input autoComplete="new-password" disabled={protectedAccount} id={`${idPrefix}-new`} inputMode="numeric" maxLength={6} name="pin" pattern="[0-9]{6}" required type="password" /></label>
-        <label htmlFor={`${idPrefix}-confirmation`}><span>ยืนยัน PIN ใหม่</span><input autoComplete="new-password" disabled={protectedAccount} id={`${idPrefix}-confirmation`} inputMode="numeric" maxLength={6} name="pinConfirmation" pattern="[0-9]{6}" required type="password" /></label>
+        <label htmlFor={`${idPrefix}-new`}><span>PIN (6 หลัก)</span><input autoComplete="new-password" disabled={protectedAccount} id={`${idPrefix}-new`} inputMode="numeric" maxLength={6} name="pin" pattern="[0-9]{6}" required type="password" /></label>
+        <label htmlFor={`${idPrefix}-confirmation`}><span>ยืนยัน PIN</span><input autoComplete="new-password" disabled={protectedAccount} id={`${idPrefix}-confirmation`} inputMode="numeric" maxLength={6} name="pinConfirmation" pattern="[0-9]{6}" required type="password" /></label>
       </div>
       <Feedback state={state} />
-      <button className="secondary-button" disabled={pending || protectedAccount} type="submit">{pending ? "กำลังรีเซ็ต…" : "รีเซ็ต PIN และออกจากระบบทุกเครื่อง"}</button>
+      <button className="primary-button" disabled={pending || protectedAccount} type="submit">{pending ? "กำลังรีเซ็ต…" : "รีเซ็ต PIN และออกจากระบบทุกเครื่อง"}</button>
     </form>
   );
 }
@@ -318,7 +318,7 @@ function StaffStatusForm({ member, protectedAccount }: { member: StaffMember; pr
   const [state, action, pending] = useActionState(toggleStaffStatus, initialState);
 
   return (
-    <form action={action} className="staff-form staff-status-form">
+    <form action={action} className="staff-form staff-status-form staff-account-status-form">
       <input name="userId" type="hidden" value={member.id} />
       <input name="activate" type="hidden" value={String(!member.isActive)} />
       {protectedAccount ? (
@@ -329,8 +329,8 @@ function StaffStatusForm({ member, protectedAccount }: { member: StaffMember; pr
         <p className="staff-inline-note">เปิดบัญชีนี้เพื่อให้พนักงานกลับมาเข้าสู่ระบบและใช้สิทธิ์เดิมได้</p>
       )}
       <Feedback state={state} />
-      <ConfirmSubmitButton className={member.isActive ? "danger-button" : "secondary-button"} disabled={pending || protectedAccount} tone={member.isActive ? "danger" : "success"} title={member.isActive ? "ปิดใช้งานบัญชี" : "เปิดใช้งานบัญชี"} titleText={member.isActive ? "ยืนยันปิดใช้งานบัญชี" : "ยืนยันเปิดใช้งานบัญชี"} message={`ยืนยัน${member.isActive ? "ปิด" : "เปิด"}ใช้งานบัญชี “${member.displayName}” ใช่หรือไม่? ประวัติเดิมยังคงอยู่`}>
-        {pending ? "กำลังบันทึก…" : member.isActive ? "ปิดใช้งานบัญชี" : "เปิดใช้งานบัญชีอีกครั้ง"}
+      <ConfirmSubmitButton dialogClassName="staff-account-confirm-dialog" icon={member.isActive ? <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 7v6M12 17h.01" /></svg> : undefined} className={member.isActive ? "danger-button" : "secondary-button"} disabled={pending || protectedAccount} tone={member.isActive ? "danger" : "success"} title={member.isActive ? "ปิดใช้งานบัญชี" : "เปิดใช้งานบัญชี"} titleText={member.isActive ? "ยืนยันปิดใช้งานบัญชี" : "ยืนยันเปิดใช้งานบัญชี"} message={`ยืนยัน${member.isActive ? "ปิด" : "เปิด"}ใช้งานบัญชี “${member.displayName}” ใช่หรือไม่?${member.isActive ? " แต่ประวัติเดิมยังคงอยู่" : ""}`}>
+        <PrinterIcon kind="power" /><span className="staff-account-action-label">{pending ? "กำลังบันทึก…" : member.isActive ? "ปิดใช้งานบัญชี" : "เปิดใช้งานบัญชี"}</span>
       </ConfirmSubmitButton>
     </form>
   );
@@ -398,9 +398,7 @@ function StaffCard({
         <MenuDialog title="รีเซ็ต PIN" trigger={<><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="12" rx="2" /><path d="M8 10V6a4 4 0 0 1 8 0v4M12 15v2" /></svg>รีเซ็ต PIN</>}>
           <ResetPinForm member={member} protectedAccount={protectedAccount} />
         </MenuDialog>
-        <MenuDialog title="สถานะบัญชี" trigger={<><PrinterIcon kind="power" /><span className={member.isActive ? "staff-menu-disable" : ""}>{member.isActive ? "ปิดใช้งานบัญชี" : "เปิดใช้งานบัญชี"}</span></>}>
-          <StaffStatusForm member={member} protectedAccount={protectedAccount} />
-        </MenuDialog>
+        <StaffStatusForm member={member} protectedAccount={protectedAccount} />
       </div></details>
     </article>
   );
