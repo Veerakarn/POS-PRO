@@ -204,3 +204,17 @@
   .app-shell .staff-reference .staff-roles-section .staff-default-roles-form { position: static; }
   .app-shell .staff-reference .staff-role-table { min-width: 800px; }
 }
+.app-shell .staff-reference .staff-role-table-wrap { overflow: visible; }
+.app-shell .staff-reference .staff-role-menu { position: relative; width: 24px; margin-left: auto; }
+.app-shell .staff-reference .staff-role-menu > summary { display: block; list-style: none; padding: 0; margin: 0; line-height: 24px; }
+.app-shell .staff-reference .staff-role-menu > summary::-webkit-details-marker { display: none; }
+.app-shell .staff-reference .staff-role-menu[open] { padding: 0; border: 0; background: transparent; box-shadow: none; }
+.app-shell .staff-reference .staff-role-menu > .staff-role-actions { display: grid; position: absolute; top: 26px; right: 0; z-index: 10; width: 224px; min-width: 0; padding: 10px; border: 1px solid #e1e7e2; border-radius: 14px; box-sizing: border-box; background: white; box-shadow: 0 5px 20px #173b2420; gap: 0; text-align: left; }
+.app-shell .staff-reference .staff-role-actions > button,
+.app-shell .staff-reference .staff-role-actions > form > button { display: flex; align-items: center; justify-content: flex-start; gap: 10px; width: 100%; min-height: 36px; margin: 0; padding: 7px 8px; border: 0; border-radius: 6px; background: transparent; box-shadow: none; color: #175440; font-size: 14px; font-weight: 500; line-height: 22px; white-space: nowrap; }
+.app-shell .staff-reference .staff-role-actions > form > .danger-button { color: #ff2433; }
+.app-shell .staff-reference .staff-role-actions > button > svg,
+.app-shell .staff-reference .staff-role-actions > form > button > svg { width: 18px; height: 18px; flex: 0 0 18px; }
+.app-shell .staff-reference .staff-role-actions > form { display: block; margin: 0; }
+.app-shell .staff-reference .staff-role-actions .staff-feedback:empty { display: none; }
+@media(max-width:850px) { .app-shell .staff-reference .staff-role-table-wrap { overflow-x: auto; } }

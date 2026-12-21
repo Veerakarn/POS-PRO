@@ -481,7 +481,7 @@ function RoleStatusForm({ role }: { role: RoleOption }) {
       </p>
       <Feedback state={state} />
       <ConfirmSubmitButton className={role.isActive ? "danger-button" : "secondary-button"} disabled={pending} tone={role.isActive ? "danger" : "success"} title="เปลี่ยนสถานะบทบาท" titleText={role.isActive ? "ยืนยันปิดใช้งานบทบาทและสิทธิ์" : "ยืนยันเปิดใช้งานบทบาทและสิทธิ์"} message={`ยืนยัน${role.isActive ? "ปิด" : "เปิด"}ใช้งานบทบาท “${role.name}” ใช่หรือไม่?`}>
-        {pending ? "กำลังบันทึก…" : role.isActive ? "ปิดใช้งานบทบาท" : "เปิดใช้งานบทบาทอีกครั้ง"}
+        <PrinterIcon kind="power" />{pending ? "กำลังบันทึก…" : role.isActive ? "ปิดใช้งาน" : "เปิดใช้งาน"}
       </ConfirmSubmitButton>
     </form>
   );
@@ -490,7 +490,7 @@ function RoleStatusForm({ role }: { role: RoleOption }) {
 function DeleteRoleForm({ role }: { role: RoleOption }) {
   const [state, action, pending] = useActionState(deleteStaffRole, initialState);
   return <form action={action}><input name="roleId" type="hidden" value={role.id} />
-    <ConfirmSubmitButton className="danger-button compact" disabled={pending} title="ลบบทบาท" titleText="ยืนยันลบบทบาทและสิทธิ์" message={`ยืนยันลบบทบาท “${role.name}” ใช่หรือไม่? ต้องถอดการมอบหมายบทบาททั้งหมดก่อนลบ`}>ลบบทบาท</ConfirmSubmitButton>
+    <ConfirmSubmitButton className="danger-button compact" disabled={pending} title="ลบบทบาท" titleText="ยืนยันลบบทบาทและสิทธิ์" message={`ยืนยันลบบทบาท “${role.name}” ใช่หรือไม่? ต้องถอดการมอบหมายบทบาททั้งหมดก่อนลบ`}><PrinterIcon kind="delete" />ลบบทบาท</ConfirmSubmitButton>
     <Feedback state={state} />
   </form>;
 }
@@ -503,7 +503,7 @@ function RoleCard({ role }: { role: RoleOption }) {
     <td><span className="role-user-count"><StaffIcon kind="user" />{role.userCount ?? role.assignmentCount} คน</span></td>
     <td><span className={`staff-status-badge ${role.isActive ? "active" : "inactive"}`}>{role.isActive ? "เปิดใช้งาน" : "ปิดใช้งาน"}</span></td>
     <td>{role.isSystem ? <small>บทบาทระบบถูกล็อก</small> : <details className="staff-role-menu"><summary aria-label={`จัดการบทบาท ${role.name}`}>⋯</summary><div className="staff-role-actions">
-      <MenuDialog title="แก้ไขบทบาทและสิทธิ์"><RoleEditor role={role} /></MenuDialog>
+      <MenuDialog title="แก้ไขบทบาทและสิทธิ์" trigger={<><PrinterIcon kind="edit" />แก้ไขบทบาทและสิทธิ์</>}><RoleEditor role={role} /></MenuDialog>
       <RoleStatusForm role={role} /><DeleteRoleForm role={role} />
     </div></details>}</td>
   </tr>;
