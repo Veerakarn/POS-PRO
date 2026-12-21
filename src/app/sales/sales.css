@@ -183,3 +183,5 @@
 .app-shell .sales-reference .sale-refund-actions > .sale-refund-trigger {
   margin-top: 0;
 }
+
+.app-shell .sales-reference .sale-detail-status.voided .sale-status-symbol { background: transparent; color: #ef4444; border-radius: 0; }
