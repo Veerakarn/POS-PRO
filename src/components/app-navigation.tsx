@@ -25,7 +25,7 @@ export function AppNavigation({
   const groups = [...new Set(items.map((item) => item.group))];
 
   return (
-    <aside className={`app-sidebar${isOpen ? " is-open" : ""}`}>
+    <aside className={`app-sidebar${isOpen ? " is-open" : ""}`} aria-hidden={!isOpen} inert={!isOpen}>
       <div className="sidebar-heading">
         <Link className="brand" href={homeHref} onClick={() => { if (window.matchMedia("(max-width: 1000px)").matches) setIsOpen(false); }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -34,10 +34,12 @@ export function AppNavigation({
         </Link>
       </div>
       <nav aria-label="เมนูหลัก" className="sidebar-nav" id="app-sidebar-nav">
-        {groups.map((group) => (
+        {groups.map((group) => {
+          const isExpanded = expanded[group] ?? items.some((item) => item.group === group && (pathname === item.href || pathname.startsWith(`${item.href}/`) || (item.label === "ครัวและบาร์" && (pathname.startsWith("/bar") || pathname.startsWith("/kitchen")))));
+          return (
           <div className="sidebar-group" key={group}>
             <button className="sidebar-group-toggle" type="button" aria-expanded={expanded[group] ?? items.some((item) => item.group === group && (pathname === item.href || pathname.startsWith(`${item.href}/`) || (item.label === "ครัวและบาร์" && (pathname.startsWith("/bar") || pathname.startsWith("/kitchen")))))} aria-controls={`sidebar-group-${groups.indexOf(group)}`} onClick={() => setExpanded((current) => ({ ...current, [group]: !(current[group] ?? items.some((item) => item.group === group && (pathname === item.href || pathname.startsWith(`${item.href}/`) || (item.label === "ครัวและบาร์" && (pathname.startsWith("/bar") || pathname.startsWith("/kitchen")))))) }))}><SidebarGroupIcon group={group} />{group === "ตั้งค่า" ? "การตั้งค่า" : group}<svg className="group-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></button>
-            <div id={`sidebar-group-${groups.indexOf(group)}`} hidden={!(expanded[group] ?? items.some((item) => item.group === group && (pathname === item.href || pathname.startsWith(`${item.href}/`) || (item.label === "ครัวและบาร์" && (pathname.startsWith("/bar") || pathname.startsWith("/kitchen"))))))}>
+            <div id={`sidebar-group-${groups.indexOf(group)}`} className="sidebar-group-content" data-expanded={isExpanded} aria-hidden={!isExpanded} inert={!isExpanded}><div className="sidebar-group-content-inner">
             {items.filter((item) => item.group === group).map((item) => {
               const active = pathname === item.href || pathname.startsWith(`${item.href}/`) || (item.label === "ครัวและบาร์" && (pathname.startsWith("/bar") || pathname.startsWith("/kitchen")));
               return (
@@ -55,9 +57,9 @@ export function AppNavigation({
                 </Link>
               );
             })}
-            </div>
+            </div></div>
           </div>
-        ))}
+        ); })}
       </nav>
       <div className="sidebar-footer">
         <span className="sidebar-footer-mark">P</span>

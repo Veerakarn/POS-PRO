@@ -191,3 +191,32 @@ html:has(dialog:modal) .workspace-shell .sidebar-nav {
   overscroll-behavior: none;
 }
 .workspace-shell dialog:modal { overscroll-behavior: contain; }
+
+/* Smooth sidebar and expandable navigation groups. */
+.workspace-shell .sidebar-group-content { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows 240ms ease, opacity 180ms ease; }
+.workspace-shell .sidebar-group-content[data-expanded="true"] { grid-template-rows: 1fr; opacity: 1; }
+.workspace-shell .sidebar-group-content-inner { min-height: 0; overflow: hidden; }
+.workspace-shell .sidebar-group-toggle > .group-chevron { transition: transform 240ms ease; }
+.app-shell.workspace-shell.navigation-open > .app-sidebar { transform: translateX(-100%); transition: transform 260ms cubic-bezier(.2,.7,.2,1); }
+.app-shell.workspace-shell.navigation-expanded > .app-sidebar { transform: translateX(0); }
+@starting-style {
+  .app-shell.workspace-shell.navigation-expanded > .app-sidebar { transform: translateX(-100%); }
+}
+@media (min-width: 1001px) {
+  .app-shell.workspace-shell { display: grid; grid-template-columns: 0px minmax(0, 1fr); transition: grid-template-columns 260ms cubic-bezier(.2,.7,.2,1); }
+  .app-shell.workspace-shell > .app-shell-content { grid-column: 2; min-width: 0; }
+  .app-shell.workspace-shell.navigation-open { grid-template-columns: 0px minmax(0, 1fr); }
+  .app-shell.workspace-shell.navigation-expanded { grid-template-columns: 230px minmax(0, 1fr); }
+}
+@media (max-width: 1000px) {
+  .workspace-shell.navigation-open .workspace-menu-backdrop { opacity: 0; transition: opacity 260ms ease; }
+  .workspace-shell.navigation-expanded .workspace-menu-backdrop { opacity: 1; }
+  @starting-style { .workspace-shell.navigation-expanded .workspace-menu-backdrop { opacity: 0; } }
+}
+@media (prefers-reduced-motion: reduce) {
+  .app-shell.workspace-shell,
+  .app-shell.workspace-shell.navigation-open > .app-sidebar,
+  .workspace-shell .sidebar-group-content,
+  .workspace-shell .sidebar-group-toggle > .group-chevron,
+  .workspace-shell.navigation-open .workspace-menu-backdrop { transition: none; }
+}

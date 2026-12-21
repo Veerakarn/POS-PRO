@@ -26,6 +26,17 @@ export function WorkspaceNavigation({ children }: { children: ReactNode }) {
   }, []);
   const desktop = useSyncExternalStore(subscribe, desktopSnapshot, serverDesktopSnapshot);
   const open = menuOpen ?? (isHome ? false : desktop);
+  const [closing, setClosing] = useState(false);
+  const wasOpen = useRef(open);
+  useEffect(() => {
+    if (wasOpen.current && !open) setClosing(true);
+    if (open) setClosing(false);
+    wasOpen.current = open;
+    if (!open) {
+      const timer = window.setTimeout(() => setClosing(false), 280);
+      return () => window.clearTimeout(timer);
+    }
+  }, [open]);
   const setOpen = (value: boolean) => setMenuOpen(value);
   const frame = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -79,7 +90,7 @@ export function WorkspaceNavigation({ children }: { children: ReactNode }) {
       if (media.matches) root?.querySelector<HTMLButtonElement>(".workspace-menu-toggle")?.focus();
     };
   }, [open]);
-  return <NavigationContext.Provider value={{ open, pinned: false, setOpen }}><div ref={frame} className={`app-shell workspace-shell${open ? " navigation-open" : ""}`}>
+  return <NavigationContext.Provider value={{ open, pinned: false, setOpen }}><div ref={frame} className={`app-shell workspace-shell${open || closing ? " navigation-open" : ""}${open ? " navigation-expanded" : ""}`}>
     {children}
     <button className="workspace-menu-backdrop" aria-label="ปิดเมนูด้านข้าง" type="button" tabIndex={-1} onClick={() => { setOpen(false); frame.current?.querySelector<HTMLButtonElement>(".workspace-menu-toggle")?.focus(); }} />
   </div></NavigationContext.Provider>;
