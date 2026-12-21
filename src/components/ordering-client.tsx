@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useRef, useState, useTransition } from "react";
+import { useEffect, useId, useRef, useState, useTransition } from "react";
 
 import { requestQrService, submitQrOrder } from "@/app/q/actions";
 import { demoCategories, demoMenu, formatBaht, type MenuItem } from "@/lib/demo-data";
@@ -31,21 +31,32 @@ function createIdempotencyKey() {
   return globalThis.crypto?.randomUUID?.() ?? `${Date.now()}-${Math.random().toString(36).slice(2)}`;
 }
 
-export function OrderingClient({
-  tableCode,
-  tableName,
-  restaurantName,
-  branchName,
-  menuItems,
-  orderingContext,
-}: {
+type OrderingClientProps = {
   tableCode: string;
   tableName?: string;
   restaurantName?: string;
   branchName?: string;
   menuItems?: OrderingMenuItem[];
   orderingContext?: OrderingContext;
-}) {
+};
+
+export function OrderingClient(props: OrderingClientProps) {
+  const context = props.orderingContext;
+  const scope = context
+    ? JSON.stringify([context.branchSlug, context.branchCode, props.tableCode, context.sessionNonce])
+    : "demo";
+  return <OrderingClientContent key={scope} {...props} cartStorageKey={context ? `qr-cart:v1:${scope}` : null} />;
+}
+
+function OrderingClientContent({
+  tableCode,
+  tableName,
+  restaurantName,
+  branchName,
+  menuItems,
+  orderingContext,
+  cartStorageKey,
+}: OrderingClientProps & { cartStorageKey: string | null }) {
   const [category, setCategory] = useState("ทั้งหมด");
   const [isPopupOpen, setPopupOpen] = useState(false);
   const [search, setSearch] = useState("");
@@ -55,6 +66,8 @@ export function OrderingClient({
   const titleId = useId();
   function openPopup(kind: typeof popup) { setOrderError(null); setPopup(kind); setPopupOpen(true); dialog.current?.showModal(); }
   const [cart, setCart] = useState<CartLine[]>([]);
+  const [cartRestored, setCartRestored] = useState(false);
+  const restorationStarted = useRef(false);
   const [notice, setNotice] = useState<string | null>(null);
   const [orderError, setOrderError] = useState<string | null>(null);
   const [idempotencyKey, setIdempotencyKey] = useState(createIdempotencyKey);
@@ -71,6 +84,46 @@ export function OrderingClient({
     ? demoCategories
     : ["ทั้งหมด", ...Array.from(new Set(menuItems.map((item) => item.category)))];
 
+  useEffect(() => {
+    let cancelled = false;
+    queueMicrotask(() => {
+      if (cancelled || restorationStarted.current) return;
+      restorationStarted.current = true;
+      if (cartStorageKey && menuItems) {
+        try {
+          const saved = JSON.parse(sessionStorage.getItem(cartStorageKey) ?? "null");
+          if (saved && Array.isArray(saved.items) && typeof saved.idempotencyKey === "string" && saved.idempotencyKey.length <= 100 && saved.idempotencyKey.length > 0) {
+            const restored: CartLine[] = [];
+            for (const entry of saved.items.slice(0, 30)) {
+              if (!entry || typeof entry.id !== "string" || !Number.isInteger(entry.quantity) || entry.quantity < 1 || entry.quantity > 20 || restored.some((line) => line.id === entry.id)) continue;
+              const item = menuItems.find((candidate) => candidate.id === entry.id);
+              if (item) restored.push({ ...item, accent: menuAccents[menuItems.indexOf(item) % menuAccents.length], emoji: "🍽️", quantity: entry.quantity });
+            }
+            setCart(restored);
+            if (restored.length === saved.items.length) setIdempotencyKey(saved.idempotencyKey);
+          }
+        } catch {
+          // Storage may be unavailable or contain an invalid draft.
+        }
+      }
+      setCartRestored(true);
+    });
+    return () => { cancelled = true; };
+  }, [cartStorageKey, menuItems]);
+
+  useEffect(() => {
+    if (!cartStorageKey || !cartRestored) return;
+    try {
+      if (!cart.length) sessionStorage.removeItem(cartStorageKey);
+      else sessionStorage.setItem(cartStorageKey, JSON.stringify({
+        items: cart.map(({ id, quantity }) => ({ id, quantity })),
+        idempotencyKey,
+      }));
+    } catch {
+      // Ordering remains usable if browser storage is disabled.
+    }
+  }, [cartStorageKey, cartRestored, cart, idempotencyKey]);
+
   const visibleItems = catalog.filter((item) => (category === "ทั้งหมด" || item.category === category) && item.name.toLocaleLowerCase().includes(search.trim().toLocaleLowerCase()));
 
   const itemCount = cart.reduce((total, item) => total + item.quantity, 0);
@@ -79,8 +132,10 @@ export function OrderingClient({
   function addItem(item: CatalogItem) {
     setNotice(null);
     setOrderError(null);
+    setIdempotencyKey(createIdempotencyKey());
     setCart((current) => {
       const existing = current.find((line) => line.id === item.id);
+      if ((!existing && current.length >= 30) || (existing && existing.quantity >= 20)) return current;
       if (!existing) return [...current, { ...item, quantity: 1 }];
       return current.map((line) =>
         line.id === item.id ? { ...line, quantity: line.quantity + 1 } : line,
@@ -89,9 +144,10 @@ export function OrderingClient({
   }
 
   function changeQuantity(id: string, amount: number) {
+    setIdempotencyKey(createIdempotencyKey());
     setCart((current) =>
       current
-        .map((line) => (line.id === id ? { ...line, quantity: line.quantity + amount } : line))
+        .map((line) => (line.id === id ? { ...line, quantity: Math.min(20, line.quantity + amount) } : line))
         .filter((line) => line.quantity > 0),
     );
   }
