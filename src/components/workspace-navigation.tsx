@@ -38,14 +38,14 @@ export function WorkspaceNavigation({ children }: { children: ReactNode }) {
       window.scrollTo({ left: previous.x, top: previous.y, behavior: "instant" });
     };
     const update = () => {
-      if (!document.querySelector("dialog:modal")) { restore(); return; }
+      if (!document.querySelector('dialog:modal, [role="dialog"][aria-modal="true"]')) { restore(); return; }
       if (saved) return;
       const style = document.body.style;
       saved = { x: window.scrollX, y: window.scrollY, position: style.position, top: style.top, left: style.left, width: style.width };
       Object.assign(style, { position: "fixed", top: `-${saved.y}px`, left: `-${saved.x}px`, width: "100%" });
     };
     const observer = new MutationObserver(update);
-    observer.observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ["open"] });
+    observer.observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ["open", "aria-modal"] });
     update();
     return () => { observer.disconnect(); restore(); };
   }, []);

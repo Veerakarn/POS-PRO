@@ -579,3 +579,10 @@
   .app-shell .pos-workspace.counter-reference #pos-status-filters .filter-button,
   .app-shell .pos-workspace.counter-reference #pos-status-filters .filter-button::after { transition: none; }
 }
+.app-shell .pos-workspace.counter-reference .table-card .pos-table-amount { font-weight: var(--ui-weight-medium); }
+.app-shell .counter-reference .session-qr-dialog .session-qr-dialog-actions { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); align-items: stretch; gap: 10px; }
+.app-shell .counter-reference .session-qr-dialog .session-qr-dialog-actions > button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-width: 0; min-height: 40px; margin: 0; box-sizing: border-box; }
+.app-shell .counter-reference .session-qr-dialog { overscroll-behavior: contain; }
+.app-shell .pos-workspace.counter-reference .counter-active-qr > .pos-feedback { font-weight: var(--ui-weight-medium); }
+.app-shell .pos-workspace.counter-reference .billing-section-heading button,
+.app-shell .pos-workspace.counter-reference .pos-operation-buttons > .billing-operation-split { font-size: var(--ui-font-label); font-weight: var(--ui-weight-medium); }
