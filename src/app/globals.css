@@ -2498,3 +2498,10 @@ body:has([role="dialog"][aria-modal="true"]) { overflow: hidden !important; over
     padding-bottom: env(safe-area-inset-bottom, 0px);
   }
 }
+
+/* Four menu cards per row on the desktop customer ordering page. */
+@media (min-width: 1101px) {
+  .ordering-page.customer-reference .catalog .menu-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
