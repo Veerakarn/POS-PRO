@@ -530,3 +530,4 @@
 .pos-workspace.counter-reference .pos-order-panel.counter-before-bill .billing-section-heading.has-unbilled-items { display: grid; grid-template-columns: 1fr 1fr; }
 .pos-workspace.counter-reference .pos-order-panel.counter-before-bill .billing-section-heading.has-unbilled-items > div { display: contents; }
 .pos-workspace.counter-reference .pos-order-panel.counter-before-bill .billing-section-heading h3 { grid-column: 1 / -1; }
+.app-shell .counter-add-menu-copy > span { font-size: 12px; font-weight: 400; line-height: 1.5; }
