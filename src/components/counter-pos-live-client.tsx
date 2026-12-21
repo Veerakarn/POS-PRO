@@ -12,6 +12,7 @@ import {
 } from "@/app/pos/actions";
 import { CounterBillingControls } from "@/components/counter-billing-controls";
 import { PosIcon } from "@/components/pos-icon";
+import { PrinterIcon } from "@/components/printer-icon";
 
 export type CounterTableStatus = "ว่าง" | "กำลังสั่ง" | "มีลูกค้า" | "กำลังสั่งอาหาร" | "รออาหาร" | "เสิร์ฟแล้ว" | "เสิร์ฟครบแล้ว" | "ขอเช็กบิล";
 
@@ -258,7 +259,7 @@ export function CounterPosLiveClient({
             ) : null}
             <div className="session-qr-dialog-actions">
               <button className="primary-button" disabled={isQrPrinting} onClick={() => printQr(sessionQr.tableId, sessionQr.sessionId)} type="button">
-                {isQrPrinting ? "กำลังส่งพิมพ์…" : "พิมพ์ QR"}
+                <PrinterIcon />{isQrPrinting ? "กำลังส่งพิมพ์…" : "พิมพ์ QR"}
               </button>
               <button className="secondary-button" onClick={() => setSessionQr(null)} type="button">ปิด</button>
             </div>
@@ -374,9 +375,9 @@ export function CounterPosLiveClient({
                     </button>
                     <div className="counter-active-qr-details">
                       <p>QR สั่งอาหารโต๊ะ {selectedTable.name}</p>
-                      <button className="secondary-button" onClick={() => { if (selectedSessionId) showQr(selectedSessionId, selectedTable.id, selectedTable.name, selectedQrImage); }} type="button">ขยาย QR</button>
+                      <button className="secondary-button" onClick={() => { if (selectedSessionId) showQr(selectedSessionId, selectedTable.id, selectedTable.name, selectedQrImage); }} type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M21 16v5h-5M8 21H3v-5M3 3l6 6M21 3l-6 6M21 21l-6-6M3 21l6-6" /></svg>ขยาย QR</button>
                       <button className="primary-button" disabled={!selectedSessionId || isQrPrinting} onClick={() => { if (selectedSessionId) printQr(selectedTable.id, selectedSessionId); }} type="button">
-                        {isQrPrinting ? "กำลังส่งพิมพ์…" : "พิมพ์ QR"}
+                        <PrinterIcon />{isQrPrinting ? "กำลังส่งพิมพ์…" : "พิมพ์ QR"}
                       </button>
                     </div>
                   </div>
@@ -387,7 +388,7 @@ export function CounterPosLiveClient({
                       <button className="secondary-button" disabled={isQrPending} onClick={() => loadQr(selectedTable.id, selectedSessionId)} type="button">ลองโหลด QR อีกครั้ง</button>
                     ) : null}
                     <button className="primary-button" disabled={!selectedSessionId || isQrPrinting} onClick={() => { if (selectedSessionId) printQr(selectedTable.id, selectedSessionId); }} type="button">
-                      {isQrPrinting ? "กำลังส่งพิมพ์…" : "พิมพ์ QR"}
+                      <PrinterIcon />{isQrPrinting ? "กำลังส่งพิมพ์…" : "พิมพ์ QR"}
                     </button>
                   </div>
                 )}
