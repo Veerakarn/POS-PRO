@@ -190,3 +190,4 @@ html:has(dialog:modal) .workspace-shell .sidebar-nav {
   overflow-y: hidden;
   overscroll-behavior: none;
 }
+.workspace-shell dialog:modal { overscroll-behavior: contain; }

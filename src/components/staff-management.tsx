@@ -454,13 +454,13 @@ function RoleEditor({ role }: { role: RoleOption }) {
     <form action={action} className="staff-form staff-role-edit-form">
       <input name="roleId" type="hidden" value={role.id} />
       <div className="staff-field-grid">
-        <label htmlFor={`role-name-${role.id}`}><span>ชื่อบทบาท</span><input defaultValue={role.name} id={`role-name-${role.id}`} maxLength={60} name="name" required /></label>
+        <label htmlFor={`role-name-${role.id}`}><span>บทบาท</span><input defaultValue={role.name} id={`role-name-${role.id}`} maxLength={60} name="name" required /></label>
         <label htmlFor={`role-description-${role.id}`}><span>คำอธิบาย</span><input defaultValue={role.description ?? ""} id={`role-description-${role.id}`} maxLength={240} name="description" /></label>
       </div>
       {role.permissions.includes("payment.manage") ? <p className="staff-scope-note">บทบาทนี้ยังมีสิทธิ์การเงินแบบเดิมที่ครอบคลุมหลายการทำงาน เมื่อบันทึกสิทธิ์ที่เลือก ระบบจะเปลี่ยนเป็นรายการสิทธิ์ใหม่ที่แสดงด้านล่าง</p> : null}
       <PermissionFields idPrefix={`role-${role.id}`} onChange={setPermissions} selected={permissions} />
       <Feedback state={state} />
-      <button className="primary-button" disabled={pending || !permissions.length} type="submit">{pending ? "กำลังบันทึก…" : "บันทึกบทบาท"}</button>
+      <button className="primary-button" disabled={pending || !permissions.length} type="submit"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" /><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7M7 3v4a1 1 0 0 0 1 1h7" /></svg>{pending ? "กำลังบันทึก…" : "บันทึก"}</button>
     </form>
   );
 }

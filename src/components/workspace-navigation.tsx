@@ -29,6 +29,27 @@ export function WorkspaceNavigation({ children }: { children: ReactNode }) {
   const setOpen = (value: boolean) => setMenuOpen(value);
   const frame = useRef<HTMLDivElement>(null);
   useEffect(() => {
+    let saved: { x: number; y: number; position: string; top: string; left: string; width: string } | null = null;
+    const restore = () => {
+      if (!saved) return;
+      const previous = saved;
+      saved = null;
+      Object.assign(document.body.style, { position: previous.position, top: previous.top, left: previous.left, width: previous.width });
+      window.scrollTo({ left: previous.x, top: previous.y, behavior: "instant" });
+    };
+    const update = () => {
+      if (!document.querySelector("dialog:modal")) { restore(); return; }
+      if (saved) return;
+      const style = document.body.style;
+      saved = { x: window.scrollX, y: window.scrollY, position: style.position, top: style.top, left: style.left, width: style.width };
+      Object.assign(style, { position: "fixed", top: `-${saved.y}px`, left: `-${saved.x}px`, width: "100%" });
+    };
+    const observer = new MutationObserver(update);
+    observer.observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ["open"] });
+    update();
+    return () => { observer.disconnect(); restore(); };
+  }, []);
+  useEffect(() => {
     if (!open || desktop) return;
     function closeOnEscape(event: KeyboardEvent) {
       if (event.key === "Escape") { setMenuOpen(false); frame.current?.querySelector<HTMLButtonElement>(".workspace-menu-toggle")?.focus(); }
