@@ -216,5 +216,5 @@
 .app-shell .printers-reference .printer-job-table .printer-job-action { display: block; width: auto; margin: 0; }
 .app-shell .printers-reference .printer-job-table td > button,
 .app-shell .printers-reference .printer-job-table .printer-job-action > button { width: 96px; min-width: 96px; height: 38px; min-height: 38px; padding: 6px 10px; box-sizing: border-box; flex: 0 0 auto; }
-.app-shell .printers-reference .jobs-section { border: 0; border-radius: 0; background: transparent; padding: 0; box-shadow: none; }
+.app-shell .printers-reference .jobs-section { border: 1px solid #e2e8e3; border-radius: 16px; background: white; padding: 20px; box-shadow: none; }
 .app-shell .printers-reference .jobs-section .printer-job-table-wrap { border: 0; border-radius: 0; background: transparent; box-shadow: none; }

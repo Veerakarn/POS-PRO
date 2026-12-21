@@ -54,7 +54,7 @@ export default async function BranchesPage({ searchParams }: { searchParams: Pro
             <h1>จัดการสาขา</h1>
             <p className="page-description">สร้างสาขาได้ไม่จำกัด แล้วค่อยกำหนดโต๊ะ เมนู จุดผลิต และเครื่องพิมพ์ของแต่ละสาขา</p>
           </div>
-          <form className="branch-search" method="get"><input name="q" defaultValue={query} placeholder="ค้นหาชื่อสาขา..." aria-label="ค้นหาชื่อสาขา" /><button className="secondary-button" type="submit">ค้นหา</button></form><MenuDialog title="+ เพิ่มสาขาใหม่" primary><BranchForm /></MenuDialog>
+          <form className="branch-search" method="get"><input name="q" defaultValue={query} placeholder="ค้นหาชื่อสาขา..." aria-label="ค้นหาชื่อสาขา" /></form><MenuDialog title="+ เพิ่มสาขาใหม่" primary><BranchForm /></MenuDialog>
         </header>
         <section className="branch-layout">
           <article className="branch-panel">
