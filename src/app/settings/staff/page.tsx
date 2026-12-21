@@ -1,4 +1,5 @@
 import { redirect } from "next/navigation";
+import "./staff.css";
 import { connection } from "next/server";
 
 import { AppShell } from "@/components/app-shell";

@@ -1,6 +1,8 @@
 "use client";
 
-import { startTransition, useActionState, useState, type FormEvent } from "react";
+import { startTransition, useActionState, useEffect, useState, type FormEvent } from "react";
+import { createPortal } from "react-dom";
+import { StaffIcon } from "@/components/staff-icon";
 import { MenuDialog } from "@/components/menu-dialog";
 import { ConfirmSubmitButton } from "@/components/confirm-submit-button";
 
@@ -354,7 +356,7 @@ function StaffCard({
         <div className="staff-avatar" aria-hidden="true">
           {/* Profile images are resized and re-encoded before storage. */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          {member.avatarData ? <img src={member.avatarData} alt="" width={43} height={43} /> : member.displayName.trim().charAt(0).toUpperCase() || "P"}
+          {member.avatarData ? <img src={member.avatarData} alt="" width={43} height={43} /> : <StaffIcon kind="user" />}
         </div>
         <div className="staff-card-identity">
           <div className="staff-title-line"><h3>{member.displayName}</h3>{isCurrentUser ? <span className="staff-you-badge">คุณ</span> : null}</div>
@@ -368,9 +370,11 @@ function StaffCard({
 
       <div className="staff-assignment-chips" aria-label={`บทบาทของ ${member.displayName}`}>
         {member.assignments.length ? member.assignments.map((assignment) => (
-          <span key={assignment.id}>{assignment.roleName}<small>{assignment.branchId === null ? "ทุกสาขา" : assignment.branchName ?? "สาขาที่เลือก"}</small></span>
+          <span className={`staff-role-chip tone-${assignment.roleIsSystem ? "owner" : assignment.roleName.includes("จัดการ") ? "manager" : assignment.roleName.includes("แคชเชียร์") ? "cashier" : assignment.roleName.includes("ครัว") || assignment.roleName.includes("เชฟ") ? "chef" : "other"}`} key={assignment.id}>{assignment.roleName}</span>
         )) : <span className="staff-empty-chip">ยังไม่มีบทบาท</span>}
       </div>
+
+      <div className="staff-branch-scopes">{member.assignments.map(assignment => <span key={assignment.id}><StaffIcon kind="location" />{assignment.branchId === null ? "ทุกสาขา" : assignment.branchName ?? "สาขาที่เลือก"}</span>)}</div>
 
       <details className="staff-card-menu"><summary aria-label={`จัดการพนักงาน ${member.displayName}`}>⋯</summary><div className="staff-card-details">
         <MenuDialog title="แก้ไขข้อมูลพนักงาน">
@@ -512,6 +516,18 @@ export function StaffManagement({
   staff,
 }: StaffManagementProps) {
   const [tab, setTab] = useState("staff");
+  const [tabHost, setTabHost] = useState<HTMLElement | null>(null);
+  const [staffQuery, setStaffQuery] = useState("");
+  const visibleStaff = staff.filter(member => `${member.displayName} ${member.email}`.toLocaleLowerCase().includes(staffQuery.trim().toLocaleLowerCase()));
+  useEffect(() => {
+    const topbar = document.querySelector(".topbar");
+    if (!topbar) return;
+    const host = document.createElement("div");
+    host.className = "staff-topbar-tabs";
+    topbar.insertBefore(host, topbar.querySelector(".topbar-context"));
+    setTabHost(host);
+    return () => host.remove();
+  }, []);
   const [roleQuery, setRoleQuery] = useState("");
   const visibleRoles = roles.filter(role => role.name.toLocaleLowerCase().includes(roleQuery.toLocaleLowerCase()));
   const activeStaffCount = staff.filter((member) => member.isActive).length;
@@ -519,19 +535,19 @@ export function StaffManagement({
   const activeRoleCount = roles.filter((role) => role.isActive).length;
 
   return (
-    <div className="staff-management"><nav className="staff-view-tabs" aria-label="พนักงานและสิทธิ์"><button type="button" aria-pressed={tab === "staff"} onClick={() => setTab("staff")}>รายชื่อพนักงาน</button><button type="button" aria-pressed={tab === "roles"} onClick={() => setTab("roles")}>บทบาทและสิทธิ์</button></nav>
+    <div className="staff-management">{tabHost ? createPortal(<nav className="staff-view-tabs" aria-label="พนักงานและสิทธิ์"><button type="button" aria-pressed={tab === "staff"} onClick={() => setTab("staff")}>รายชื่อพนักงาน</button><button type="button" aria-pressed={tab === "roles"} onClick={() => setTab("roles")}>บทบาทและสิทธิ์</button></nav>, tabHost) : null}
       <section hidden={tab !== "staff"} aria-label="ภาพรวมพนักงาน" className="staff-metrics">
-        <article><span>บัญชีที่ใช้งานอยู่</span><strong>{activeStaffCount}</strong><small>เข้าสู่ระบบและทำงานได้</small></article>
-        <article><span>บัญชีที่ปิดใช้งาน</span><strong>{inactiveStaffCount}</strong><small>ประวัติรายการยังอยู่ครบ</small></article>
-        <article><span>บทบาททั้งหมด</span><strong>{activeRoleCount}</strong><small>กำหนดแยกทุกสาขาหรือรายสาขาได้</small></article>
+        <article><span className="staff-metric-icon active"><StaffIcon kind="active" /></span><span>บัญชีที่ใช้งานอยู่</span><strong>{activeStaffCount}</strong><small>สามารถเข้าสู่ระบบและทำงานได้</small></article>
+        <article><span className="staff-metric-icon inactive"><StaffIcon kind="inactive" /></span><span>บัญชีที่ปิดใช้งาน</span><strong>{inactiveStaffCount}</strong><small>ประวัติการทำรายการยังคงอยู่</small></article>
+        <article><span className="staff-metric-icon role"><StaffIcon kind="role" /></span><span>บทบาททั้งหมด</span><strong>{activeRoleCount}</strong><small>กำหนดสิทธิ์ตามตำแหน่งงาน</small></article>
       </section>
 
       <section hidden={tab !== "staff"} aria-labelledby="staff-list-heading" className="staff-section">
         <div className="staff-section-heading"><div className="staff-list-title"><h2 id="staff-list-heading">รายชื่อพนักงานทั้งหมด</h2><span className="staff-count-badge">{staff.length} คน</span></div><p>แก้ข้อมูล รีเซ็ต PIN และควบคุมสิทธิ์ของทีม {organizationName} ได้จากการ์ดเดียว</p></div>
-        <div className="staff-create-toolbar"><MenuDialog title="+ เพิ่มพนักงาน" primary><CreateStaffForm branches={branches} roles={roles} /></MenuDialog></div>
+        <div className="staff-create-toolbar staff-list-toolbar"><label className="staff-search"><StaffIcon kind="search" /><input aria-label="ค้นหาพนักงาน" placeholder="ค้นหาชื่อพนักงาน..." value={staffQuery} onChange={event => setStaffQuery(event.target.value)} /></label><MenuDialog title="+ เพิ่มพนักงาน" primary trigger={<><StaffIcon kind="plus" />เพิ่มพนักงาน</>}><CreateStaffForm branches={branches} roles={roles} /></MenuDialog></div>
         <div className="staff-admin-layout">
           <div className="staff-panel">
-            {staff.length ? <div className="staff-list">{staff.map((member) => <StaffCard branches={branches} currentUserId={currentUserId} key={member.id} member={member} roles={roles} />)}</div> : <p className="empty-state">ยังไม่มีพนักงาน เพิ่มบัญชีแรกด้วยปุ่ม “เพิ่มพนักงาน”</p>}
+            {visibleStaff.length ? <div className="staff-list">{visibleStaff.map((member) => <StaffCard branches={branches} currentUserId={currentUserId} key={member.id} member={member} roles={roles} />)}</div> : <p className="empty-state">{staff.length ? "ไม่พบพนักงานตามคำค้นหา" : "ยังไม่มีพนักงาน เพิ่มบัญชีแรกด้วยปุ่ม “เพิ่มพนักงาน”"}</p>}
           </div>
 
         </div>
