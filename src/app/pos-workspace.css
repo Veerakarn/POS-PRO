@@ -594,3 +594,6 @@
 .app-shell .pos-workspace.counter-reference .counter-vacant-footer { padding: 18px; background: #f2f7f3; border-radius: 0 0 16px 16px; }
 .app-shell .pos-workspace.counter-reference .counter-vacant-footer > button { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 42px; margin: 0; font-size: var(--ui-font-label); font-weight: var(--ui-weight-medium); }
 .app-shell .pos-workspace.counter-reference .pos-order-panel > .counter-vacant-state { align-items: stretch; }
+.app-shell .pos-workspace.counter-reference #pos-status-filters .filter-button,
+.app-shell .pos-workspace.counter-reference #pos-status-filters .filter-button.active { border-bottom-color: transparent; box-shadow: none; background-image: none; }
+.app-shell .pos-workspace.counter-reference .pos-order-list-heading { padding-top: 12px; padding-bottom: 8px; }
