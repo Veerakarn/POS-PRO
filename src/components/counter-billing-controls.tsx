@@ -191,7 +191,7 @@ export function CounterBillingControls({
 
       {(canSplitBills && availableLines.length > 0) || (canCancelOrders && cancelableLines.length > 0) || canManageTables || (canCancelOrders && Boolean(table.sessionId)) ? (
         <div className="pos-operation-buttons">
-          {canSplitBills && availableLines.length ? <button className="secondary-button billing-operation-split" disabled={isPending} onClick={() => { setFeedback(null); setActiveOperation("split"); }} type="button">แยกบิลตามรายการ</button> : null}
+          {canSplitBills && availableLines.length && !["รออาหาร", "เสิร์ฟแล้ว", "เสิร์ฟครบแล้ว"].includes(table.status) ? <button className="secondary-button billing-operation-split" disabled={isPending} onClick={() => { setFeedback(null); setActiveOperation("split"); }} type="button">แยกบิลตามรายการ</button> : null}
           
           {canManageTables ? <button className="secondary-button" disabled={isPending || vacantTargets.length === 0} title={vacantTargets.length === 0 ? "ไม่มีโต๊ะว่างสำหรับย้าย" : undefined} onClick={() => { setFeedback(null); setActiveOperation("move"); }} type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 7h16m-4-4 4 4-4 4M20 17H4m4-4-4 4 4 4" /></svg>ย้ายโต๊ะ</button> : null}
           {canManageTables && activeTargets.length ? <button className="secondary-button" disabled={isPending} onClick={() => { setFeedback(null); setActiveOperation("merge"); }} type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="3" width="12" height="12" rx="2" /><rect x="9" y="9" width="12" height="12" rx="2" /></svg>รวมโต๊ะ</button> : null}
@@ -254,11 +254,11 @@ export function CounterBillingControls({
       ) : null}
 
       {activeOperation === "move" ? (
-        <CounterOperationDialog onClose={() => setActiveOperation(null)} title="ย้ายโต๊ะ">
+        <CounterOperationDialog className="counter-move-table-dialog" onClose={() => setActiveOperation(null)} title="ย้ายโต๊ะ">
           <p className="pos-operation-dialog-description">ย้ายทั้งรอบโต๊ะ รวมรายการอาหารและคำขอจากลูกค้า ไปยังโต๊ะว่าง</p>
           {feedback ? <p className={`billing-feedback ${feedback.tone}`} role="status">{feedback.message}</p> : null}
           <div className="table-operation-row">
-            <label><span>เลือกโต๊ะปลายทาง</span><select onChange={(event) => setMoveTarget(event.target.value)} value={moveTarget}><option value="">เลือกโต๊ะว่าง</option>{vacantTargets.map((target) => <option key={target.id} value={target.id}>{target.name}</option>)}</select></label>
+            <fieldset className="counter-move-table-picker"><legend>เลือกโต๊ะปลายทาง</legend><div className="counter-move-table-options">{vacantTargets.map((target) => <button className={moveTarget === target.id ? "selected" : ""} aria-pressed={moveTarget === target.id} disabled={isPending} key={target.id} onClick={() => setMoveTarget(target.id)} type="button">{target.name}</button>)}</div></fieldset>
             <button className="primary-button" disabled={isPending || !moveTarget} onClick={() => run(() => moveCounterTable({ branchId, tableId: table.id, targetTableId: moveTarget }), () => { setMoveTarget(""); setActiveOperation(null); })} type="button">{isPending ? "กำลังย้าย…" : "ยืนยันย้ายโต๊ะ"}</button>
           </div>
         </CounterOperationDialog>
@@ -442,10 +442,10 @@ function BillCard({
       {canVoidBills && bill.paidSatang === 0 ? (
         <>
         <button className="danger-button counter-void-button" disabled={isPending} type="button" onClick={() => setVoidDialogOpen(true)}>ยกเลิกบิล</button>
-        {voidDialogOpen ? <CounterOperationDialog title="ยืนยันยกเลิกบิล" onClose={() => setVoidDialogOpen(false)}>
-          <p>ระบุเหตุผลในการยกเลิกบิล #{bill.billNumber}</p>
-          <input maxLength={200} minLength={3} onChange={(event) => setVoidReason(event.target.value)} placeholder="ระบุเหตุผล" value={voidReason} />
-          <button className="danger-button" disabled={isPending || voidReason.trim().length < 3} onClick={() => run(() => voidCounterBill({ branchId, billId: bill.id, reason: voidReason }))} type="button">ยืนยันยกเลิกบิล</button>
+        {voidDialogOpen ? <CounterOperationDialog className="counter-void-reason-dialog" title="ยกเลิกบิล" onClose={() => setVoidDialogOpen(false)}>
+          <label className="counter-void-reason-field"><span>เหตุผล</span><input maxLength={200} minLength={3} onChange={(event) => setVoidReason(event.target.value)} placeholder="ระบุเหตุผล หรือเลือกด้านล่าง" value={voidReason} /></label>
+          <div className="counter-void-reason-options">{["ลูกค้าเปลี่ยนใจ", "ทำอาหารผิด", "วัตถุดิบหมด"].map((reason) => <button type="button" key={reason} aria-pressed={voidReason === reason} onClick={() => setVoidReason(reason)}>{reason}</button>)}</div>
+          <div className="counter-void-reason-actions"><button className="secondary-button" type="button" disabled={isPending} onClick={() => setVoidDialogOpen(false)}>กลับ</button><button className="danger-button" disabled={isPending || voidReason.trim().length < 3} onClick={() => run(() => voidCounterBill({ branchId, billId: bill.id, reason: voidReason }))} type="button">{isPending ? "กำลังยกเลิก…" : "ยกเลิก"}</button></div>
         </CounterOperationDialog> : null}
         </>
       ) : null}
