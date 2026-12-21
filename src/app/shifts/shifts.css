@@ -151,3 +151,23 @@
 .app-shell .shifts-reference .shift-employee {
   vertical-align: middle;
 }
+
+.app-shell .shifts-reference .shift-history > .printer-section-heading {
+  min-height: 0;
+  margin: 0 0 16px;
+  padding: 0;
+}
+.app-shell .shifts-reference .shift-history > .printer-section-heading h2 { margin: 0; }
+.app-shell .shifts-reference .shift-history > .printer-job-table-wrap { margin-top: 0; }
+
+.app-shell .shifts-reference .method-create-dialog-trigger > button { width: 100%; margin-top: 14px; min-height: 42px; font-size: var(--ui-font-label); font-weight: var(--ui-weight-medium); }
+.app-shell .shifts-reference .menu-form-dialog:has(.method-create-form) { width: min(400px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); padding: 22px; border-radius: 16px; box-sizing: border-box; overflow-y: auto; }
+.app-shell .shifts-reference .menu-form-dialog:has(.method-create-form) > header { margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid #e7ede9; }
+.app-shell .shifts-reference .menu-form-dialog:has(.method-create-form) > header h2 { font-size: var(--ui-font-heading); font-weight: var(--ui-weight-semibold); }
+.app-shell .shifts-reference .method-create-form { display: grid; gap: 14px; margin: 0; padding: 0; }
+.app-shell .shifts-reference .method-create-form > label { display: grid; gap: 6px; }
+.app-shell .shifts-reference .method-create-form label > span { font-size: var(--ui-font-label); font-weight: var(--ui-weight-medium); }
+.app-shell .shifts-reference .method-create-form input:not([type="checkbox"]) { width: 100%; min-height: 40px; box-sizing: border-box; font-size: var(--ui-font-body); font-weight: var(--ui-weight-regular); }
+.app-shell .shifts-reference .method-create-form > .shift-check { display: flex; align-items: center; gap: 8px; }
+.app-shell .shifts-reference .method-create-form .shift-check input { width: 18px; height: 18px; min-height: 18px; margin: 0; accent-color: #175440; }
+.app-shell .shifts-reference .method-create-form > button { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 42px; margin: 0; background: #175440; color: white; font-size: var(--ui-font-label); font-weight: var(--ui-weight-medium); }
