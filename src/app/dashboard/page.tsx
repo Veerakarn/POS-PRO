@@ -1,3 +1,4 @@
+import { AuditEventIcon } from "@/components/audit-event-icon";
 import { netSalesSatang } from "@/lib/net-sales";
 import { DashboardSalesChart } from "@/components/dashboard-sales-chart";
 import Link from "next/link";
@@ -131,6 +132,7 @@ export default async function DashboardPage() {
       select: {
         id: true,
         action: true,
+        after: true,
         createdAt: true,
         branch: { select: { name: true } },
         actor: { select: { displayName: true } },
@@ -204,7 +206,7 @@ export default async function DashboardPage() {
             <div className="activity-list">
               {activity.length ? activity.map((item) => (
                 <div className="activity-item" key={item.id}>
-                  <span className="activity-icon-placeholder" aria-hidden="true" />
+                  <span className="activity-icon-placeholder" aria-hidden="true"><AuditEventIcon action={item.action} after={item.after} /></span>
                   <div><strong>{activityTitle(item.action, item.branch?.name ?? null, item.actor?.displayName ?? null)}</strong><small>{formatActivityTime(item.createdAt)}</small></div>
                 </div>
               )) : <p className="empty-state">ยังไม่มีกิจกรรมในระบบ</p>}

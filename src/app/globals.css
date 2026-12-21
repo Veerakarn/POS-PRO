@@ -2505,3 +2505,27 @@ body:has([role="dialog"][aria-modal="true"]) { overflow: hidden !important; over
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
+
+.report-settings-dialog.audit-filter-dialog .audit-category-options summary { display: flex; align-items: center; gap: 10px; list-style: none; }
+.report-settings-dialog.audit-filter-dialog .audit-category-options summary::-webkit-details-marker { display: none; }
+.report-settings-dialog.audit-filter-dialog .audit-category-options > .audit-category-root { margin-left: 0; }
+.report-settings-dialog.audit-filter-dialog .audit-category-chevron { flex: 0 0 18px; color: #61756b; transition: transform 180ms ease; }
+.report-settings-dialog.audit-filter-dialog .audit-category-options details[open] > summary > .audit-category-chevron { transform: rotate(90deg); }
+@media (prefers-reduced-motion: reduce) { .report-settings-dialog.audit-filter-dialog .audit-category-chevron { transition: none; } }
+
+.audit-reference .audit-main h3 { display: flex; align-items: center; gap: 8px; }
+.audit-reference .audit-event-type-icon { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 28px; width: 28px; height: 28px; color: #175440; background: #e6f4e9; border-radius: 7px; }
+.audit-reference .audit-event-type-icon > svg { flex: 0 0 20px; }
+.app-shell .dashboard-page.dashboard-reference .activity-icon-placeholder { display: flex; align-items: center; justify-content: center; color: #175440; }
+.app-shell .dashboard-page.dashboard-reference .activity-icon-placeholder > svg { width: 22px; height: 22px; flex-shrink: 0; }
+
+.audit-reference .audit-branch-select { position: relative; min-width: 0; }
+.audit-reference .audit-branch-trigger { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; min-height: 36px; padding: 7px 14px; border: 1px solid #dfe7e2; border-radius: 8px; background: white; color: #17211d; font: inherit; font-size: var(--ui-font-body); text-align: left; cursor: pointer; }
+.audit-reference .audit-branch-trigger > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.audit-reference .audit-branch-trigger > svg { flex-shrink: 0; transition: transform 180ms ease; }
+.audit-reference .audit-branch-trigger[aria-expanded="true"] > svg { transform: rotate(180deg); }
+.audit-reference .audit-branch-options { position: absolute; top: calc(100% + 6px); left: 0; right: 0; z-index: 30; display: grid; max-height: 260px; overflow-y: auto; padding: 6px; border: 1px solid #dfe7e2; border-radius: 10px; background: white; box-shadow: 0 8px 24px #18372b20; opacity: 0; visibility: hidden; transform: translateY(-6px) scale(.98); transform-origin: top; transition: opacity 180ms ease, transform 180ms ease, visibility 180ms; }
+.audit-reference .audit-branch-options.is-open { opacity: 1; visibility: visible; transform: translateY(0) scale(1); }
+.audit-reference .audit-branch-options > button { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; padding: 9px 10px; border: 0; border-radius: 6px; background: white; color: #243c30; font: inherit; font-size: var(--ui-font-body); text-align: left; cursor: pointer; }
+.audit-reference .audit-branch-options > button:is(:hover, :focus-visible, [aria-selected="true"]) { background: #eaf4ed; color: #175440; }
+@media (prefers-reduced-motion: reduce) { .audit-reference .audit-branch-options, .audit-reference .audit-branch-trigger > svg { transition: none; } }

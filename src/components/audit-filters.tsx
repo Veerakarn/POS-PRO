@@ -3,6 +3,10 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { auditCategories } from "@/lib/audit-categories";
 
+function CategoryChevron() {
+  return <svg className="audit-category-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg>;
+}
+
 type AuditFiltersProps = {
   branch: string;
   query: string;
@@ -75,14 +79,15 @@ export function AuditFilters({ branch, query, period, actor, entities, actors }:
           {actors.map((person) => <option key={person.id} value={person.id}>{person.displayName}</option>)}
         </select></label>
         <fieldset className="audit-category-options"><legend>หมวดหมู่ระบบ</legend>
-          <label><input type="checkbox" checked={all} onChange={(event) => { setAll(event.target.checked); setSelected([]); }} />ทั้งหมด</label>
+          <details className="audit-category-root" open><summary><CategoryChevron /><input aria-label="เลือกทุกหมวดหมู่ระบบ" type="checkbox" checked={all} onClick={(event) => event.stopPropagation()} onChange={(event) => { setAll(event.target.checked); setSelected([]); }} />ทั้งหมด</summary>
           {auditCategories.map((category) => {
             const values = category.pages.map((page) => page.value);
             return <details key={category.label}>
-              <summary><input aria-label={`เลือกหมวด${category.label}`} type="checkbox" checked={all || values.every((value) => selected.includes(value))} onClick={(event) => event.stopPropagation()} onChange={(event) => toggle(values, event.target.checked)} />{category.label}</summary>
+              <summary><CategoryChevron /><input aria-label={`เลือกหมวด${category.label}`} type="checkbox" checked={all || values.every((value) => selected.includes(value))} onClick={(event) => event.stopPropagation()} onChange={(event) => toggle(values, event.target.checked)} />{category.label}</summary>
               {category.pages.map((page) => <label key={page.value}><input type="checkbox" checked={all || selected.includes(page.value)} onChange={(event) => toggle([page.value], event.target.checked)} />{page.label}</label>)}
             </details>;
           })}
+          </details>
         </fieldset>
         {!all ? <input type="hidden" name="entities" value={selected.join(",") || "none"} /> : null}
         <div className="audit-filter-actions"><button className="secondary-button" type="button" onClick={() => { setAll(true); setSelected([]); setActorValue("all"); setPeriodValue("all"); }}>ล้างค่า</button><button className="primary-button" type="submit">ใช้ตัวกรอง</button></div>
