@@ -1,0 +1,79 @@
+.request-list-tools { display: flex; align-items: center; gap: 10px; }
+.request-list-tools h2 { margin: 0; font-size: 20px; }
+.request-list-tools > span { margin-right: auto; background: #e1eee6; border-radius: 4px; padding: 2px 8px; font-size: 14px; }
+.request-list-tools button { display: grid; place-items: center; width: 32px; height: 32px; border: 0; background: transparent; color: #87958c; cursor: pointer; }
+.request-search-input { width: 100%; padding: 9px 12px; border: 1px solid #dde5df; border-radius: 8px; font: inherit; }
+.request-date-filter { display: flex; gap: 8px; }
+.request-date-filter input:not(:focus):not([value=""]) { font: inherit; }
+.request-date-filter:has(input[value=""]) { height: 0; overflow: hidden; }
+.app-shell .requests-reference .request-select { transition: background-color 200ms ease, border-color 200ms ease, box-shadow 200ms ease, transform 200ms ease; }
+.app-shell .requests-reference .request-select.selected { background: #ebf5ed; box-shadow: 0 3px 8px #16533f25; transform: translateX(3px); }
+.request-detail { animation: request-reveal 200ms ease; }
+.request-detail[hidden] { display: none; }
+@keyframes request-reveal { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) { .app-shell .requests-reference .request-select { transition: none; } .request-detail { animation: none; } }
+.app-shell .requests-reference > .auto-refresh-note { display: none; }
+.request-list-tools { min-width: 0; }
+.request-list-tools h2, .request-list-tools > span { white-space: nowrap; flex-shrink: 0; }
+.request-list-tools .request-search-input { flex: 1; width: 0; min-width: 45px; padding: 6px 8px; font-size: 14px; }
+.request-list-tools button { flex-shrink: 0; }
+.app-shell .requests-reference .request-reference-board:has(.request-search-empty) {
+  grid-template-columns: minmax(280px, 1fr) minmax(0, 1.9fr);
+}
+.app-shell .requests-reference .request-reference-board:has(.request-search-empty) .request-reference-list {
+  max-width: 100%;
+}
+.app-shell .requests-reference .request-search-empty {
+  width: 100%;
+  grid-column: 1 / -1;
+}
+@media (max-width: 750px) {
+  .app-shell .requests-reference .request-reference-board:has(.request-search-empty) {
+    grid-template-columns: 1fr;
+  }
+}
+.app-shell .requests-reference .request-list-tools {
+  justify-content: flex-start;
+}
+.app-shell .requests-reference .request-list-tools > span {
+  margin-right: 8px;
+}
+.app-shell .requests-reference .request-list-tools .request-search-input {
+  flex: 0 1 210px;
+  width: 210px;
+}
+.app-shell .requests-reference .request-date-filter {
+  position: relative;
+  height: 0;
+  overflow: hidden;
+}
+.app-shell .requests-reference .request-date-filter input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+.app-shell .requests-reference .request-list-tools > span {
+  margin-right: auto;
+}
+.app-shell .requests-reference .request-list-tools .request-search-input {
+  flex: 0 1 210px;
+  width: 0;
+  min-width: 0;
+  animation: request-search-open 180ms ease-out;
+}
+@keyframes request-search-open {
+  from { flex-basis: 0; opacity: 0; }
+  to { flex-basis: 210px; opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .app-shell .requests-reference .request-list-tools .request-search-input { animation: none; }
+}
+.app-shell .requests-reference .request-actions > button {
+  font-weight: 500;
+}
+.app-shell .requests-reference .request-status-badge.waiting {
+  color: #287fd0;
+  background: #e0efff;
+}

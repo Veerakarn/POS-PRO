@@ -12,6 +12,7 @@ import {
 } from "@/app/pos/actions";
 import { CounterBillingControls } from "@/components/counter-billing-controls";
 import { PosIcon } from "@/components/pos-icon";
+import { PrinterIcon } from "@/components/printer-icon";
 
 export type CounterTableStatus = "ว่าง" | "กำลังสั่ง" | "มีลูกค้า" | "กำลังสั่งอาหาร" | "รออาหาร" | "เสิร์ฟแล้ว" | "เสิร์ฟครบแล้ว" | "ขอเช็กบิล";
 
@@ -258,7 +259,7 @@ export function CounterPosLiveClient({
             ) : null}
             <div className="session-qr-dialog-actions">
               <button className="primary-button" disabled={isQrPrinting} onClick={() => printQr(sessionQr.tableId, sessionQr.sessionId)} type="button">
-                {isQrPrinting ? "กำลังส่งพิมพ์…" : "พิมพ์ QR"}
+                <PrinterIcon />{isQrPrinting ? "กำลังส่งพิมพ์…" : "พิมพ์ QR"}
               </button>
               <button className="secondary-button" onClick={() => setSessionQr(null)} type="button">ปิด</button>
             </div>
@@ -307,9 +308,9 @@ export function CounterPosLiveClient({
 
       <div className={`pos-layout pos-view-${tableView}`}>
         <section className="table-board" aria-label="ผังโต๊ะ">
-          <div className="pos-board-heading"><div><h2>เลือกโต๊ะ</h2><span>{visibleTables.length} จาก {tables.length} โต๊ะ</span></div><div className="pos-board-tools"><label className="pos-search"><PosIcon name="search" /><input aria-label="ค้นหาโต๊ะ" placeholder="ค้นหาชื่อ / เลขโต๊ะ" type="search" value={search} onChange={(event) => setSearch(event.target.value)} /></label><button className={`pos-filter-toggle${filtersOpen ? " active" : ""}`} aria-label="กรองสถานะโต๊ะ" aria-expanded={filtersOpen} aria-controls="pos-status-filters" type="button" onClick={() => setFiltersOpen(!filtersOpen)}><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round"><path d="M4 6h16M7 12h13m-10 6h10" /></svg></button></div></div>
+          <div className="pos-board-heading"><div><h2>เลือกโต๊ะ</h2><span>{visibleTables.length} จาก {tables.length} โต๊ะ</span></div><div className="pos-board-tools"><label className="pos-search"><PosIcon name="search" /><input aria-label="ค้นหาโต๊ะ" placeholder="ค้นหาเลขโต๊ะ…" type="search" value={search} onChange={(event) => setSearch(event.target.value)} /></label><button className={`pos-filter-toggle${filtersOpen ? " active" : ""}`} aria-label="กรองสถานะโต๊ะ" aria-expanded={filtersOpen} aria-controls="pos-status-filters" type="button" onClick={() => setFiltersOpen(!filtersOpen)}><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round"><path d="M4 6h16M7 12h13m-10 6h10" /></svg></button></div></div>
           <div className={`filter-row${filtersOpen ? " is-filter-open" : ""}`} id="pos-status-filters" aria-label="กรองสถานะโต๊ะ">
-            {(["ทั้งหมด", "ว่าง", "จองโต๊ะ", "มีลูกค้า", "กำลังสั่งอาหาร", "รออาหาร", "เสิร์ฟแล้ว", "เสิร์ฟครบแล้ว", "ขอเช็กบิล", "เก็บโต๊ะ"] as const).map((status) => (
+            {(["ทั้งหมด", "ว่าง", "มีลูกค้า", "กำลังสั่งอาหาร", "รออาหาร", "เสิร์ฟแล้ว", "เสิร์ฟครบแล้ว", "ขอเช็กบิล"] as const).map((status) => (
               <button
                 className={filter === status ? "filter-button active" : "filter-button"}
                 aria-pressed={filter === status}
@@ -332,8 +333,8 @@ export function CounterPosLiveClient({
               >
                 <div className="pos-table-card-top"><span className="table-status">{table.status}</span><span className="pos-table-selected" aria-hidden="true">{selectedTable.id === table.id ? "✓" : <PosIcon name="tables" />}</span></div>
                 <strong>{table.name}</strong>
-                <small><PosIcon name="guests" />{table.capacity} ที่นั่ง <span>· {table.code}</span></small>
-                <span className="pos-table-amount">{table.totalSatang ? formatBaht(table.totalSatang) : table.hasOpenSession ? "ยังไม่มีรายการ" : "พร้อมรับลูกค้า"}</span>
+                <div className="counter-table-meta"><small>{table.code} · {table.capacity} ที่นั่ง</small><svg className="counter-table-status-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{table.status === "ว่าง" || table.status === "เสิร์ฟครบแล้ว" ? <><circle cx="12" cy="12" r="9" /><path d="m8 12 3 3 5-6" /></> : table.status === "ขอเช็กบิล" ? <><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3Z" /><path d="M9 8h6m-6 4h6" /></> : table.status === "มีลูกค้า" ? <><circle cx="12" cy="8" r="3" /><path d="M5 21v-3a7 7 0 0 1 14 0v3" /></> : <><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></>}</svg></div>
+                <span className="pos-table-amount">{table.totalSatang ? formatBaht(table.totalSatang) : table.hasOpenSession ? "ยังไม่มีรายการ" : "เปิดโต๊ะ"}</span>
                 {table.updatedAtLabel ? <em>{table.updatedAtLabel}</em> : null}
               </button>
             ))}
@@ -341,7 +342,7 @@ export function CounterPosLiveClient({
           {!visibleTables.length ? <div className="pos-table-empty"><PosIcon name="search" /><h3>ไม่พบโต๊ะที่ค้นหา</h3><p>ลองเปลี่ยนคำค้นหรือเลือกสถานะอื่น</p><button type="button" className="secondary-button" onClick={() => { setSearch(""); setFilter("ทั้งหมด"); }}>แสดงโต๊ะทั้งหมด</button></div> : null}
         </section>
 
-        <aside className="pos-order-panel" data-table-state={selectedTable.status} aria-label={`รายละเอียด ${selectedTable.name}`}>
+        <aside className={`pos-order-panel${selectedTable.bills.length === 0 ? " counter-before-bill" : ""}`} data-table-state={selectedTable.status} aria-label={`รายละเอียด ${selectedTable.name}`}>
           <div className="panel-heading">
             <div>
               <p className="eyebrow">รายละเอียดโต๊ะ</p>
@@ -374,9 +375,9 @@ export function CounterPosLiveClient({
                     </button>
                     <div className="counter-active-qr-details">
                       <p>QR สั่งอาหารโต๊ะ {selectedTable.name}</p>
-                      <button className="secondary-button" onClick={() => { if (selectedSessionId) showQr(selectedSessionId, selectedTable.id, selectedTable.name, selectedQrImage); }} type="button">ขยาย QR</button>
+                      <button className="secondary-button" onClick={() => { if (selectedSessionId) showQr(selectedSessionId, selectedTable.id, selectedTable.name, selectedQrImage); }} type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M21 16v5h-5M8 21H3v-5M3 3l6 6M21 3l-6 6M21 21l-6-6M3 21l6-6" /></svg>ขยาย QR</button>
                       <button className="primary-button" disabled={!selectedSessionId || isQrPrinting} onClick={() => { if (selectedSessionId) printQr(selectedTable.id, selectedSessionId); }} type="button">
-                        {isQrPrinting ? "กำลังส่งพิมพ์…" : "พิมพ์ QR"}
+                        <PrinterIcon />{isQrPrinting ? "กำลังส่งพิมพ์…" : "พิมพ์ QR"}
                       </button>
                     </div>
                   </div>
@@ -387,7 +388,7 @@ export function CounterPosLiveClient({
                       <button className="secondary-button" disabled={isQrPending} onClick={() => loadQr(selectedTable.id, selectedSessionId)} type="button">ลองโหลด QR อีกครั้ง</button>
                     ) : null}
                     <button className="primary-button" disabled={!selectedSessionId || isQrPrinting} onClick={() => { if (selectedSessionId) printQr(selectedTable.id, selectedSessionId); }} type="button">
-                      {isQrPrinting ? "กำลังส่งพิมพ์…" : "พิมพ์ QR"}
+                      <PrinterIcon />{isQrPrinting ? "กำลังส่งพิมพ์…" : "พิมพ์ QR"}
                     </button>
                   </div>
                 )}
@@ -411,7 +412,7 @@ export function CounterPosLiveClient({
                 </div>
               ) : <div className="empty-order pos-empty-items"><PosIcon name={selectedTable.status === "กำลังสั่งอาหาร" ? "food" : "receipt"} /><p>{selectedTable.status === "กำลังสั่งอาหาร" ? "ลูกค้ากำลังเลือกเมนู" : "ยังไม่มีรายการอาหาร"}</p><small>รอลูกค้าสแกน QR สั่งอาหาร<br />หรือกด “เพิ่มรายการ” เพื่อสั่งแทนลูกค้า</small></div>}
 
-              <div className="pos-order-quick-action"><div><span>ยอดรายการอาหาร</span><strong>{formatBaht(selectedTable.totalSatang)}</strong></div>{selectedTable.status !== "ขอเช็กบิล" ? <Link className="primary-button" href={`/pos/${branchId}/add-items/${selectedTable.id}`}><span aria-hidden="true">+</span> เพิ่มรายการ</Link> : <span className="pos-check-note">รอชำระเงิน</span>}</div>
+
 
               {selectedTable.hasOpenSession ? <CounterBillingControls branchId={branchId} canReceivePayments={canReceivePayments} canSplitBills={canSplitBills} canDiscountBills={canDiscountBills} canCancelOrders={canCancelOrders} canVoidBills={canVoidBills} canManageTables={canManageTables} canConfigurePayments={canConfigurePayments} hasOpenCashShift={hasOpenCashShift} paymentMethods={paymentMethods} table={selectedTable} tables={tables} /> : null}
             </>

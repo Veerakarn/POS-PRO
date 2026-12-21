@@ -16,6 +16,7 @@ export function useWorkspaceNavigation() {
 }
 
 export function WorkspaceNavigation({ children }: { children: ReactNode }) {
+  const isHome = usePathname() === "/";
   const [menuOpen, setMenuOpen] = useState<boolean | null>(null);
   const subscribe = useCallback((notify: () => void) => {
     const media = window.matchMedia(desktopNavigationQuery);
@@ -24,9 +25,30 @@ export function WorkspaceNavigation({ children }: { children: ReactNode }) {
     return () => media.removeEventListener("change", update);
   }, []);
   const desktop = useSyncExternalStore(subscribe, desktopSnapshot, serverDesktopSnapshot);
-  const open = menuOpen ?? desktop;
+  const open = menuOpen ?? (isHome ? false : desktop);
   const setOpen = (value: boolean) => setMenuOpen(value);
   const frame = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    let saved: { x: number; y: number; position: string; top: string; left: string; width: string } | null = null;
+    const restore = () => {
+      if (!saved) return;
+      const previous = saved;
+      saved = null;
+      Object.assign(document.body.style, { position: previous.position, top: previous.top, left: previous.left, width: previous.width });
+      window.scrollTo({ left: previous.x, top: previous.y, behavior: "instant" });
+    };
+    const update = () => {
+      if (!document.querySelector('dialog:modal, [role="dialog"][aria-modal="true"]')) { restore(); return; }
+      if (saved) return;
+      const style = document.body.style;
+      saved = { x: window.scrollX, y: window.scrollY, position: style.position, top: style.top, left: style.left, width: style.width };
+      Object.assign(style, { position: "fixed", top: `-${saved.y}px`, left: `-${saved.x}px`, width: "100%" });
+    };
+    const observer = new MutationObserver(update);
+    observer.observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ["open", "aria-modal"] });
+    update();
+    return () => { observer.disconnect(); restore(); };
+  }, []);
   useEffect(() => {
     if (!open || desktop) return;
     function closeOnEscape(event: KeyboardEvent) {
@@ -70,12 +92,12 @@ export function WorkspaceHeaderBrand({ organizationName, branchName }: { organiz
     ["/dashboard", "ภาพรวมร้าน"], ["/reports", "รายงานร้าน"], ["/audit", "ประวัติการใช้งานระบบ"],
     ["/pos", "เคาน์เตอร์"], ["/kitchen", "ครัวและบาร์"], ["/bar", "ครัวและบาร์"], ["/requests", "คำขอจากโต๊ะ"],
     ["/shifts", "กะและการชำระ"], ["/sales", "รายการขายและคืนเงิน"], ["/inventory/recipes", "สูตรอาหารและต้นทุน"],
-    ["/inventory", "วัตถุดิบและสต็อก"], ["/settings/tables", "โต๊ะและคิวอาร์โค้ด"], ["/settings/menu", "หมวดหมู่และเมนู"],
+    ["/inventory", "วัตถุดิบและสต็อก"], ["/settings/tables", "โต๊ะและ QR"], ["/settings/menu", "หมวดหมู่และเมนู"],
     ["/settings/promotions", "โปรโมชั่น"], ["/settings/members", "สมาชิกและสะสมแต้ม"], ["/settings/tax", "ภาษีและใบกำกับภาษี"],
     ["/settings/stations", "จุดผลิตและเส้นทางเมนู"], ["/settings/printers", "เครื่องพิมพ์และคิวงาน"],
     ["/settings/branches", "จัดการสาขา"], ["/settings/staff", "พนักงานและสิทธิ์"], ["/settings/readiness", "ความพร้อมของร้าน"],
   ];
-  const title = pages.find(([path]) => pathname === path || pathname.startsWith(`${path}/`))?.[1] ?? "พื้นที่ทำงาน";
+  const title = pathname === "/" ? "หน้าหลัก" : pages.find(([path]) => pathname === path || pathname.startsWith(`${path}/`))?.[1] ?? "พื้นที่ทำงาน";
   return <div className="workspace-header-brand" title={`${organizationName} · ${branchName}`}>
     <button className="workspace-menu-toggle" aria-controls="app-sidebar-nav" aria-expanded={open} aria-label={open ? "ปิดเมนูหลัก" : "เปิดเมนูหลัก"} onClick={() => setOpen(!open)} type="button"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"><path d="M3 6h18M3 12h18M3 18h18" /></svg></button>
     {/* eslint-disable-next-line @next/next/no-img-element */}

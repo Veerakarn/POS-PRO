@@ -1,0 +1,153 @@
+.shifts-reference .shift-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 24px; }
+.shifts-reference .shift-toolbar .branch-switcher { margin: 0; display: flex; flex-wrap: wrap; }
+.shifts-reference .shift-toolbar > a { min-height: 38px; padding: 8px 20px; border-radius: 8px; background: white; font-size: var(--ui-font-body); font-weight: var(--ui-weight-medium); }
+.shifts-reference .shift-panel { padding: 24px; }
+.shifts-reference .method-row { min-height: 48px; padding: 8px 12px; }
+.shift-method-name { display: flex; align-items: center; gap: 12px; min-width: 0; color: #17533f; }
+.shift-method-name svg { flex-shrink: 0; }
+.shift-method-name strong { color: #17211d; }
+.shifts-reference .method-toggle { flex-shrink: 0; }
+.shifts-reference .method-toggle > .payment-method-switch { position: relative; width: 58px; min-height: 26px; padding: 4px 25px 4px 8px; border: 0; border-radius: 20px; background: #e3eae6; color: #62786c; font-size: var(--ui-font-caption); font-weight: var(--ui-weight-semibold); cursor: pointer; }
+.shifts-reference .payment-method-switch::after { content: ""; position: absolute; width: 19px; height: 19px; top: 3.5px; left: 4px; border-radius: 50%; background: white; transition: transform 180ms ease; }
+.shifts-reference .method-toggle > .payment-method-switch.is-active { background: #17644d; color: white; }
+.shifts-reference .payment-method-switch.is-active::after { transform: translateX(31px); }
+.shifts-reference .method-toggle > .payment-method-switch.is-inactive { padding: 4px 8px 4px 25px; }
+.shifts-reference .method-details { margin-top: 10px; border: 0; padding: 0; }
+.shifts-reference .method-details > summary { list-style: none; text-align: center; border: 1px solid #e2e8e4; border-radius: 7px; padding: 8px; color: #17533f; font-size: var(--ui-font-body); font-weight: var(--ui-weight-medium); cursor: pointer; }
+.shifts-reference .method-details > summary::-webkit-details-marker { display: none; }
+.shifts-reference .shift-cash-input { display: flex; overflow: hidden; border: 1px solid #dfe5e1; border-radius: 9px; background: #fafcfb; }
+.shift-cash-input > b { display: grid; place-items: center; width: 38px; flex-shrink: 0; background: #dfefe5; color: #17533f; font-size: 18px; font-weight: var(--ui-weight-semibold); }
+.shifts-reference .shift-cash-input input { width: 100%; min-width: 0; text-align: right; border: 0; border-radius: 0; font-size: 18px; }
+.shifts-reference .shift-history { padding: 22px; background: white; border: 1px solid #e5eae6; border-radius: 18px; }
+.shifts-reference .printer-job-table { width: 100%; }
+.shifts-reference .printer-job-table thead { background: #eff5f1; color: #17533f; }
+.shifts-reference .printer-job-table th { font-size: var(--ui-font-caption); font-weight: var(--ui-weight-semibold); }
+.shifts-reference .printer-job-table td { font-size: 13px; }
+.shifts-reference .shift-balanced { color: #499c7b; font-weight: var(--ui-weight-semibold); }
+.shifts-reference .shift-difference { color: #f33f43; font-weight: var(--ui-weight-semibold); }
+@media (max-width: 760px) { .shifts-reference .shift-toolbar { flex-wrap: wrap; } }
+.shifts-reference .method-toggle > .payment-method-switch::before {
+  content: none;
+}
+.shifts-reference .method-toggle > .payment-method-switch.is-active::after {
+  left: auto;
+  right: 4px;
+  transform: none;
+}
+.app-shell .shifts-reference .method-details > summary {
+  font-size: var(--ui-font-label);
+}
+.app-shell .shifts-reference .shift-form > button.primary-button,
+.app-shell .shifts-reference .shift-form > button.danger-button {
+  font-size: var(--ui-font-label);
+  font-weight: var(--ui-weight-medium);
+}
+.app-shell .shifts-reference .shift-panel > h2,
+.app-shell .shifts-reference .shift-history h2 {
+  font-size: var(--ui-font-heading);
+}
+.app-shell .shifts-reference .shift-history .printer-job-table tbody td {
+  font-size: var(--ui-font-body);
+}
+.app-shell .shifts-reference .shift-history .printer-job-table th:nth-child(n+4),
+.app-shell .shifts-reference .shift-history .printer-job-table td:nth-child(n+4) {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.app-shell .shifts-reference .method-toggle > .payment-method-switch {
+  transition: background-color 200ms ease, color 200ms ease;
+}
+.app-shell .shifts-reference .method-toggle > .payment-method-switch::after {
+  left: 4px;
+  right: auto;
+  transform: translateX(0);
+  transition: transform 200ms ease;
+}
+.app-shell .shifts-reference .method-toggle > .payment-method-switch.is-active::after {
+  left: 4px;
+  right: auto;
+  transform: translateX(31px);
+}
+.app-shell .shifts-reference .method-row {
+  transition: background-color 200ms ease, opacity 200ms ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  .app-shell .shifts-reference .method-toggle > .payment-method-switch,
+  .app-shell .shifts-reference .method-toggle > .payment-method-switch::after,
+  .app-shell .shifts-reference .method-row { transition: none; }
+}
+.app-shell .shifts-reference .shift-toolbar > a.secondary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.app-shell .shifts-reference .shift-grid {
+  align-items: stretch;
+}
+.app-shell .shifts-reference .shift-grid > .shift-panel {
+  align-self: stretch;
+  height: auto;
+  min-height: 100%;
+}
+.app-shell .shifts-reference .shift-grid > .shift-panel:has(.method-list) {
+  display: flex;
+  flex-direction: column;
+}
+.app-shell .shifts-reference .shift-grid > .shift-panel:has(.method-list) > .method-details {
+  margin-top: auto;
+  position: relative;
+  top: 0;
+}
+.app-shell .shifts-reference .shift-grid > .shift-panel:has(.method-list) > .method-list {
+  margin-bottom: 16px;
+}
+.app-shell .shifts-reference .shift-grid > .shift-panel:first-child {
+  display: flex;
+  flex-direction: column;
+}
+.app-shell .shifts-reference .shift-grid > .shift-panel:first-child > .shift-form {
+  flex: 1;
+  align-content: start;
+  display: flex;
+  flex-direction: column;
+}
+.app-shell .shifts-reference .shift-grid > .shift-panel:first-child > .shift-form > button {
+  margin-top: auto;
+}
+.app-shell .shifts-reference .shift-history .printer-job-table-wrap,
+.app-shell .shifts-reference .shift-history .printer-job-table {
+  border: 0;
+  box-shadow: none;
+}
+.app-shell .shifts-reference .shift-history .printer-job-table-wrap {
+  border-radius: 0;
+}
+.app-shell .shifts-reference .shift-history .printer-job-table th:first-child {
+  border-radius: 12px 0 0 0;
+}
+.app-shell .shifts-reference .shift-history .printer-job-table th:last-child {
+  border-radius: 0 12px 0 0;
+}
+.app-shell .shifts-reference .shift-employee {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+.app-shell .shifts-reference .shift-employee-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #e7e7e7;
+  color: #a3a3a3;
+}
+.app-shell .shifts-reference .shift-history .printer-job-table th,
+.app-shell .shifts-reference .shift-history .printer-job-table td {
+  vertical-align: middle;
+}
+.app-shell .shifts-reference .shift-employee {
+  vertical-align: middle;
+}

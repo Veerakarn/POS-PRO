@@ -1,3 +1,5 @@
+import { BranchActionsMenu } from "@/components/branch-actions-menu";
+import { PrinterIcon } from "@/components/printer-icon";
 import { redirect } from "next/navigation";
 import { connection } from "next/server";
 
@@ -17,7 +19,7 @@ export default async function BranchesPage({ searchParams }: { searchParams: Pro
     select: {
       name: true,
       branches: {
-        orderBy: { createdAt: "asc" },
+        orderBy: [{ isActive: "desc" }, { createdAt: "asc" }],
         select: {
           id: true,
           name: true,
@@ -40,13 +42,13 @@ export default async function BranchesPage({ searchParams }: { searchParams: Pro
 
   if (!organization) redirect("/setup");
   const query = (await searchParams).q?.trim().slice(0,100) ?? "";
-  const visibleBranches = organization.branches.filter(branch => `${branch.name} ${branch.code}`.toLocaleLowerCase().includes(query.toLocaleLowerCase()));
+  const visibleBranches = [...organization.branches].sort((a, b) => Number(b.isActive) - Number(a.isActive)).filter(branch => `${branch.name} ${branch.code}`.toLocaleLowerCase().includes(query.toLocaleLowerCase()));
   const primaryBranch = organization.branches[0];
 
   return (
     <AppShell branchName={primaryBranch?.name} organizationName={organization.name} userName={user.displayName}>
       <main className="branch-page branches-management-page branches-reference">
-        <header className="dashboard-header">
+        <header className="dashboard-header"><div className="branch-overview-title"><h2>สาขาทั้งหมด</h2><span>{organization.branches.length} สาขา</span></div>
           <div>
             <p className="eyebrow">สาขาทั้งหมด</p>
             <h1>จัดการสาขา</h1>
@@ -56,9 +58,7 @@ export default async function BranchesPage({ searchParams }: { searchParams: Pro
         </header>
         <section className="branch-layout">
           <article className="branch-panel">
-            <div className="panel-heading">
-              <div><p className="eyebrow">สาขาในระบบ</p><h2>{organization.branches.length} สาขา</h2></div>
-            </div>
+            
             <div className="branch-list">
               {visibleBranches.map((branch) => (
                 <article className={`branch-item${branch.isActive ? "" : " branch-disabled"}`} key={branch.id}>
@@ -67,16 +67,12 @@ export default async function BranchesPage({ searchParams }: { searchParams: Pro
                     <p>{branch.code} · {branch.timezone} · {branch.currency}</p>
                   </div>
                   <div className="branch-item-actions"><span className={`branch-activity-status ${branch.isActive ? "active" : "inactive"}`}>{branch.isActive ? "เปิดใช้งาน" : "ปิดใช้งาน"}</span>
-<details className="branch-actions-menu"><summary aria-label={`จัดการสาขา ${branch.name}`}>⋯</summary><div className="branch-management-actions"><MenuDialog title="แก้ไขสาขา"><BranchForm branch={branch} /></MenuDialog><BranchStatusButton id={branch.id} name={branch.name} active={branch.isActive} /></div>
-                    <div className="branch-counts" aria-label={`สถานะ ${branch.name}`}>
-                      <span>{branch._count.tables} โต๊ะ</span>
-                      <span>{branch._count.stations} จุดผลิต</span>
-                      <span>{branch._count.printers} เครื่องพิมพ์</span>
-                    </div>
+<BranchActionsMenu name={branch.name}><div className="branch-management-actions"><MenuDialog title="แก้ไขสาขา" trigger={<><PrinterIcon kind="pen" />แก้ไขสาขา</>}><BranchForm branch={branch} /></MenuDialog><BranchStatusButton id={branch.id} name={branch.name} active={branch.isActive} /></div>
+
                     {organization.branches.length > 1
                       ? <BranchDeleteButton branchId={branch.id} branchName={branch.name} />
                       : <small className="branch-delete-message">ต้องมีอย่างน้อย 1 สาขา</small>}
-                  </details></div>
+                  </BranchActionsMenu></div>
                 </article>
               ))}
             </div>

@@ -1,0 +1,427 @@
+.inventory-reference .inventory-toolbar { display: flex; flex-direction: row-reverse; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 22px; }
+.inventory-reference .inventory-toolbar .dashboard-header { margin: 0; }
+.inventory-reference .inventory-toolbar .dashboard-header > div:first-child { display: none; }
+.inventory-reference .inventory-toolbar .branch-switcher { margin: 0; }
+.inventory-reference .inventory-toolbar .inventory-actions > a { color: #17533f; background: white; border: 1px solid #dde6e0; box-shadow: none; }
+.inventory-reference .inventory-metrics article { position: relative; padding: 22px; min-height: 140px; }
+.inventory-metric-icon { position: absolute; right: 18px; top: 16px; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: #cbefe3; color: #17533f; }
+.inventory-metric-icon.low { background: #ffe0e2; color: #f43f43; }
+.inventory-metric-icon.value { background: #c9f8ef; color: #08786d; }
+.inventory-reference .inventory-metrics article > span:not(.inventory-metric-icon) { padding-right: 40px; font-size: 18px; font-weight: var(--ui-weight-semibold); }
+.inventory-reference .inventory-metrics article > strong { font-size: 34px; }
+.inventory-reference .inventory-metrics small { font-size: var(--ui-font-caption); color: #89948d; }
+.inventory-reference .configuration-notice { padding: 8px 12px; font-size: var(--ui-font-caption); line-height: 1.6; }
+.inventory-reference .inventory-section-heading { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
+.inventory-reference .inventory-section-heading h2 { margin: 0 auto 0 0; font-size: var(--ui-font-heading); font-weight: var(--ui-weight-semibold); }
+.inventory-reference .inventory-section-heading .inventory-search { display: flex; flex: 0 1 300px; gap: 6px; margin: 0; }
+.inventory-reference .inventory-search input:not([type=hidden]) { width: 100%; min-width: 0; min-height: 36px; font-size: 13px; background: #f7f8f7; }
+.inventory-reference .inventory-search button { min-height: 36px; padding: 5px 10px; font-size: var(--ui-font-caption); box-shadow: none; }
+.inventory-reference .inventory-section-heading .inventory-actions { gap: 8px; }
+.inventory-reference .ingredient-list { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 16px; }
+.inventory-reference .ingredient-card { position: relative; min-height: 110px; padding: 16px; border: 1px solid #e5e9e6; border-radius: 9px; box-shadow: 0 2px 8px #173b2112; }
+.inventory-reference .ingredient-heading { display: flex; flex-direction: column; align-items: flex-start; gap: 5px; padding: 0; border: 0; }
+.inventory-reference .ingredient-heading h3 { margin: 0; padding-right: 85px; font-size: var(--ui-font-body); font-weight: var(--ui-weight-semibold); }
+.inventory-reference .ingredient-heading > small { font-size: var(--ui-font-caption); font-weight: var(--ui-weight-regular); color: #8a948d; line-height: 1.5; }
+.inventory-reference .stock-quantity { display: flex; flex-direction: row; align-items: center; gap: 4px; color: #17533f; }
+.inventory-reference .stock-quantity strong,.inventory-reference .stock-quantity span { font-size: var(--ui-font-body); }
+.inventory-reference .ingredient-low .stock-quantity { color: #f43f43; }
+.inventory-reference .ingredient-status { position: absolute; top: 14px; right: 40px; padding: 2px 6px; border-radius: 4px; background: #d2efe2; color: #39856a; font-size: var(--ui-font-caption); }
+.inventory-reference .ingredient-low .ingredient-status { background: #ffdcde; color: #f43f43; }
+.inventory-reference .ingredient-card > details { position: absolute; top: 10px; right: 12px; border: 0; padding: 0; margin: 0; }
+.inventory-reference .ingredient-card > details > summary { list-style: none; color: #9ba69f; cursor: pointer; }
+.inventory-reference .ingredient-card > details > summary::-webkit-details-marker { display: none; }
+.inventory-reference .ingredient-settings { position: absolute; right: 0; top: 26px; z-index: 5; min-width: 160px; background: white; padding: 10px; border: 1px solid #e0e8e2; border-radius: 9px; box-shadow: 0 5px 15px #173b2120; }
+.inventory-reference .inventory-history { margin-top: 24px; }
+.inventory-reference .inventory-table thead { background: #eff5f1; color: #17533f; }
+.inventory-reference .inventory-table th { font-size: var(--ui-font-caption); font-weight: var(--ui-weight-semibold); }
+.inventory-reference .inventory-table td { font-size: 13px; }
+.inventory-reference .stock-out { color: #f43f43; }
+.inventory-reference .stock-in { color: #17533f; }
+@media (max-width: 1100px) { .inventory-reference .ingredient-list { grid-template-columns: repeat(2,minmax(0,1fr)); } .inventory-reference .inventory-toolbar { flex-wrap: wrap; } }
+@media (max-width: 600px) { .inventory-reference .ingredient-list { grid-template-columns: 1fr; } .inventory-reference .inventory-section-heading .inventory-search { flex-basis: 100%; } }
+/* Branch selection uses compact rounded rectangles. */
+.inventory-reference .inventory-toolbar .branch-switcher { display: flex; gap: 8px; }
+.inventory-reference .inventory-toolbar .branch-switcher > .filter-button { display: inline-flex; align-items: center; justify-content: center; min-height: 34px; padding: 6px 16px; border: 1px solid #dce6df; border-radius: 7px; background: #fff; color: #17533f; font-size: var(--ui-font-body); font-weight: var(--ui-weight-semibold); box-shadow: none; }
+.inventory-reference .inventory-toolbar .branch-switcher > .filter-button.active { color: #fff; background: #17533f; border-color: #17533f; }
+.app-shell .inventory-reference .inventory-actions > button,
+.app-shell .inventory-reference .inventory-actions > a,
+.app-shell .inventory-reference .inventory-search button {
+  font-size: var(--ui-font-label);
+  font-weight: var(--ui-weight-medium);
+}
+.app-shell .inventory-reference .inventory-metrics article > span:not(.inventory-metric-icon),
+.app-shell .inventory-reference .inventory-section-heading h2,
+.app-shell .inventory-reference .inventory-history h2 {
+  font-size: var(--ui-font-heading);
+  font-weight: var(--ui-weight-medium);
+}
+.app-shell .inventory-reference .inventory-metrics small {
+  font-size: var(--ui-font-body);
+  font-weight: var(--ui-weight-regular);
+}
+.app-shell .inventory-reference .ingredient-heading small,
+.app-shell .inventory-reference .ingredient-status,
+.app-shell .inventory-reference .ingredient-settings button,
+.app-shell .inventory-reference .inventory-table small,
+.app-shell .inventory-reference .stock-quantity small {
+  font-size: var(--ui-font-caption);
+}
+.app-shell .inventory-reference .inventory-table {
+  table-layout: fixed;
+  width: 100%;
+}
+.app-shell .inventory-reference .inventory-table th,
+.app-shell .inventory-reference .inventory-table td {
+  width: 16.6667%;
+  padding: 12px;
+  overflow-wrap: anywhere;
+  vertical-align: middle;
+}
+.app-shell .inventory-reference .inventory-table th:nth-child(n+4),
+.app-shell .inventory-reference .inventory-table td:nth-child(n+4) {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.inventory-form-dialog small,
+.inventory-form-dialog > p { font-size: var(--ui-font-caption); }
+.app-shell .inventory-reference .inventory-metrics .inventory-metric-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  line-height: 1;
+}
+.app-shell .inventory-reference .inventory-metric-icon svg {
+  display: block;
+  position: static;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  flex-shrink: 0;
+}
+.app-shell .inventory-reference .inventory-section-heading {
+  margin-bottom: 10px;
+}
+.app-shell .inventory-reference .ingredient-card {
+  min-height: 0;
+  padding: 12px 14px;
+}
+.app-shell .inventory-reference .ingredient-heading {
+  gap: 3px;
+}
+.app-shell .inventory-reference .ingredient-heading h3 {
+  margin-bottom: 2px;
+}
+.app-shell .inventory-reference .ingredient-heading small {
+  margin: 0;
+  line-height: 1.5;
+}
+.app-shell .inventory-reference .inventory-metrics { gap: 20px; margin-bottom: 20px; }
+.app-shell .inventory-reference .inventory-metrics article { min-height: 0; padding: 20px; border-radius: 14px; }
+.app-shell .inventory-reference .inventory-metrics article > strong { margin: 4px 0; line-height: 1.3; }
+.app-shell .inventory-reference > .configuration-notice { display: none; }
+.app-shell .inventory-reference .inventory-panel { padding: 22px 26px; border-radius: 16px; box-shadow: none; }
+.app-shell .inventory-reference .inventory-section-heading { gap: 10px; margin-bottom: 12px; }
+.app-shell .inventory-reference .inventory-section-heading .inventory-search { flex: 0 1 280px; }
+.app-shell .inventory-reference .ingredient-list { gap: 14px 18px; }
+.app-shell .inventory-reference .ingredient-card { border-radius: 8px; padding: 12px 14px; min-height: 90px; }
+.app-shell .inventory-reference .ingredient-heading { gap: 3px; }
+.app-shell .inventory-reference .ingredient-status { top: 12px; right: 36px; }
+.app-shell .inventory-reference .ingredient-card > details { top: 8px; right: 12px; }
+.app-shell .inventory-reference .inventory-history { margin-top: 20px; }
+.app-shell .inventory-reference .inventory-history > h2 { margin-bottom: 2px; }
+.app-shell .inventory-reference .inventory-history > p { margin: 0 0 12px; font-size: var(--ui-font-caption); }
+.app-shell .inventory-reference .inventory-table { border-collapse: separate; border-spacing: 0; }
+.app-shell .inventory-reference .inventory-table th,
+.app-shell .inventory-reference .inventory-table td { width: 14.2857%; padding: 10px 12px; text-align: left; }
+.app-shell .inventory-reference .inventory-table th { white-space: nowrap; background: #eff5f1; }
+.app-shell .inventory-reference .inventory-table th:first-child { border-radius: 7px 0 0 7px; }
+.app-shell .inventory-reference .inventory-table th:last-child { border-radius: 0 7px 7px 0; }
+.app-shell .inventory-reference .inventory-table th:nth-child(n+5),
+.app-shell .inventory-reference .inventory-table td:nth-child(n+5) { text-align: right; }
+@media (max-width: 700px) {
+  .app-shell .inventory-reference .inventory-panel { padding: 16px; }
+  .app-shell .inventory-reference .inventory-table { min-width: 850px; }
+}
+.app-shell .inventory-reference .inventory-history .inventory-export { float: right; display: inline-flex; align-items: center; gap: 8px; font-size: var(--ui-font-label); font-weight: var(--ui-weight-medium); margin-bottom: 10px; }
+.app-shell .inventory-reference .inventory-history .inventory-table-wrap { clear: both; }
+.app-shell .inventory-reference .inventory-layout {
+  margin-bottom: 0;
+}
+.app-shell .inventory-reference .inventory-main-column > .inventory-panel {
+  margin-bottom: 0;
+}
+.app-shell .inventory-reference .inventory-panel.inventory-history {
+  margin-top: 20px;
+}
+.app-shell .inventory-reference .inventory-section-heading,
+.app-shell .inventory-reference .inventory-section-heading .inventory-search,
+.app-shell .inventory-reference .inventory-section-heading .inventory-actions {
+  align-items: center;
+}
+.app-shell .inventory-reference .inventory-section-heading .inventory-search input:not([type="hidden"]),
+.app-shell .inventory-reference .inventory-section-heading .inventory-search button,
+.app-shell .inventory-reference .inventory-section-heading .inventory-actions > button,
+.app-shell .inventory-reference .inventory-section-heading .inventory-actions > a {
+  height: 40px;
+  min-height: 40px;
+  box-sizing: border-box;
+  margin-top: 0;
+  margin-bottom: 0;
+}
+.app-shell .inventory-reference .inventory-section-heading .inventory-actions > button,
+.app-shell .inventory-reference .inventory-section-heading .inventory-actions > a,
+.app-shell .inventory-reference .inventory-section-heading .inventory-search button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 14px;
+  line-height: 1.5;
+}
+.app-shell .inventory-reference .inventory-section-heading .inventory-actions,
+.app-shell .inventory-reference .inventory-section-heading .inventory-search {
+  margin-top: 0;
+  margin-bottom: 0;
+  align-self: center;
+}
+.app-shell .inventory-reference .inventory-toolbar .inventory-actions > button,
+.app-shell .inventory-reference .inventory-toolbar .inventory-actions > a {
+  height: 44px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  padding: 8px 14px;
+}
+.app-shell .inventory-reference .ingredient-card > .ingredient-status {
+  top: 12px;
+  right: 40px;
+  min-height: 22px;
+  line-height: 18px;
+  padding: 2px 6px;
+}
+.app-shell .inventory-reference .ingredient-card > details {
+  top: 12px;
+  right: 12px;
+}
+.app-shell .inventory-reference .ingredient-card > details > summary {
+  position: static;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  line-height: 1;
+  font-size: var(--ui-font-heading);
+}
+.app-shell .inventory-reference .inventory-toolbar .inventory-actions > button,
+.app-shell .inventory-reference .inventory-toolbar .inventory-actions > a { gap: 8px; }
+.app-shell .inventory-reference .inventory-toolbar .inventory-actions svg { flex-shrink: 0; }
+.app-shell .inventory-reference .inventory-section-heading .inventory-actions > button { gap: 8px; }
+.app-shell .inventory-reference .inventory-section-heading .inventory-actions > button svg { flex-shrink: 0; }
+.app-shell .inventory-reference .inventory-metric-icon.low,
+.app-shell .inventory-reference .inventory-metric-icon.low svg {
+  color: #f43f43;
+}
+.report-settings-dialog.ingredient-create-dialog .report-settings-heading h2 { font-size: var(--ui-font-heading); }
+.report-settings-dialog.ingredient-create-dialog .stock-form label,
+.report-settings-dialog.ingredient-create-dialog .stock-form label > span { font-size: var(--ui-font-label); }
+.report-settings-dialog.ingredient-create-dialog .stock-form input,
+.report-settings-dialog.ingredient-create-dialog .stock-form input::placeholder,
+.report-settings-dialog.ingredient-create-dialog .stock-form select { font-size: var(--ui-font-body); font-weight: var(--ui-weight-regular); }
+.report-settings-dialog.ingredient-create-dialog .stock-form button { font-size: var(--ui-font-label); font-weight: var(--ui-weight-medium); }
+.report-settings-dialog.ingredient-create-dialog .stock-form select {
+  appearance: none;
+  padding-right: 44px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23414843' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+  background-size: 18px 18px;
+}
+.report-settings-dialog.inventory-form-dialog .stock-form select {
+  appearance: none;
+  padding-right: 44px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23414843' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+  background-size: 18px 18px;
+}
+.report-settings-dialog.stock-movement-dialog .stock-form label,
+.report-settings-dialog.stock-movement-dialog .stock-form label > span {
+  font-size: var(--ui-font-label);
+}
+.report-settings-dialog.stock-movement-dialog .stock-form input,
+.report-settings-dialog.stock-movement-dialog .stock-form input::placeholder,
+.report-settings-dialog.stock-movement-dialog .stock-form select {
+  font-size: var(--ui-font-body);
+  font-weight: var(--ui-weight-regular);
+}
+.report-settings-dialog.stock-movement-dialog .stock-form button {
+  font-size: var(--ui-font-label);
+  font-weight: var(--ui-weight-medium);
+}
+.report-settings-dialog.stock-movement-dialog .stock-form > button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.app-shell .inventory-reference .inventory-toolbar .inventory-actions > a.primary-button:hover {
+  background: #eff7f1;
+  color: #17533f;
+  border-color: #b8dac5;
+  box-shadow: none;
+}
+.app-shell .inventory-reference .ingredient-settings > button {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+}
+.app-shell .inventory-reference .ingredient-settings > button svg {
+  flex-shrink: 0;
+}
+.app-shell .inventory-reference .ingredient-settings > button.secondary-button {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  width: 100%;
+  padding: 8px 10px;
+}
+.app-shell .inventory-reference .ingredient-settings > button.secondary-button > svg {
+  display: block;
+  visibility: visible;
+  opacity: 1;
+  width: 20px;
+  height: 20px;
+  min-width: 20px;
+  flex: 0 0 20px;
+  color: #16533f;
+  stroke: currentColor;
+}
+.app-shell .inventory-reference .ingredient-settings .stock-form > button {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  width: 100%;
+  padding: 8px 10px;
+}
+.app-shell .inventory-reference .ingredient-settings .stock-form > button svg {
+  display: block;
+  width: 20px;
+  height: 20px;
+  flex: 0 0 20px;
+}
+.app-shell .inventory-reference .ingredient-settings {
+  min-width: 0;
+  width: max-content;
+  padding: 6px;
+  gap: 2px;
+  border-radius: 14px;
+}
+.app-shell .inventory-reference .ingredient-settings > button.secondary-button,
+.app-shell .inventory-reference .ingredient-settings .stock-form > button {
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  font-size: var(--ui-font-body);
+  font-weight: var(--ui-weight-medium);
+  min-height: 34px;
+  padding: 6px 8px;
+  gap: 10px;
+  color: #16533f;
+}
+.app-shell .inventory-reference .ingredient-settings .stock-form > button.danger-button { color: #eb292f; }
+.app-shell .inventory-reference .ingredient-settings > button.secondary-button:hover { background: #eff7f1; }
+.app-shell .inventory-reference .ingredient-settings .stock-form > button.danger-button:hover { background: #fff0f0; }
+.app-shell .inventory-reference .ingredient-settings > .stock-form {
+  margin: 0;
+  padding: 0;
+  gap: 0;
+  min-height: 0;
+}
+.app-shell .inventory-reference .ingredient-settings > .stock-form > .form-success:empty,
+.app-shell .inventory-reference .ingredient-settings > .stock-form > .form-error:empty {
+  display: none;
+}
+.app-shell .inventory-reference .ingredient-settings .stock-form > [aria-live]:empty {
+  display: none;
+}
+.report-settings-dialog.inventory-form-dialog.ingredient-edit-dialog { width: min(600px, calc(100vw - 32px)); padding: 20px; border-radius: 16px; }
+.ingredient-edit-dialog .report-settings-heading { margin-bottom: 12px; padding-bottom: 10px; }
+.ingredient-edit-dialog .report-settings-heading h2 { font-size: var(--ui-font-heading); }
+.report-settings-dialog.ingredient-edit-dialog .stock-form { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+.report-settings-dialog.ingredient-edit-dialog .stock-form label { font-size: var(--ui-font-label); gap: 6px; }
+.report-settings-dialog.ingredient-edit-dialog .stock-form input,
+.report-settings-dialog.ingredient-edit-dialog .stock-form select { font-size: var(--ui-font-body); font-weight: var(--ui-weight-regular); min-height: 40px; }
+.report-settings-dialog.ingredient-edit-dialog .stock-form > small { display: none; }
+.report-settings-dialog.ingredient-edit-dialog .stock-form > [aria-live] { grid-column: 1 / -1; }
+.report-settings-dialog.ingredient-edit-dialog .stock-form > [aria-live]:empty { display: none; }
+.report-settings-dialog.ingredient-edit-dialog .stock-form > button { grid-column: 1 / -1; display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 40px; margin: 0; padding: 8px 14px; border: 0; border-radius: 7px; background: #16533f; color: white; font-size: var(--ui-font-label); font-weight: var(--ui-weight-medium); }
+.report-settings-dialog.ingredient-edit-dialog .report-settings-close { font-size: 28px; }
+@media(max-width:440px) { .report-settings-dialog.ingredient-edit-dialog .stock-form { grid-template-columns: 1fr; } }
+.app-shell .inventory-reference .ingredient-settings .ingredient-edit-dialog .stock-form > button.primary-button,
+.app-shell .inventory-reference .ingredient-settings .ingredient-edit-dialog .stock-form > button.primary-button:hover {
+  display: flex;
+  grid-column: 1 / -1;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 14px;
+  margin: 0;
+  border: 0;
+  border-radius: 7px;
+  background: #16533f;
+  color: #fff;
+  font-size: var(--ui-font-label);
+  font-weight: var(--ui-weight-medium);
+  gap: 8px;
+}
+.app-shell .inventory-reference .ingredient-settings .ingredient-edit-dialog .stock-form > button.primary-button svg {
+  color: #fff;
+  stroke: currentColor;
+}
+.app-shell .inventory-reference .ingredient-settings .inventory-form-dialog .report-settings-close {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  min-width: 36px;
+  min-height: 36px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #17211d;
+}
+.app-shell .inventory-reference .ingredient-settings .inventory-form-dialog .report-settings-close svg {
+  width: 24px;
+  height: 24px;
+  display: block;
+}
+.report-settings-dialog.inventory-form-dialog.stock-threshold-dialog { width: min(400px, calc(100vw - 32px)); padding: 24px; border-radius: 20px; }
+.stock-threshold-dialog .report-settings-heading h2 { font-size: var(--ui-font-heading); }
+.report-settings-dialog.stock-threshold-dialog .stock-form label { font-size: var(--ui-font-label); }
+.report-settings-dialog.stock-threshold-dialog .stock-form input { min-height: 44px; font-size: var(--ui-font-body); font-weight: var(--ui-weight-regular); }
+.app-shell .inventory-reference .ingredient-settings .stock-threshold-dialog .stock-form > button.primary-button,
+.app-shell .inventory-reference .ingredient-settings .stock-threshold-dialog .stock-form > button.primary-button:hover {
+  display: flex; align-items: center; justify-content: center; width: 100%; min-height: 44px; padding: 10px 14px; border: 0; border-radius: 9px; background: #16533f; color: #fff; font-size: var(--ui-font-label); font-weight: var(--ui-weight-medium); gap: 8px;
+}
+.app-shell .inventory-reference .ingredient-settings .stock-threshold-dialog .stock-form > button svg { color: #fff; stroke: currentColor; }
+.stock-threshold-dialog .stock-form > [aria-live]:empty { display: none; }
+.app-shell .inventory-reference .ingredient-settings dialog.app-confirm-dialog > h2 {
+  font-size: var(--ui-font-heading);
+}
+.app-shell .inventory-reference .ingredient-settings dialog.app-confirm-dialog .app-confirm-dialog-actions > button {
+  font-size: var(--ui-font-label);
+  font-weight: var(--ui-weight-medium);
+}
+.app-shell .inventory-reference .inventory-history .inventory-table tbody td,
+.app-shell .inventory-reference .inventory-history .inventory-table tbody td small {
+  font-size: var(--ui-font-body);
+}

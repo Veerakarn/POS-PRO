@@ -3,7 +3,7 @@
 import { useEffect, useId, useRef, useState, useTransition } from "react";
 
 import { requestQrService, submitQrOrder } from "@/app/q/actions";
-import { demoCategories, demoMenu, formatBaht, type MenuItem } from "@/lib/demo-data";
+import { formatBaht } from "@/lib/demo-data";
 import { CustomerOrderProgress } from "@/components/customer-order-progress";
 
 export type OrderingMenuItem = {
@@ -15,7 +15,7 @@ export type OrderingMenuItem = {
   imageUrl: string | null;
 };
 
-type CatalogItem = MenuItem | (OrderingMenuItem & { accent: string; emoji: string });
+type CatalogItem = OrderingMenuItem & { accent: string; emoji: string };
 type CartLine = CatalogItem & { quantity: number };
 
 const menuAccents = ["coral", "orange", "red", "green", "lime", "brown", "amber", "pink", "yellow"];
@@ -36,7 +36,7 @@ type OrderingClientProps = {
   tableName?: string;
   restaurantName?: string;
   branchName?: string;
-  menuItems?: OrderingMenuItem[];
+  menuItems: OrderingMenuItem[];
   orderingContext?: OrderingContext;
 };
 
@@ -73,16 +73,12 @@ function OrderingClientContent({
   const [idempotencyKey, setIdempotencyKey] = useState(createIdempotencyKey);
   const [isSubmitting, startTransition] = useTransition();
   const [isRequestingService, startServiceTransition] = useTransition();
-  const catalog = menuItems === undefined
-    ? demoMenu
-    : menuItems.map((item, index) => ({
+  const catalog = menuItems.map((item, index) => ({
       ...item,
       accent: menuAccents[index % menuAccents.length],
       emoji: "🍽️",
     }));
-  const categories = menuItems === undefined
-    ? demoCategories
-    : ["ทั้งหมด", ...Array.from(new Set(menuItems.map((item) => item.category)))];
+  const categories = ["ทั้งหมด", ...Array.from(new Set(menuItems.map((item) => item.category)))];
 
   useEffect(() => {
     let cancelled = false;
@@ -155,9 +151,7 @@ function OrderingClientContent({
   function submitOrder() {
     if (!cart.length) return;
     if (!orderingContext) {
-      setNotice("รับรายการแล้ว กำลังส่งเข้าครัวและบาร์");
-      setCart([]);
-      dialog.current?.close();
+      setOrderError("กรุณาเปิดผ่าน QR ของโต๊ะเพื่อส่งรายการอาหาร");
       return;
     }
 
@@ -243,7 +237,7 @@ function OrderingClientContent({
         <span className="customer-dialog-icon"><CustomerIcon kind={popup === "service" ? "bell" : "receipt"} /></span>
         <h2 id={titleId}>{popup === "service" ? "ต้องการเรียกพนักงาน?" : popup === "history" ? "ประวัติการสั่งอาหาร" : "ยืนยันรายการอาหาร"}</h2>
         <p>{tableName ?? `โต๊ะ ${tableCode.toUpperCase()}`}</p>
-        {popup === "service" ? <><p className="customer-muted">ยืนยันการเรียกพนักงานมาที่โต๊ะนี้ใช่หรือไม่</p><div className="customer-reasons">{["ขอเช็กบิล", "ขอแก้ว / น้ำแข็ง", "ตามอาหาร", "อื่นๆ"].map((text) => <button type="button" key={text} aria-pressed={reason === text} onClick={() => setReason(text)}>{text}</button>)}</div>{!orderingContext ? <p className="customer-muted">โหมดตัวอย่าง: เปิดผ่าน QR ของโต๊ะเพื่อเรียกพนักงาน</p> : null}</> : popup === "history" ? orderingContext && isPopupOpen ? <CustomerOrderProgress context={{ ...orderingContext, tableCode }} refreshKey={idempotencyKey} /> : <p className="customer-muted">ยังไม่มีประวัติการสั่งอาหารในโหมดตัวอย่าง</p> : <><p className="customer-muted">กรุณาตรวจสอบรายการอาหารก่อนยืนยัน</p><div className="customer-review"><h3>รายการที่จะส่ง</h3>{cart.map((line) => <div key={line.id}><span>{line.quantity}× {line.name}</span><span>{formatBaht(line.priceSatang * line.quantity)}</span><small>เตรียมส่งเข้าครัว</small></div>)}<div className="customer-review-total"><strong>ยอดรวมทั้งหมด {itemCount} รายการ</strong><strong>{formatBaht(total)}</strong></div></div></>}
+        {popup === "service" ? <><p className="customer-muted">ยืนยันการเรียกพนักงานมาที่โต๊ะนี้ใช่หรือไม่</p><div className="customer-reasons">{["ขอเช็กบิล", "ขอแก้ว / น้ำแข็ง", "ตามอาหาร", "อื่นๆ"].map((text) => <button type="button" key={text} aria-pressed={reason === text} onClick={() => setReason(text)}>{text}</button>)}</div>{!orderingContext ? <p className="customer-muted">เปิดผ่าน QR ของโต๊ะเพื่อเรียกพนักงาน</p> : null}</> : popup === "history" ? orderingContext && isPopupOpen ? <CustomerOrderProgress context={{ ...orderingContext, tableCode }} refreshKey={idempotencyKey} /> : <p className="customer-muted">เปิดผ่าน QR ของโต๊ะเพื่อดูประวัติการสั่งอาหาร</p> : <><p className="customer-muted">กรุณาตรวจสอบรายการอาหารก่อนยืนยัน</p><div className="customer-review"><h3>รายการที่จะส่ง</h3>{cart.map((line) => <div key={line.id}><span>{line.quantity}× {line.name}</span><span>{formatBaht(line.priceSatang * line.quantity)}</span><small>เตรียมส่งเข้าครัว</small></div>)}<div className="customer-review-total"><strong>ยอดรวมทั้งหมด {itemCount} รายการ</strong><strong>{formatBaht(total)}</strong></div></div></>}
         {orderError ? <p className="form-error" role="alert">{orderError}</p> : null}
         <div className="customer-dialog-actions"><button className="secondary-button" disabled={isSubmitting || isRequestingService} type="button" onClick={() => dialog.current?.close()}>{popup === "history" ? "ปิดหน้าต่าง" : "ยกเลิก"}</button>{popup !== "history" ? <button className="primary-button" type="button" disabled={popup === "service" ? !orderingContext || isRequestingService : !cart.length || isSubmitting} onClick={() => popup === "service" ? requestService(reason === "ขอเช็กบิล" ? "CHECK_BILL" : "STAFF_CALL") : submitOrder()}>{isSubmitting || isRequestingService ? "กำลังส่ง…" : popup === "service" ? "เรียกพนักงาน" : "ยืนยัน"}</button> : null}</div>
       </dialog>

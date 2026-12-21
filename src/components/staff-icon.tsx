@@ -1,0 +1,5 @@
+export function StaffIcon({ kind }: { kind: "user" | "active" | "inactive" | "role" | "location" | "search" | "plus" }) {
+  return <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    {kind === "user" ? <><circle cx="12" cy="7" r="4" /><path d="M5 21v-2a7 7 0 0 1 14 0v2" /></> : kind === "location" ? <><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z" /><circle cx="12" cy="10" r="2.5" /></> : kind === "search" ? <><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></> : kind === "plus" ? <path d="M12 5v14M5 12h14" /> : kind === "role" ? <><rect x="5" y="3" width="14" height="19" rx="2" /><path d="M9 3V1h6v2M9 17v-2a3 3 0 0 1 6 0v2" /><circle cx="12" cy="9" r="2" /></> : <><circle cx="10" cy="7" r="4" /><path d="M3 21v-3a7 7 0 0 1 11-5" />{kind === "active" ? <><circle cx="18" cy="17" r="4" /><path d="m16 17 1.5 1.5L20 15" /></> : <><circle cx="18" cy="17" r="4" /><path d="m15.2 14.2 5.6 5.6" /></>}</>}
+  </svg>;
+}

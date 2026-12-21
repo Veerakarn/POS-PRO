@@ -1,0 +1,41 @@
+/* Shared UI typography. Page-specific layout and image dimensions stay local. */
+:root {
+  --ui-font-caption: 12px;
+  --ui-font-body: 14px;
+  --ui-font-label: 16px;
+  --ui-font-heading: 20px;
+  --ui-weight-regular: 400;
+  --ui-weight-medium: 500;
+  --ui-weight-semibold: 600;
+}
+
+.app-shell { font-size: var(--ui-font-body); }
+.app-shell :is(h2, .report-settings-heading h2) { font-size: var(--ui-font-heading); font-weight: var(--ui-weight-semibold); }
+.app-shell h3 { font-size: var(--ui-font-label); }
+.app-shell :is(.primary-button, .secondary-button, .danger-button, .filter-button) {
+  font-size: var(--ui-font-label);
+  font-weight: var(--ui-weight-medium);
+}
+.app-shell :is(.primary-button, .secondary-button, .danger-button) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.app-shell :is(input, select, textarea) {
+  font-size: var(--ui-font-body);
+  font-weight: var(--ui-weight-regular);
+}
+.app-shell :is(input, textarea)::placeholder { font-size: var(--ui-font-body); font-weight: var(--ui-weight-regular); }
+.app-shell :is(label > span, fieldset > legend) { font-size: var(--ui-font-label); font-weight: var(--ui-weight-medium); }
+.app-shell small { font-size: var(--ui-font-caption); font-weight: var(--ui-weight-regular); }
+.app-shell :is(button, a) > svg { flex-shrink: 0; vertical-align: middle; }
+.app-shell :is(.table-status, .status-pill, .staff-status-badge, .printer-status) { display: inline-flex; align-items: center; gap: 5px; }
+.app-shell :is(.table-status, .status-pill)::before { align-self: center; vertical-align: middle; }
+.app-shell select {
+  appearance: none;
+  padding-right: 40px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%2337453e' stroke-width='1.5'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+}

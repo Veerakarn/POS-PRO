@@ -1,4 +1,5 @@
 "use client";
+import { SuccessNotice } from "@/components/success-notice";
 
 import { ConfirmSubmitButton } from "@/components/confirm-submit-button";
 import { useActionState, useState, useTransition } from "react";
@@ -11,11 +12,11 @@ const initial: InventoryState = {};
 export function InventoryRefreshButton() {
   const router = useRouter();
   const [pending, startTransition] = useTransition();
-  return <button className="secondary-button" type="button" disabled={pending} onClick={() => startTransition(() => router.refresh())}>{pending ? "กำลังอัปเดต…" : "อัปเดตยอดล่าสุด"}</button>;
+  return <button className="secondary-button" type="button" disabled={pending} onClick={() => startTransition(() => router.refresh())}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M16 16h5v5" /><path d="M21 12a9 9 0 00-9-9 9.75 9.75 0 00-6.74 2.74L3 8" /><path d="M3 12a9 9 0 009 9 9.75 9.75 0 006.74-2.74L21 16" /><path d="M3 3v5h5" /></svg>{pending ? "กำลังอัปเดต…" : "อัปเดตยอดล่าสุด"}</button>;
 }
 
 function Feedback({ state }: { state: InventoryState }) {
-  return <div aria-live="polite">{state.error && <p className="form-error" role="alert">{state.error}</p>}{state.success && <p className="form-success" role="status">{state.success}</p>}</div>;
+  return <div aria-live="polite">{state.error && <p className="form-error" role="alert">{state.error}</p>}{state.success && <SuccessNotice message={state.success} event={state} />}</div>;
 }
 
 export function IngredientForm({ ingredient }: { ingredient?: IngredientOption }) {
@@ -29,7 +30,7 @@ export function IngredientForm({ ingredient }: { ingredient?: IngredientOption }
     {ingredient && <input type="hidden" name="unit" value={ingredient.unit} />}
     <small>1 กก. = 1,000 กรัม · 1 ลิตร = 1,000 มล. · หน่วยหลักเปลี่ยนไม่ได้หลังสร้าง</small>
     <Feedback state={state} />
-    <button type="submit" className="primary-button" disabled={pending}>{pending ? "กำลังบันทึก…" : ingredient ? "บันทึกชื่อ" : "เพิ่มวัตถุดิบ"}</button>
+    <button type="submit" className="primary-button" disabled={pending}>{ingredient ? <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15.2 3a2 2 0 011.4.6l3.8 3.8a2 2 0 01.6 1.4V19a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2z" /><path d="M17 21v-7a1 1 0 00-1-1H8a1 1 0 00-1 1v7M7 3v4a1 1 0 001 1h7" /></svg> : null}{pending ? "กำลังบันทึก…" : ingredient ? "บันทึก" : "เพิ่มวัตถุดิบ"}</button>
   </form>;
 }
 
@@ -37,7 +38,7 @@ export function IngredientToggle({ id, active }: { id: string; active: boolean }
   const [state, action, pending] = useActionState(toggleIngredient, initial);
   return <form action={action} className="stock-form">
     <input type="hidden" name="id" value={id} /><input type="hidden" name="active" value={String(!active)} />
-    <ConfirmSubmitButton className={active ? "danger-button" : "secondary-button"} disabled={pending} title={active ? "ปิดใช้งานวัตถุดิบ" : "เปิดใช้งานวัตถุดิบ"} titleText={active ? "ยืนยันปิดใช้งานวัตถุดิบ" : "ยืนยันเปิดใช้งานวัตถุดิบ"} message={active ? "ยืนยันปิดใช้งานวัตถุดิบนี้ใช่หรือไม่? ประวัติสต็อกยังคงอยู่" : "ยืนยันเปิดใช้งานวัตถุดิบนี้อีกครั้งใช่หรือไม่?"} tone={active ? "danger" : "success"}>{pending ? "กำลังบันทึก…" : active ? "ปิดใช้งาน" : "เปิดใช้งานอีกครั้ง"}</ConfirmSubmitButton>
+    <ConfirmSubmitButton className={active ? "danger-button" : "secondary-button"} disabled={pending} title={active ? "ปิดใช้งานวัตถุดิบ" : "เปิดใช้งานวัตถุดิบ"} titleText={active ? "ยืนยันปิดใช้งานวัตถุดิบ" : "ยืนยันเปิดใช้งานวัตถุดิบ"} message={active ? "ยืนยันปิดใช้งานวัตถุดิบนี้ใช่หรือไม่? ประวัติสต็อกยังคงอยู่" : "ยืนยันเปิดใช้งานวัตถุดิบนี้อีกครั้งใช่หรือไม่?"} tone={active ? "danger" : "success"}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" />{active ? <path d="m5 5 14 14" /> : <path d="m8 12 3 3 5-6" />}</svg>{pending ? "กำลังบันทึก…" : active ? "ปิดใช้งาน" : "เปิดใช้งานอีกครั้ง"}</ConfirmSubmitButton>
     <Feedback state={state} />
   </form>;
 }
@@ -71,16 +72,22 @@ export function StockMovementForm({ branchId, ingredients, requestId }: { branch
     {type === "COUNT" && <small>ระบบจะปรับยอดคงเหลือเป็นจำนวนนี้ ใช้สำหรับตั้งยอดเริ่มต้นหรือแก้ยอดผิด หากยังไม่มีราคาทุน ให้รับเข้าพร้อมต้นทุนก่อน</small>}
     <label>เหตุผล / เอกสารอ้างอิง<input name="reason" maxLength={250} required value={reason} onChange={(event) => setReason(event.target.value)} placeholder={type === "COUNT" ? "เช่น ตรวจนับก่อนเปิดร้าน / แก้ยอดรับเข้า" : "เช่น ใบส่งของ 001 / สินค้าหมดอายุ"} /></label>
     <Feedback state={state} />
-    <button type="submit" className="primary-button" disabled={pending}>{pending ? "กำลังบันทึก…" : "บันทึกสต็อก"}</button>
+    <button type="submit" className="primary-button" disabled={pending}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15.2 3a2 2 0 011.4.6l3.8 3.8a2 2 0 01.6 1.4V19a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2z" /><path d="M17 21v-7a1 1 0 00-1-1H8a1 1 0 00-1 1v7" /><path d="M7 3v4a1 1 0 001 1h7" /></svg>{pending ? "กำลังบันทึก…" : "บันทึกสต็อก"}</button>
   </form>;
 }
 
 export function StockThresholdForm({ branchId, ingredientId, threshold, unit }: { branchId: string; ingredientId: string; threshold: string; unit: string }) {
-  const [state, action, pending] = useActionState(saveStockThreshold, initial);
+  const router = useRouter();
+  const [thresholdValue, setThresholdValue] = useState(threshold);
+  const [state, action, pending] = useActionState(async (previous: InventoryState, form: FormData) => {
+    const result = await saveStockThreshold(previous, form);
+    if (result.success) router.refresh();
+    return result;
+  }, initial);
   return <form action={action} className="stock-form">
     <input type="hidden" name="branchId" value={branchId} /><input type="hidden" name="ingredientId" value={ingredientId} />
-    <label>เตือนเมื่อคงเหลือไม่เกิน ({unit})<input name="threshold" type="number" min="0" max="999999999" step="0.001" defaultValue={threshold} required /></label>
-    <button className="secondary-button" disabled={pending} type="submit">{pending ? "กำลังบันทึก…" : "บันทึกจุดเตือน"}</button><Feedback state={state} />
+    <label>เตือนเมื่อคงเหลือไม่เกิน ({unit})<input name="threshold" type="number" min="0" max="999999999" step="0.001" value={thresholdValue} onChange={event => setThresholdValue(event.target.value)} required /></label>
+    <button className="primary-button" disabled={pending} type="submit"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15.2 3a2 2 0 011.4.6l3.8 3.8a2 2 0 01.6 1.4V19a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2z" /><path d="M17 21v-7a1 1 0 00-1-1H8a1 1 0 00-1 1v7M7 3v4a1 1 0 001 1h7" /></svg>{pending ? "กำลังบันทึก…" : "บันทึก"}</button><Feedback state={state} />
   </form>;
 }
 
@@ -111,9 +118,10 @@ export function RecipeForm({ menuItemId, version, lines, ingredients }: {
       </div>;
     })}
     <div className="inventory-actions">
-      <button type="button" className="secondary-button" disabled={pending || !unused.length || rows.length >= 50} onClick={() => setRows([...rows, { key: crypto.randomUUID(), ingredientId: unused[0].id, quantity: "" }])}>+ เพิ่มวัตถุดิบ</button>
-      <button type="submit" className="primary-button" disabled={pending}>{pending ? "กำลังบันทึก…" : "บันทึกสูตรต่อ 1 ที่"}</button>
+      <button type="button" className="secondary-button" disabled={pending || !unused.length || rows.length >= 50} onClick={() => setRows([...rows, { key: crypto.randomUUID(), ingredientId: unused[0].id, quantity: "" }])}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 22V12M16 17h6M19 14v6" /><path d="M21 10.535V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.729l7 4a2 2 0 002 .001l1.675-.955" /><path d="M3.29 7 12 12l8.71-5" /><path d="m7.5 4.27 8.997 5.148" /></svg>เพิ่มวัตถุดิบ</button>
+      <button type="submit" className="primary-button" disabled={pending}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12.5 21H5a2 2 0 01-2-2V5a2 2 0 012-2h10.2a2 2 0 011.4.6l3.8 3.8a2 2 0 01.6 1.4V12" /><path d="M16 13H8a1 1 0 00-1 1v7M19 22v-6M22 19h-6M7 3v4a1 1 0 001 1h7" /></svg>{pending ? "กำลังบันทึก…" : "บันทึกสูตร"}</button>
     </div>
+
     <Feedback state={state} />
   </form>;
 }

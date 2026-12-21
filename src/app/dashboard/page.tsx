@@ -154,7 +154,7 @@ export default async function DashboardPage() {
   const hasProduction = organization.branches.some((branch) => branch._count.stations > 0 && branch._count.printers > 0);
   const setupCompleted = [true, hasTables, hasMenu, hasProduction].filter(Boolean).length;
   const metrics = [
-    { label: "สาขาที่ดูแล", value: String(organization.branches.length), change: scope.allBranches ? "ทุกสาขาในองค์กร" : "ตามสิทธิ์ที่ได้รับ", href: "#managed-branches" },
+    { label: "สาขาที่ดูแล", value: String(organization.branches.length), change: scope.allBranches ? "ทุกสาขาในองค์กร" : "ตามสิทธิ์ที่ได้รับ", href: userHasPermission(user.roleAssignments, "branch.manage") ? "/settings/branches" : undefined },
 
     { label: "โต๊ะที่ตั้งค่าแล้ว", value: String(tableCount), change: "พร้อมเปิดใช้งานหน้าขาย", href: userHasPermission(user.roleAssignments, "table.manage") ? "/settings/tables" : userHasPermission(user.roleAssignments, "pos.use") ? "/pos" : null },
     { label: "คำขอจากโต๊ะ", value: String(pendingServiceRequests), change: "เรียกพนักงานและเช็กบิล", href: userHasPermission(user.roleAssignments, "service.manage") ? "/requests" : null },
@@ -175,7 +175,7 @@ export default async function DashboardPage() {
         </header>
         <div className="dashboard-sales-layout"><DashboardSalesChart bills={paidBills.map((bill) => ({ date: bill.createdAt.toISOString(), value: (bill.totalSatang - bill.refunds.reduce((sum, refund) => sum + refund.amountSatang, 0)) / 100 }))} /><section className="metric-grid">
           {metrics.map((metric) => {
-            const content = <><p>{metric.label}</p><strong>{metric.value}</strong><span>{metric.change}</span></>;
+            const content = <><span className={`dashboard-metric-icon-frame${metric.label === "คำขอจากโต๊ะ" ? " is-alert" : ""}`} aria-hidden="true">{metric.label === "สาขาที่ดูแล" ? <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M15 21v-5a1 1 0 00-1-1h-4a1 1 0 00-1 1v5" /><path d="M17.774 10.31a1.12 1.12 0 00-1.549 0 2.5 2.5 0 01-3.451 0 1.12 1.12 0 00-1.548 0 2.5 2.5 0 01-3.452 0 1.12 1.12 0 00-1.549 0 2.5 2.5 0 01-3.77-3.248l2.889-4.184A2 2 0 017 2h10a2 2 0 011.653.873l2.895 4.192a2.5 2.5 0 01-3.774 3.244" /><path d="M4 10.95V19a2 2 0 002 2h12a2 2 0 002-2v-8.05" /></svg> : metric.label === "คำขอจากโต๊ะ" ? <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M10.268 21a2 2 0 003.464 0" /><path d="M22 8c0-2.3-.8-4.3-2-6" /><path d="M3.262 15.326A1 1 0 004 17h16a1 1 0 00.74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 006 8c0 4.499-1.411 5.956-2.738 7.326" /><path d="M4 2C2.8 3.7 2 5.7 2 8" /></svg> : metric.label === "โต๊ะที่ตั้งค่าแล้ว" ? <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><rect width="18.5" height="3.5" x="2.75" y="5.75" rx="1.5" /><path d="M5.5 9.25v12m13-12v12m-13-6h13" /></svg> : null}</span><p>{metric.label}</p><strong>{metric.value}</strong><span>{metric.change}</span></>;
             return metric.href ? (
               <Link className="metric-card metric-card-link" href={metric.href} key={metric.label}>{content}</Link>
             ) : (
@@ -184,21 +184,6 @@ export default async function DashboardPage() {
           })}
         </section>
         </div>
-        <details className="dashboard-panel managed-branches-details"><summary>สาขาที่ดูแล</summary><section id="managed-branches" aria-labelledby="managed-branches-title">
-          <h2 id="managed-branches-title">สาขาที่ดูแล</h2>
-          {organization.branches.length ? organization.branches.map((branch) => (
-            <article key={branch.id} className="dashboard-panel">
-              <h3>{branch.name}</h3>
-              <div className="inventory-actions">
-                {userHasPermission(user.roleAssignments, "pos.use", branch.id) ? <Link className="secondary-button" href={`/pos/${branch.id}`}>Counter POS</Link> : null}
-                {userHasPermission(user.roleAssignments, "kitchen.view", branch.id) ? <Link className="secondary-button" href={`/kitchen/${branch.id}`}>ครัวและบาร์</Link> : null}
-                {userHasPermission(user.roleAssignments, "inventory.manage", branch.id) ? <Link className="secondary-button" href={`/inventory?branch=${encodeURIComponent(branch.id)}`}>วัตถุดิบ / ต้นทุน</Link> : null}
-                {userHasPermission(user.roleAssignments, "branch.manage") ? <Link className="secondary-button" href="/settings/branches">จัดการสาขา</Link> : null}
-              </div>
-            </article>
-          )) : <p>ยังไม่มีสาขาที่ได้รับสิทธิ์</p>}
-        </section>
-        </details>
         <section className="dashboard-grid">
           <article className="dashboard-panel setup-progress-panel">
             <div className="panel-heading">
@@ -207,10 +192,10 @@ export default async function DashboardPage() {
             </div>
             <progress max={4} value={setupCompleted} aria-label="ความคืบหน้าการตั้งค่าสาขา" />
             <ol className="setup-checklist">
-              <li className="complete"><span>1</span><div><strong>สร้างร้านและสาขา</strong><small>บันทึกลงฐานข้อมูลกลางแล้ว</small></div></li>
-              <li className={hasTables ? "complete" : undefined}><span>2</span><div><strong>เพิ่มโต๊ะและคิวอาร์โค้ด</strong><small>สร้างรหัสโต๊ะและลิงก์สั่งอาหารของสาขา</small></div></li>
-              <li className={hasMenu ? "complete" : undefined}><span>3</span><div><strong>สร้างหมวดหมู่และเมนู</strong><small>กำหนดราคา เส้นทางครัว และต้นทุน</small></div></li>
-              <li className={hasProduction ? "complete" : undefined}><span>4</span><div><strong>กำหนดจุดผลิตและเครื่องพิมพ์</strong><small>เชื่อมเครื่องพิมพ์ผ่านสายหรือเครือข่าย</small></div></li>
+              <li className="complete"><span aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="m5 12 4 4 10-10" /></svg></span><div><strong>สร้างร้านและสาขา</strong><small>บันทึกลงฐานข้อมูลกลางแล้ว</small></div></li>
+              <li className={hasTables ? "complete" : undefined}><span aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="m5 12 4 4 10-10" /></svg></span><div><strong>เพิ่มโต๊ะและคิวอาร์โค้ด</strong><small>สร้างรหัสโต๊ะและลิงก์สั่งอาหารของสาขา</small></div></li>
+              <li className={hasMenu ? "complete" : undefined}><span aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="m5 12 4 4 10-10" /></svg></span><div><strong>สร้างหมวดหมู่และเมนู</strong><small>กำหนดราคา เส้นทางครัว และต้นทุน</small></div></li>
+              <li className={hasProduction ? "complete" : undefined}><span aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="m5 12 4 4 10-10" /></svg></span><div><strong>กำหนดจุดผลิตและเครื่องพิมพ์</strong><small>เชื่อมเครื่องพิมพ์ผ่านสายหรือเครือข่าย</small></div></li>
             </ol>
           </article>
           <article className="dashboard-panel activity-panel">
@@ -218,7 +203,7 @@ export default async function DashboardPage() {
             <div className="activity-list">
               {activity.length ? activity.map((item) => (
                 <div className="activity-item" key={item.id}>
-                  <span className="activity-dot success" />
+                  <span className="activity-icon-placeholder" aria-hidden="true" />
                   <div><strong>{activityTitle(item.action, item.branch?.name ?? null, item.actor?.displayName ?? null)}</strong><small>{formatActivityTime(item.createdAt)}</small></div>
                 </div>
               )) : <p className="empty-state">ยังไม่มีกิจกรรมในระบบ</p>}
