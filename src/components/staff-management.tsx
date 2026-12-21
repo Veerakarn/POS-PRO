@@ -351,6 +351,14 @@ function StaffCard({
   const isCurrentUser = member.id === currentUserId;
   const isSystemOwner = member.assignments.some((assignment) => assignment.roleIsSystem);
   const protectedAccount = isCurrentUser || isSystemOwner;
+  const displayedRoles = member.assignments.filter((assignment, index, assignments) =>
+    assignments.findIndex(item => item.roleId === assignment.roleId) === index,
+  );
+  const organizationRoles = new Set(member.assignments.filter(assignment => assignment.branchId === null).map(assignment => assignment.roleId));
+  const effectiveScopes = member.assignments.filter(assignment => assignment.branchId === null || !organizationRoles.has(assignment.roleId));
+  const displayedScopes = effectiveScopes.filter((assignment, index, assignments) =>
+    assignments.findIndex(item => item.branchId === assignment.branchId) === index,
+  );
 
   return (
     <article className={`staff-card ${member.isActive ? "is-active" : "is-inactive"}`}>
@@ -371,12 +379,12 @@ function StaffCard({
       </header>
 
       <div className="staff-assignment-chips" aria-label={`บทบาทของ ${member.displayName}`}>
-        {member.assignments.length ? member.assignments.map((assignment) => (
+        {displayedRoles.length ? displayedRoles.map((assignment) => (
           <span className={`staff-role-chip tone-${assignment.roleIsSystem ? "owner" : assignment.roleName.includes("จัดการ") ? "manager" : assignment.roleName.includes("แคชเชียร์") ? "cashier" : assignment.roleName.includes("ครัว") || assignment.roleName.includes("เชฟ") ? "chef" : "other"}`} key={assignment.id}>{assignment.roleName}</span>
         )) : <span className="staff-empty-chip">ยังไม่มีบทบาท</span>}
       </div>
 
-      <div className="staff-branch-scopes">{member.assignments.map(assignment => <span key={assignment.id}><StaffIcon kind="location" />{assignment.branchId === null ? "ทุกสาขา" : assignment.branchName ?? "สาขาที่เลือก"}</span>)}</div>
+      <div className="staff-branch-scopes">{displayedScopes.map(assignment => <span key={assignment.id}><StaffIcon kind="location" />{assignment.branchId === null ? "ทุกสาขา" : assignment.branchName ?? "สาขาที่เลือก"}</span>)}</div>
 
       <details className="staff-card-menu"><summary aria-label={`จัดการพนักงาน ${member.displayName}`}>⋯</summary><div className="staff-card-details">
         <MenuDialog title="แก้ไขข้อมูลพนักงาน" trigger={<><PrinterIcon kind="edit" />แก้ไขข้อมูลพนักงาน</>}>
