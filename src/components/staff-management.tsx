@@ -480,7 +480,7 @@ function RoleStatusForm({ role }: { role: RoleOption }) {
           : "เปิดบทบาทนี้เพื่อให้เลือกมอบหมายแก่พนักงานได้อีกครั้ง"}
       </p>
       <Feedback state={state} />
-      <ConfirmSubmitButton className={role.isActive ? "danger-button" : "secondary-button"} disabled={pending} tone={role.isActive ? "danger" : "success"} title="เปลี่ยนสถานะบทบาท" titleText={role.isActive ? "ยืนยันปิดใช้งานบทบาทและสิทธิ์" : "ยืนยันเปิดใช้งานบทบาทและสิทธิ์"} message={`ยืนยัน${role.isActive ? "ปิด" : "เปิด"}ใช้งานบทบาท “${role.name}” ใช่หรือไม่?`}>
+      <ConfirmSubmitButton dialogClassName="staff-role-confirm-dialog" icon={role.isActive ? <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 7v6M12 17h.01" /></svg> : undefined} className={role.isActive ? "danger-button" : "secondary-button"} disabled={pending} tone={role.isActive ? "danger" : "success"} title="เปลี่ยนสถานะบทบาท" titleText={role.isActive ? "ยืนยันปิดใช้งานบทบาทและสิทธิ์" : "ยืนยันเปิดใช้งานบทบาทและสิทธิ์"} message={`ยืนยัน${role.isActive ? "ปิด" : "เปิด"}ใช้งานบทบาท “${role.name}” ใช่หรือไม่?`}>
         <PrinterIcon kind="power" />{pending ? "กำลังบันทึก…" : role.isActive ? "ปิดใช้งาน" : "เปิดใช้งาน"}
       </ConfirmSubmitButton>
     </form>
@@ -490,7 +490,7 @@ function RoleStatusForm({ role }: { role: RoleOption }) {
 function DeleteRoleForm({ role }: { role: RoleOption }) {
   const [state, action, pending] = useActionState(deleteStaffRole, initialState);
   return <form action={action}><input name="roleId" type="hidden" value={role.id} />
-    <ConfirmSubmitButton className="danger-button compact" disabled={pending} title="ลบบทบาท" titleText="ยืนยันลบบทบาทและสิทธิ์" message={`ยืนยันลบบทบาท “${role.name}” ใช่หรือไม่? ต้องถอดการมอบหมายบทบาททั้งหมดก่อนลบ`}><PrinterIcon kind="delete" />ลบบทบาท</ConfirmSubmitButton>
+    <ConfirmSubmitButton className="danger-button compact" disabled={pending} dialogClassName="staff-role-confirm-dialog" icon={<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 7v6M12 17h.01" /></svg>} title="ลบบทบาท" titleText="ยืนยันลบบทบาทและสิทธิ์" message={`ยืนยันลบบทบาท “${role.name}” ใช่หรือไม่?`}><PrinterIcon kind="delete" />ลบบทบาท</ConfirmSubmitButton>
     <Feedback state={state} />
   </form>;
 }
