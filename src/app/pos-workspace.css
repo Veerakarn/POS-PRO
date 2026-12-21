@@ -608,3 +608,173 @@
 .app-shell .pos-workspace.counter-reference .session-qr-dialog .session-qr-dialog-actions > button:last-child { grid-column: auto; }
 .app-shell .pos-workspace.counter-reference .counter-item-actions > button:disabled,
 .app-shell .pos-workspace.counter-reference .billing-section-heading button:disabled { cursor: not-allowed; opacity: .45; box-shadow: none; }
+.app-shell .pos-workspace.counter-reference .pos-empty-items .counter-empty-items-icon { display: grid; place-items: center; width: 64px; height: 64px; flex: 0 0 64px; margin: 0 0 16px; border-radius: 50%; background: #dceaff; color: #328cf0; }
+.app-shell .pos-workspace.counter-reference .counter-empty-items-icon > svg { width: 28px; height: 28px; margin: 0; }
+.app-shell .pos-workspace.counter-reference .pos-empty-items > p { margin-bottom: 10px; font-size: var(--ui-font-heading); font-weight: var(--ui-weight-semibold); color: #111; }
+.app-shell .pos-workspace.counter-reference .pos-empty-items > small { font-size: var(--ui-font-caption); font-weight: var(--ui-weight-regular); line-height: 1.6; }
+.app-shell .pos-workspace.counter-reference .pos-operation-buttons > button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+.app-shell .pos-workspace.counter-reference .pos-operation-buttons > button > svg { width: 18px; height: 18px; flex: 0 0 18px; }
+.app-shell .pos-workspace.counter-reference .pos-order-panel.counter-before-bill .counter-item-actions { margin-top: auto; padding-top: 16px; }
+.app-shell .pos-workspace.counter-reference .pos-order-panel.counter-before-bill .billing-controls > .billing-footer-summary { margin-top: 0; }
+.app-shell .pos-workspace.counter-reference > .pos-overview { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); grid-auto-rows: 1fr; align-items: stretch; }
+.app-shell .pos-workspace.counter-reference > .pos-overview > div { min-width: 0; min-height: 90px; height: 100%; box-sizing: border-box; }
+@media(max-width:760px) { .app-shell .pos-workspace.counter-reference > .pos-overview { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+.app-shell .pos-workspace.counter-reference .table-card.waiting .table-status,
+.app-shell .pos-workspace.counter-reference .pos-order-panel .status-pill.waiting {
+  background: #fff3cd;
+  color: #c76a00;
+}
+
+/* Keep table actions together immediately above the total for food service states. */
+.app-shell .pos-workspace.counter-reference .pos-order-panel:is([data-table-state="รออาหาร"], [data-table-state="เสิร์ฟแล้ว"], [data-table-state="เสิร์ฟครบแล้ว"]) > .billing-controls {
+  flex: 1;
+}
+.app-shell .pos-workspace.counter-reference .pos-order-panel:is([data-table-state="รออาหาร"], [data-table-state="เสิร์ฟแล้ว"], [data-table-state="เสิร์ฟครบแล้ว"]) > .billing-controls > .counter-item-actions {
+  margin-top: auto;
+  padding-top: 16px;
+}
+.app-shell .pos-workspace.counter-reference .pos-order-panel:is([data-table-state="รออาหาร"], [data-table-state="เสิร์ฟแล้ว"], [data-table-state="เสิร์ฟครบแล้ว"]) > .billing-controls > .pos-operation-buttons {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+.app-shell .pos-workspace.counter-reference .pos-order-panel:is([data-table-state="รออาหาร"], [data-table-state="เสิร์ฟแล้ว"], [data-table-state="เสิร์ฟครบแล้ว"]) > .billing-controls > .billing-footer-summary {
+  margin-top: 0;
+}
+
+.app-shell .pos-workspace.counter-reference .counter-item-actions > .danger-button:only-of-type:last-child {
+  grid-column: 1 / -1;
+}
+.app-shell .pos-workspace.counter-reference .counter-item-actions:has(> a) > .danger-button {
+  grid-column: auto;
+}
+
+/* Split bill typography and compact payment spacing. */
+.app-shell .pos-workspace.counter-reference .pos-order-panel .counter-checkout-card :is(small, .sale-status) {
+  font-size: var(--ui-font-caption);
+}
+.app-shell .pos-workspace.counter-reference .pos-order-panel .counter-checkout-card .counter-void-button {
+  font-size: var(--ui-font-body);
+  font-weight: var(--ui-weight-medium);
+}
+.app-shell .pos-workspace.counter-reference .pos-order-panel .counter-bill-header h4 {
+  font-size: var(--ui-font-body);
+}
+.app-shell .pos-workspace.counter-reference .pos-order-panel .counter-bill-header .sale-status {
+  font-weight: var(--ui-weight-medium);
+}
+.app-shell .pos-workspace.counter-reference .pos-order-panel .counter-bill-lines :is(p, span, b),
+.app-shell .pos-workspace.counter-reference .pos-order-panel .counter-bill-summary :is(span, b) {
+  font-size: var(--ui-font-body);
+}
+.app-shell .pos-workspace.counter-reference .pos-order-panel .counter-bill-summary .remaining,
+.app-shell .pos-workspace.counter-reference .pos-order-panel .counter-bill-summary .remaining b {
+  font-weight: var(--ui-weight-medium);
+}
+.app-shell .pos-workspace.counter-reference .pos-order-panel .counter-checkout-card .payment-form {
+  gap: 12px;
+}
+.app-shell .pos-workspace.counter-reference .pos-order-panel .counter-checkout-card .payment-form > label:not(.payment-select-label) {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  font-size: var(--ui-font-body);
+  font-weight: var(--ui-weight-regular);
+}
+.app-shell .pos-workspace.counter-reference .pos-order-panel .counter-checkout-card .payment-form > label > span,
+.app-shell .pos-workspace.counter-reference .pos-order-panel .counter-checkout-card .payment-form input {
+  font-size: var(--ui-font-body);
+  font-weight: var(--ui-weight-regular);
+}
+.app-shell .pos-workspace.counter-reference .pos-order-panel .counter-checkout-card .payment-form input {
+  min-height: 44px;
+  height: 44px;
+  padding: 10px 12px;
+  margin: 0;
+  box-sizing: border-box;
+}
+.app-shell .pos-workspace.counter-reference .pos-order-panel .counter-checkout-card .counter-checkout-total {
+  margin-top: 4px;
+  padding: 12px 0;
+  font-size: var(--ui-font-body);
+}
+.app-shell .pos-workspace.counter-reference .pos-order-panel .counter-checkout-card .counter-checkout-submit {
+  min-height: 42px;
+  margin: 4px 0 0;
+  font-size: var(--ui-font-label);
+  font-weight: var(--ui-weight-medium);
+}
+.app-shell .pos-workspace.counter-reference .pos-order-panel .counter-checkout-card {
+  min-height: 0;
+}
+.app-shell .pos-workspace.counter-reference .pos-order-panel .counter-checkout-card .counter-bill-header h4 {
+  margin: 0;
+  line-height: 1.5;
+}
+.app-shell .pos-workspace.counter-reference .pos-order-panel .counter-checkout-card .counter-bill-lines {
+  gap: 8px;
+  line-height: 1.5;
+}
+.app-shell .pos-workspace.counter-reference .pos-order-panel .counter-checkout-card .bill-control-grid {
+  flex: 0 0 auto;
+  margin-top: 12px;
+}
+.app-shell .pos-workspace.counter-reference .pos-order-panel .counter-checkout-card .counter-payment-heading {
+  margin: 0;
+}
+.app-shell .pos-workspace.counter-reference .pos-order-panel .counter-checkout-card .counter-checkout-total strong {
+  font-size: var(--ui-font-body);
+  font-weight: var(--ui-weight-medium);
+}
+
+.app-shell .pos-workspace.counter-reference > .pos-overview {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+@media (max-width: 1100px) {
+  .app-shell .pos-workspace.counter-reference > .pos-overview {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 760px) {
+  .app-shell .pos-workspace.counter-reference > .pos-overview {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.pos-operation-dialog:has(.counter-extras-dialog) .pos-operation-dialog-header {
+  margin-bottom: 0;
+  padding-bottom: 12px;
+}
+.pos-operation-dialog .counter-extras-dialog {
+  margin-top: 0;
+}
+.pos-operation-dialog .counter-extras-dialog > section:first-of-type {
+  padding-top: 16px;
+}
+.pos-operation-dialog .counter-extras-dialog .bill-action-form select {
+  font-size: var(--ui-font-body);
+  font-weight: var(--ui-weight-regular);
+}
+
+.app-shell .counter-cancel-table-dialog .pos-operation-dialog-header {
+  border: 0;
+}
+.app-shell .counter-cancel-table-dialog .pos-operation-dialog-header h3 {
+  margin: 0;
+  font-size: var(--ui-font-heading);
+  font-weight: var(--ui-weight-medium);
+}
+.app-shell .counter-cancel-table-dialog > .table-operation-row {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  padding-bottom: 0;
+  border: 0;
+}
+.app-shell .counter-cancel-table-dialog > .table-operation-row > button {
+  width: 100%;
+  min-width: 0;
+  min-height: 40px;
+  margin: 0;
+  box-sizing: border-box;
+  font-size: var(--ui-font-label);
+  font-weight: var(--ui-weight-medium);
+}

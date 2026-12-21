@@ -25,7 +25,7 @@ import type { CounterPaymentOption, CounterTable } from "@/components/counter-po
 type Feedback = { message: string; tone: "success" | "error" };
 type TableOperation = "split" | "cancel" | "move" | "merge" | "cancel-table";
 
-function CounterOperationDialog({ children, onClose, title }: { children: ReactNode; onClose: () => void; title: string }) {
+function CounterOperationDialog({ children, onClose, title, className = "" }: { children: ReactNode; onClose: () => void; title: string; className?: string }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const titleId = useId();
 
@@ -35,7 +35,7 @@ function CounterOperationDialog({ children, onClose, title }: { children: ReactN
   }, []);
 
   return (
-    <dialog aria-labelledby={titleId} className="pos-operation-dialog" onCancel={(event) => { event.preventDefault(); onClose(); }} ref={dialogRef}>
+    <dialog aria-labelledby={titleId} className={`pos-operation-dialog ${className}`} onCancel={(event) => { event.preventDefault(); onClose(); }} ref={dialogRef}>
       <header className="pos-operation-dialog-header">
         <h3 id={titleId}>{title}</h3>
         <button aria-label="ปิดหน้าต่าง" autoFocus className="pos-operation-dialog-close" onClick={onClose} type="button">×</button>
@@ -193,14 +193,14 @@ export function CounterBillingControls({
         <div className="pos-operation-buttons">
           {canSplitBills && availableLines.length ? <button className="secondary-button billing-operation-split" disabled={isPending} onClick={() => { setFeedback(null); setActiveOperation("split"); }} type="button">แยกบิลตามรายการ</button> : null}
           
-          {canManageTables && vacantTargets.length ? <button className="secondary-button" disabled={isPending} onClick={() => { setFeedback(null); setActiveOperation("move"); }} type="button">ย้ายโต๊ะ</button> : null}
-          {canManageTables && activeTargets.length ? <button className="secondary-button" disabled={isPending} onClick={() => { setFeedback(null); setActiveOperation("merge"); }} type="button">รวมโต๊ะ</button> : null}
-          {canCancelOrders && table.sessionId ? <button className="danger-button cancel-table-trigger" type="button" disabled={isPending} onClick={() => { setFeedback(null); setActiveOperation("cancel-table"); }}>ยกเลิกโต๊ะ</button> : null}
+          {canManageTables && vacantTargets.length ? <button className="secondary-button" disabled={isPending} onClick={() => { setFeedback(null); setActiveOperation("move"); }} type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 7h16m-4-4 4 4-4 4M20 17H4m4-4-4 4 4 4" /></svg>ย้ายโต๊ะ</button> : null}
+          {canManageTables && activeTargets.length ? <button className="secondary-button" disabled={isPending} onClick={() => { setFeedback(null); setActiveOperation("merge"); }} type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="3" width="12" height="12" rx="2" /><rect x="9" y="9" width="12" height="12" rx="2" /></svg>รวมโต๊ะ</button> : null}
+          {canCancelOrders && table.sessionId ? <button className="danger-button cancel-table-trigger" type="button" disabled={isPending} onClick={() => { setFeedback(null); setActiveOperation("cancel-table"); }}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="m9 9 6 6M15 9l-6 6" /></svg>ยกเลิกโต๊ะ</button> : null}
         </div>
       ) : null}
 
       
-      {activeOperation === "cancel-table" ? <CounterOperationDialog title="ยืนยันยกเลิกโต๊ะ" onClose={() => setActiveOperation(null)}>
+      {activeOperation === "cancel-table" ? <CounterOperationDialog className="counter-cancel-table-dialog" title="ยืนยันยกเลิกโต๊ะ" onClose={() => setActiveOperation(null)}>
         <p>ยืนยันยกเลิกโต๊ะ “{table.name}” ใช่หรือไม่? รายการอาหารจะถูกยกเลิกและคืนสต็อก</p>
         {feedback ? <p className={`billing-feedback ${feedback.tone}`} role="status">{feedback.message}</p> : null}
         <div className="table-operation-row"><button className="secondary-button" type="button" disabled={isPending} onClick={() => setActiveOperation(null)}>ยกเลิก</button><button className="danger-button" type="button" disabled={isPending} onClick={() => run(() => cancelCounterTable({ branchId, tableId: table.id, sessionId: table.sessionId! }), () => setActiveOperation(null))}>{isPending ? "กำลังยกเลิก…" : "ยืนยัน"}</button></div>
