@@ -8,6 +8,19 @@ const desktopSnapshot = () => window.matchMedia(desktopNavigationQuery).matches;
 const serverDesktopSnapshot = () => false;
 
 const NavigationContext = createContext<{ open: boolean; pinned: boolean; setOpen: (open: boolean) => void } | null>(null);
+const NavigationStateContext = createContext<{ desktop: boolean; menuOpen: boolean | null; setMenuOpen: (open: boolean) => void } | null>(null);
+
+export function PersistentNavigationProvider({ children }: { children: ReactNode }) {
+  const [menuOpen, setMenuOpen] = useState<boolean | null>(null);
+  const subscribe = useCallback((notify: () => void) => {
+    const media = window.matchMedia(desktopNavigationQuery);
+    const update = () => { setMenuOpen(false); notify(); };
+    media.addEventListener("change", update);
+    return () => media.removeEventListener("change", update);
+  }, []);
+  const desktop = useSyncExternalStore(subscribe, desktopSnapshot, serverDesktopSnapshot);
+  return <NavigationStateContext.Provider value={{ desktop, menuOpen, setMenuOpen }}>{children}</NavigationStateContext.Provider>;
+}
 
 export function useWorkspaceNavigation() {
   const context = useContext(NavigationContext);
@@ -17,16 +30,12 @@ export function useWorkspaceNavigation() {
 
 export function WorkspaceNavigation({ children }: { children: ReactNode }) {
   const isHome = usePathname() === "/";
-  const [menuOpen, setMenuOpen] = useState<boolean | null>(null);
-  const subscribe = useCallback((notify: () => void) => {
-    const media = window.matchMedia(desktopNavigationQuery);
-    const update = () => { setMenuOpen(false); notify(); };
-    media.addEventListener("change", update);
-    return () => media.removeEventListener("change", update);
-  }, []);
-  const desktop = useSyncExternalStore(subscribe, desktopSnapshot, serverDesktopSnapshot);
+  const navigationState = useContext(NavigationStateContext);
+  if (!navigationState) throw new Error("Workspace navigation requires persistent state");
+  const { menuOpen, setMenuOpen, desktop } = navigationState;
   const open = menuOpen ?? (isHome ? false : desktop);
   const [closing, setClosing] = useState(false);
+  const [animateNavigation, setAnimateNavigation] = useState(false);
   const wasOpen = useRef(open);
   useEffect(() => {
     if (wasOpen.current && !open) setClosing(true);
@@ -37,7 +46,7 @@ export function WorkspaceNavigation({ children }: { children: ReactNode }) {
       return () => window.clearTimeout(timer);
     }
   }, [open]);
-  const setOpen = (value: boolean) => setMenuOpen(value);
+  const setOpen = (value: boolean) => { setAnimateNavigation(true); if (!value) setClosing(true); setMenuOpen(value); };
   const frame = useRef<HTMLDivElement>(null);
   useEffect(() => {
     let saved: { x: number; y: number; position: string; top: string; left: string; width: string } | null = null;
@@ -90,7 +99,7 @@ export function WorkspaceNavigation({ children }: { children: ReactNode }) {
       if (media.matches) root?.querySelector<HTMLButtonElement>(".workspace-menu-toggle")?.focus();
     };
   }, [open]);
-  return <NavigationContext.Provider value={{ open, pinned: false, setOpen }}><div ref={frame} className={`app-shell workspace-shell${open || closing ? " navigation-open" : ""}${open ? " navigation-expanded" : ""}`}>
+  return <NavigationContext.Provider value={{ open, pinned: false, setOpen }}><div ref={frame} className={`app-shell workspace-shell${open || closing ? " navigation-open" : ""}${open ? " navigation-expanded" : ""}${animateNavigation ? " navigation-animate" : ""}`}>
     {children}
     <button className="workspace-menu-backdrop" aria-label="ปิดเมนูด้านข้าง" type="button" tabIndex={-1} onClick={() => { setOpen(false); frame.current?.querySelector<HTMLButtonElement>(".workspace-menu-toggle")?.focus(); }} />
   </div></NavigationContext.Provider>;

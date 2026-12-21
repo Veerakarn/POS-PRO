@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 
 import { PwaRegistration } from "@/components/pwa-registration";
+import { PersistentNavigationProvider } from "@/components/workspace-navigation";
 
 import "./globals.css";
 import "./pos-workspace.css";
@@ -22,7 +23,7 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
     <html lang="th">
-      <body><PwaRegistration />{children}</body>
+      <body><PwaRegistration /><PersistentNavigationProvider>{children}</PersistentNavigationProvider></body>
     </html>
   );
 }

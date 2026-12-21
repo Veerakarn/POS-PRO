@@ -200,7 +200,7 @@ html:has(dialog:modal) .workspace-shell .sidebar-nav {
 .app-shell.workspace-shell.navigation-open > .app-sidebar { transform: translateX(-100%); transition: transform 260ms cubic-bezier(.2,.7,.2,1); }
 .app-shell.workspace-shell.navigation-expanded > .app-sidebar { transform: translateX(0); }
 @starting-style {
-  .app-shell.workspace-shell.navigation-expanded > .app-sidebar { transform: translateX(-100%); }
+  .app-shell.workspace-shell.navigation-animate.navigation-expanded > .app-sidebar { transform: translateX(-100%); }
 }
 @media (min-width: 1001px) {
   .app-shell.workspace-shell { display: grid; grid-template-columns: 0px minmax(0, 1fr); transition: grid-template-columns 260ms cubic-bezier(.2,.7,.2,1); }
@@ -211,7 +211,7 @@ html:has(dialog:modal) .workspace-shell .sidebar-nav {
 @media (max-width: 1000px) {
   .workspace-shell.navigation-open .workspace-menu-backdrop { opacity: 0; transition: opacity 260ms ease; }
   .workspace-shell.navigation-expanded .workspace-menu-backdrop { opacity: 1; }
-  @starting-style { .workspace-shell.navigation-expanded .workspace-menu-backdrop { opacity: 0; } }
+  @starting-style { .workspace-shell.navigation-animate.navigation-expanded .workspace-menu-backdrop { opacity: 0; } }
 }
 @media (prefers-reduced-motion: reduce) {
   .app-shell.workspace-shell,
@@ -220,3 +220,8 @@ html:has(dialog:modal) .workspace-shell .sidebar-nav {
   .workspace-shell .sidebar-group-toggle > .group-chevron,
   .workspace-shell.navigation-open .workspace-menu-backdrop { transition: none; }
 }
+
+/* Route changes retain the sidebar without replaying its entrance animation. */
+.app-shell.workspace-shell:not(.navigation-animate),
+.app-shell.workspace-shell:not(.navigation-animate) > .app-sidebar,
+.workspace-shell:not(.navigation-animate) .workspace-menu-backdrop { transition: none; }
