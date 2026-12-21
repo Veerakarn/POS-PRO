@@ -354,11 +354,11 @@ export function CounterPosLiveClient({
           {feedback ? <p className={`pos-feedback ${feedback.tone}`} role="status">{feedback.message}</p> : null}
 
           {!selectedTable.hasOpenSession ? (
-            <div className="empty-order">
-              <span className="pos-empty-icon"><PosIcon name="tables" /></span><h3>พร้อมต้อนรับลูกค้า</h3><p>{selectedTable.capacity} ที่นั่ง · เปิดโต๊ะเพื่อเริ่มรับออเดอร์</p>
-              <button className="primary-button" disabled={isPending} onClick={() => openTable(selectedTable)} type="button">
-                {isPending ? "กำลังเปิดโต๊ะ…" : "เปิดโต๊ะนี้"}
-              </button>
+            <div className="empty-order counter-vacant-state">
+              <div className="counter-vacant-message"><span className="pos-empty-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M21 15v7M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2ZM3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2M7 2v20" /></svg></span><h3>พร้อมรับลูกค้า</h3><p>เปิดโต๊ะเพื่อเริ่มให้บริการและสร้าง QR สั่งอาหาร</p></div>
+              <div className="counter-vacant-footer"><button className="primary-button" disabled={isPending} onClick={() => openTable(selectedTable)} type="button">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>{isPending ? "กำลังเปิดโต๊ะ…" : "เปิดโต๊ะ"}
+              </button></div>
             </div>
           ) : (
             <>
