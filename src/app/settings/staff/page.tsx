@@ -28,6 +28,7 @@ export default async function StaffPage() {
           permissions: true,
           isSystem: true,
           isActive: true,
+          roleAssignments: { where: { user: { isActive: true } }, select: { userId: true }, distinct: ["userId"] },
           _count: {
             select: {
               roleAssignments: { where: { user: { isActive: true } } },
@@ -79,6 +80,7 @@ export default async function StaffPage() {
             isSystem: role.isSystem,
             isActive: role.isActive,
             assignmentCount: role._count.roleAssignments,
+            userCount: role.roleAssignments.length,
           }))}
           staff={organization.users.map((staff) => ({
             id: staff.id,
