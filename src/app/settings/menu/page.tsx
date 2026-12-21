@@ -89,7 +89,7 @@ export default async function MenuPage({ searchParams }: { searchParams: Promise
         <section className="menu-admin-list">
           <div className="panel-heading"><div><p className="eyebrow">เมนูทั้งหมด</p><h2>{visibleItems.length} รายการ</h2></div></div>
           <div className="menu-list-tools">
-            <form action="/settings/menu" method="get" className="menu-search-form"><input type="hidden" name="categories" value={categoryQuery} /><label className="sr-only" htmlFor="menu-search">ค้นหาชื่อเมนู</label><input id="menu-search" name="q" defaultValue={q} placeholder="ค้นหาชื่อเมนู…" maxLength={100} /><button className="secondary-button" type="submit">ค้นหา</button></form>
+            <form action="/settings/menu" method="get" className="menu-search-form"><input type="hidden" name="categories" value={categoryQuery} /><label className="sr-only" htmlFor="menu-search">ค้นหาชื่อเมนู</label><input id="menu-search" name="q" defaultValue={q} placeholder="ค้นหาชื่อเมนู…" maxLength={100} /></form>
             <MenuCategoryFilter categories={activeCategories} selected={categoryQuery ? selectedCategories.length ? selectedCategories : ["none"] : []} query={q} />
           </div>
           {visibleItems.length ? <div className="admin-menu-grid">
