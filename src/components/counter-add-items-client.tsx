@@ -19,22 +19,6 @@ export type CounterAddMenuItem = {
 
 type CartItem = CounterAddMenuItem & { quantity: number };
 
-const counterMenuCategories = ["ทั้งหมด", "โปรโมชั่น", "อาหารจานเดียว", "เมนูทานเล่น", "เมนูยำ", "เมนูทอด", "เมนูผัด", "เมนูย่าง", "เมนูต้ม", "ข้าว", "เครื่องดื่ม"];
-
-function counterMenuCategory(item: CounterAddMenuItem) {
-  const category = item.category.trim();
-  if (counterMenuCategories.includes(category)) return category;
-  if (/โปรโม/.test(category)) return "โปรโมชั่น";
-  if (/เครื่องดื่ม|^น้ำ$/.test(category)) return "เครื่องดื่ม";
-  if (/ทานเล่น|ของหวาน|กับแกล้ม|อีสาน/.test(category)) return "เมนูทานเล่น";
-  if (/ยำ/.test(category)) return "เมนูยำ";
-  if (/ทอด/.test(category)) return "เมนูทอด";
-  if (/นึ่ง|ย่าง/.test(category)) return "เมนูย่าง";
-  if (/ต้ม|แกง/.test(category)) return "เมนูต้ม";
-  if (/ผัด/.test(category)) return "เมนูผัด";
-  return "อาหารจานเดียว";
-}
-
 function formatBaht(satang: number) {
   return new Intl.NumberFormat("th-TH", { style: "currency", currency: "THB", minimumFractionDigits: 0, maximumFractionDigits: 0 }).format(satang / 100);
 }
@@ -46,7 +30,7 @@ function createIdempotencyKey() {
 export function CounterAddItemsClient({
   branchId,
   branchName,
-  menuItems: sourceMenuItems,
+  menuItems,
   restaurantName,
   tableId,
   tableName,
@@ -73,8 +57,8 @@ export function CounterAddItemsClient({
   const [feedback, setFeedback] = useState("");
   const [idempotencyKey] = useState(createIdempotencyKey);
   const [isPending, startTransition] = useTransition();
-  const menuItems = useMemo(() => sourceMenuItems.map((item) => ({ ...item, category: counterMenuCategory(item) })), [sourceMenuItems]);
-  const categories = counterMenuCategories;
+
+  const categories = useMemo(() => ["ทั้งหมด", ...Array.from(new Set(menuItems.map((item) => item.category)))], [menuItems]);
   const categoryNav = useRef<HTMLElement>(null);
   const [categoryIndicator, setCategoryIndicator] = useState<{ left: number; top: number; width: number; height: number } | null>(null);
   useEffect(() => {
@@ -89,7 +73,7 @@ export function CounterAddItemsClient({
     observer.observe(nav);
     nav.querySelectorAll("button").forEach((button) => observer.observe(button));
     return () => observer.disconnect();
-  }, [category]);
+  }, [category, categories]);
   const visibleMenuItems = useMemo(() => menuItems.filter((item) => (category === "ทั้งหมด" || item.category === category) && `${item.name} ${item.description ?? ""} ${item.category}`.toLocaleLowerCase().includes(search.trim().toLocaleLowerCase())), [category, menuItems, search]);
   const cartTotal = cart.reduce((total, item) => total + item.priceSatang * item.quantity, 0);
   const itemCount = cart.reduce((total, item) => total + item.quantity, 0);
