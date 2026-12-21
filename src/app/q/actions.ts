@@ -5,6 +5,7 @@ import { consumeOrderIngredients } from "@/lib/inventory-service";
 import { enqueueOrderTickets } from "@/lib/print-service";
 import { consumeRateLimit } from "@/lib/rate-limit";
 import { getRequestIdentity } from "@/lib/request-identity";
+import { formatOrderNote, readOptionGroups, type OptionSelections } from "@/lib/menu-options";
 
 export type QrOrderInput = {
   branchSlug: string;
@@ -16,6 +17,8 @@ export type QrOrderInput = {
   items: Array<{
     menuItemId: string;
     quantity: number;
+    selections?: OptionSelections;
+    note?: string;
   }>;
 };
 
@@ -59,7 +62,7 @@ export async function submitQrOrder(input: QrOrderInput): Promise<QrOrderResult>
 
   const requestedItems = new Map<string, number>();
   for (const item of input.items) {
-    if (!isSafeSegment(item.menuItemId, 40) || !Number.isInteger(item.quantity) || item.quantity < 1 || item.quantity > 20) {
+    if (!item || typeof item.menuItemId !== "string" || !isSafeSegment(item.menuItemId, 40) || !Number.isInteger(item.quantity) || item.quantity < 1 || item.quantity > 20) {
       return { error: "จำนวนรายการอาหารไม่ถูกต้อง" };
     }
     requestedItems.set(item.menuItemId, (requestedItems.get(item.menuItemId) ?? 0) + item.quantity);
@@ -143,10 +146,22 @@ export async function submitQrOrder(input: QrOrderInput): Promise<QrOrderResult>
             id: true,
             name: true,
             priceSatang: true,
+            optionGroups: true,
           },
         });
         if (menuItems.length !== requestedItems.size) {
           return { error: "มีเมนูบางรายการถูกปิดหรือไม่มีอยู่แล้ว กรุณาเลือกใหม่" };
+        }
+
+        const lines = [];
+        for (const item of input.items) {
+          const menu = menuItems.find((candidate) => candidate.id === item.menuItemId)!;
+          try {
+            const note = formatOrderNote(readOptionGroups(menu.optionGroups), item.selections ?? {}, item.note);
+            lines.push({ menuItemId: menu.id, nameSnapshot: menu.name, priceSatang: menu.priceSatang, quantity: item.quantity, note });
+          } catch (error) {
+            return { error: error instanceof Error ? error.message : "ตัวเลือกไม่ถูกต้อง" };
+          }
         }
 
         const latestOrder = await tx.order.aggregate({
@@ -163,12 +178,7 @@ export async function submitQrOrder(input: QrOrderInput): Promise<QrOrderResult>
             source: "QR",
             idempotencyKey: input.idempotencyKey,
             items: {
-              create: menuItems.map((menuItem) => ({
-                menuItemId: menuItem.id,
-                nameSnapshot: menuItem.name,
-                priceSatang: menuItem.priceSatang,
-                quantity: requestedItems.get(menuItem.id)!,
-              })),
+              create: lines,
             },
           },
           select: {

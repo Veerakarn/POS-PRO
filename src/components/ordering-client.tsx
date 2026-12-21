@@ -1,10 +1,12 @@
 "use client";
 
-import { useId, useRef, useState, useTransition } from "react";
+import { useEffect, useId, useRef, useState, useTransition } from "react";
 
 import { requestQrService, submitQrOrder } from "@/app/q/actions";
 import { formatBaht } from "@/lib/demo-data";
 import { CustomerOrderProgress } from "@/components/customer-order-progress";
+import { OrderItemOptions } from "@/components/order-item-options";
+import type { OptionGroup, OptionSelections } from "@/lib/menu-options";
 
 export type OrderingMenuItem = {
   id: string;
@@ -13,10 +15,11 @@ export type OrderingMenuItem = {
   description: string | null;
   priceSatang: number;
   imageUrl: string | null;
+  optionGroups: OptionGroup[];
 };
 
 type CatalogItem = OrderingMenuItem & { accent: string; emoji: string };
-type CartLine = CatalogItem & { quantity: number };
+type CartLine = CatalogItem & { lineKey: string; quantity: number; selections: OptionSelections; note: string };
 
 const menuAccents = ["coral", "orange", "red", "green", "lime", "brown", "amber", "pink", "yellow"];
 
@@ -31,30 +34,50 @@ function createIdempotencyKey() {
   return globalThis.crypto?.randomUUID?.() ?? `${Date.now()}-${Math.random().toString(36).slice(2)}`;
 }
 
-export function OrderingClient({
-  tableCode,
-  tableName,
-  restaurantName,
-  branchName,
-  menuItems,
-  orderingContext,
-}: {
+type OrderingClientProps = {
   tableCode: string;
   tableName?: string;
   restaurantName?: string;
   branchName?: string;
   menuItems: OrderingMenuItem[];
   orderingContext?: OrderingContext;
-}) {
+};
+
+export function OrderingClient(props: OrderingClientProps) {
+  const context = props.orderingContext;
+  const scope = context
+    ? JSON.stringify([context.branchSlug, context.branchCode, props.tableCode, context.sessionNonce])
+    : "demo";
+  return <OrderingClientContent key={scope} {...props} cartStorageKey={context ? `qr-cart:v1:${scope}` : null} />;
+}
+
+function OrderingClientContent({
+  tableCode,
+  tableName,
+  restaurantName,
+  branchName,
+  menuItems,
+  orderingContext,
+  cartStorageKey,
+}: OrderingClientProps & { cartStorageKey: string | null }) {
   const [category, setCategory] = useState("ทั้งหมด");
   const [isPopupOpen, setPopupOpen] = useState(false);
   const [search, setSearch] = useState("");
   const [popup, setPopup] = useState<"service" | "history" | "confirm">("service");
   const [reason, setReason] = useState("ขอเช็กบิล");
   const dialog = useRef<HTMLDialogElement>(null);
+  const cartDialog = useRef<HTMLDialogElement>(null);
+  const cartTitleId = useId();
   const titleId = useId();
   function openPopup(kind: typeof popup) { setOrderError(null); setPopup(kind); setPopupOpen(true); dialog.current?.showModal(); }
+  function dismissPopup() {
+    dialog.current?.close();
+    if (popup === "confirm") cartDialog.current?.showModal();
+  }
   const [cart, setCart] = useState<CartLine[]>([]);
+  const [editingItem, setEditingItem] = useState<{ item: CatalogItem; line?: CartLine } | null>(null);
+  const [cartRestored, setCartRestored] = useState(false);
+  const restorationStarted = useRef(false);
   const [notice, setNotice] = useState<string | null>(null);
   const [orderError, setOrderError] = useState<string | null>(null);
   const [idempotencyKey, setIdempotencyKey] = useState(createIdempotencyKey);
@@ -67,27 +90,75 @@ export function OrderingClient({
     }));
   const categories = ["ทั้งหมด", ...Array.from(new Set(menuItems.map((item) => item.category)))];
 
+  useEffect(() => {
+    let cancelled = false;
+    queueMicrotask(() => {
+      if (cancelled || restorationStarted.current) return;
+      restorationStarted.current = true;
+      if (cartStorageKey && menuItems) {
+        try {
+          const saved = JSON.parse(sessionStorage.getItem(cartStorageKey) ?? "null");
+          if (saved && Array.isArray(saved.items) && typeof saved.idempotencyKey === "string" && saved.idempotencyKey.length <= 100 && saved.idempotencyKey.length > 0) {
+            const restored: CartLine[] = [];
+            for (const entry of saved.items.slice(0, 30)) {
+              if (!entry || typeof entry.id !== "string" || !Number.isInteger(entry.quantity) || entry.quantity < 1 || entry.quantity > 20) continue;
+              const item = menuItems.find((candidate) => candidate.id === entry.id);
+              if (item) restored.push({
+                ...item, accent: menuAccents[menuItems.indexOf(item) % menuAccents.length], emoji: "🍽️",
+                quantity: entry.quantity, lineKey: typeof entry.lineKey === "string" ? entry.lineKey : createIdempotencyKey(),
+                selections: entry.selections && typeof entry.selections === "object" ? entry.selections : {},
+                note: typeof entry.note === "string" ? entry.note.slice(0, 200) : "",
+              });
+            }
+            setCart(restored);
+            if (restored.length === saved.items.length) setIdempotencyKey(saved.idempotencyKey);
+          }
+        } catch {
+          // Storage may be unavailable or contain an invalid draft.
+        }
+      }
+      setCartRestored(true);
+    });
+    return () => { cancelled = true; };
+  }, [cartStorageKey, menuItems]);
+
+  useEffect(() => {
+    if (!cartStorageKey || !cartRestored) return;
+    try {
+      if (!cart.length) sessionStorage.removeItem(cartStorageKey);
+      else sessionStorage.setItem(cartStorageKey, JSON.stringify({
+        items: cart.map(({ id, quantity, lineKey, selections, note }) => ({ id, quantity, lineKey, selections, note })),
+        idempotencyKey,
+      }));
+    } catch {
+      // Ordering remains usable if browser storage is disabled.
+    }
+  }, [cartStorageKey, cartRestored, cart, idempotencyKey]);
+
   const visibleItems = catalog.filter((item) => (category === "ทั้งหมด" || item.category === category) && item.name.toLocaleLowerCase().includes(search.trim().toLocaleLowerCase()));
 
   const itemCount = cart.reduce((total, item) => total + item.quantity, 0);
   const total = cart.reduce((sum, item) => sum + item.priceSatang * item.quantity, 0);
 
-  function addItem(item: CatalogItem) {
+  function saveItem(item: CatalogItem, selections: OptionSelections, note: string, lineKey?: string) {
     setNotice(null);
     setOrderError(null);
+    setIdempotencyKey(createIdempotencyKey());
     setCart((current) => {
-      const existing = current.find((line) => line.id === item.id);
-      if (!existing) return [...current, { ...item, quantity: 1 }];
-      return current.map((line) =>
-        line.id === item.id ? { ...line, quantity: line.quantity + 1 } : line,
-      );
+      if (lineKey) return current.map((line) => line.lineKey === lineKey ? { ...line, selections, note } : line);
+      const existing = current.find((line) => line.id === item.id && line.note === note && JSON.stringify(line.selections) === JSON.stringify(selections) && line.quantity < 20);
+      if (existing) return current.map((line) => line.lineKey === existing.lineKey ? { ...line, quantity: line.quantity + 1 } : line);
+      if (current.length >= 30) return current;
+      return [...current, { ...item, lineKey: createIdempotencyKey(), quantity: 1, selections, note }];
     });
+    setEditingItem(null);
   }
 
-  function changeQuantity(id: string, amount: number) {
+  function changeQuantity(lineKey: string, amount: number) {
+    setIdempotencyKey(createIdempotencyKey());
     setCart((current) =>
       current
-        .map((line) => (line.id === id ? { ...line, quantity: line.quantity + amount } : line))
+        .map((line) => (line.lineKey === lineKey ? { ...line, quantity: Math.min(20, line.quantity + amount) } : line))
         .filter((line) => line.quantity > 0),
     );
   }
@@ -110,6 +181,8 @@ export function OrderingClient({
           items: cart.map((line) => ({
             menuItemId: line.id,
             quantity: line.quantity,
+            selections: line.selections,
+            note: line.note,
           })),
         });
         if (result.error) {
@@ -169,21 +242,33 @@ export function OrderingClient({
               // eslint-disable-next-line @next/next/no-img-element
               <img alt={item.name} className="menu-image" src={item.imageUrl} />
             ) : <span aria-hidden="true">{item.emoji}</span>}
-            </div><div className="menu-copy"><h3>{item.name}</h3><p>{item.description || ""}</p></div><div className="menu-footer"><strong>{formatBaht(item.priceSatang)}</strong><button disabled={isSubmitting} aria-label={`เพิ่ม ${item.name}`} onClick={() => addItem(item)} type="button">+</button></div></article>)}</div> : <div className="empty-cart">ไม่พบเมนูที่ค้นหา</div>}
+            </div><div className="menu-copy"><h3>{item.name}</h3><p>{item.description || ""}</p></div><div className="menu-footer"><strong>{formatBaht(item.priceSatang)}</strong><button disabled={isSubmitting} aria-label={`เพิ่ม ${item.name}`} onClick={() => setEditingItem({ item })} type="button">+</button></div></article>)}</div> : <div className="empty-cart">ไม่พบเมนูที่ค้นหา</div>}
         </section>
-        <aside className="order-cart" aria-label="รายการอาหาร"><div className="cart-heading"><h2>รายการอาหาร</h2><span className="customer-count">{itemCount} รายการ</span></div>
-          {cart.length ? <div className="cart-lines">{cart.map((line) => <div className="cart-line" key={line.id}><div><strong>{line.name}</strong><span>{formatBaht(line.priceSatang)}</span></div><div className="quantity-control"><button disabled={isSubmitting} aria-label={`ลด ${line.name}`} onClick={() => changeQuantity(line.id, -1)} type="button">−</button><span>{line.quantity}</span><button disabled={isSubmitting} aria-label={`เพิ่ม ${line.name}`} onClick={() => changeQuantity(line.id, 1)} type="button">+</button></div></div>)}</div> : <div className="empty-cart"><span className="customer-empty-icon"><CustomerIcon kind="receipt" /></span><strong>ยังไม่มีรายการอาหาร</strong><p>เลือกเมนูที่ต้องการ เพื่อเพิ่มลงในออเดอร์นี้</p></div>}
-          <footer className="customer-cart-footer"><div className="cart-total"><span>ยอดรวม</span><strong>{formatBaht(total)}</strong></div><button className="primary-button" disabled={!cart.length || isSubmitting} onClick={() => openPopup("confirm")} type="button">{isSubmitting ? "กำลังส่งรายการ…" : "ยืนยันสั่งอาหาร"}</button></footer>
-        </aside>
       </div>
-      <dialog onClose={() => setPopupOpen(false)} ref={dialog} className="customer-dialog" aria-labelledby={titleId} onCancel={(event) => { if (isSubmitting || isRequestingService) event.preventDefault(); }}>
-        <button className="customer-dialog-close" type="button" aria-label="ปิดหน้าต่าง" disabled={isSubmitting || isRequestingService} onClick={() => dialog.current?.close()}>×</button>
+      <div className="floating-cart-bar">
+        <button type="button" className="floating-cart-button" onClick={() => cartDialog.current?.showModal()} aria-haspopup="dialog">
+          <span className="floating-cart-icon"><CustomerIcon kind="receipt" /></span>
+          <span className="floating-cart-label"><strong>ตะกร้าอาหาร</strong><small>{itemCount} รายการ</small></span>
+          <span className="floating-cart-price">{formatBaht(total)}</span>
+          <span aria-hidden="true">⌃</span>
+        </button>
+      </div>
+      <dialog ref={cartDialog} className="customer-dialog cart-popup" aria-labelledby={cartTitleId} onCancel={(event) => { if (isSubmitting) event.preventDefault(); }}>
+        <div className="cart-popup-heading"><h2 id={cartTitleId}>รายการในตะกร้า</h2><button type="button" className="cart-popup-close" aria-label="ปิดตะกร้า" disabled={isSubmitting} onClick={() => cartDialog.current?.close()}>×</button></div>
+        <div className="order-cart" aria-label="รายการอาหาร">
+          {cart.length ? <div className="cart-lines">{cart.map((line) => <div className="cart-line" key={line.lineKey}><div><strong>{line.name}</strong><span>{formatBaht(line.priceSatang)}</span>{line.optionGroups.map((group) => line.selections[group.name] ? <span key={group.name}>{group.name}: {line.selections[group.name]}</span> : null)}{line.note ? <span>หมายเหตุ: {line.note}</span> : null}<button className="cart-edit-options" disabled={isSubmitting} type="button" onClick={() => setEditingItem({ item: line, line })}>แก้ไขตัวเลือก / โน้ต</button></div><div className="quantity-control"><button disabled={isSubmitting} aria-label={`ลด ${line.name}`} onClick={() => changeQuantity(line.lineKey, -1)} type="button">−</button><span>{line.quantity}</span><button disabled={isSubmitting} aria-label={`เพิ่ม ${line.name}`} onClick={() => changeQuantity(line.lineKey, 1)} type="button">+</button></div></div>)}</div> : <div className="empty-cart"><span className="customer-empty-icon"><CustomerIcon kind="receipt" /></span><strong>ยังไม่มีรายการอาหาร</strong><p>เลือกเมนูที่ต้องการ เพื่อเพิ่มลงในออเดอร์นี้</p></div>}
+          <footer className="customer-cart-footer"><div className="cart-total"><span>ยอดรวม</span><strong>{formatBaht(total)}</strong></div><button className="primary-button" disabled={!cart.length || isSubmitting} onClick={() => { cartDialog.current?.close(); openPopup("confirm"); }} type="button">{isSubmitting ? "กำลังส่งรายการ…" : "ยืนยันสั่งอาหาร"}</button></footer>
+        </div>
+      </dialog>
+      {editingItem ? <OrderItemOptions name={editingItem.item.name} groups={editingItem.item.optionGroups} initialSelections={editingItem.line?.selections} initialNote={editingItem.line?.note} onClose={() => setEditingItem(null)} onSave={(selections, note) => saveItem(editingItem.item, selections, note, editingItem.line?.lineKey)} /> : null}
+      <dialog onClose={() => setPopupOpen(false)} ref={dialog} className="customer-dialog" aria-labelledby={titleId} onCancel={(event) => { if (isSubmitting || isRequestingService) event.preventDefault(); else if (popup === "confirm") { event.preventDefault(); dismissPopup(); } }}>
+        <button className="customer-dialog-close" type="button" aria-label="ปิดหน้าต่าง" disabled={isSubmitting || isRequestingService} onClick={dismissPopup}>×</button>
         <span className="customer-dialog-icon"><CustomerIcon kind={popup === "service" ? "bell" : "receipt"} /></span>
         <h2 id={titleId}>{popup === "service" ? "ต้องการเรียกพนักงาน?" : popup === "history" ? "ประวัติการสั่งอาหาร" : "ยืนยันรายการอาหาร"}</h2>
         <p>{tableName ?? `โต๊ะ ${tableCode.toUpperCase()}`}</p>
-        {popup === "service" ? <><p className="customer-muted">ยืนยันการเรียกพนักงานมาที่โต๊ะนี้ใช่หรือไม่</p><div className="customer-reasons">{["ขอเช็กบิล", "ขอแก้ว / น้ำแข็ง", "ตามอาหาร", "อื่นๆ"].map((text) => <button type="button" key={text} aria-pressed={reason === text} onClick={() => setReason(text)}>{text}</button>)}</div>{!orderingContext ? <p className="customer-muted">เปิดผ่าน QR ของโต๊ะเพื่อเรียกพนักงาน</p> : null}</> : popup === "history" ? orderingContext && isPopupOpen ? <CustomerOrderProgress context={{ ...orderingContext, tableCode }} refreshKey={idempotencyKey} /> : <p className="customer-muted">เปิดผ่าน QR ของโต๊ะเพื่อดูประวัติการสั่งอาหาร</p> : <><p className="customer-muted">กรุณาตรวจสอบรายการอาหารก่อนยืนยัน</p><div className="customer-review"><h3>รายการที่จะส่ง</h3>{cart.map((line) => <div key={line.id}><span>{line.quantity}× {line.name}</span><span>{formatBaht(line.priceSatang * line.quantity)}</span><small>เตรียมส่งเข้าครัว</small></div>)}<div className="customer-review-total"><strong>ยอดรวมทั้งหมด {itemCount} รายการ</strong><strong>{formatBaht(total)}</strong></div></div></>}
+        {popup === "service" ? <><p className="customer-muted">ยืนยันการเรียกพนักงานมาที่โต๊ะนี้ใช่หรือไม่</p><div className="customer-reasons">{["ขอเช็กบิล", "ขอแก้ว / น้ำแข็ง", "ตามอาหาร", "อื่นๆ"].map((text) => <button type="button" key={text} aria-pressed={reason === text} onClick={() => setReason(text)}>{text}</button>)}</div>{!orderingContext ? <p className="customer-muted">เปิดผ่าน QR ของโต๊ะเพื่อเรียกพนักงาน</p> : null}</> : popup === "history" ? orderingContext && isPopupOpen ? <CustomerOrderProgress context={{ ...orderingContext, tableCode }} refreshKey={idempotencyKey} /> : <p className="customer-muted">เปิดผ่าน QR ของโต๊ะเพื่อดูประวัติการสั่งอาหาร</p> : <><p className="customer-muted">กรุณาตรวจสอบรายการอาหารก่อนยืนยัน</p><div className="customer-review"><h3>รายการที่จะส่ง</h3>{cart.map((line) => <div key={line.lineKey}><span>{line.quantity}× {line.name}{line.note ? ` · ${line.note}` : ""}</span><span>{formatBaht(line.priceSatang * line.quantity)}</span><small>เตรียมส่งเข้าครัว</small></div>)}<div className="customer-review-total"><strong>ยอดรวมทั้งหมด {itemCount} รายการ</strong><strong>{formatBaht(total)}</strong></div></div></>}
         {orderError ? <p className="form-error" role="alert">{orderError}</p> : null}
-        <div className="customer-dialog-actions"><button className="secondary-button" disabled={isSubmitting || isRequestingService} type="button" onClick={() => dialog.current?.close()}>{popup === "history" ? "ปิดหน้าต่าง" : "ยกเลิก"}</button>{popup !== "history" ? <button className="primary-button" type="button" disabled={popup === "service" ? !orderingContext || isRequestingService : !cart.length || isSubmitting} onClick={() => popup === "service" ? requestService(reason === "ขอเช็กบิล" ? "CHECK_BILL" : "STAFF_CALL") : submitOrder()}>{isSubmitting || isRequestingService ? "กำลังส่ง…" : popup === "service" ? "เรียกพนักงาน" : "ยืนยัน"}</button> : null}</div>
+        <div className="customer-dialog-actions"><button className="secondary-button" disabled={isSubmitting || isRequestingService} type="button" onClick={dismissPopup}>{popup === "history" ? "ปิดหน้าต่าง" : "ยกเลิก"}</button>{popup !== "history" ? <button className="primary-button" type="button" disabled={popup === "service" ? !orderingContext || isRequestingService : !cart.length || isSubmitting} onClick={() => popup === "service" ? requestService(reason === "ขอเช็กบิล" ? "CHECK_BILL" : "STAFF_CALL") : submitOrder()}>{isSubmitting || isRequestingService ? "กำลังส่ง…" : popup === "service" ? "เรียกพนักงาน" : "ยืนยัน"}</button> : null}</div>
       </dialog>
     </main>
   );

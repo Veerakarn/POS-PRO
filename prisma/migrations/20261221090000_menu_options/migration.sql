@@ -1,0 +1,1 @@
+ALTER TABLE "MenuItem" ADD COLUMN "optionGroups" JSONB NOT NULL DEFAULT '[]';

@@ -3,6 +3,7 @@ import { SuccessNotice } from "@/components/success-notice";
 
 import { useActionState } from "react";
 import { MenuImageFields } from "@/components/menu-image-fields";
+import { MenuOptionFields } from "@/components/menu-option-fields";
 
 import {
   createMenuCategory,
@@ -61,6 +62,7 @@ export function MenuItemForm({ categories }: { categories: Array<{ id: string; n
         </label>
       </div>
       <MenuImageFields disabled={!hasCategories || isPending} />
+      <MenuOptionFields />
       {state.error ? <p className="form-error" role="alert">{state.error}</p> : null}
       {state.success ? <SuccessNotice message={state.success} event={state} /> : null}
       <button className="primary-button" disabled={isPending || !hasCategories} type="submit">{isPending ? "กำลังเพิ่มเมนู…" : "เพิ่มเมนู"}</button>
