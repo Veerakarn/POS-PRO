@@ -812,3 +812,12 @@
   .app-shell .counter-add-reference > .counter-add-category-row .filter-button { transition: none; }
   .app-shell .counter-add-reference .counter-add-menu-grid { animation: none; }
 }
+
+/* Typography for Counter > Add items. */
+.app-shell .counter-add-reference > .counter-add-category-row .filter-button { font-size: var(--ui-font-body); }
+.app-shell .counter-add-reference .counter-add-items-header h1 { font-size: var(--ui-font-heading); font-weight: var(--ui-weight-semibold); }
+.app-shell .counter-add-reference .counter-add-cart-panel .panel-heading .eyebrow { font-weight: var(--ui-weight-medium); }
+.app-shell .counter-add-reference .counter-add-cart-empty strong { font-size: var(--ui-font-heading); }
+.app-shell .counter-add-reference .counter-add-cart-total,
+.app-shell .counter-add-reference .counter-add-cart-total > :is(span, strong) { font-size: var(--ui-font-body); }
+.app-shell .counter-add-reference .counter-cart-footer > .primary-button { font-size: var(--ui-font-label); font-weight: var(--ui-weight-medium); }
