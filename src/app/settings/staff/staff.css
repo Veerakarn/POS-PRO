@@ -258,3 +258,15 @@
 .app-shell .staff-reference .staff-role-actions > form > button { font-size: 16px; font-weight: 500; }
 .app-shell .staff-reference:has(.staff-roles-section:not([hidden])) { padding-top: 18px; }
 .app-shell .staff-reference .staff-roles-section { margin-top: 0; }
+.app-shell .staff-reference .menu-form-dialog:has(.staff-role-edit-form) { width: min(360px,calc(100vw - 32px)); padding: 18px; scrollbar-width: none; }
+.app-shell .staff-reference .menu-form-dialog:has(.staff-role-edit-form)::-webkit-scrollbar { display: none; width: 0; height: 0; }
+.app-shell .staff-reference .menu-form-dialog:has(.staff-role-edit-form) > header { margin-bottom: 10px; padding-bottom: 10px; }
+.app-shell .staff-reference .staff-role-edit-form,
+.app-shell .staff-reference .staff-role-edit-form .staff-field-grid,
+.app-shell .staff-reference .staff-role-edit-form .staff-permission-groups { gap: 10px; }
+.app-shell .staff-reference .staff-role-edit-form .staff-field-grid input { min-height: 36px; padding: 7px 10px; }
+.app-shell .staff-reference .staff-role-edit-form .staff-fieldset legend { margin-bottom: 6px; }
+.app-shell .staff-reference .staff-role-edit-form .staff-permission-grid { gap: 6px; }
+.app-shell .staff-reference .staff-role-edit-form .staff-permission-option { min-height: 0; padding: 8px 10px; gap: 10px; }
+.app-shell .staff-reference .staff-role-edit-form .staff-permission-option > span { gap: 2px; }
+.app-shell .staff-reference .staff-role-edit-form .staff-permission-option small { line-height: 1.35; }
