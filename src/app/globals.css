@@ -2529,3 +2529,7 @@ body:has([role="dialog"][aria-modal="true"]) { overflow: hidden !important; over
 .audit-reference .audit-branch-options > button { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; padding: 9px 10px; border: 0; border-radius: 6px; background: white; color: #243c30; font: inherit; font-size: var(--ui-font-body); text-align: left; cursor: pointer; }
 .audit-reference .audit-branch-options > button:is(:hover, :focus-visible, [aria-selected="true"]) { background: #eaf4ed; color: #175440; }
 @media (prefers-reduced-motion: reduce) { .audit-reference .audit-branch-options, .audit-reference .audit-branch-trigger > svg { transition: none; } }
+
+.app-shell .tax-settings-page .tax-branch-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 1100px) { .app-shell .tax-settings-page .tax-branch-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 700px) { .app-shell .tax-settings-page .tax-branch-grid { grid-template-columns: minmax(0, 1fr); } }
