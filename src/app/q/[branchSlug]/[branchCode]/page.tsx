@@ -17,7 +17,7 @@ export default async function CustomerOrderingPage({
     where: { id: user.organizationId },
     select: {
       name: true,
-      branches: { orderBy: { createdAt: "asc" }, take: 1, select: { name: true } },
+      branches: { orderBy: [{ isActive: "desc" }, { createdAt: "asc" }], take: 1, select: { name: true } },
       menuItems: {
         where: { isActive: true, category: { isActive: true } },
         orderBy: [{ category: { sortOrder: "asc" } }, { createdAt: "asc" }],

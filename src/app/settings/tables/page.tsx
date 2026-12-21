@@ -32,7 +32,7 @@ export default async function TablesPage({
           name: true,
           code: true,
           tables: {
-            orderBy: { code: "asc" },
+            orderBy: [{ isActive: "desc" }, { code: "asc" }],
             select: {
               id: true,
               name: true,

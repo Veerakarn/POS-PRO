@@ -23,7 +23,7 @@ export default async function ReadinessPage({ searchParams }: { searchParams: Pr
       name: true,
       _count: { select: { menuItems: { where: { isActive: true, category: { isActive: true } } } } },
       branches: {
-        orderBy: { createdAt: "asc" },
+        orderBy: [{ isActive: "desc" }, { createdAt: "asc" }],
         select: {
           id: true, name: true,
           taxProfile: { select: { isVatRegistered: true, legalName: true, taxpayerId: true } },

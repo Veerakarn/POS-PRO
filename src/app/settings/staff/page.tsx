@@ -16,11 +16,11 @@ export default async function StaffPage() {
     select: {
       name: true,
       branches: {
-        orderBy: { createdAt: "asc" },
+        orderBy: [{ isActive: "desc" }, { createdAt: "asc" }],
         select: { id: true, name: true, code: true },
       },
       roles: {
-        orderBy: [{ isSystem: "desc" }, { isActive: "desc" }, { name: "asc" }],
+        orderBy: [{ isActive: "desc" }, { isSystem: "desc" }, { name: "asc" }],
         select: {
           id: true,
           name: true,

@@ -30,7 +30,7 @@ export default async function StationsPage({
     select: {
       name: true,
       branches: {
-        orderBy: { createdAt: "asc" },
+        orderBy: [{ isActive: "desc" }, { createdAt: "asc" }],
         select: {
           id: true,
           name: true,

@@ -30,9 +30,9 @@ export default async function MembersPage({ searchParams }: { searchParams: Prom
   const user = await requireOrganizationPermission("organization.manage");
   const query = await searchParams;
   const [org, settings, members, entries, settingsHistory] = await Promise.all([
-    db.organization.findUnique({ where: { id: user.organizationId }, select: { name: true, branches: { orderBy: { createdAt: "asc" }, select: { id: true, name: true } } } }),
+    db.organization.findUnique({ where: { id: user.organizationId }, select: { name: true, branches: { orderBy: [{ isActive: "desc" }, { createdAt: "asc" }], select: { id: true, name: true } } } }),
     db.membershipSettings.findUnique({ where: { organizationId: user.organizationId } }),
-    db.customerMember.findMany({ where: { organizationId: user.organizationId }, orderBy: { createdAt: "desc" }, take: 300, select: { id: true, name: true, phone: true, createdAt: true, isActive: true, loyaltyEntries: { orderBy: { createdAt: "desc" }, take: 10, select: { id: true, points: true, note: true, createdAt: true } } } }),
+    db.customerMember.findMany({ where: { organizationId: user.organizationId }, orderBy: [{ isActive: "desc" }, { createdAt: "desc" }], take: 300, select: { id: true, name: true, phone: true, createdAt: true, isActive: true, loyaltyEntries: { orderBy: { createdAt: "desc" }, take: 10, select: { id: true, points: true, note: true, createdAt: true } } } }),
     db.loyaltyEntry.groupBy({ by: ["memberId"], where: { member: { organizationId: user.organizationId } }, _sum: { points: true } }),
     db.auditLog.findMany({ where: { organizationId: user.organizationId, action: "membership.settings_updated" }, orderBy: [{ createdAt: "desc" }, { id: "desc" }], take: 10, select: { id: true, before: true, after: true, createdAt: true, actor: { select: { displayName: true } } } }),
   ]);

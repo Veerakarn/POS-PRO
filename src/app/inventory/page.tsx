@@ -27,7 +27,7 @@ export default async function InventoryPage({ searchParams }: { searchParams: Pr
   if (!branch) return <AppShell userName={user.displayName}><main className="branch-page"><h1>ยังไม่มีสาขาที่จัดการสต็อกได้</h1><Link href="/settings/branches">ไปหน้าจัดการสาขา</Link></main></AppShell>;
   const page = Math.min(10000, Math.max(1, Number.parseInt(params.page ?? "1", 10) || 1));
   const [ingredients, movements, movementCount, missingRecipes] = await Promise.all([
-    db.ingredient.findMany({ where: { organizationId: user.organizationId }, include: { balances: { where: { branchId: branch.id } } }, orderBy: { name: "asc" } }),
+    db.ingredient.findMany({ where: { organizationId: user.organizationId }, include: { balances: { where: { branchId: branch.id } } }, orderBy: [{ isActive: "desc" }, { name: "asc" }] }),
     db.stockMovement.findMany({ where: { branchId: branch.id }, include: { ingredient: { select: { name: true, unit: true } } }, orderBy: [{ createdAt: "desc" }, { id: "desc" }], take: 30, skip: (page - 1) * 30 }),
     db.stockMovement.count({ where: { branchId: branch.id } }),
     db.menuItem.count({ where: { organizationId: user.organizationId, isActive: true, category: { isActive: true }, recipeItems: { none: {} } } }),

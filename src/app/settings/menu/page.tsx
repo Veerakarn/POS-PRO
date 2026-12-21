@@ -25,7 +25,7 @@ export default async function MenuPage({ searchParams }: { searchParams: Promise
         select: { name: true },
       },
       categories: {
-        orderBy: { sortOrder: "asc" },
+        orderBy: [{ isActive: "desc" }, { sortOrder: "asc" }],
         select: {
           id: true,
           name: true,

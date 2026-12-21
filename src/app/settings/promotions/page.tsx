@@ -14,7 +14,7 @@ export default async function PromotionsPage() {
   const archived = await db.auditLog.findMany({ where: { organizationId: user.organizationId, entityType: "PromoCode", action: "promotion.archived" }, select: { entityId: true }, distinct: ["entityId"] });
   const archivedIds = new Set(archived.map(entry => entry.entityId));
   const org = await db.organization.findUnique({ where: { id: user.organizationId }, select: { name: true, branches: { take: 1, select: { name: true } } } });
-  const promos = await db.promoCode.findMany({ where: { organizationId: user.organizationId }, orderBy: { createdAt: "desc" }, select: { isActive: true, id: true, code: true, name: true, kind: true, value: true, minimumSatang: true, maximumDiscountSatang: true, usageLimit: true, startsAt: true, endsAt: true, _count: { select: { redemptions: true } } } });
+  const promos = await db.promoCode.findMany({ where: { organizationId: user.organizationId }, orderBy: [{ isActive: "desc" }, { createdAt: "desc" }], select: { isActive: true, id: true, code: true, name: true, kind: true, value: true, minimumSatang: true, maximumDiscountSatang: true, usageLimit: true, startsAt: true, endsAt: true, _count: { select: { redemptions: true } } } });
   const today = new Date(bangkokDateKey(new Date()) + "T00:00:00+07:00");
   const tomorrow = new Date(today.getTime() + 86400000);
   const [totalUsage, todayDiscount] = await Promise.all([

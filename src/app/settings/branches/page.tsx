@@ -19,7 +19,7 @@ export default async function BranchesPage({ searchParams }: { searchParams: Pro
     select: {
       name: true,
       branches: {
-        orderBy: { createdAt: "asc" },
+        orderBy: [{ isActive: "desc" }, { createdAt: "asc" }],
         select: {
           id: true,
           name: true,
