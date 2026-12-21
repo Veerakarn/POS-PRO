@@ -517,6 +517,16 @@ export function StaffManagement({
   staff,
 }: StaffManagementProps) {
   const [tab, setTab] = useState("staff");
+  useEffect(() => {
+    const closeMenus = (event: PointerEvent) => {
+      if (document.querySelector("dialog:modal")) return;
+      document.querySelectorAll<HTMLDetailsElement>(".staff-card-menu[open], .staff-role-menu[open]").forEach(menu => {
+        if (!menu.contains(event.target as Node)) menu.open = false;
+      });
+    };
+    document.addEventListener("pointerdown", closeMenus);
+    return () => document.removeEventListener("pointerdown", closeMenus);
+  }, []);
   const [tabHost, setTabHost] = useState<HTMLElement | null>(null);
   const [staffQuery, setStaffQuery] = useState("");
   const visibleStaff = staff.filter(member => `${member.displayName} ${member.email}`.toLocaleLowerCase().includes(staffQuery.trim().toLocaleLowerCase()));
