@@ -5,8 +5,8 @@
   justify-content: center;
   gap: 8px;
   box-shadow: none;
-  font-size: 16px;
-  font-weight: 500;
+  font-size: var(--ui-font-label);
+  font-weight: var(--ui-weight-medium);
 }
 .app-shell .reports-reference .report-header-actions > button > svg,
 .app-shell .reports-reference .report-header-actions > a > svg {
@@ -21,11 +21,11 @@
 }
 .app-shell .reports-reference .report-metrics > article > span,
 .app-shell .reports-reference .report-net-card > div > span {
-  font-size: 20px;
+  font-size: var(--ui-font-heading);
 }
 .app-shell .reports-reference .report-panel header h2 {
-  font-size: 20px;
-  font-weight: 600;
+  font-size: var(--ui-font-heading);
+  font-weight: var(--ui-weight-semibold);
 }
 .app-shell .reports-reference .report-payment-label {
   display: flex;
@@ -59,12 +59,12 @@
 }
 .app-shell .reports-reference .report-table {
   table-layout: fixed;
-  font-size: 14px;
+  font-size: var(--ui-font-body);
   color: #000;
 }
 .app-shell .reports-reference .report-table th,
 .app-shell .reports-reference .report-table td {
-  font-size: 14px;
+  font-size: var(--ui-font-body);
   padding: 8px 22px;
 }
 .app-shell .reports-reference .report-table th {
@@ -150,15 +150,15 @@
   background-size: 16px 16px;
 }
 .report-settings-dialog.report-settings-reference .report-settings-heading h2 {
-  font-size: 20px;
+  font-size: var(--ui-font-heading);
 }
 .report-settings-dialog.report-settings-reference .report-settings-form > button.primary-button {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  font-size: 16px;
-  font-weight: 500;
+  font-size: var(--ui-font-label);
+  font-weight: var(--ui-weight-medium);
 }
 .report-settings-dialog.report-settings-reference .report-settings-close,
 .report-settings-dialog.report-settings-reference .report-settings-close:hover,

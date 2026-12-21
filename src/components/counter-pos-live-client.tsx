@@ -310,7 +310,7 @@ export function CounterPosLiveClient({
         <section className="table-board" aria-label="ผังโต๊ะ">
           <div className="pos-board-heading"><div><h2>เลือกโต๊ะ</h2><span>{visibleTables.length} จาก {tables.length} โต๊ะ</span></div><div className="pos-board-tools"><label className="pos-search"><PosIcon name="search" /><input aria-label="ค้นหาโต๊ะ" placeholder="ค้นหาเลขโต๊ะ…" type="search" value={search} onChange={(event) => setSearch(event.target.value)} /></label><button className={`pos-filter-toggle${filtersOpen ? " active" : ""}`} aria-label="กรองสถานะโต๊ะ" aria-expanded={filtersOpen} aria-controls="pos-status-filters" type="button" onClick={() => setFiltersOpen(!filtersOpen)}><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round"><path d="M4 6h16M7 12h13m-10 6h10" /></svg></button></div></div>
           <div className={`filter-row${filtersOpen ? " is-filter-open" : ""}`} id="pos-status-filters" aria-label="กรองสถานะโต๊ะ">
-            {(["ทั้งหมด", "ว่าง", "จองโต๊ะ", "มีลูกค้า", "กำลังสั่งอาหาร", "รออาหาร", "เสิร์ฟแล้ว", "เสิร์ฟครบแล้ว", "ขอเช็กบิล", "เก็บโต๊ะ"] as const).map((status) => (
+            {(["ทั้งหมด", "ว่าง", "มีลูกค้า", "กำลังสั่งอาหาร", "รออาหาร", "เสิร์ฟแล้ว", "เสิร์ฟครบแล้ว", "ขอเช็กบิล"] as const).map((status) => (
               <button
                 className={filter === status ? "filter-button active" : "filter-button"}
                 aria-pressed={filter === status}

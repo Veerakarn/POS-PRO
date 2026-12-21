@@ -7,15 +7,15 @@
 .app-shell .stations-reference .station-card-icon { position: absolute; top: 22px; left: 18px; display: grid; place-items: center; width: 76px; height: 76px; border-radius: 8px; }
 .app-shell .stations-reference .station-card > div:first-child { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
 .app-shell .stations-reference .station-card h3 { order: -1; flex: 0 0 100%; font-size: 18px; margin: 0 0 2px; }
-.app-shell .stations-reference .station-card .station-kind { position: static; font-size: 12px; color: #175440; background: #e3eee6; }
-.app-shell .stations-reference .station-menu-count { position: absolute; top: 52px; left: 180px; margin: 0; font-size: 14px; color: #777; }
-.app-shell .stations-reference .station-card > p { margin: 8px 0 0; font-size: 14px; color: #707770; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.app-shell .stations-reference .station-card .station-kind { position: static; font-size: var(--ui-font-caption); color: #175440; background: #e3eee6; }
+.app-shell .stations-reference .station-menu-count { position: absolute; top: 52px; left: 180px; margin: 0; font-size: var(--ui-font-body); color: #777; }
+.app-shell .stations-reference .station-card > p { margin: 8px 0 0; font-size: var(--ui-font-body); color: #707770; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .station-card-menu { position: absolute; top: 10px; right: 14px; z-index: 2; }
 .station-card-menu > summary { list-style: none; cursor: pointer; font-size: 24px; color: #8b918c; line-height: 28px; }
 .station-card-menu > summary::-webkit-details-marker { display: none; }
 .station-card-menu > div { position: absolute; right: 0; width: 198px; padding: 12px; box-sizing: border-box; background: white; border: 1px solid #e2e8e3; border-radius: 16px; box-shadow: 0 5px 20px #173f2520; }
 .app-shell .stations-reference .station-card-menu > div > button,
-.app-shell .stations-reference .station-card-menu > div > form > button { display: flex; align-items: center; justify-content: flex-start; gap: 12px; width: 100%; min-height: 36px; padding: 8px; margin: 0; border: 0; background: transparent; box-shadow: none; color: #175440; font-size: 14px; font-weight: 500; line-height: 20px; }
+.app-shell .stations-reference .station-card-menu > div > form > button { display: flex; align-items: center; justify-content: flex-start; gap: 12px; width: 100%; min-height: 36px; padding: 8px; margin: 0; border: 0; background: transparent; box-shadow: none; color: #175440; font-size: var(--ui-font-body); font-weight: var(--ui-weight-medium); line-height: 20px; }
 .app-shell .stations-reference .station-card-menu > div > form > button { color: #ff242e; }
 .app-shell .stations-reference .station-card-menu > div > form > button > span { font: inherit; color: inherit; }
 .app-shell .stations-reference .station-card-menu > div > button > svg,
@@ -25,17 +25,17 @@
 .app-shell .stations-reference .station-route-tools { position: absolute; top: 22px; right: 24px; display: flex; align-items: center; gap: 10px; margin: 0; }
 .station-route-tools > label { position: relative; }
 .station-route-tools > label > svg { position: absolute; left: 10px; top: 11px; width: 16px; height: 16px; color: #969d98; }
-.app-shell .stations-reference .station-route-tools input { padding-left: 32px; width: 240px; height: 38px; font-size: 14px; font-weight: 400; }
-.app-shell .stations-reference .station-route-tools > button { display: inline-flex; align-items: center; gap: 8px; height: 38px; margin: 0; font-size: 14px; font-weight: 500; }
+.app-shell .stations-reference .station-route-tools input { padding-left: 32px; width: 240px; height: 38px; font-size: var(--ui-font-body); font-weight: var(--ui-weight-regular); }
+.app-shell .stations-reference .station-route-tools > button { display: inline-flex; align-items: center; gap: 8px; height: 38px; margin: 0; font-size: var(--ui-font-body); font-weight: var(--ui-weight-medium); }
 .app-shell .stations-reference .station-route-form { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr) 190px; align-items: end; gap: 14px; margin: 0 0 16px; }
-.app-shell .stations-reference .station-route-form label { min-width: 0; font-size: 16px; font-weight: 500; }
-.app-shell .stations-reference .station-route-form select { width: 100%; min-height: 40px; font-size: 14px; font-weight: 400; appearance: none; padding-right: 36px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23175440' stroke-width='1.5'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E") no-repeat right 14px center; }
-.app-shell .stations-reference .station-route-form > button { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 40px; margin: 0; font-size: 16px; font-weight: 500; }
+.app-shell .stations-reference .station-route-form label { min-width: 0; font-size: var(--ui-font-label); font-weight: var(--ui-weight-medium); }
+.app-shell .stations-reference .station-route-form select { width: 100%; min-height: 40px; font-size: var(--ui-font-body); font-weight: var(--ui-weight-regular); appearance: none; padding-right: 36px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23175440' stroke-width='1.5'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E") no-repeat right 14px center; }
+.app-shell .stations-reference .station-route-form > button { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 40px; margin: 0; font-size: var(--ui-font-label); font-weight: var(--ui-weight-medium); }
 .app-shell .stations-reference .station-route-table { width: 100%; table-layout: fixed; }
 .app-shell .stations-reference .station-route-table th:nth-child(1) { width: 40%; }
 .app-shell .stations-reference .station-route-table th:nth-child(2) { width: 40%; }
 .app-shell .stations-reference .station-route-table th:nth-child(3) { width: 20%; }
-.app-shell .stations-reference .station-route-table td { padding: 10px 14px; font-size: 14px; vertical-align: middle; }
+.app-shell .stations-reference .station-route-table td { padding: 10px 14px; font-size: var(--ui-font-body); vertical-align: middle; }
 .app-shell .stations-reference .station-route-table .station-row-actions { justify-content: flex-end; gap: 4px; }
 .app-shell .stations-reference .station-route-table .station-row-actions > button,
 .app-shell .stations-reference .station-route-table .station-row-actions > form > button { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; min-height: 32px; margin: 0; padding: 5px; border: 0; background: transparent; color: #9da49f; box-shadow: none; }
@@ -50,68 +50,68 @@
 }
 .app-shell .stations-reference .menu-form-dialog:has(.station-edit-form, .station-create-form) { width: min(400px,calc(100vw - 32px)); padding: 24px; border-radius: 18px; }
 .app-shell .stations-reference .menu-form-dialog:has(.station-edit-form, .station-create-form) > header { padding-bottom: 12px; margin-bottom: 16px; }
-.app-shell .stations-reference .menu-form-dialog:has(.station-edit-form, .station-create-form) > header h2 { font-size: 20px; font-weight: 600; color: #111; }
+.app-shell .stations-reference .menu-form-dialog:has(.station-edit-form, .station-create-form) > header h2 { font-size: var(--ui-font-heading); font-weight: var(--ui-weight-semibold); color: #111; }
 .app-shell .stations-reference :is(.station-edit-form, .station-create-form) { gap: 12px; }
 .app-shell .stations-reference :is(.station-edit-form, .station-create-form) label,
-.app-shell .stations-reference :is(.station-edit-form, .station-create-form) label > span { font-size: 16px; font-weight: 500; color: #111; }
+.app-shell .stations-reference :is(.station-edit-form, .station-create-form) label > span { font-size: var(--ui-font-label); font-weight: var(--ui-weight-medium); color: #111; }
 .app-shell .stations-reference :is(.station-edit-form, .station-create-form) input:not([type="hidden"]),
-.app-shell .stations-reference :is(.station-edit-form, .station-create-form) select { min-height: 40px; box-sizing: border-box; font-size: 14px; font-weight: 400; background-color: #fff; }
+.app-shell .stations-reference :is(.station-edit-form, .station-create-form) select { min-height: 40px; box-sizing: border-box; font-size: var(--ui-font-body); font-weight: var(--ui-weight-regular); background-color: #fff; }
 .app-shell .stations-reference :is(.station-edit-form, .station-create-form) select { appearance: none; padding-right: 40px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23111' stroke-width='1.5'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 16px center; }
-.app-shell .stations-reference :is(.station-edit-form, .station-create-form) > button { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 40px; margin: 0; font-size: 16px; font-weight: 500; }
+.app-shell .stations-reference :is(.station-edit-form, .station-create-form) > button { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 40px; margin: 0; font-size: var(--ui-font-label); font-weight: var(--ui-weight-medium); }
 .app-shell .stations-reference .menu-form-dialog:has(.station-create-form) > header { margin-bottom: 8px; }
-.app-shell .stations-reference .menu-form-dialog:has(.station-create-form) > p { margin: 0 0 12px; font-size: 12px; font-weight: 400; line-height: 1.5; }
+.app-shell .stations-reference .menu-form-dialog:has(.station-create-form) > p { margin: 0 0 12px; font-size: var(--ui-font-caption); font-weight: var(--ui-weight-regular); line-height: 1.5; }
 .app-shell .stations-reference .menu-form-dialog:has(.station-filter-options) { width: min(400px,calc(100vw - 32px)); padding: 24px; border-radius: 18px; }
 .app-shell .stations-reference .menu-form-dialog:has(.station-filter-options) > header { margin-bottom: 12px; padding-bottom: 12px; }
-.app-shell .stations-reference .menu-form-dialog:has(.station-filter-options) > header h2 { font-size: 20px; font-weight: 600; color: #111; }
+.app-shell .stations-reference .menu-form-dialog:has(.station-filter-options) > header h2 { font-size: var(--ui-font-heading); font-weight: var(--ui-weight-semibold); color: #111; }
 .app-shell .stations-reference .station-filter-options { display: grid; gap: 8px; margin: 0; padding: 0; border: 0; }
-.app-shell .stations-reference .station-filter-options > label { display: flex; align-items: center; gap: 10px; margin: 0 0 0 54px; padding: 0; min-height: 22px; font-size: 14px; font-weight: 400; color: #111; }
-.app-shell .stations-reference .station-filter-options > .station-filter-all { margin-left: 0; font-weight: 500; }
+.app-shell .stations-reference .station-filter-options > label { display: flex; align-items: center; gap: 10px; margin: 0 0 0 54px; padding: 0; min-height: 22px; font-size: var(--ui-font-body); font-weight: var(--ui-weight-regular); color: #111; }
+.app-shell .stations-reference .station-filter-options > .station-filter-all { margin-left: 0; font-weight: var(--ui-weight-medium); }
 .app-shell .stations-reference .station-filter-all > svg { width: 16px; height: 16px; flex: 0 0 16px; color: #5f6963; }
 .app-shell .stations-reference .station-filter-options input[type="checkbox"] { width: 20px; height: 20px; min-height: 20px; margin: 0; accent-color: #499c7b; }
 .app-shell .stations-reference .menu-form-dialog:has(.station-filter-options) .audit-filter-actions { gap: 12px; margin-top: 20px; }
-.app-shell .stations-reference .menu-form-dialog:has(.station-filter-options) .audit-filter-actions > button { min-height: 40px; margin: 0; padding: 8px 12px; font-size: 16px; font-weight: 500; box-shadow: none; }
+.app-shell .stations-reference .menu-form-dialog:has(.station-filter-options) .audit-filter-actions > button { min-height: 40px; margin: 0; padding: 8px 12px; font-size: var(--ui-font-label); font-weight: var(--ui-weight-medium); box-shadow: none; }
 .app-shell .stations-reference .menu-form-dialog:has(.station-route-edit-form) { width: min(450px,calc(100vw - 32px)); padding: 24px; border-radius: 18px; }
 .app-shell .stations-reference .menu-form-dialog:has(.station-route-edit-form) > header { margin-bottom: 12px; padding-bottom: 12px; }
-.app-shell .stations-reference .menu-form-dialog:has(.station-route-edit-form) > header h2 { font-size: 20px; font-weight: 600; color: #111; }
+.app-shell .stations-reference .menu-form-dialog:has(.station-route-edit-form) > header h2 { font-size: var(--ui-font-heading); font-weight: var(--ui-weight-semibold); color: #111; }
 .app-shell .stations-reference .menu-form-dialog .station-route-edit-form { gap: 12px; margin: 0; }
 .app-shell .stations-reference .station-route-edit-form label,
-.app-shell .stations-reference .station-route-edit-form label > span { font-size: 16px; font-weight: 500; color: #111; }
-.app-shell .stations-reference .menu-form-dialog .station-route-edit-form select { min-height: 40px; font-size: 14px; font-weight: 400; padding-right: 40px; background-position: right 16px center; }
-.app-shell .stations-reference .menu-form-dialog .station-route-edit-form > button { min-height: 40px; margin-top: 6px; font-size: 16px; font-weight: 500; box-shadow: none; }
+.app-shell .stations-reference .station-route-edit-form label > span { font-size: var(--ui-font-label); font-weight: var(--ui-weight-medium); color: #111; }
+.app-shell .stations-reference .menu-form-dialog .station-route-edit-form select { min-height: 40px; font-size: var(--ui-font-body); font-weight: var(--ui-weight-regular); padding-right: 40px; background-position: right 16px center; }
+.app-shell .stations-reference .menu-form-dialog .station-route-edit-form > button { min-height: 40px; margin-top: 6px; font-size: var(--ui-font-label); font-weight: var(--ui-weight-medium); box-shadow: none; }
 .app-shell .stations-reference .station-route-delete-dialog { width: min(420px,calc(100vw - 32px)); padding: 22px; border-radius: 18px; }
 .app-shell .stations-reference .station-route-delete-dialog .app-confirm-dialog-icon { width: 36px; height: 36px; border-radius: 8px; background: #ffe3e6; color: #ff2533; }
-.app-shell .stations-reference .station-route-delete-dialog h2 { margin: 12px 0 6px; font-size: 20px; font-weight: 600; color: #111; }
-.app-shell .stations-reference .station-route-delete-dialog > p { margin: 0; font-size: 14px; font-weight: 400; line-height: 1.5; color: #888; }
+.app-shell .stations-reference .station-route-delete-dialog h2 { margin: 12px 0 6px; font-size: var(--ui-font-heading); font-weight: var(--ui-weight-semibold); color: #111; }
+.app-shell .stations-reference .station-route-delete-dialog > p { margin: 0; font-size: var(--ui-font-body); font-weight: var(--ui-weight-regular); line-height: 1.5; color: #888; }
 .app-shell .stations-reference .station-route-delete-dialog .app-confirm-dialog-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 16px; }
-.app-shell .stations-reference .station-route-delete-dialog .app-confirm-dialog-actions > button { display: inline-flex; align-items: center; justify-content: center; min-width: 80px; min-height: 38px; padding: 8px 16px; margin: 0; border-radius: 8px; font-size: 16px; font-weight: 500; box-shadow: none; }
+.app-shell .stations-reference .station-route-delete-dialog .app-confirm-dialog-actions > button { display: inline-flex; align-items: center; justify-content: center; min-width: 80px; min-height: 38px; padding: 8px 16px; margin: 0; border-radius: 8px; font-size: var(--ui-font-label); font-weight: var(--ui-weight-medium); box-shadow: none; }
 .app-shell .stations-reference .station-route-delete-dialog .app-confirm-dialog-actions > .secondary-button { background: white; border: 1px solid #e5e7e5; color: #175440; }
 .app-shell .stations-reference .station-route-delete-dialog .app-confirm-dialog-actions > .danger-button { background: #f43e47; border: 1px solid #f43e47; color: white; }
 .app-shell .stations-reference .station-delete-dialog { width: min(340px,calc(100vw - 32px)); }
 .app-shell .stations-reference .station-card > div:first-child { column-gap: 12px; row-gap: 6px; }
-.app-shell .stations-reference .station-card .station-menu-count { position: static; margin: 0; font-size: 12px; font-weight: 500; line-height: 20px; }
-.app-shell .stations-reference .station-card h3 { font-size: 20px; font-weight: 500; line-height: 1.5; margin: 0; }
-.app-shell .stations-reference .station-card .station-kind { font-size: 12px; font-weight: 500; line-height: 20px; padding: 2px 8px; }
-.app-shell .stations-reference .station-card > p { margin-top: 8px; font-size: 14px; font-weight: 500; line-height: 1.5; }
+.app-shell .stations-reference .station-card .station-menu-count { position: static; margin: 0; font-size: var(--ui-font-caption); font-weight: var(--ui-weight-medium); line-height: 20px; }
+.app-shell .stations-reference .station-card h3 { font-size: var(--ui-font-heading); font-weight: var(--ui-weight-medium); line-height: 1.5; margin: 0; }
+.app-shell .stations-reference .station-card .station-kind { font-size: var(--ui-font-caption); font-weight: var(--ui-weight-medium); line-height: 20px; padding: 2px 8px; }
+.app-shell .stations-reference .station-card > p { margin-top: 8px; font-size: var(--ui-font-body); font-weight: var(--ui-weight-medium); line-height: 1.5; }
 .app-shell .stations-reference .station-routing-panel h2,
 .app-shell .stations-reference .menu-form-dialog > header h2,
-.app-shell .stations-reference .app-confirm-dialog h2 { font-size: 20px; font-weight: 600; }
+.app-shell .stations-reference .app-confirm-dialog h2 { font-size: var(--ui-font-heading); font-weight: var(--ui-weight-semibold); }
 .app-shell .stations-reference .station-route-form label,
 .app-shell .stations-reference .station-route-form label > span,
-.app-shell .stations-reference .menu-form-dialog .branch-form label > span { font-size: 16px; font-weight: 500; }
+.app-shell .stations-reference .menu-form-dialog .branch-form label > span { font-size: var(--ui-font-label); font-weight: var(--ui-weight-medium); }
 .app-shell .stations-reference .branch-form input:not([type="checkbox"]):not([type="hidden"]),
 .app-shell .stations-reference .branch-form select,
 .app-shell .stations-reference .station-route-tools input,
-.app-shell .stations-reference .station-route-table td { font-size: 14px; font-weight: 400; }
-.app-shell .stations-reference .branch-form input::placeholder { font-size: 14px; font-weight: 400; }
+.app-shell .stations-reference .station-route-table td { font-size: var(--ui-font-body); font-weight: var(--ui-weight-regular); }
+.app-shell .stations-reference .branch-form input::placeholder { font-size: var(--ui-font-body); font-weight: var(--ui-weight-regular); }
 .app-shell .stations-reference .station-route-table th,
 .app-shell .stations-reference .station-route-table .station-kind,
 .app-shell .stations-reference .menu-form-dialog > p,
-.app-shell .stations-reference .branch-form small { font-size: 12px; font-weight: 400; }
+.app-shell .stations-reference .branch-form small { font-size: var(--ui-font-caption); font-weight: var(--ui-weight-regular); }
 .app-shell .stations-reference .station-header-actions > button,
 .app-shell .stations-reference .station-route-tools > button,
 .app-shell .stations-reference .branch-form > button,
 .app-shell .stations-reference .audit-filter-actions > button,
-.app-shell .stations-reference .app-confirm-dialog-actions > button { font-size: 16px; font-weight: 500; }
+.app-shell .stations-reference .app-confirm-dialog-actions > button { font-size: var(--ui-font-label); font-weight: var(--ui-weight-medium); }
 .app-shell .stations-reference .station-route-form:not(.station-route-edit-form) > label:nth-of-type(1) { grid-column: 1; grid-row: 1; }
 .app-shell .stations-reference .station-route-form:not(.station-route-edit-form) > label:nth-of-type(2) { grid-column: 2; grid-row: 1; }
 .app-shell .stations-reference .station-route-form:not(.station-route-edit-form) > button { grid-column: 3; grid-row: 1; }

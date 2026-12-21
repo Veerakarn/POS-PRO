@@ -7,25 +7,25 @@
 .inventory-metric-icon { position: absolute; right: 18px; top: 16px; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: #cbefe3; color: #17533f; }
 .inventory-metric-icon.low { background: #ffe0e2; color: #f43f43; }
 .inventory-metric-icon.value { background: #c9f8ef; color: #08786d; }
-.inventory-reference .inventory-metrics article > span:not(.inventory-metric-icon) { padding-right: 40px; font-size: 18px; font-weight: 600; }
+.inventory-reference .inventory-metrics article > span:not(.inventory-metric-icon) { padding-right: 40px; font-size: 18px; font-weight: var(--ui-weight-semibold); }
 .inventory-reference .inventory-metrics article > strong { font-size: 34px; }
-.inventory-reference .inventory-metrics small { font-size: 12px; color: #89948d; }
-.inventory-reference .configuration-notice { padding: 8px 12px; font-size: 12px; line-height: 1.6; }
+.inventory-reference .inventory-metrics small { font-size: var(--ui-font-caption); color: #89948d; }
+.inventory-reference .configuration-notice { padding: 8px 12px; font-size: var(--ui-font-caption); line-height: 1.6; }
 .inventory-reference .inventory-section-heading { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
-.inventory-reference .inventory-section-heading h2 { margin: 0 auto 0 0; font-size: 20px; font-weight: 600; }
+.inventory-reference .inventory-section-heading h2 { margin: 0 auto 0 0; font-size: var(--ui-font-heading); font-weight: var(--ui-weight-semibold); }
 .inventory-reference .inventory-section-heading .inventory-search { display: flex; flex: 0 1 300px; gap: 6px; margin: 0; }
 .inventory-reference .inventory-search input:not([type=hidden]) { width: 100%; min-width: 0; min-height: 36px; font-size: 13px; background: #f7f8f7; }
-.inventory-reference .inventory-search button { min-height: 36px; padding: 5px 10px; font-size: 12px; box-shadow: none; }
+.inventory-reference .inventory-search button { min-height: 36px; padding: 5px 10px; font-size: var(--ui-font-caption); box-shadow: none; }
 .inventory-reference .inventory-section-heading .inventory-actions { gap: 8px; }
 .inventory-reference .ingredient-list { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 16px; }
 .inventory-reference .ingredient-card { position: relative; min-height: 110px; padding: 16px; border: 1px solid #e5e9e6; border-radius: 9px; box-shadow: 0 2px 8px #173b2112; }
 .inventory-reference .ingredient-heading { display: flex; flex-direction: column; align-items: flex-start; gap: 5px; padding: 0; border: 0; }
-.inventory-reference .ingredient-heading h3 { margin: 0; padding-right: 85px; font-size: 14px; font-weight: 600; }
-.inventory-reference .ingredient-heading > small { font-size: 11px; font-weight: 400; color: #8a948d; line-height: 1.5; }
+.inventory-reference .ingredient-heading h3 { margin: 0; padding-right: 85px; font-size: var(--ui-font-body); font-weight: var(--ui-weight-semibold); }
+.inventory-reference .ingredient-heading > small { font-size: var(--ui-font-caption); font-weight: var(--ui-weight-regular); color: #8a948d; line-height: 1.5; }
 .inventory-reference .stock-quantity { display: flex; flex-direction: row; align-items: center; gap: 4px; color: #17533f; }
-.inventory-reference .stock-quantity strong,.inventory-reference .stock-quantity span { font-size: 14px; }
+.inventory-reference .stock-quantity strong,.inventory-reference .stock-quantity span { font-size: var(--ui-font-body); }
 .inventory-reference .ingredient-low .stock-quantity { color: #f43f43; }
-.inventory-reference .ingredient-status { position: absolute; top: 14px; right: 40px; padding: 2px 6px; border-radius: 4px; background: #d2efe2; color: #39856a; font-size: 10px; }
+.inventory-reference .ingredient-status { position: absolute; top: 14px; right: 40px; padding: 2px 6px; border-radius: 4px; background: #d2efe2; color: #39856a; font-size: var(--ui-font-caption); }
 .inventory-reference .ingredient-low .ingredient-status { background: #ffdcde; color: #f43f43; }
 .inventory-reference .ingredient-card > details { position: absolute; top: 10px; right: 12px; border: 0; padding: 0; margin: 0; }
 .inventory-reference .ingredient-card > details > summary { list-style: none; color: #9ba69f; cursor: pointer; }
@@ -33,7 +33,7 @@
 .inventory-reference .ingredient-settings { position: absolute; right: 0; top: 26px; z-index: 5; min-width: 160px; background: white; padding: 10px; border: 1px solid #e0e8e2; border-radius: 9px; box-shadow: 0 5px 15px #173b2120; }
 .inventory-reference .inventory-history { margin-top: 24px; }
 .inventory-reference .inventory-table thead { background: #eff5f1; color: #17533f; }
-.inventory-reference .inventory-table th { font-size: 12px; font-weight: 600; }
+.inventory-reference .inventory-table th { font-size: var(--ui-font-caption); font-weight: var(--ui-weight-semibold); }
 .inventory-reference .inventory-table td { font-size: 13px; }
 .inventory-reference .stock-out { color: #f43f43; }
 .inventory-reference .stock-in { color: #17533f; }
@@ -41,30 +41,30 @@
 @media (max-width: 600px) { .inventory-reference .ingredient-list { grid-template-columns: 1fr; } .inventory-reference .inventory-section-heading .inventory-search { flex-basis: 100%; } }
 /* Branch selection uses compact rounded rectangles. */
 .inventory-reference .inventory-toolbar .branch-switcher { display: flex; gap: 8px; }
-.inventory-reference .inventory-toolbar .branch-switcher > .filter-button { display: inline-flex; align-items: center; justify-content: center; min-height: 34px; padding: 6px 16px; border: 1px solid #dce6df; border-radius: 7px; background: #fff; color: #17533f; font-size: 14px; font-weight: 600; box-shadow: none; }
+.inventory-reference .inventory-toolbar .branch-switcher > .filter-button { display: inline-flex; align-items: center; justify-content: center; min-height: 34px; padding: 6px 16px; border: 1px solid #dce6df; border-radius: 7px; background: #fff; color: #17533f; font-size: var(--ui-font-body); font-weight: var(--ui-weight-semibold); box-shadow: none; }
 .inventory-reference .inventory-toolbar .branch-switcher > .filter-button.active { color: #fff; background: #17533f; border-color: #17533f; }
 .app-shell .inventory-reference .inventory-actions > button,
 .app-shell .inventory-reference .inventory-actions > a,
 .app-shell .inventory-reference .inventory-search button {
-  font-size: 16px;
-  font-weight: 500;
+  font-size: var(--ui-font-label);
+  font-weight: var(--ui-weight-medium);
 }
 .app-shell .inventory-reference .inventory-metrics article > span:not(.inventory-metric-icon),
 .app-shell .inventory-reference .inventory-section-heading h2,
 .app-shell .inventory-reference .inventory-history h2 {
-  font-size: 20px;
-  font-weight: 500;
+  font-size: var(--ui-font-heading);
+  font-weight: var(--ui-weight-medium);
 }
 .app-shell .inventory-reference .inventory-metrics small {
-  font-size: 14px;
-  font-weight: 400;
+  font-size: var(--ui-font-body);
+  font-weight: var(--ui-weight-regular);
 }
 .app-shell .inventory-reference .ingredient-heading small,
 .app-shell .inventory-reference .ingredient-status,
 .app-shell .inventory-reference .ingredient-settings button,
 .app-shell .inventory-reference .inventory-table small,
 .app-shell .inventory-reference .stock-quantity small {
-  font-size: 12px;
+  font-size: var(--ui-font-caption);
 }
 .app-shell .inventory-reference .inventory-table {
   table-layout: fixed;
@@ -83,7 +83,7 @@
   font-variant-numeric: tabular-nums;
 }
 .inventory-form-dialog small,
-.inventory-form-dialog > p { font-size: 12px; }
+.inventory-form-dialog > p { font-size: var(--ui-font-caption); }
 .app-shell .inventory-reference .inventory-metrics .inventory-metric-icon {
   display: flex;
   align-items: center;
@@ -130,7 +130,7 @@
 .app-shell .inventory-reference .ingredient-card > details { top: 8px; right: 12px; }
 .app-shell .inventory-reference .inventory-history { margin-top: 20px; }
 .app-shell .inventory-reference .inventory-history > h2 { margin-bottom: 2px; }
-.app-shell .inventory-reference .inventory-history > p { margin: 0 0 12px; font-size: 12px; }
+.app-shell .inventory-reference .inventory-history > p { margin: 0 0 12px; font-size: var(--ui-font-caption); }
 .app-shell .inventory-reference .inventory-table { border-collapse: separate; border-spacing: 0; }
 .app-shell .inventory-reference .inventory-table th,
 .app-shell .inventory-reference .inventory-table td { width: 14.2857%; padding: 10px 12px; text-align: left; }
@@ -143,7 +143,7 @@
   .app-shell .inventory-reference .inventory-panel { padding: 16px; }
   .app-shell .inventory-reference .inventory-table { min-width: 850px; }
 }
-.app-shell .inventory-reference .inventory-history .inventory-export { float: right; display: inline-flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 500; margin-bottom: 10px; }
+.app-shell .inventory-reference .inventory-history .inventory-export { float: right; display: inline-flex; align-items: center; gap: 8px; font-size: var(--ui-font-label); font-weight: var(--ui-weight-medium); margin-bottom: 10px; }
 .app-shell .inventory-reference .inventory-history .inventory-table-wrap { clear: both; }
 .app-shell .inventory-reference .inventory-layout {
   margin-bottom: 0;
@@ -214,7 +214,7 @@
   height: 22px;
   padding: 0;
   line-height: 1;
-  font-size: 20px;
+  font-size: var(--ui-font-heading);
 }
 .app-shell .inventory-reference .inventory-toolbar .inventory-actions > button,
 .app-shell .inventory-reference .inventory-toolbar .inventory-actions > a { gap: 8px; }
@@ -225,13 +225,13 @@
 .app-shell .inventory-reference .inventory-metric-icon.low svg {
   color: #f43f43;
 }
-.report-settings-dialog.ingredient-create-dialog .report-settings-heading h2 { font-size: 20px; }
+.report-settings-dialog.ingredient-create-dialog .report-settings-heading h2 { font-size: var(--ui-font-heading); }
 .report-settings-dialog.ingredient-create-dialog .stock-form label,
-.report-settings-dialog.ingredient-create-dialog .stock-form label > span { font-size: 16px; }
+.report-settings-dialog.ingredient-create-dialog .stock-form label > span { font-size: var(--ui-font-label); }
 .report-settings-dialog.ingredient-create-dialog .stock-form input,
 .report-settings-dialog.ingredient-create-dialog .stock-form input::placeholder,
-.report-settings-dialog.ingredient-create-dialog .stock-form select { font-size: 14px; font-weight: 400; }
-.report-settings-dialog.ingredient-create-dialog .stock-form button { font-size: 16px; font-weight: 500; }
+.report-settings-dialog.ingredient-create-dialog .stock-form select { font-size: var(--ui-font-body); font-weight: var(--ui-weight-regular); }
+.report-settings-dialog.ingredient-create-dialog .stock-form button { font-size: var(--ui-font-label); font-weight: var(--ui-weight-medium); }
 .report-settings-dialog.ingredient-create-dialog .stock-form select {
   appearance: none;
   padding-right: 44px;
@@ -250,17 +250,17 @@
 }
 .report-settings-dialog.stock-movement-dialog .stock-form label,
 .report-settings-dialog.stock-movement-dialog .stock-form label > span {
-  font-size: 16px;
+  font-size: var(--ui-font-label);
 }
 .report-settings-dialog.stock-movement-dialog .stock-form input,
 .report-settings-dialog.stock-movement-dialog .stock-form input::placeholder,
 .report-settings-dialog.stock-movement-dialog .stock-form select {
-  font-size: 14px;
-  font-weight: 400;
+  font-size: var(--ui-font-body);
+  font-weight: var(--ui-weight-regular);
 }
 .report-settings-dialog.stock-movement-dialog .stock-form button {
-  font-size: 16px;
-  font-weight: 500;
+  font-size: var(--ui-font-label);
+  font-weight: var(--ui-weight-medium);
 }
 .report-settings-dialog.stock-movement-dialog .stock-form > button {
   display: inline-flex;
@@ -329,8 +329,8 @@
   border: 0;
   background: transparent;
   box-shadow: none;
-  font-size: 14px;
-  font-weight: 500;
+  font-size: var(--ui-font-body);
+  font-weight: var(--ui-weight-medium);
   min-height: 34px;
   padding: 6px 8px;
   gap: 10px;
@@ -354,15 +354,15 @@
 }
 .report-settings-dialog.inventory-form-dialog.ingredient-edit-dialog { width: min(600px, calc(100vw - 32px)); padding: 20px; border-radius: 16px; }
 .ingredient-edit-dialog .report-settings-heading { margin-bottom: 12px; padding-bottom: 10px; }
-.ingredient-edit-dialog .report-settings-heading h2 { font-size: 20px; }
+.ingredient-edit-dialog .report-settings-heading h2 { font-size: var(--ui-font-heading); }
 .report-settings-dialog.ingredient-edit-dialog .stock-form { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
-.report-settings-dialog.ingredient-edit-dialog .stock-form label { font-size: 16px; gap: 6px; }
+.report-settings-dialog.ingredient-edit-dialog .stock-form label { font-size: var(--ui-font-label); gap: 6px; }
 .report-settings-dialog.ingredient-edit-dialog .stock-form input,
-.report-settings-dialog.ingredient-edit-dialog .stock-form select { font-size: 14px; font-weight: 400; min-height: 40px; }
+.report-settings-dialog.ingredient-edit-dialog .stock-form select { font-size: var(--ui-font-body); font-weight: var(--ui-weight-regular); min-height: 40px; }
 .report-settings-dialog.ingredient-edit-dialog .stock-form > small { display: none; }
 .report-settings-dialog.ingredient-edit-dialog .stock-form > [aria-live] { grid-column: 1 / -1; }
 .report-settings-dialog.ingredient-edit-dialog .stock-form > [aria-live]:empty { display: none; }
-.report-settings-dialog.ingredient-edit-dialog .stock-form > button { grid-column: 1 / -1; display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 40px; margin: 0; padding: 8px 14px; border: 0; border-radius: 7px; background: #16533f; color: white; font-size: 16px; font-weight: 500; }
+.report-settings-dialog.ingredient-edit-dialog .stock-form > button { grid-column: 1 / -1; display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 40px; margin: 0; padding: 8px 14px; border: 0; border-radius: 7px; background: #16533f; color: white; font-size: var(--ui-font-label); font-weight: var(--ui-weight-medium); }
 .report-settings-dialog.ingredient-edit-dialog .report-settings-close { font-size: 28px; }
 @media(max-width:440px) { .report-settings-dialog.ingredient-edit-dialog .stock-form { grid-template-columns: 1fr; } }
 .app-shell .inventory-reference .ingredient-settings .ingredient-edit-dialog .stock-form > button.primary-button,
@@ -379,8 +379,8 @@
   border-radius: 7px;
   background: #16533f;
   color: #fff;
-  font-size: 16px;
-  font-weight: 500;
+  font-size: var(--ui-font-label);
+  font-weight: var(--ui-weight-medium);
   gap: 8px;
 }
 .app-shell .inventory-reference .ingredient-settings .ingredient-edit-dialog .stock-form > button.primary-button svg {
@@ -405,23 +405,23 @@
   display: block;
 }
 .report-settings-dialog.inventory-form-dialog.stock-threshold-dialog { width: min(400px, calc(100vw - 32px)); padding: 24px; border-radius: 20px; }
-.stock-threshold-dialog .report-settings-heading h2 { font-size: 20px; }
-.report-settings-dialog.stock-threshold-dialog .stock-form label { font-size: 16px; }
-.report-settings-dialog.stock-threshold-dialog .stock-form input { min-height: 44px; font-size: 14px; font-weight: 400; }
+.stock-threshold-dialog .report-settings-heading h2 { font-size: var(--ui-font-heading); }
+.report-settings-dialog.stock-threshold-dialog .stock-form label { font-size: var(--ui-font-label); }
+.report-settings-dialog.stock-threshold-dialog .stock-form input { min-height: 44px; font-size: var(--ui-font-body); font-weight: var(--ui-weight-regular); }
 .app-shell .inventory-reference .ingredient-settings .stock-threshold-dialog .stock-form > button.primary-button,
 .app-shell .inventory-reference .ingredient-settings .stock-threshold-dialog .stock-form > button.primary-button:hover {
-  display: flex; align-items: center; justify-content: center; width: 100%; min-height: 44px; padding: 10px 14px; border: 0; border-radius: 9px; background: #16533f; color: #fff; font-size: 16px; font-weight: 500; gap: 8px;
+  display: flex; align-items: center; justify-content: center; width: 100%; min-height: 44px; padding: 10px 14px; border: 0; border-radius: 9px; background: #16533f; color: #fff; font-size: var(--ui-font-label); font-weight: var(--ui-weight-medium); gap: 8px;
 }
 .app-shell .inventory-reference .ingredient-settings .stock-threshold-dialog .stock-form > button svg { color: #fff; stroke: currentColor; }
 .stock-threshold-dialog .stock-form > [aria-live]:empty { display: none; }
 .app-shell .inventory-reference .ingredient-settings dialog.app-confirm-dialog > h2 {
-  font-size: 20px;
+  font-size: var(--ui-font-heading);
 }
 .app-shell .inventory-reference .ingredient-settings dialog.app-confirm-dialog .app-confirm-dialog-actions > button {
-  font-size: 16px;
-  font-weight: 500;
+  font-size: var(--ui-font-label);
+  font-weight: var(--ui-weight-medium);
 }
 .app-shell .inventory-reference .inventory-history .inventory-table tbody td,
 .app-shell .inventory-reference .inventory-history .inventory-table tbody td small {
-  font-size: 14px;
+  font-size: var(--ui-font-body);
 }

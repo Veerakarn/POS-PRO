@@ -23,8 +23,8 @@
 .workspace-shell .topbar-context { display: none; }
 .workspace-shell .workspace-header-brand { display: flex; align-items: center; gap: 16px; min-width: 0; }
 .workspace-shell .workspace-header-brand > div { display: grid; gap: 4px; min-width: 0; }
-.workspace-shell .workspace-header-brand strong { max-width: 280px; color: #1f3027; font-size: 20px; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.workspace-shell .workspace-header-brand small { color: #708376; font-size: 11px; }
+.workspace-shell .workspace-header-brand strong { max-width: 280px; color: #1f3027; font-size: var(--ui-font-heading); line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.workspace-shell .workspace-header-brand small { color: #708376; font-size: var(--ui-font-caption); }
 .workspace-shell .workspace-menu-toggle {
   display: inline-flex;
   flex: 0 0 auto;
@@ -40,7 +40,7 @@
   color: #34483a;
   box-shadow: 0 2px 2px #213a2a16;
   font: inherit;
-  font-size: 12px;
+  font-size: var(--ui-font-caption);
   font-weight: 700;
   cursor: pointer;
 }
@@ -52,14 +52,14 @@
 .workspace-shell.navigation-open .sidebar-heading { min-height: 100px; padding: 22px 16px; border: 0; }
 .workspace-shell.navigation-open .sidebar-heading .brand { gap: 8px; }
 .workspace-shell.navigation-open .sidebar-heading .brand-mark { width: 32px; height: 32px; flex-basis: 32px; border-radius: 10px; }
-.workspace-shell.navigation-open .sidebar-heading .brand-copy strong { font-size: 16px; }
-.workspace-shell.navigation-open .sidebar-heading .brand-copy small { display: block; font-size: 8px; margin-top: 4px; }
+.workspace-shell.navigation-open .sidebar-heading .brand-copy strong { font-size: var(--ui-font-label); }
+.workspace-shell.navigation-open .sidebar-heading .brand-copy small { display: block; font-size: var(--ui-font-caption); margin-top: 4px; }
 .workspace-shell.navigation-open .sidebar-toggle { display: none; }
 .workspace-shell.navigation-open .sidebar-nav { display: block; flex: 1; min-height: 0; max-height: none; padding: 15px 10px; overflow-y: auto; border-top: 0; }
 .workspace-shell.navigation-open .sidebar-group { display: block; }
 .workspace-shell.navigation-open .sidebar-group + .sidebar-group { margin-top: 22px; }
-.workspace-shell.navigation-open .sidebar-group-label { margin: 0 12px 8px; color: #b0d7c8; font-size: 10px; letter-spacing: .03em; }
-.workspace-shell.navigation-open .sidebar-link { min-height: 44px; padding: 9px 12px; gap: 6px; font-size: 14px; border-radius: 7px; color: #e6f3eb; }
+.workspace-shell.navigation-open .sidebar-group-label { margin: 0 12px 8px; color: #b0d7c8; font-size: var(--ui-font-caption); letter-spacing: .03em; }
+.workspace-shell.navigation-open .sidebar-link { min-height: 44px; padding: 9px 12px; gap: 6px; font-size: var(--ui-font-body); border-radius: 7px; color: #e6f3eb; }
 .workspace-shell.navigation-open .sidebar-link-mark, .workspace-shell.navigation-open .sidebar-chevron { display: none; }
 .workspace-shell.navigation-open .sidebar-link.active { background: #469c7c; border-color: transparent; box-shadow: inset 3px 0 #a6dcc4; font-weight: 700; }
 .workspace-shell.navigation-open .sidebar-footer { display: none; }
@@ -71,7 +71,7 @@
 
 @media (min-width: 1001px) and (max-width: 1366px) {
   .app-shell.workspace-shell.navigation-open { grid-template-columns: 190px minmax(0, 1fr); }
-  .workspace-shell.navigation-open .sidebar-link { font-size: 11px; }
+  .workspace-shell.navigation-open .sidebar-link { font-size: var(--ui-font-caption); }
 }
 @media (max-width: 1000px) {
   .app-shell.workspace-shell.navigation-open { display: block; }
@@ -86,7 +86,7 @@
   .workspace-shell .topbar { top: 8px; min-height: 64px; margin: 8px 8px 0; padding: 0 10px; gap: 8px; }
   .workspace-shell .workspace-header-brand { gap: 9px; flex: 1; }
   .workspace-shell .workspace-header-brand strong { max-width: 130px; font-size: 15px; }
-  .workspace-shell .workspace-header-brand small { max-width: 130px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 10px; }
+  .workspace-shell .workspace-header-brand small { max-width: 130px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: var(--ui-font-caption); }
   .workspace-shell .workspace-menu-toggle { min-width: 44px; padding: 0 10px; }
   .workspace-shell .workspace-menu-toggle > span { display: none; }
   .workspace-shell .account-controls { gap: 4px; }
@@ -96,17 +96,17 @@
 }
 
 @media (min-width: 681px), (pointer: fine) {
-  .workspace-shell.navigation-open .sidebar-link { font-weight: 400; }
+  .workspace-shell.navigation-open .sidebar-link { font-weight: var(--ui-weight-regular); }
 }
 
 @media (pointer: fine) {
-  .workspace-shell.navigation-open .sidebar-link.active { font-weight: 500; }
+  .workspace-shell.navigation-open .sidebar-link.active { font-weight: var(--ui-weight-medium); }
 }
 
 @media (min-width: 681px) and (max-width: 1366px) and (pointer: coarse) {
   .workspace-shell.navigation-open .sidebar-link {
     color: rgb(255 255 255 / 75%);
-    font-size: 16px;
+    font-size: var(--ui-font-label);
   }
 
   .workspace-shell.navigation-open .sidebar-link.active {
@@ -115,22 +115,22 @@
   }
 }
 /* Collapsible desktop/iPad navigation and category accordions. */
-.workspace-shell .workspace-menu-toggle{display:inline-flex!important}.workspace-shell.navigation-open .sidebar-toggle{display:flex;align-items:center;justify-content:center;min-width:32px;width:32px;height:36px;padding:0;background:transparent;border:0;color:#b2d3c3;font-size:0}.workspace-shell.navigation-open .sidebar-toggle>span{font-size:20px}.workspace-shell.navigation-open .sidebar-heading{padding:22px 14px;gap:6px}.workspace-shell.navigation-open .brand{min-width:0;gap:10px}.sidebar-restaurant-logo{width:42px;height:42px;object-fit:cover;border-radius:7px;flex-shrink:0}.workspace-shell.navigation-open .brand-copy strong{font-size:21px;letter-spacing:0;color:#fff}.workspace-shell.navigation-open .brand-copy small{font-size:10px;letter-spacing:0;color:#fff}.workspace-shell.navigation-open .app-sidebar{background:linear-gradient(145deg,#175b46,#092b22);height:100dvh}.workspace-shell.navigation-open .sidebar-group{margin:0 0 9px}.sidebar-group-toggle{width:100%;display:flex;align-items:center;gap:10px;padding:10px 12px;border:0;background:none;color:#b5d3c6;font:inherit;font-size:13px;text-align:left;cursor:pointer}.sidebar-group-toggle[aria-expanded=true]{color:white;font-weight:600}.sidebar-group-toggle>.group-chevron{margin-left:auto;transition:transform .15s}.sidebar-group-toggle[aria-expanded=true]>.group-chevron{transform:rotate(180deg)}.workspace-shell.navigation-open .sidebar-group>div[hidden]{display:none}.workspace-shell.navigation-open .sidebar-link{min-height:36px;padding:8px 12px 8px 30px;font-size:13px;color:#b8d3c7;font-weight:400;margin:3px 0}.workspace-shell.navigation-open .sidebar-link.active{background:#499c7b;color:white;font-weight:600;border-radius:5px;box-shadow:inset 3px 0 #b1e6cb}.workspace-shell.navigation-open .sidebar-nav{padding:0 12px 20px}.sidebar-group-toggle:hover{color:white;background:#ffffff08;border-radius:6px}@media(min-width:1001px){.app-shell.workspace-shell.navigation-open{grid-template-columns:230px minmax(0,1fr)}}
+.workspace-shell .workspace-menu-toggle{display:inline-flex!important}.workspace-shell.navigation-open .sidebar-toggle{display:flex;align-items:center;justify-content:center;min-width:32px;width:32px;height:36px;padding:0;background:transparent;border:0;color:#b2d3c3;font-size:0}.workspace-shell.navigation-open .sidebar-toggle>span{font-size: var(--ui-font-heading)}.workspace-shell.navigation-open .sidebar-heading{padding:22px 14px;gap:6px}.workspace-shell.navigation-open .brand{min-width:0;gap:10px}.sidebar-restaurant-logo{width:42px;height:42px;object-fit:cover;border-radius:7px;flex-shrink:0}.workspace-shell.navigation-open .brand-copy strong{font-size:21px;letter-spacing:0;color:#fff}.workspace-shell.navigation-open .brand-copy small{font-size: var(--ui-font-caption);letter-spacing:0;color:#fff}.workspace-shell.navigation-open .app-sidebar{background:linear-gradient(145deg,#175b46,#092b22);height:100dvh}.workspace-shell.navigation-open .sidebar-group{margin:0 0 9px}.sidebar-group-toggle{width:100%;display:flex;align-items:center;gap:10px;padding:10px 12px;border:0;background:none;color:#b5d3c6;font:inherit;font-size:13px;text-align:left;cursor:pointer}.sidebar-group-toggle[aria-expanded=true]{color:white;font-weight: var(--ui-weight-semibold)}.sidebar-group-toggle>.group-chevron{margin-left:auto;transition:transform .15s}.sidebar-group-toggle[aria-expanded=true]>.group-chevron{transform:rotate(180deg)}.workspace-shell.navigation-open .sidebar-group>div[hidden]{display:none}.workspace-shell.navigation-open .sidebar-link{min-height:36px;padding:8px 12px 8px 30px;font-size:13px;color:#b8d3c7;font-weight: var(--ui-weight-regular);margin:3px 0}.workspace-shell.navigation-open .sidebar-link.active{background:#499c7b;color:white;font-weight: var(--ui-weight-semibold);border-radius:5px;box-shadow:inset 3px 0 #b1e6cb}.workspace-shell.navigation-open .sidebar-nav{padding:0 12px 20px}.sidebar-group-toggle:hover{color:white;background:#ffffff08;border-radius:6px}@media(min-width:1001px){.app-shell.workspace-shell.navigation-open{grid-template-columns:230px minmax(0,1fr)}}
 /* Shared reference header with route-aware page title. */
-.workspace-shell .workspace-header-brand{display:flex;align-items:center;gap:10px;flex:1;min-width:0}.workspace-shell .workspace-menu-toggle{background:transparent;border:0;box-shadow:none;padding:0;min-width:36px;width:36px;min-height:40px;color:#7c847f;border-radius:6px}.workspace-shell .workspace-menu-toggle:hover{background:#f0f5f2}.workspace-shell .topbar-restaurant-logo{width:40px;height:40px;object-fit:cover;border-radius:8px;flex-shrink:0}.workspace-shell .workspace-header-brand .topbar-page-brand{display:flex;flex-direction:column;min-width:0;gap:0}.workspace-shell .workspace-header-brand .topbar-page-brand strong{font-size:26px;line-height:1.05;letter-spacing:-.5px;color:#175440;max-width:none;font-weight:700}.workspace-shell .workspace-header-brand .topbar-page-brand small{font-size:13px;line-height:1.4;color:#121a15;max-width:none;white-space:normal;font-weight:500}.workspace-shell .topbar-context{display:none}.workspace-shell .topbar{min-height:66px;gap:12px}.workspace-shell .workspace-menu-toggle:focus-visible{outline:2px solid #499c7b;outline-offset:2px}@media(max-width:600px){.workspace-shell .workspace-header-brand{gap:8px}.workspace-shell .workspace-header-brand .topbar-page-brand strong{font-size:22px}.workspace-shell .workspace-header-brand .topbar-page-brand small{font-size:11px;max-width:180px}.workspace-shell .topbar-restaurant-logo{width:36px;height:36px}.workspace-shell .workspace-menu-toggle{min-width:32px;width:32px}}
+.workspace-shell .workspace-header-brand{display:flex;align-items:center;gap:10px;flex:1;min-width:0}.workspace-shell .workspace-menu-toggle{background:transparent;border:0;box-shadow:none;padding:0;min-width:36px;width:36px;min-height:40px;color:#7c847f;border-radius:6px}.workspace-shell .workspace-menu-toggle:hover{background:#f0f5f2}.workspace-shell .topbar-restaurant-logo{width:40px;height:40px;object-fit:cover;border-radius:8px;flex-shrink:0}.workspace-shell .workspace-header-brand .topbar-page-brand{display:flex;flex-direction:column;min-width:0;gap:0}.workspace-shell .workspace-header-brand .topbar-page-brand strong{font-size:26px;line-height:1.05;letter-spacing:-.5px;color:#175440;max-width:none;font-weight:700}.workspace-shell .workspace-header-brand .topbar-page-brand small{font-size:13px;line-height:1.4;color:#121a15;max-width:none;white-space:normal;font-weight: var(--ui-weight-medium)}.workspace-shell .topbar-context{display:none}.workspace-shell .topbar{min-height:66px;gap:12px}.workspace-shell .workspace-menu-toggle:focus-visible{outline:2px solid #499c7b;outline-offset:2px}@media(max-width:600px){.workspace-shell .workspace-header-brand{gap:8px}.workspace-shell .workspace-header-brand .topbar-page-brand strong{font-size:22px}.workspace-shell .workspace-header-brand .topbar-page-brand small{font-size: var(--ui-font-caption);max-width:180px}.workspace-shell .topbar-restaurant-logo{width:36px;height:36px}.workspace-shell .workspace-menu-toggle{min-width:32px;width:32px}}
 /* Sidebar typography: 16px, semibold headings and selected entries. */
-.workspace-shell.navigation-open .sidebar-group-toggle{font-size:16px;font-weight:600}
-.workspace-shell.navigation-open .sidebar-link{font-size:16px;font-weight:400}
-.workspace-shell.navigation-open .sidebar-link.active{font-size:16px;font-weight:600}
+.workspace-shell.navigation-open .sidebar-group-toggle{font-size: var(--ui-font-label);font-weight: var(--ui-weight-semibold)}
+.workspace-shell.navigation-open .sidebar-link{font-size: var(--ui-font-label);font-weight: var(--ui-weight-regular)}
+.workspace-shell.navigation-open .sidebar-link.active{font-size: var(--ui-font-label);font-weight: var(--ui-weight-semibold)}
 /* Restaurant logo size on desktop and tablet. */
 .workspace-shell .sidebar-restaurant-logo,.workspace-shell .topbar-restaurant-logo{width:65px;height:65px;flex-shrink:0;object-fit:cover}
 .workspace-shell .topbar{min-height:81px}
 /* Sidebar medium headings and current page, shared across devices. */
 .workspace-shell.navigation-open .sidebar-group-toggle,
 .workspace-shell.navigation-open .sidebar-group-toggle[aria-expanded=true],
-.workspace-shell.navigation-open .sidebar-link.active{font-size:16px;font-weight:500}
+.workspace-shell.navigation-open .sidebar-link.active{font-size: var(--ui-font-label);font-weight: var(--ui-weight-medium)}
 /* Sidebar category icons: 20 by 20 pixels. */
-.sidebar-group-toggle>span:first-child{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;flex:0 0 20px;font-size:20px;line-height:1}
+.sidebar-group-toggle>span:first-child{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;flex:0 0 20px;font-size: var(--ui-font-heading);line-height:1}
 .sidebar-group-toggle>.sidebar-group-icon{width:20px;height:20px;flex:0 0 20px}
 .sidebar-group-toggle>.group-chevron{width:20px;height:20px;flex:0 0 20px}
 /* Noto Sans Thai is limited to the left navigation menu. */
@@ -144,15 +144,15 @@
 .workspace-shell .workspace-header-brand .topbar-page-brand small{font-size:15px}
 /* Match sidebar heading specificity so the brand sizes apply. */
 .workspace-shell.navigation-open .sidebar-heading .brand-copy strong{font-size:30px;line-height:1.2}
-.workspace-shell.navigation-open .sidebar-heading .brand-copy small{font-size:15px;line-height:1.4;letter-spacing:0;font-weight:500;margin-top:2px;white-space:nowrap}
+.workspace-shell.navigation-open .sidebar-heading .brand-copy small{font-size:15px;line-height:1.4;letter-spacing:0;font-weight: var(--ui-weight-medium);margin-top:2px;white-space:nowrap}
 /* Sidebar brand: medium weight. */
 .workspace-shell.navigation-open .sidebar-heading .brand-copy strong,
-.workspace-shell.navigation-open .sidebar-heading .brand-copy small{font-weight:500}
+.workspace-shell.navigation-open .sidebar-heading .brand-copy small{font-weight: var(--ui-weight-medium)}
 /* Shared brand sizes: sidebar and topbar. */
 .workspace-shell.navigation-open .sidebar-heading .brand-copy strong,
-.workspace-shell .workspace-header-brand .topbar-page-brand strong{font-size:25px;font-weight:500}
+.workspace-shell .workspace-header-brand .topbar-page-brand strong{font-size:25px;font-weight: var(--ui-weight-medium)}
 .workspace-shell.navigation-open .sidebar-heading .brand-copy small,
-.workspace-shell .workspace-header-brand .topbar-page-brand small{font-size:12px;font-weight:500}
+.workspace-shell .workspace-header-brand .topbar-page-brand small{font-size: var(--ui-font-caption);font-weight: var(--ui-weight-medium)}
 /* Brand logo size and bold restaurant name, all viewports. */
 .workspace-shell .sidebar-restaurant-logo,
 .workspace-shell .topbar-restaurant-logo{width:55px;height:55px;flex:0 0 55px}
@@ -165,9 +165,9 @@
 .workspace-shell .account-trigger>svg{display:block}
 .workspace-shell .account-trigger:focus-visible{outline:2px solid #499c7b;outline-offset:3px}
 /* Topbar user name size. */
-.workspace-shell .account-trigger-name{font-size:14px}
+.workspace-shell .account-trigger-name{font-size: var(--ui-font-body)}
 /* Topbar current page label. */
-.workspace-shell .workspace-header-brand .topbar-page-brand small{font-size:14px}
+.workspace-shell .workspace-header-brand .topbar-page-brand small{font-size: var(--ui-font-body)}
 /* Align submenu text with the group heading after its 20px icon and 10px gap. */
 .workspace-shell.navigation-open .sidebar-link { padding-left: 42px; }
 /* Selected submenu: rounded highlight and marker aligned to the heading icon. */

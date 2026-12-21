@@ -1,14 +1,14 @@
 .recipe-header-actions { display: flex; align-items: center; gap: 10px; }
 .inventory-form-dialog:has(.recipe-picker-popup) { width: min(520px, calc(100vw - 32px)); padding: 24px; border-radius: 18px; }
-.inventory-form-dialog:has(.recipe-picker-popup) .report-settings-heading h2 { font-size: 20px; }
+.inventory-form-dialog:has(.recipe-picker-popup) .report-settings-heading h2 { font-size: var(--ui-font-heading); }
 .inventory-form-dialog .recipe-picker-popup { display: grid; grid-template-columns: 1fr; gap: 18px; margin: 0; padding: 0; border: 0; }
-.inventory-form-dialog .recipe-picker-popup label { display: grid; gap: 8px; font-size: 16px; }
-.inventory-form-dialog .recipe-picker-popup select { width: 100%; min-height: 44px; padding: 8px 40px 8px 14px; border: 1px solid #e1e6e2; border-radius: 8px; font-size: 14px; font-weight: 400; appearance: none; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23414843' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 16px center / 18px 18px; }
-.inventory-form-dialog .recipe-picker-popup > button { width: 100%; min-height: 44px; font-size: 16px; font-weight: 500; background: #16533f; color: #fff; border: 0; border-radius: 8px; }
+.inventory-form-dialog .recipe-picker-popup label { display: grid; gap: 8px; font-size: var(--ui-font-label); }
+.inventory-form-dialog .recipe-picker-popup select { width: 100%; min-height: 44px; padding: 8px 40px 8px 14px; border: 1px solid #e1e6e2; border-radius: 8px; font-size: var(--ui-font-body); font-weight: var(--ui-weight-regular); appearance: none; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23414843' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 16px center / 18px 18px; }
+.inventory-form-dialog .recipe-picker-popup > button { width: 100%; min-height: 44px; font-size: var(--ui-font-label); font-weight: var(--ui-weight-medium); background: #16533f; color: #fff; border: 0; border-radius: 8px; }
 .app-shell .recipe-header-actions > button,
 .app-shell .recipe-header-actions > a {
-  font-size: 16px;
-  font-weight: 500;
+  font-size: var(--ui-font-label);
+  font-weight: var(--ui-weight-medium);
 }
 .recipe-metrics > article { position: relative; }
 .recipe-metrics > article > span:not(.recipe-metric-icon) { padding-right: 44px; }
@@ -17,14 +17,14 @@
 .app-shell .recipe-metrics .recipe-metric-icon.margin { color: #237b67; background: #d5f4eb; }
 .recipe-metric-icon svg { display: block; width: 24px; height: 24px; }
 .app-shell .recipes-page .recipe-metrics > article > span:not(.recipe-metric-icon) {
-  font-size: 20px;
+  font-size: var(--ui-font-heading);
 }
 .app-shell .recipes-page .recipe-editor-panel > h2 {
-  font-size: 20px;
-  font-weight: 600;
+  font-size: var(--ui-font-heading);
+  font-weight: var(--ui-weight-semibold);
 }
 .app-shell .recipes-page .recipe-editor-panel > p {
-  font-size: 14px;
+  font-size: var(--ui-font-body);
 }
 .app-shell .recipe-header-actions > button,
 .inventory-form-dialog .recipe-picker-popup > button {
@@ -35,11 +35,11 @@
 }
 .recipe-add-dialog { width: min(520px, calc(100vw - 32px)); padding: 24px; border: 1px solid #e2e7e3; border-radius: 18px; }
 .recipe-add-dialog::backdrop { background: #0008; }
-.recipe-add-dialog .report-settings-heading h2 { font-size: 20px; }
+.recipe-add-dialog .report-settings-heading h2 { font-size: var(--ui-font-heading); }
 .recipe-add-fields { display: grid; gap: 18px; }
-.recipe-add-fields label { display: grid; gap: 8px; font-size: 16px; }
-.recipe-add-fields input,.recipe-add-fields select { width: 100%; min-height: 44px; padding: 10px 14px; border: 1px solid #e1e6e2; border-radius: 8px; font: inherit; font-size: 14px; font-weight: 400; }
-.recipe-add-fields > button { width: 100%; min-height: 44px; font-size: 16px; font-weight: 500; }
+.recipe-add-fields label { display: grid; gap: 8px; font-size: var(--ui-font-label); }
+.recipe-add-fields input,.recipe-add-fields select { width: 100%; min-height: 44px; padding: 10px 14px; border: 1px solid #e1e6e2; border-radius: 8px; font: inherit; font-size: var(--ui-font-body); font-weight: var(--ui-weight-regular); }
+.recipe-add-fields > button { width: 100%; min-height: 44px; font-size: var(--ui-font-label); font-weight: var(--ui-weight-medium); }
 .app-shell .recipes-page .recipe-line {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
@@ -79,8 +79,8 @@
   gap: 10px;
 }
 .app-shell .recipes-page .recipe-editor-panel .recipe-form > .inventory-actions > button {
-  font-size: 16px;
-  font-weight: 500;
+  font-size: var(--ui-font-label);
+  font-weight: var(--ui-weight-medium);
   min-height: 40px;
 }
 @media (max-width: 700px) {
@@ -91,13 +91,13 @@
   }
 }
 .app-shell .recipes-page .recipe-line > label {
-  font-size: 16px;
-  font-weight: 500;
+  font-size: var(--ui-font-label);
+  font-weight: var(--ui-weight-medium);
 }
 .app-shell .recipes-page .recipe-line select,
 .app-shell .recipes-page .recipe-line input {
-  font-size: 14px;
-  font-weight: 400;
+  font-size: var(--ui-font-body);
+  font-weight: var(--ui-weight-regular);
   height: 44px;
   min-height: 44px;
 }
@@ -105,13 +105,13 @@
   height: 44px;
   min-height: 44px;
   box-sizing: border-box;
-  font-weight: 500;
+  font-weight: var(--ui-weight-medium);
   display: inline-flex;
   align-items: center;
   justify-content: center;
 }
 .app-shell .recipes-page .recipe-form .form-success {
-  font-weight: 500;
+  font-weight: var(--ui-weight-medium);
 }
 .app-shell .recipes-page .recipe-form > .inventory-actions > button {
   display: inline-flex;
@@ -121,8 +121,8 @@
 }
 .app-shell .recipes-page .recipe-form > .inventory-actions > button svg { flex-shrink: 0; }
 .app-shell .recipes-page .inventory-history > h2 {
-  font-size: 20px;
-  font-weight: 500;
+  font-size: var(--ui-font-heading);
+  font-weight: var(--ui-weight-medium);
 }
 .app-shell .recipes-page .inventory-history .inventory-table {
   width: 100%;

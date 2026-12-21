@@ -2,37 +2,37 @@
 .menu-reference .menu-admin-grid { display: grid; grid-template-columns: minmax(260px, .95fr) minmax(0, 1.85fr); gap: 18px; align-items: start; }
 .menu-reference .menu-admin-grid > .branch-panel,.menu-reference .menu-admin-list { padding: 22px; border: 1px solid #e5eae6; border-radius: 17px; background: white; box-shadow: none; }
 .menu-reference .menu-admin-grid > .branch-panel .panel-heading { border-bottom: 1px solid #edf0ee; padding-bottom: 14px; margin-bottom: 14px; }
-.menu-reference .panel-heading h2 { font-size: 20px; font-weight: 600; margin: 0; }
+.menu-reference .panel-heading h2 { font-size: var(--ui-font-heading); font-weight: var(--ui-weight-semibold); margin: 0; }
 .menu-reference .category-summary-list { display: grid; gap: 8px; margin-bottom: 12px; }
 .menu-reference .category-summary { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 14px; background: white; border: 1px solid #e5e9e6; border-radius: 8px; }
-.menu-reference .category-summary strong { font-size: 14px; font-weight: 600; }
-.menu-reference .category-summary span { display: block; color: #17533f; font-size: 12px; margin-top: 4px; }
+.menu-reference .category-summary strong { font-size: var(--ui-font-body); font-weight: var(--ui-weight-semibold); }
+.menu-reference .category-summary span { display: block; color: #17533f; font-size: var(--ui-font-caption); margin-top: 4px; }
 .menu-reference .category-summary.is-inactive { background: #f2f2f2; color: #a1a7a3; }
 .menu-reference .category-summary.is-inactive span { color: #9aa29d; }
 .menu-reference .menu-category-actions { display: flex; gap: 10px; align-items: center; }
 .menu-reference .menu-category-actions > button { padding: 0 10px 0 0; border: 0; border-right: 1px solid #d5ddd7; border-radius: 0; background: transparent; color: #ff9800; box-shadow: none; }
 .menu-reference .category-delete-icon-button { background: transparent; color: #ff3f46; border: 0; box-shadow: none; padding: 3px; }
 .menu-reference .category-restore-button { color: #17533f; background: white; border: 1px solid #aac7b8; box-shadow: none; border-radius: 6px; }
-.menu-reference .menu-admin-grid > .branch-panel > .primary-button { width: 100%; min-height: 38px; border-radius: 6px; background: #17533f; font-size: 14px; font-weight: 600; box-shadow: none; }
+.menu-reference .menu-admin-grid > .branch-panel > .primary-button { width: 100%; min-height: 38px; border-radius: 6px; background: #17533f; font-size: var(--ui-font-body); font-weight: var(--ui-weight-semibold); box-shadow: none; }
 .menu-reference .menu-admin-list { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: 16px; }
 .menu-reference .menu-admin-list > .panel-heading { margin: 0; }
 .menu-reference .menu-list-tools { margin: 0; display: flex; gap: 8px; }
 .menu-reference .menu-search-form { display: flex; gap: 6px; }
 .menu-reference .menu-search-form input { width: 200px; min-width: 0; min-height: 36px; padding: 6px 10px; background: #f7f8f7; border: 1px solid #e2e7e3; border-radius: 8px; font-size: 13px; }
-.menu-reference .menu-search-form > button { min-height: 36px; font-size: 12px; padding: 5px 10px; box-shadow: none; }
+.menu-reference .menu-search-form > button { min-height: 36px; font-size: var(--ui-font-caption); padding: 5px 10px; box-shadow: none; }
 .menu-reference .menu-admin-list > .admin-menu-grid { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 18px 16px; }
 .menu-reference .admin-menu-card { display: block; position: relative; overflow: visible; padding: 0; border: 1px solid #edf0ed; border-radius: 15px; background: white; box-shadow: 0 3px 8px #193d2c16; min-width: 0; }
 .menu-reference .admin-menu-card .admin-menu-art { display: grid; place-items: center; width: 100%; height: 135px; margin: 0; border-radius: 15px 15px 0 0; background: #eaf3ed; overflow: hidden; font-size: 30px; }
 .menu-reference .admin-menu-art img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .menu-reference .menu-card-copy { padding: 12px 12px 14px; }
 .menu-reference .menu-card-name-price { display: flex; align-items: start; gap: 8px; justify-content: space-between; }
-.menu-reference .menu-card-name-price h3 { margin: 0; font-size: 14px; font-weight: 600; line-height: 1.5; }
-.menu-reference .menu-card-name-price strong { flex-shrink: 0; font-size: 14px; color: #111; }
+.menu-reference .menu-card-name-price h3 { margin: 0; font-size: var(--ui-font-body); font-weight: var(--ui-weight-semibold); line-height: 1.5; }
+.menu-reference .menu-card-name-price strong { flex-shrink: 0; font-size: var(--ui-font-body); color: #111; }
 .menu-reference .menu-card-meta { display: flex; align-items: center; gap: 6px; padding-right: 22px; margin-top: 6px; }
-.menu-reference .menu-card-meta small { font-size: 11px; color: #929b95; }
-.menu-reference .menu-card-meta span { padding: 2px 5px; border-radius: 4px; background: #e2eee6; color: #17533f; font-size: 10px; }
+.menu-reference .menu-card-meta small { font-size: var(--ui-font-caption); color: #929b95; }
+.menu-reference .menu-card-meta span { padding: 2px 5px; border-radius: 4px; background: #e2eee6; color: #17533f; font-size: var(--ui-font-caption); }
 .menu-reference .menu-card-actions { position: absolute; bottom: 9px; right: 10px; margin: 0; padding: 0; border: 0; }
-.menu-reference .menu-card-actions > summary { display: block; list-style: none; cursor: pointer; font-size: 20px; line-height: 1; color: #17533f; }
+.menu-reference .menu-card-actions > summary { display: block; list-style: none; cursor: pointer; font-size: var(--ui-font-heading); line-height: 1; color: #17533f; }
 .menu-reference .menu-card-actions > summary::-webkit-details-marker { display: none; }
 .menu-card-action-popover { position: absolute; top: 24px; right: 0; z-index: 8; display: grid; gap: 6px; min-width: 120px; padding: 10px; border: 1px solid #e0e8e2; background: white; border-radius: 8px; box-shadow: 0 4px 14px #193d2c22; }
 .menu-card-action-popover button { width: 100%; }
@@ -41,7 +41,7 @@
 /* Keep menu labels, prices and the action menu in separate rows. */
 .menu-reference .admin-menu-card > .menu-card-copy { box-sizing: border-box; min-height: 76px; padding: 10px 12px 12px; }
 .menu-reference .menu-card-name-price { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 10px; }
-.menu-reference .menu-card-name-price h3 { min-width: 0; overflow-wrap: anywhere; font-size: 14px; line-height: 1.45; }
+.menu-reference .menu-card-name-price h3 { min-width: 0; overflow-wrap: anywhere; font-size: var(--ui-font-body); line-height: 1.45; }
 .menu-reference .menu-card-name-price > strong { margin: 0; white-space: nowrap; line-height: 1.45; }
 .menu-reference .menu-card-meta { min-width: 0; margin-top: 8px; padding-right: 28px; }
 .menu-reference .menu-card-meta small { flex-shrink: 0; }
@@ -55,10 +55,10 @@
 .menu-reference .admin-menu-card > .menu-card-copy { min-height: 70px; padding: 9px 12px 10px; }
 .menu-reference .menu-card-name-price { gap: 8px; }
 .menu-reference .menu-card-name-price h3,
-.menu-reference .menu-card-name-price > strong { font-size: 14px; line-height: 20px; }
+.menu-reference .menu-card-name-price > strong { font-size: var(--ui-font-body); line-height: 20px; }
 .menu-reference .menu-card-meta { height: 18px; margin-top: 4px; padding-right: 28px; align-items: center; }
 .menu-reference .admin-menu-card > .menu-card-actions { right: 12px; bottom: 8px; width: 24px; height: 22px; }
-.menu-reference .admin-menu-card > .menu-card-actions > summary { width: 24px; height: 22px; justify-items: center; align-items: center; font-size: 20px; line-height: 1; }
+.menu-reference .admin-menu-card > .menu-card-actions > summary { width: 24px; height: 22px; justify-items: center; align-items: center; font-size: var(--ui-font-heading); line-height: 1; }
 /* Price and dots share one grid column rather than unrelated absolute offsets. */
 .menu-reference .admin-menu-card > .menu-card-copy { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto; column-gap: 8px; row-gap: 4px; }
 .menu-reference .menu-card-copy > .menu-card-name-price { display: contents; }
@@ -69,9 +69,9 @@
 .menu-reference .menu-card-copy > .menu-card-actions > summary { display: grid; place-items: center; width: 24px; height: 18px; padding: 0; margin: 0; line-height: 1; }
 /* Keep the price and its menu trigger centered in one shared container. */
 .menu-reference .menu-card-copy > .menu-card-price-actions { grid-column: 2; grid-row: 1 / span 2; display: flex; flex-direction: column; align-items: center; justify-content: space-between; min-width: 24px; gap: 4px; }
-.menu-reference .menu-card-price-actions > strong { font-size: 14px; line-height: 20px; white-space: nowrap; color: #111; margin: 0; }
+.menu-reference .menu-card-price-actions > strong { font-size: var(--ui-font-body); line-height: 20px; white-space: nowrap; color: #111; margin: 0; }
 .menu-reference .menu-card-price-actions > .menu-card-actions { position: relative; inset: auto; display: block; width: 24px; height: 18px; margin: 0; padding: 0; }
-.menu-reference .menu-card-price-actions > .menu-card-actions > summary { display: grid; place-items: center; width: 24px; height: 18px; margin: 0; padding: 0; font-size: 20px; line-height: 18px; text-align: center; }
+.menu-reference .menu-card-price-actions > .menu-card-actions > summary { display: grid; place-items: center; width: 24px; height: 18px; margin: 0; padding: 0; font-size: var(--ui-font-heading); line-height: 18px; text-align: center; }
 /* Widen the price column to move its left grid boundary inward. */
 .menu-reference .admin-menu-card > .menu-card-copy { grid-template-columns: minmax(0, 1fr) 40px; }
 /* Align the first action dot with the currency symbol above it. */
@@ -91,117 +91,117 @@
 /* Tighten the space between the category action divider and trash icon. */
 .menu-reference .menu-category-actions { gap: 4px; }
 /* Menu typography from the marked reference. */
-.menu-reference .category-summary strong { font-size: 16px; }
+.menu-reference .category-summary strong { font-size: var(--ui-font-label); }
 .menu-reference .category-summary span,
 .menu-reference .category-restore-button,
 .menu-reference .menu-card-meta small,
-.menu-reference .menu-card-meta span { font-size: 14px; }
+.menu-reference .menu-card-meta span { font-size: var(--ui-font-body); }
 .menu-reference .menu-card-name-price h3,
-.menu-reference .menu-card-price-actions > strong { font-size: 16px; line-height: 24px; }
-.menu-reference .menu-admin-grid > .branch-panel > .primary-button { font-size: 16px; }
+.menu-reference .menu-card-price-actions > strong { font-size: var(--ui-font-label); line-height: 24px; }
+.menu-reference .menu-admin-grid > .branch-panel > .primary-button { font-size: var(--ui-font-label); }
 .menu-reference .menu-card-copy > .menu-card-meta { height: auto; min-height: 20px; transform: none; }
 /* Lift menu metadata slightly without moving the price or action dots. */
 .menu-reference .menu-card-copy > .menu-card-meta { transform: translateY(-4px); }
 /* Medium weight for category names, menu names and prices. */
 .menu-reference .category-summary strong,
 .menu-reference .menu-card-name-price h3,
-.menu-reference .menu-card-price-actions > strong { font-weight: 500; }
-.menu-reference .menu-card-meta span { font-weight: 400; }
+.menu-reference .menu-card-price-actions > strong { font-weight: var(--ui-weight-medium); }
+.menu-reference .menu-card-meta span { font-weight: var(--ui-weight-regular); }
 /* Menu category badge font size. */
-.app-shell .menu-reference .menu-card-meta span { font-size: 14px; font-weight: 400; }
+.app-shell .menu-reference .menu-card-meta span { font-size: var(--ui-font-body); font-weight: var(--ui-weight-regular); }
 .app-shell .menu-reference > .dashboard-header button.primary-button,
 .app-shell .menu-reference .menu-admin-grid > .branch-panel > button.primary-button,
 .app-shell .menu-reference .menu-search-form > button,
 .app-shell .menu-reference .menu-list-tools > button {
-  font-size: 16px;
-  font-weight: 500;
+  font-size: var(--ui-font-label);
+  font-weight: var(--ui-weight-medium);
 }
 .app-shell .menu-reference .category-restore-button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 6px;
-  font-size: 14px;
+  font-size: var(--ui-font-body);
 }
 .app-shell .menu-reference .menu-card-action-popover { width: max-content; min-width: 0; padding: 6px; border-radius: 12px; }
 .app-shell .menu-reference .menu-card-action-popover > button,
 .app-shell .menu-reference .menu-card-action-popover > form > button {
-  display: flex; align-items: center; justify-content: flex-start; gap: 8px; width: 100%; padding: 7px 10px; min-height: 34px; border: 0; background: transparent; box-shadow: none; font-size: 14px; font-weight: 500; color: #16533f;
+  display: flex; align-items: center; justify-content: flex-start; gap: 8px; width: 100%; padding: 7px 10px; min-height: 34px; border: 0; background: transparent; box-shadow: none; font-size: var(--ui-font-body); font-weight: var(--ui-weight-medium); color: #16533f;
 }
 .app-shell .menu-reference .menu-card-action-popover > form { margin: 0; }
 .app-shell .menu-reference .menu-card-action-popover > form > button { color: #ed2935; }
 .app-shell .menu-reference .menu-card-action-popover svg { flex: 0 0 20px; }
 .app-shell .menu-reference .menu-item-edit-dialog { width: min(600px, calc(100vw - 32px)); padding: 26px 30px; }
-.app-shell .menu-reference .menu-item-edit-dialog .report-settings-heading h2 { font-size: 20px; }
+.app-shell .menu-reference .menu-item-edit-dialog .report-settings-heading h2 { font-size: var(--ui-font-heading); }
 .app-shell .menu-reference .menu-item-edit-dialog .menu-edit-form { border-top: 0; margin-top: 0; padding-top: 0; display: grid; gap: 16px; }
 .app-shell .menu-reference .menu-item-edit-dialog .menu-edit-form > label > span,
 .app-shell .menu-reference .menu-item-edit-dialog .form-grid label > span,
-.app-shell .menu-reference .menu-item-edit-dialog .menu-image-fields legend { font-size: 16px; font-weight: 500; color: #000; }
+.app-shell .menu-reference .menu-item-edit-dialog .menu-image-fields legend { font-size: var(--ui-font-label); font-weight: var(--ui-weight-medium); color: #000; }
 .app-shell .menu-reference .menu-item-edit-dialog .menu-edit-form input,
 .app-shell .menu-reference .menu-item-edit-dialog .menu-edit-form select,
-.app-shell .menu-reference .menu-item-edit-dialog .menu-image-fields label > span { font-size: 14px; font-weight: 400; }
+.app-shell .menu-reference .menu-item-edit-dialog .menu-image-fields label > span { font-size: var(--ui-font-body); font-weight: var(--ui-weight-regular); }
 .app-shell .menu-reference .menu-item-edit-dialog .form-grid { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 12px; }
 .app-shell .menu-reference .menu-item-edit-dialog .form-grid label { min-width: 0; }
 .app-shell .menu-reference .menu-item-edit-dialog .menu-edit-actions { display: block; }
-.app-shell .menu-reference .menu-item-edit-dialog .menu-edit-actions > button { width: 100%; min-height: 44px; font-size: 16px; font-weight: 500; }
+.app-shell .menu-reference .menu-item-edit-dialog .menu-edit-actions > button { width: 100%; min-height: 44px; font-size: var(--ui-font-label); font-weight: var(--ui-weight-medium); }
 @media(max-width:440px) { .app-shell .menu-reference .menu-item-edit-dialog .form-grid { grid-template-columns: 1fr; } }
 .app-shell .menu-reference dialog.app-confirm-dialog.menu-delete-dialog { width: min(400px, calc(100vw - 32px)); padding: 24px; border-radius: 20px; }
 .app-shell .menu-reference .menu-delete-dialog .app-confirm-dialog-icon { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 10px; background: #ffe3e5; color: #ff2939; }
-.app-shell .menu-reference .menu-delete-dialog > h2 { margin: 12px 0 6px; font-size: 20px; font-weight: 600; }
-.app-shell .menu-reference .menu-delete-dialog > p { margin: 0 0 16px; font-size: 14px; line-height: 1.6; color: #858c87; }
+.app-shell .menu-reference .menu-delete-dialog > h2 { margin: 12px 0 6px; font-size: var(--ui-font-heading); font-weight: var(--ui-weight-semibold); }
+.app-shell .menu-reference .menu-delete-dialog > p { margin: 0 0 16px; font-size: var(--ui-font-body); line-height: 1.6; color: #858c87; }
 .app-shell .menu-reference .menu-delete-dialog .app-confirm-dialog-actions { display: flex; justify-content: flex-end; gap: 12px; }
-.app-shell .menu-reference .menu-delete-dialog .app-confirm-dialog-actions > button { width: auto; flex: 0 0 auto; min-width: 86px; min-height: 40px; padding: 8px 18px; border-radius: 8px; font-size: 16px; font-weight: 500; }
+.app-shell .menu-reference .menu-delete-dialog .app-confirm-dialog-actions > button { width: auto; flex: 0 0 auto; min-width: 86px; min-height: 40px; padding: 8px 18px; border-radius: 8px; font-size: var(--ui-font-label); font-weight: var(--ui-weight-medium); }
 .app-shell .menu-reference .menu-delete-dialog .app-confirm-dialog-actions > button.danger-button { background: #f43f43; color: #fff; border: 1px solid #f43f43; }
 .app-shell .menu-reference .menu-delete-dialog .app-confirm-dialog-actions > button.secondary-button { background: #fff; border: 1px solid #e1e5e2; color: #16533f; }
 .app-shell .menu-reference .menu-form-dialog .audit-filter-actions > button {
-  font-size: 16px;
-  font-weight: 500;
+  font-size: var(--ui-font-label);
+  font-weight: var(--ui-weight-medium);
 }
 .app-shell .menu-reference .app-confirm-dialog.confirmation-success .app-confirm-dialog-actions > button {
   min-width: 100px;
   min-height: 44px;
   padding: 10px 20px;
-  font-size: 16px;
-  font-weight: 500;
+  font-size: var(--ui-font-label);
+  font-weight: var(--ui-weight-medium);
 }
 .app-shell .menu-reference .menu-form-dialog form > button.primary-button {
-  font-size: 16px;
-  font-weight: 500;
+  font-size: var(--ui-font-label);
+  font-weight: var(--ui-weight-medium);
 }
 .app-shell .menu-reference .menu-item-create-dialog .report-settings-heading h2 {
-  font-size: 20px;
+  font-size: var(--ui-font-heading);
 }
 .app-shell .menu-reference .menu-item-create-dialog .branch-form label > span,
 .app-shell .menu-reference .menu-item-create-dialog .menu-image-fields legend {
-  font-size: 16px;
+  font-size: var(--ui-font-label);
 }
 .app-shell .menu-reference .menu-item-create-dialog .branch-form input,
 .app-shell .menu-reference .menu-item-create-dialog .branch-form input::placeholder,
 .app-shell .menu-reference .menu-item-create-dialog .branch-form select,
 .app-shell .menu-reference .menu-item-create-dialog .branch-form textarea {
-  font-size: 14px;
-  font-weight: 400;
+  font-size: var(--ui-font-body);
+  font-weight: var(--ui-weight-regular);
 }
 .app-shell .menu-reference .menu-item-create-dialog .branch-form > button.primary-button {
-  font-size: 16px;
-  font-weight: 500;
+  font-size: var(--ui-font-label);
+  font-weight: var(--ui-weight-medium);
 }
-.app-shell .menu-reference .category-edit-dialog .report-settings-heading h2 { font-size: 20px; }
-.app-shell .menu-reference .category-edit-dialog .inline-form label > span { font-size: 16px; font-weight: 500; }
+.app-shell .menu-reference .category-edit-dialog .report-settings-heading h2 { font-size: var(--ui-font-heading); }
+.app-shell .menu-reference .category-edit-dialog .inline-form label > span { font-size: var(--ui-font-label); font-weight: var(--ui-weight-medium); }
 .app-shell .menu-reference .category-edit-dialog .inline-form input,
-.app-shell .menu-reference .category-edit-dialog .inline-form input::placeholder { font-size: 14px; font-weight: 400; }
-.app-shell .menu-reference .category-edit-dialog .inline-form > button.primary-button { display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 16px; font-weight: 500; }
+.app-shell .menu-reference .category-edit-dialog .inline-form input::placeholder { font-size: var(--ui-font-body); font-weight: var(--ui-weight-regular); }
+.app-shell .menu-reference .category-edit-dialog .inline-form > button.primary-button { display: flex; align-items: center; justify-content: center; gap: 8px; font-size: var(--ui-font-label); font-weight: var(--ui-weight-medium); }
 .app-shell .menu-reference .category-summary .app-confirm-dialog .app-confirm-dialog-actions > button {
-  font-size: 16px;
-  font-weight: 500;
+  font-size: var(--ui-font-label);
+  font-weight: var(--ui-weight-medium);
   min-width: 100px;
   min-height: 44px;
   padding: 10px 20px;
   border-radius: 9px;
 }
 .app-shell .menu-reference .menu-admin-list > .panel-heading .eyebrow {
-  font-size: 14px;
-  font-weight: 500;
+  font-size: var(--ui-font-body);
+  font-weight: var(--ui-weight-medium);
 }
 .app-shell .menu-reference .menu-item-create-dialog .branch-form select {
   appearance: none;
