@@ -531,3 +531,5 @@
 .pos-workspace.counter-reference .pos-order-panel.counter-before-bill .billing-section-heading.has-unbilled-items > div { display: contents; }
 .pos-workspace.counter-reference .pos-order-panel.counter-before-bill .billing-section-heading h3 { grid-column: 1 / -1; }
 .app-shell .counter-add-menu-copy > span { font-size: 12px; font-weight: 400; line-height: 1.5; }
+.app-shell .counter-add-reference .counter-add-menu-copy strong { font-size: 16px; font-weight: 600; }
+.app-shell .counter-add-reference .counter-add-menu-plus { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; padding: 0; line-height: 1; }

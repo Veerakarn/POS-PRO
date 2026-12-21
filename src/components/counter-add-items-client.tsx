@@ -133,7 +133,7 @@ export function CounterAddItemsClient({
                 {item.imageUrl ? <Image alt="" height={160} src={item.imageUrl} unoptimized width={260} /> : <span className={`counter-add-menu-placeholder menu-tone-${categories.indexOf(item.category) % 4}`} aria-hidden="true"><PosIcon name="food" /><small>{item.category}</small></span>}
                 {cart.some((line) => line.id === item.id) ? <span className="counter-menu-selected"><span aria-hidden="true">✓</span> {cart.find((line) => line.id === item.id)?.quantity} ในออเดอร์</span> : null}
                 <span className="counter-add-menu-copy"><small>{item.category}</small><strong>{item.name}</strong>{item.description ? <span>{item.description}</span> : null}<b>{formatBaht(item.priceSatang)}</b></span>
-                <span className="counter-add-menu-plus" aria-hidden="true">+</span>
+                <span className="counter-add-menu-plus" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M12 5v14M5 12h14" /></svg></span>
               </button>
             ))}
           </div> : <div className="pos-table-empty"><PosIcon name="food" /><h3>{menuItems.length ? "ไม่พบเมนูที่ค้นหา" : "ยังไม่มีเมนูที่พร้อมขาย"}</h3>{menuItems.length ? <button type="button" className="secondary-button" onClick={() => { setSearch(""); setCategory("ทั้งหมด"); }}>ดูเมนูทั้งหมด</button> : <p>เพิ่มเมนูที่พร้อมขายก่อนเริ่มรับออเดอร์</p>}</div>}
