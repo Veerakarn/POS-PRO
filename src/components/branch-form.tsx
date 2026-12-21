@@ -10,14 +10,14 @@ export function BranchForm({ branch }: { branch?: { id: string; name: string; co
   const [state, formAction, isPending] = useActionState(createBranch, initialState);
 
   return (
-    <form action={formAction} className="branch-form">{branch ? <input name="branchId" type="hidden" value={branch.id} /> : null}
+    <form action={formAction} className={`branch-form${branch ? "" : " branch-create-form"}`}>{branch ? <input name="branchId" type="hidden" value={branch.id} /> : null}
       <label>
         <span>ชื่อสาขา</span>
-        <input defaultValue={branch?.name} name="name" placeholder="เช่น สาขาอโศก" required />
+        <input defaultValue={branch?.name} name="name" placeholder="เช่น กรุงเทพ" required />
       </label>
       <label>
         <span>รหัสสาขา</span>
-        <input defaultValue={branch?.code} autoCapitalize="characters" name="code" pattern="[A-Z0-9_\x2d]{2,12}" placeholder="ASK01" required />
+        <input defaultValue={branch?.code} autoCapitalize="characters" name="code" pattern="[A-Z0-9_\x2d]{2,12}" placeholder="เช่น BKK01" required />
         <small>ใช้ภาษาอังกฤษ ตัวเลข _ หรือ - เช่น ASK01</small>
       </label>
       <div className="form-grid">
@@ -41,6 +41,7 @@ export function BranchForm({ branch }: { branch?: { id: string; name: string; co
       {state.error ? <p className="form-error" role="alert">{state.error}</p> : null}
       {state.success ? <p className="form-success" role="status">{state.success}</p> : null}
       <button className="primary-button" disabled={isPending} type="submit">
+        {!branch ? <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg> : null}
         {isPending ? "กำลังบันทึก…" : branch ? "บันทึก" : "เพิ่มสาขา"}
       </button>
     </form>

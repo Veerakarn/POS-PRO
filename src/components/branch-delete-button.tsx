@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
+import { PrinterIcon } from "@/components/printer-icon";
 
 import { deleteBranch, type BranchState } from "@/app/settings/branches/actions";
 import { ConfirmSubmitButton } from "@/components/confirm-submit-button";
@@ -16,7 +17,7 @@ export function BranchDeleteButton({ branchId, branchName }: { branchId: string;
       {state.error ? <small className="branch-delete-message" role="alert">{state.error}</small> : null}
       {state.success ? <small className="branch-delete-message success" role="status">{state.success}</small> : null}
       <ConfirmSubmitButton className="danger-button compact" disabled={isPending} message={`ยืนยันลบสาขา “${branchName}” ใช่หรือไม่? สาขาที่มีประวัติการขายจะลบไม่ได้`} title="ลบสาขา" titleText="ยืนยันลบสาขา">
-        {isPending ? "กำลังลบ…" : "ลบสาขา"}
+        <PrinterIcon kind="delete" />{isPending ? "กำลังลบ…" : "ลบสาขา"}
       </ConfirmSubmitButton>
     </form>
   );

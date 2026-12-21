@@ -1,3 +1,5 @@
+import { BranchActionsMenu } from "@/components/branch-actions-menu";
+import { PrinterIcon } from "@/components/printer-icon";
 import { redirect } from "next/navigation";
 import { connection } from "next/server";
 
@@ -67,16 +69,12 @@ export default async function BranchesPage({ searchParams }: { searchParams: Pro
                     <p>{branch.code} · {branch.timezone} · {branch.currency}</p>
                   </div>
                   <div className="branch-item-actions"><span className={`branch-activity-status ${branch.isActive ? "active" : "inactive"}`}>{branch.isActive ? "เปิดใช้งาน" : "ปิดใช้งาน"}</span>
-<details className="branch-actions-menu"><summary aria-label={`จัดการสาขา ${branch.name}`}>⋯</summary><div className="branch-management-actions"><MenuDialog title="แก้ไขสาขา"><BranchForm branch={branch} /></MenuDialog><BranchStatusButton id={branch.id} name={branch.name} active={branch.isActive} /></div>
-                    <div className="branch-counts" aria-label={`สถานะ ${branch.name}`}>
-                      <span>{branch._count.tables} โต๊ะ</span>
-                      <span>{branch._count.stations} จุดผลิต</span>
-                      <span>{branch._count.printers} เครื่องพิมพ์</span>
-                    </div>
+<BranchActionsMenu name={branch.name}><div className="branch-management-actions"><MenuDialog title="แก้ไขสาขา" trigger={<><PrinterIcon kind="pen" />แก้ไขสาขา</>}><BranchForm branch={branch} /></MenuDialog><BranchStatusButton id={branch.id} name={branch.name} active={branch.isActive} /></div>
+
                     {organization.branches.length > 1
                       ? <BranchDeleteButton branchId={branch.id} branchName={branch.name} />
                       : <small className="branch-delete-message">ต้องมีอย่างน้อย 1 สาขา</small>}
-                  </details></div>
+                  </BranchActionsMenu></div>
                 </article>
               ))}
             </div>
