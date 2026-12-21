@@ -5,7 +5,6 @@ import { useEffect, useId, useRef, useState } from "react";
 const statuses = [
   { value: "PAID", label: "ชำระแล้ว" },
   { value: "OPEN", label: "รอชำระ" },
-  { value: "PARTIALLY_PAID", label: "ชำระบางส่วน" },
   { value: "REFUNDED", label: "คืนเงินแล้ว" },
   { value: "VOIDED", label: "ยกเลิกบิล" },
 ];
