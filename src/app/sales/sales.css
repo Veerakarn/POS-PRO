@@ -185,3 +185,5 @@
 }
 
 .app-shell .sales-reference .sale-detail-status.voided .sale-status-symbol { background: transparent; color: #ef4444; border-radius: 0; }
+
+.app-shell .sales-reference .sale-detail-status.open .sale-status-symbol { background: transparent; color: #c77d13; border-radius: 0; }
