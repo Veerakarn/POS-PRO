@@ -54,3 +54,32 @@
 .app-shell .staff-reference .staff-card.is-inactive .staff-role-chip { color: #9ba49d; background: #e9ecea; }
 @media(max-width:1100px) { .staff-topbar-tabs { margin-left: 12px; } .staff-topbar-tabs .staff-view-tabs { gap: 4px; } .staff-topbar-tabs .staff-view-tabs > button { font-size: 14px; padding: 12px 8px; } .app-shell .staff-reference .staff-card { grid-template-columns: 44px minmax(120px,1.4fr) minmax(80px,1fr) minmax(90px,1fr) 90px 20px; gap: 10px; } }
 @media(max-width:750px) { .app-shell .staff-reference { padding: 20px 16px; } .app-shell .staff-reference .staff-metrics { grid-template-columns: 1fr; } .app-shell .staff-reference .staff-section-heading { padding-right: 0; } .app-shell .staff-reference .staff-list-toolbar { position: static; margin: 0 0 16px; flex-wrap: wrap; } .app-shell .staff-reference .staff-search input { max-width: 100%; } .app-shell .staff-reference .staff-card { grid-template-columns: 44px minmax(0,1fr) 24px; } .app-shell .staff-reference .staff-card-menu { grid-column: 3; } .app-shell .staff-reference .staff-assignment-chips { grid-column: 2; grid-row: 2; } .staff-branch-scopes { grid-column: 2; grid-row: 3; } .app-shell .staff-reference .staff-card-statuses { grid-column: 2; grid-row: 4; align-items: flex-start; } .workspace-shell .topbar:has(.staff-topbar-tabs) { flex-wrap: wrap; } .staff-topbar-tabs { order: 3; flex-basis: 100%; margin: 0; } .staff-topbar-tabs .staff-view-tabs { width: 100%; } }
+.app-shell .staff-reference .menu-form-dialog:has(.staff-create-form) { width: min(400px,calc(100vw - 32px)); padding: 22px; border-radius: 18px; }
+.app-shell .staff-reference .menu-form-dialog:has(.staff-create-form) > header { padding-bottom: 12px; margin-bottom: 16px; }
+.app-shell .staff-reference .menu-form-dialog:has(.staff-create-form) > header h2 { font-size: 20px; font-weight: 600; color: #111; }
+.app-shell .staff-reference .staff-create-form { display: grid; gap: 14px; }
+.app-shell .staff-reference .staff-create-form > .staff-field-grid:first-child { display: grid; grid-template-columns: minmax(0,1fr); gap: 14px; }
+.app-shell .staff-reference .staff-create-form > .staff-field-grid:nth-child(2) { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+.app-shell .staff-reference .staff-create-form label { min-width: 0; gap: 6px; }
+.app-shell .staff-reference .staff-create-form label > span,
+.app-shell .staff-reference .staff-create-form legend { font-size: 16px; font-weight: 500; color: #111; }
+.app-shell .staff-reference .staff-create-form input:not([type="radio"]):not([type="checkbox"]):not([type="hidden"]),
+.app-shell .staff-reference .staff-create-form select { width: 100%; min-width: 0; min-height: 40px; box-sizing: border-box; padding: 9px 12px; font-size: 14px; font-weight: 400; background-color: white; }
+.app-shell .staff-reference .staff-create-form select { appearance: none; padding-right: 40px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23111' stroke-width='1.5'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 16px center; }
+.app-shell .staff-reference .staff-create-form .staff-fieldset { padding: 0; margin: 0; border: 0; min-width: 0; }
+.app-shell .staff-reference .staff-create-form .staff-fieldset legend { margin-bottom: 8px; }
+.app-shell .staff-reference .staff-create-form .staff-radio-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; }
+.app-shell .staff-reference .staff-create-form .staff-radio-grid label { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 10px; border-radius: 8px; }
+.app-shell .staff-reference .staff-create-form .staff-radio-grid label > span { display: grid; gap: 4px; }
+.app-shell .staff-reference .staff-create-form .staff-radio-grid strong { font-size: 14px; font-weight: 500; }
+.app-shell .staff-reference .staff-create-form .staff-radio-grid small,
+.app-shell .staff-reference .staff-create-form .staff-scope-note { font-size: 12px; font-weight: 400; line-height: 1.4; color: #929b95; }
+.app-shell .staff-reference .staff-create-form .staff-select-label { margin-top: 12px; }
+.app-shell .staff-reference .staff-create-form .staff-feedback:empty { display: none; }
+.app-shell .staff-reference .staff-create-form > button { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 42px; margin: 0; font-size: 16px; font-weight: 500; }
+.app-shell .staff-reference .staff-card-menu > .staff-card-details { width: 220px; padding: 10px; gap: 0; border-radius: 14px; }
+.app-shell .staff-reference .staff-card-menu .staff-card-details > button { display: flex; align-items: center; justify-content: flex-start; gap: 10px; width: 100%; min-height: 34px; margin: 0; padding: 7px 8px; border: 0; border-radius: 6px; background: transparent; box-shadow: none; color: #175440; font-size: 14px; font-weight: 500; line-height: 20px; }
+.app-shell .staff-reference .staff-card-menu .staff-card-details > button > svg { width: 18px; height: 18px; flex: 0 0 18px; }
+.app-shell .staff-reference .staff-card-menu .staff-card-details > button:has(.staff-menu-disable) { color: #ff2433; }
+.app-shell .staff-reference .staff-card-menu .staff-card-details > button > span { font: inherit; color: inherit; }
+.app-shell .staff-reference .staff-card-menu .staff-card-details > button:hover { background: #f0f6f2; }

@@ -3,6 +3,7 @@
 import { startTransition, useActionState, useEffect, useState, type FormEvent } from "react";
 import { createPortal } from "react-dom";
 import { StaffIcon } from "@/components/staff-icon";
+import { PrinterIcon } from "@/components/printer-icon";
 import { MenuDialog } from "@/components/menu-dialog";
 import { ConfirmSubmitButton } from "@/components/confirm-submit-button";
 
@@ -207,20 +208,20 @@ function CreateStaffForm({ branches, roles }: { branches: BranchOption[]; roles:
   const selectedRole = activeRoles.find((role) => role.id === roleId) ?? activeRoles[0];
 
   return (
-    <form action={action} className="staff-form" onSubmit={(event) => submitPreservingScope(event, action)}>
+    <form action={action} className="staff-form staff-create-form" onSubmit={(event) => submitPreservingScope(event, action)}>
       <div className="staff-field-grid">
         <label htmlFor="new-staff-name"><span>ชื่อพนักงาน</span><input autoComplete="name" id="new-staff-name" maxLength={100} name="displayName" placeholder="เช่น สมชาย ใจดี" required /></label>
-        <label htmlFor="new-staff-email"><span>อีเมลเข้าสู่ระบบ</span><input autoComplete="email" id="new-staff-email" maxLength={180} name="email" placeholder="staff@example.com" required type="email" /></label>
+        <label htmlFor="new-staff-email"><span>อีเมล</span><input autoComplete="email" id="new-staff-email" maxLength={180} name="email" placeholder="staff@example.com" required type="email" /></label>
       </div>
       <div className="staff-field-grid">
-        <label htmlFor="new-staff-pin"><span>PIN เริ่มต้น 6 หลัก</span><input autoComplete="new-password" id="new-staff-pin" inputMode="numeric" maxLength={6} name="pin" pattern="[0-9]{6}" required type="password" /></label>
+        <label htmlFor="new-staff-pin"><span>PIN (6 หลัก)</span><input autoComplete="new-password" id="new-staff-pin" inputMode="numeric" maxLength={6} name="pin" pattern="[0-9]{6}" required type="password" /></label>
         <label htmlFor="new-staff-pin-confirmation"><span>ยืนยัน PIN</span><input autoComplete="new-password" id="new-staff-pin-confirmation" inputMode="numeric" maxLength={6} name="pinConfirmation" pattern="[0-9]{6}" required type="password" /></label>
       </div>
-      <label htmlFor="new-staff-role"><span>บทบาทแรก</span><select disabled={!activeRoles.length} id="new-staff-role" name="roleId" onChange={(event) => setRoleId(event.target.value)} required value={selectedRole?.id ?? ""}>{activeRoles.map((role) => <option key={role.id} value={role.id}>{role.name}</option>)}</select></label>
+      <label htmlFor="new-staff-role"><span>บทบาท</span><select disabled={!activeRoles.length} id="new-staff-role" name="roleId" onChange={(event) => setRoleId(event.target.value)} required value={selectedRole?.id ?? ""}>{activeRoles.map((role) => <option key={role.id} value={role.id}>{role.name}</option>)}</select></label>
       <ScopeFields branches={branches} containsOrganizationPermissions={roleContainsOrganizationPermissions(selectedRole)} idPrefix="new-staff" />
       {!activeRoles.length ? <p className="staff-inline-note">เพิ่มหรือเปิดใช้งานบทบาทก่อนสร้างบัญชีพนักงาน</p> : null}
       <Feedback state={state} />
-      <button className="primary-button" disabled={pending || !activeRoles.length} type="submit">{pending ? "กำลังเพิ่มพนักงาน…" : "เพิ่มพนักงาน"}</button>
+      <button className="primary-button" disabled={pending || !activeRoles.length} type="submit"><StaffIcon kind="plus" />{pending ? "กำลังเพิ่มพนักงาน…" : "เพิ่มพนักงาน"}</button>
     </form>
   );
 }
@@ -377,10 +378,10 @@ function StaffCard({
       <div className="staff-branch-scopes">{member.assignments.map(assignment => <span key={assignment.id}><StaffIcon kind="location" />{assignment.branchId === null ? "ทุกสาขา" : assignment.branchName ?? "สาขาที่เลือก"}</span>)}</div>
 
       <details className="staff-card-menu"><summary aria-label={`จัดการพนักงาน ${member.displayName}`}>⋯</summary><div className="staff-card-details">
-        <MenuDialog title="แก้ไขข้อมูลพนักงาน">
+        <MenuDialog title="แก้ไขข้อมูลพนักงาน" trigger={<><PrinterIcon kind="edit" />แก้ไขข้อมูลพนักงาน</>}>
           <ProfileForm member={member} />
         </MenuDialog>
-        <MenuDialog title="เปลี่ยนบทบาทและสาขา">
+        <MenuDialog title="เปลี่ยนบทบาทและสาขา" trigger={<><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 8 9 8 9s8-4 8-9V6Z" /><path d="m8 12 3 3 5-6" /></svg>เปลี่ยนบทบาทและสาขา</>}>
           {isSystemOwner ? (
             <p className="staff-inline-note">บทบาทเจ้าของระบบถูกล็อกเพื่อป้องกันร้านสูญเสียบัญชีผู้ดูแล</p>
           ) : (
@@ -394,10 +395,10 @@ function StaffCard({
             </>
           )}
         </MenuDialog>
-        <MenuDialog title="รีเซ็ต PIN">
+        <MenuDialog title="รีเซ็ต PIN" trigger={<><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="12" rx="2" /><path d="M8 10V6a4 4 0 0 1 8 0v4M12 15v2" /></svg>รีเซ็ต PIN</>}>
           <ResetPinForm member={member} protectedAccount={protectedAccount} />
         </MenuDialog>
-        <MenuDialog title="สถานะบัญชี">
+        <MenuDialog title="สถานะบัญชี" trigger={<><PrinterIcon kind="power" /><span className={member.isActive ? "staff-menu-disable" : ""}>{member.isActive ? "ปิดใช้งานบัญชี" : "เปิดใช้งานบัญชี"}</span></>}>
           <StaffStatusForm member={member} protectedAccount={protectedAccount} />
         </MenuDialog>
       </div></details>
@@ -544,7 +545,7 @@ export function StaffManagement({
 
       <section hidden={tab !== "staff"} aria-labelledby="staff-list-heading" className="staff-section">
         <div className="staff-section-heading"><div className="staff-list-title"><h2 id="staff-list-heading">รายชื่อพนักงานทั้งหมด</h2><span className="staff-count-badge">{staff.length} คน</span></div><p>แก้ข้อมูล รีเซ็ต PIN และควบคุมสิทธิ์ของทีม {organizationName} ได้จากการ์ดเดียว</p></div>
-        <div className="staff-create-toolbar staff-list-toolbar"><label className="staff-search"><StaffIcon kind="search" /><input aria-label="ค้นหาพนักงาน" placeholder="ค้นหาชื่อพนักงาน..." value={staffQuery} onChange={event => setStaffQuery(event.target.value)} /></label><MenuDialog title="+ เพิ่มพนักงาน" primary trigger={<><StaffIcon kind="plus" />เพิ่มพนักงาน</>}><CreateStaffForm branches={branches} roles={roles} /></MenuDialog></div>
+        <div className="staff-create-toolbar staff-list-toolbar"><label className="staff-search"><StaffIcon kind="search" /><input aria-label="ค้นหาพนักงาน" placeholder="ค้นหาชื่อพนักงาน..." value={staffQuery} onChange={event => setStaffQuery(event.target.value)} /></label><MenuDialog title="เพิ่มพนักงานใหม่" primary trigger={<><StaffIcon kind="plus" />เพิ่มพนักงาน</>}><CreateStaffForm branches={branches} roles={roles} /></MenuDialog></div>
         <div className="staff-admin-layout">
           <div className="staff-panel">
             {visibleStaff.length ? <div className="staff-list">{visibleStaff.map((member) => <StaffCard branches={branches} currentUserId={currentUserId} key={member.id} member={member} roles={roles} />)}</div> : <p className="empty-state">{staff.length ? "ไม่พบพนักงานตามคำค้นหา" : "ยังไม่มีพนักงาน เพิ่มบัญชีแรกด้วยปุ่ม “เพิ่มพนักงาน”"}</p>}
