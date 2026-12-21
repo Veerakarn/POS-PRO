@@ -91,10 +91,10 @@ export function WorkspaceHeaderBrand({ organizationName, branchName }: { organiz
   const pages: [string, string][] = [
     ["/dashboard", "ภาพรวมร้าน"], ["/reports", "รายงาน"], ["/audit", "ประวัติระบบ"],
     ["/pos", "เคาน์เตอร์"], ["/kitchen", "ครัวและบาร์"], ["/bar", "ครัวและบาร์"], ["/requests", "คำขอจากโต๊ะ"],
-    ["/shifts", "กะและการชำระ"], ["/sales", "รายงานขายและคืนเงิน"], ["/inventory/recipes", "สูตรอาหารและต้นทุน"],
+    ["/shifts", "กะและการชำระ"], ["/sales", "รายการขายและคืนเงิน"], ["/inventory/recipes", "สูตรอาหารและต้นทุน"],
     ["/inventory", "วัตถุดิบและสต็อก"], ["/settings/tables", "โต๊ะและ QR"], ["/settings/menu", "หมวดหมู่และเมนู"],
     ["/settings/promotions", "โปรโมชั่น"], ["/settings/members", "สมาชิกและสะสมแต้ม"], ["/settings/tax", "ภาษีและใบกำกับภาษี"],
-    ["/settings/stations", "จุดผลิตและเส้นทางเมนู"], ["/settings/printers", "เครื่องพิมพ์และคิวงาน"],
+    ["/settings/stations", "จุดผลิต"], ["/settings/printers", "เครื่องพิมพ์"],
     ["/settings/branches", "จัดการสาขา"], ["/settings/staff", "พนักงานและสิทธิ์"], ["/settings/readiness", "ความพร้อมของร้าน"],
   ];
   const title = pathname === "/" ? "หน้าหลัก" : pages.find(([path]) => pathname === path || pathname.startsWith(`${path}/`))?.[1] ?? "พื้นที่ทำงาน";
