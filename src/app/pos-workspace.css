@@ -586,3 +586,11 @@
 .app-shell .pos-workspace.counter-reference .counter-active-qr > .pos-feedback { font-weight: var(--ui-weight-medium); }
 .app-shell .pos-workspace.counter-reference .billing-section-heading button,
 .app-shell .pos-workspace.counter-reference .pos-operation-buttons > .billing-operation-split { font-size: var(--ui-font-label); font-weight: var(--ui-weight-medium); }
+.app-shell .pos-workspace.counter-reference .pos-order-panel > .counter-vacant-state { display: flex; flex-direction: column; flex: 1; min-height: 480px; padding: 0; margin: 0; border: 0; border-radius: 0 0 16px 16px; background: white; }
+.app-shell .pos-workspace.counter-reference .counter-vacant-message { display: flex; flex-direction: column; align-items: center; justify-content: center; flex: 1; padding: 40px 18px; text-align: center; }
+.app-shell .pos-workspace.counter-reference .counter-vacant-message .pos-empty-icon { display: grid; place-items: center; width: 64px; height: 64px; margin: 0 0 14px; border: 0; border-radius: 50%; color: #175440; background: #e5f3ed; }
+.app-shell .pos-workspace.counter-reference .counter-vacant-message h3 { margin: 0 0 8px; font-size: var(--ui-font-heading); font-weight: var(--ui-weight-semibold); color: #111; }
+.app-shell .pos-workspace.counter-reference .counter-vacant-message p { margin: 0; font-size: var(--ui-font-caption); font-weight: var(--ui-weight-regular); color: #8a938d; line-height: 1.5; }
+.app-shell .pos-workspace.counter-reference .counter-vacant-footer { padding: 18px; background: #f2f7f3; border-radius: 0 0 16px 16px; }
+.app-shell .pos-workspace.counter-reference .counter-vacant-footer > button { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 42px; margin: 0; font-size: var(--ui-font-label); font-weight: var(--ui-weight-medium); }
+.app-shell .pos-workspace.counter-reference .pos-order-panel > .counter-vacant-state { align-items: stretch; }
