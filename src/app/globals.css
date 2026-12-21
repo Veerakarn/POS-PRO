@@ -2533,3 +2533,10 @@ body:has([role="dialog"][aria-modal="true"]) { overflow: hidden !important; over
 .app-shell .tax-settings-page .tax-branch-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 @media (max-width: 1100px) { .app-shell .tax-settings-page .tax-branch-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 700px) { .app-shell .tax-settings-page .tax-branch-grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* Keep branch tax cards close to 500px, wrapping when space is limited. */
+.app-shell .tax-settings-page { width: 100%; max-width: 1600px; box-sizing: border-box; margin-inline: auto; }
+.app-shell .tax-settings-page .tax-branch-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 480px), 500px));
+  justify-content: center;
+}
