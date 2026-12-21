@@ -89,11 +89,11 @@ export function WorkspaceHeaderBrand({ organizationName, branchName }: { organiz
   const { open, setOpen } = useWorkspaceNavigation();
   const pathname = usePathname();
   const pages: [string, string][] = [
-    ["/dashboard", "ภาพรวมร้าน"], ["/reports", "รายงานร้าน"], ["/audit", "ประวัติการใช้งานระบบ"],
+    ["/dashboard", "ภาพรวมร้าน"], ["/reports", "รายงาน"], ["/audit", "ประวัติการใช้งานระบบ"],
     ["/pos", "เคาน์เตอร์"], ["/kitchen", "ครัวและบาร์"], ["/bar", "ครัวและบาร์"], ["/requests", "คำขอจากโต๊ะ"],
-    ["/shifts", "กะและการชำระ"], ["/sales", "รายการขายและคืนเงิน"], ["/inventory/recipes", "สูตรอาหารและต้นทุน"],
-    ["/inventory", "วัตถุดิบและสต็อก"], ["/settings/tables", "โต๊ะและ QR"], ["/settings/menu", "หมวดหมู่และเมนู"],
-    ["/settings/promotions", "โปรโมชั่น"], ["/settings/members", "สมาชิกและสะสมแต้ม"], ["/settings/tax", "ภาษีและใบกำกับภาษี"],
+    ["/shifts", "กะ / การชำระ"], ["/sales", "การขาย / คืนเงิน"], ["/inventory/recipes", "สูตรอาหารและต้นทุน"],
+    ["/inventory", "วัตถุดิบ / ต้นทุน"], ["/settings/tables", "โต๊ะและ QR"], ["/settings/menu", "เมนู"],
+    ["/settings/promotions", "โปรโมชั่น"], ["/settings/members", "สมาชิก / แต้ม"], ["/settings/tax", "ภาษี / ใบกำกับ"],
     ["/settings/stations", "จุดผลิตและเส้นทางเมนู"], ["/settings/printers", "เครื่องพิมพ์และคิวงาน"],
     ["/settings/branches", "จัดการสาขา"], ["/settings/staff", "พนักงานและสิทธิ์"], ["/settings/readiness", "ความพร้อมของร้าน"],
   ];
