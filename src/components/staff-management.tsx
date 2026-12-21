@@ -1,4 +1,5 @@
 "use client";
+import { SuccessNotice } from "@/components/success-notice";
 
 import { startTransition, useActionState, useEffect, useState, type FormEvent } from "react";
 import { createPortal } from "react-dom";
@@ -81,7 +82,7 @@ function Feedback({ state }: { state: StaffActionState }) {
   return (
     <div aria-live="polite" className="staff-feedback">
       {state.error ? <p className="form-error" role="alert">{state.error}</p> : null}
-      {state.success ? <p className="form-success" role="status">{state.success}</p> : null}
+      {state.success ? <SuccessNotice message={state.success} event={state} /> : null}
     </div>
   );
 }
@@ -142,7 +143,7 @@ function ScopeFields({
       ) : (
         <input name="branchId" type="hidden" value="" />
       )}
-      {containsOrganizationPermissions ? <small className="staff-scope-note">หากเลือกเฉพาะสาขา สิทธิ์ข้อมูลกลางในบทบาทนี้จะไม่มีผลกับพนักงาน</small> : null}
+      {scope === "branch" ? <small className="staff-scope-note">หากเลือกเฉพาะสาขา สิทธิ์ข้อมูลกลางในบทบาทนี้จะไม่มีผลกับพนักงาน</small> : null}
     </fieldset>
   );
 }
@@ -380,7 +381,7 @@ function StaffCard({
 
       <div className="staff-assignment-chips" aria-label={`บทบาทของ ${member.displayName}`}>
         {displayedRoles.length ? displayedRoles.map((assignment) => (
-          <span className={`staff-role-chip tone-${assignment.roleIsSystem ? "owner" : assignment.roleName.includes("จัดการ") ? "manager" : assignment.roleName.includes("แคชเชียร์") ? "cashier" : assignment.roleName.includes("ครัว") || assignment.roleName.includes("เชฟ") ? "chef" : "other"}`} key={assignment.id}>{assignment.roleName}</span>
+          <span className={`staff-role-chip tone-${assignment.roleIsSystem ? "owner" : assignment.roleName.includes("จัดการ") ? "manager" : assignment.roleName.includes("แคชเชียร์") ? "cashier" : assignment.roleName.includes("ครัว") || assignment.roleName.includes("เชฟ") ? "chef" : assignment.roleName.includes("บาร์") ? "bar" : assignment.roleName.includes("บัญชี") ? "account" : assignment.roleName.includes("สต็อก") ? "stock" : assignment.roleName.includes("บริการ") || assignment.roleName.includes("เสิร์ฟ") ? "service" : "other"}`} key={assignment.id}>{assignment.roleName}</span>
         )) : <span className="staff-empty-chip">ยังไม่มีบทบาท</span>}
       </div>
 
@@ -427,7 +428,7 @@ function CreateRoleForm() {
   };
 
   return (
-    <form action={action} className="staff-form">
+    <form action={action} className="staff-form staff-role-create-form">
       <label htmlFor="role-template"><span>เริ่มจากแม่แบบ (ไม่บังคับ)</span><select defaultValue="" id="role-template" onChange={(event) => applyTemplate(event.target.value)}><option value="">กำหนดเอง</option>{roleTemplates.map((template) => <option key={template.name} value={template.name}>{template.name}</option>)}</select></label>
       <label htmlFor="new-role-name"><span>ชื่อบทบาท</span><input id="new-role-name" maxLength={60} name="name" onChange={(event) => setName(event.target.value)} placeholder="เช่น ผู้จัดการกะเย็น" required value={name} /></label>
       <label htmlFor="new-role-description"><span>คำอธิบาย</span><textarea id="new-role-description" maxLength={240} name="description" onChange={(event) => setDescription(event.target.value)} placeholder="อธิบายหน้าที่ของตำแหน่งนี้" rows={3} value={description} /></label>
@@ -462,7 +463,7 @@ function RoleEditor({ role }: { role: RoleOption }) {
     <form action={action} className="staff-form staff-role-edit-form">
       <input name="roleId" type="hidden" value={role.id} />
       <div className="staff-field-grid">
-        <label htmlFor={`role-name-${role.id}`}><span>บทบาท</span><input defaultValue={role.name} id={`role-name-${role.id}`} maxLength={60} name="name" required /></label>
+        <label htmlFor={`role-name-${role.id}`}><span>บทบาท</span><input readOnly={role.isSystem} defaultValue={role.name} id={`role-name-${role.id}`} maxLength={60} name="name" required /></label>
         <label htmlFor={`role-description-${role.id}`}><span>คำอธิบาย</span><input defaultValue={role.description ?? ""} id={`role-description-${role.id}`} maxLength={240} name="description" /></label>
       </div>
       {role.permissions.includes("payment.manage") ? <p className="staff-scope-note">บทบาทนี้ยังมีสิทธิ์การเงินแบบเดิมที่ครอบคลุมหลายการทำงาน เมื่อบันทึกสิทธิ์ที่เลือก ระบบจะเปลี่ยนเป็นรายการสิทธิ์ใหม่ที่แสดงด้านล่าง</p> : null}
@@ -507,13 +508,13 @@ function RoleCard({ role }: { role: RoleOption }) {
   const permissions = permissionCatalog.filter((permission) => role.permissions.includes(permission.key));
   return <tr className={role.isActive ? "" : "role-row-inactive"}>
     <td><strong>{role.name}</strong><small>{role.description || "ไม่มีคำอธิบาย"}</small></td>
-    <td><div className="staff-permission-chips">{permissions.slice(0, 3).map((permission) => <span key={permission.key}>{permission.label}</span>)}{permissions.length > 3 ? <details><summary>+ {permissions.length - 3} สิทธิ์</summary>{permissions.slice(3).map((permission) => <p key={permission.key}>{permission.label}</p>)}</details> : null}{role.permissions.includes("payment.manage") ? <span className="legacy-permission-tag">สิทธิ์การเงินเดิม · กว้าง</span> : null}</div></td>
+    <td><div className="staff-permission-chips">{permissions.slice(0, 3).map((permission) => <span key={permission.key}>{permission.label}</span>)}{permissions.length > 3 ? <MenuDialog title={`สิทธิ์การใช้งาน · ${role.name}`} trigger={<>+ {permissions.length - 3} สิทธิ์</>}><ul className="role-permission-summary">{permissions.map(permission => <li key={permission.key}><strong>{permission.label}</strong><small>{permission.description}</small></li>)}</ul></MenuDialog> : null}{role.permissions.includes("payment.manage") ? <span className="legacy-permission-tag">สิทธิ์การเงินเดิม · กว้าง</span> : null}</div></td>
     <td><span className="role-user-count"><StaffIcon kind="user" />{role.userCount ?? role.assignmentCount} คน</span></td>
     <td><span className={`staff-status-badge ${role.isActive ? "active" : "inactive"}`}>{role.isActive ? "เปิดใช้งาน" : "ปิดใช้งาน"}</span></td>
-    <td>{role.isSystem ? <small>บทบาทระบบถูกล็อก</small> : <details className="staff-role-menu"><summary aria-label={`จัดการบทบาท ${role.name}`}>⋯</summary><div className="staff-role-actions">
+    <td><details className="staff-role-menu"><summary aria-label={`จัดการบทบาท ${role.name}`}>⋯</summary><div className="staff-role-actions">
       <MenuDialog title="แก้ไขบทบาทและสิทธิ์" trigger={<><PrinterIcon kind="edit" />แก้ไขบทบาทและสิทธิ์</>}><RoleEditor role={role} /></MenuDialog>
-      <RoleStatusForm role={role} /><DeleteRoleForm role={role} />
-    </div></details>}</td>
+      {!role.isSystem ? <><RoleStatusForm role={role} /><DeleteRoleForm role={role} /></> : null}
+    </div></details></td>
   </tr>;
 }
 export function StaffManagement({
@@ -524,6 +525,8 @@ export function StaffManagement({
   staff,
 }: StaffManagementProps) {
   const [tab, setTab] = useState("staff");
+  useEffect(() => { setTab(new URLSearchParams(window.location.search).get("tab") === "roles" ? "roles" : "staff"); }, []);
+  const changeTab = (value: string) => { setTab(value); const url = new URL(window.location.href); url.searchParams.set("tab", value); window.history.replaceState(null, "", url); };
   useEffect(() => {
     const closeMenus = (event: PointerEvent) => {
       if (document.querySelector("dialog:modal")) return;
@@ -553,7 +556,7 @@ export function StaffManagement({
   const activeRoleCount = roles.filter((role) => role.isActive).length;
 
   return (
-    <div className="staff-management">{tabHost ? createPortal(<nav className="staff-view-tabs" aria-label="พนักงานและสิทธิ์"><button type="button" aria-pressed={tab === "staff"} onClick={() => setTab("staff")}>รายชื่อพนักงาน</button><button type="button" aria-pressed={tab === "roles"} onClick={() => setTab("roles")}>บทบาทและสิทธิ์</button></nav>, tabHost) : null}
+    <div className="staff-management">{tabHost ? createPortal(<nav className="staff-view-tabs" aria-label="พนักงานและสิทธิ์"><button type="button" aria-pressed={tab === "staff"} onClick={() => changeTab("staff")}>รายชื่อพนักงาน</button><button type="button" aria-pressed={tab === "roles"} onClick={() => changeTab("roles")}>บทบาทและสิทธิ์</button></nav>, tabHost) : null}
       <section hidden={tab !== "staff"} aria-label="ภาพรวมพนักงาน" className="staff-metrics">
         <article><span className="staff-metric-icon active"><StaffIcon kind="active" /></span><span>บัญชีที่ใช้งานอยู่</span><strong>{activeStaffCount}</strong><small>สามารถเข้าสู่ระบบและทำงานได้</small></article>
         <article><span className="staff-metric-icon inactive"><StaffIcon kind="inactive" /></span><span>บัญชีที่ปิดใช้งาน</span><strong>{inactiveStaffCount}</strong><small>ประวัติการทำรายการยังคงอยู่</small></article>

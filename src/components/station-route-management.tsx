@@ -1,4 +1,5 @@
 "use client";
+import { SuccessNotice } from "@/components/success-notice";
 
 import { useActionState, useEffect, useRef, useState, type ReactNode } from "react";
 import { StationActionIcon } from "@/components/station-action-icon";
@@ -29,7 +30,7 @@ export function DeleteStationResource({ id, name, station = false }: { id: strin
       <StationActionIcon kind="delete" />{station ? <span>{pending ? "กำลังบันทึก…" : "ลบจุดผลิต"}</span> : <span className="sr-only">ลบเส้นทาง</span>}
     </ConfirmSubmitButton>
     {state.error ? <p className="form-error" role="alert">{state.error}</p> : null}
-    {state.success ? <p className="form-success" role="status">{state.success}</p> : null}
+    {state.success ? <SuccessNotice message={state.success} event={state} /> : null}
   </form>;
 }
 

@@ -76,7 +76,7 @@ function stringPermissions(value: unknown) {
 
 export function resolveRolePermissions(roleName: string, value: unknown, isSystem = false): string[] {
   const stored = stringPermissions(value);
-  if (isSystem && roleName === "Owner") return [...catalogPermissionKeys].sort();
+  if (isSystem && roleName === "Owner" && !stored.length) return [...catalogPermissionKeys].sort();
 
   if (roleName === "ผู้จัดการสาขา" && stored.includes("payment.manage")) {
     return [...new Set([...stored.filter((permission) => permission !== "payment.manage" && knownPermissionKeys.has(permission)), ...managerBranchPermissions])].sort();

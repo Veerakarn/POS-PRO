@@ -1,4 +1,5 @@
 "use client";
+import { SuccessNotice } from "@/components/success-notice";
 
 import { startTransition, useActionState, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
@@ -7,7 +8,7 @@ import { ConfirmSubmitButton } from "@/components/confirm-submit-button";
 import { createPromoCode, saveMembershipSettings, saveTaxProfile, type CommerceState } from "@/app/settings/commerce/actions";
 
 function Feedback({ state }: { state: CommerceState }) {
-  return state.error ? <p className="form-error" role="alert">{state.error}</p> : state.success ? <p className="form-success" role="status">{state.success}</p> : null;
+  return state.error ? <p className="form-error" role="alert">{state.error}</p> : state.success ? <SuccessNotice message={state.success} event={state} /> : null;
 }
 
 export type PromoDefaults = { id: string; code: string; name: string; kind: string; value: number; minimumSatang: number; maximumDiscountSatang: number | null; usageLimit: number | null; startsAt: string | null; endsAt: string | null };

@@ -1,4 +1,5 @@
 "use client";
+import { SuccessNotice } from "@/components/success-notice";
 
 import { useActionState, useState, useEffect, useRef, useId, type ReactNode } from "react";
 
@@ -14,7 +15,7 @@ function time(value: string) { return new Intl.DateTimeFormat("th-TH", { dateSty
 function RefundForm({ branchId, payment }: { branchId: string; payment: Payment }) {
   const [state, action, pending] = useActionState(refundSalePayment, initial);
   const [key] = useState(() => globalThis.crypto?.randomUUID?.() ?? `${Date.now()}-${Math.random()}`);
-  return <form action={action} className="refund-form"><input name="branchId" type="hidden" value={branchId} /><input name="paymentId" type="hidden" value={payment.id} /><input name="idempotencyKey" type="hidden" value={key} /><label><span>ยอดคืนเงิน (บาท)</span><input defaultValue={(payment.refundableSatang / 100).toFixed(2)} max={(payment.refundableSatang / 100).toFixed(2)} min="0.01" name="amount" required step="0.01" type="number" /></label><label><span>เหตุผล</span><input maxLength={200} minLength={3} name="reason" placeholder="เช่น ลูกค้าได้รับรายการไม่ครบ" required /></label>{state.error ? <p className="form-error">{state.error}</p> : null}{state.success ? <p className="form-success">{state.success}</p> : null}<button className="danger-button" disabled={pending} type="submit">{pending ? "กำลังคืน…" : "ยืนยันการคืนเงิน"}</button></form>;
+  return <form action={action} className="refund-form"><input name="branchId" type="hidden" value={branchId} /><input name="paymentId" type="hidden" value={payment.id} /><input name="idempotencyKey" type="hidden" value={key} /><label><span>ยอดคืนเงิน (บาท)</span><input defaultValue={(payment.refundableSatang / 100).toFixed(2)} max={(payment.refundableSatang / 100).toFixed(2)} min="0.01" name="amount" required step="0.01" type="number" /></label><label><span>เหตุผล</span><input maxLength={200} minLength={3} name="reason" placeholder="เช่น ลูกค้าได้รับรายการไม่ครบ" required /></label>{state.error ? <p className="form-error">{state.error}</p> : null}{state.success ? <SuccessNotice message={state.success} event={state} /> : null}<button className="danger-button" disabled={pending} type="submit">{pending ? "กำลังคืน…" : "ยืนยันการคืนเงิน"}</button></form>;
 }
 const statusText: Record<string,string> = { OPEN: "รอชำระ", PARTIALLY_PAID: "ชำระบางส่วน", PAID: "ชำระแล้ว", VOIDED: "ยกเลิกบิล", REFUNDED: "คืนเงินแล้ว" };
 

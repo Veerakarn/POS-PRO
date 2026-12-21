@@ -1,4 +1,5 @@
 "use client";
+import { SuccessNotice } from "@/components/success-notice";
 
 import { useActionState, useEffect, useRef, useState, type ReactNode } from "react";
 import { PrinterIcon } from "@/components/printer-icon";
@@ -39,7 +40,7 @@ type Route = { id: string; printerId: string; stationId: string | null; document
 type Job = { id: string; documentType: string; status: string; attempts: number; error: string | null; createdAt: string; printedAt: string | null; printerName: string };
 
 function Feedback({ state }: { state: PrinterActionState }) {
-  return <div className="printer-feedback" aria-live="polite">{state.error ? <p className="form-error">{state.error}</p> : null}{state.success ? <p className="form-success">{state.success}</p> : null}{state.agentToken ? <div className="agent-token"><strong>Token แสดงครั้งเดียว</strong><textarea aria-label="Print Agent token" readOnly value={state.agentToken} /><small>คัดลอกไปใส่ในไฟล์ .env ของเครื่องที่รัน Print Agent หากหายให้ออก Token ใหม่</small></div> : null}</div>;
+  return <div className="printer-feedback" aria-live="polite">{state.error ? <p className="form-error">{state.error}</p> : null}{state.success ? <SuccessNotice message={state.success} event={state} /> : null}{state.agentToken ? <div className="agent-token"><strong>Token แสดงครั้งเดียว</strong><textarea aria-label="Print Agent token" readOnly value={state.agentToken} /><small>คัดลอกไปใส่ในไฟล์ .env ของเครื่องที่รัน Print Agent หากหายให้ออก Token ใหม่</small></div> : null}</div>;
 }
 
 function CreateAgentForm({ branchId }: { branchId: string }) {

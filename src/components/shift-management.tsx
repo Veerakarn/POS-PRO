@@ -1,4 +1,5 @@
 "use client";
+import { SuccessNotice } from "@/components/success-notice";
 
 import { useActionState } from "react";
 import { ConfirmSubmitButton } from "@/components/confirm-submit-button";
@@ -9,7 +10,7 @@ const initial: ShiftActionState = {};
 type Shift = { id: string; status: string; openingCashSatang: number; expectedCashSatang: number | null; closingCashSatang: number | null; differenceSatang: number | null; note: string | null; openedAt: string; closedAt: string | null; userName: string };
 type Method = { id: string; code: string; name: string; isCash: boolean; isActive: boolean };
 
-function Feedback({ state }: { state: ShiftActionState }) { return <div aria-live="polite">{state.error ? <p className="form-error">{state.error}</p> : null}{state.success ? <p className="form-success">{state.success}</p> : null}</div>; }
+function Feedback({ state }: { state: ShiftActionState }) { return <div aria-live="polite">{state.error ? <p className="form-error">{state.error}</p> : null}{state.success ? <SuccessNotice message={state.success} event={state} /> : null}</div>; }
 function money(satang: number | null) { return satang === null ? "–" : new Intl.NumberFormat("th-TH", { style: "currency", currency: "THB" }).format(satang / 100); }
 function time(value: string | null) { return value ? new Intl.DateTimeFormat("th-TH", { dateStyle: "short", timeStyle: "short", timeZone: "Asia/Bangkok" }).format(new Date(value)) : "–"; }
 

@@ -536,7 +536,9 @@ export async function updateRole(
     },
   });
   if (!role) return { error: "ไม่พบบทบาท" };
-  if (role.isSystem) return { error: "บทบาทเจ้าของระบบแก้ไขไม่ได้" };
+  if (role.isSystem && !actor.roleAssignments.some(assignment => assignment.role.isSystem)) return { error: "เฉพาะเจ้าของระบบเท่านั้นที่แก้ไขบทบาทระบบได้" };
+  if (role.isSystem && name !== role.name) return { error: "ชื่อบทบาทระบบต้องคงเดิม" };
+  if (role.isSystem && !permissions.includes("user.manage")) return { error: "บทบาทเจ้าของระบบต้องมีสิทธิ์จัดการพนักงานเพื่อดูแลบทบาทต่อได้" };
 
   try {
     await db.$transaction(

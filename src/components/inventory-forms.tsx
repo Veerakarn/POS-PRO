@@ -1,4 +1,5 @@
 "use client";
+import { SuccessNotice } from "@/components/success-notice";
 
 import { ConfirmSubmitButton } from "@/components/confirm-submit-button";
 import { useActionState, useState, useTransition } from "react";
@@ -15,7 +16,7 @@ export function InventoryRefreshButton() {
 }
 
 function Feedback({ state }: { state: InventoryState }) {
-  return <div aria-live="polite">{state.error && <p className="form-error" role="alert">{state.error}</p>}{state.success && <p className="form-success" role="status">{state.success}</p>}</div>;
+  return <div aria-live="polite">{state.error && <p className="form-error" role="alert">{state.error}</p>}{state.success && <SuccessNotice message={state.success} event={state} />}</div>;
 }
 
 export function IngredientForm({ ingredient }: { ingredient?: IngredientOption }) {

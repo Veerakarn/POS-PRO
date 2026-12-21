@@ -218,26 +218,26 @@
 .app-shell .staff-reference .staff-role-actions > form { display: block; margin: 0; }
 .app-shell .staff-reference .staff-role-actions .staff-feedback:empty { display: none; }
 @media(max-width:850px) { .app-shell .staff-reference .staff-role-table-wrap { overflow-x: auto; } }
-.app-shell .staff-reference .menu-form-dialog:has(.staff-role-edit-form) { width: min(380px,calc(100vw - 32px)); max-height: calc(100dvh - 32px); padding: 22px; border-radius: 18px; overflow-y: auto; scrollbar-width: thin; }
-.app-shell .staff-reference .menu-form-dialog:has(.staff-role-edit-form) > header { margin-bottom: 14px; padding-bottom: 12px; }
-.app-shell .staff-reference .menu-form-dialog:has(.staff-role-edit-form) > header h2 { font-size: 20px; font-weight: 600; color: #111; }
-.app-shell .staff-reference .staff-role-edit-form { display: grid; gap: 14px; }
-.app-shell .staff-reference .staff-role-edit-form .staff-field-grid { display: grid; grid-template-columns: minmax(0,1fr); gap: 14px; }
-.app-shell .staff-reference .staff-role-edit-form .staff-field-grid label { display: grid; gap: 6px; }
-.app-shell .staff-reference .staff-role-edit-form .staff-field-grid label > span { font-size: 16px; font-weight: 500; color: #111; }
-.app-shell .staff-reference .staff-role-edit-form .staff-field-grid input { min-height: 40px; font-size: 14px; font-weight: 400; box-sizing: border-box; background: white; }
-.app-shell .staff-reference .staff-role-edit-form .staff-permission-groups { display: grid; gap: 14px; }
-.app-shell .staff-reference .staff-role-edit-form .staff-fieldset { min-width: 0; padding: 0; margin: 0; border: 0; }
-.app-shell .staff-reference .staff-role-edit-form .staff-fieldset legend { margin-bottom: 8px; font-size: 16px; font-weight: 500; color: #111; }
-.app-shell .staff-reference .staff-role-edit-form .staff-permission-grid { display: grid; grid-template-columns: minmax(0,1fr); gap: 8px; }
-.app-shell .staff-reference .staff-role-edit-form .staff-permission-option { display: flex; flex-direction: row; align-items: center; gap: 12px; min-height: 60px; padding: 10px 12px; border: 1px solid #e1e7e2; border-radius: 8px; background: white; }
-.app-shell .staff-reference .staff-role-edit-form .staff-permission-option:has(input:checked) { border-color: #75a38d; background: #eaf4ed; }
-.app-shell .staff-reference .staff-role-edit-form .staff-permission-option > input { width: 18px; height: 18px; min-height: 18px; margin: 0; flex: 0 0 18px; accent-color: #175440; }
-.app-shell .staff-reference .staff-role-edit-form .staff-permission-option > span { display: grid; gap: 3px; min-width: 0; }
-.app-shell .staff-reference .staff-role-edit-form .staff-permission-option strong { font-size: 14px; font-weight: 500; color: #111; }
-.app-shell .staff-reference .staff-role-edit-form .staff-permission-option small { font-size: 12px; font-weight: 400; line-height: 1.4; color: #8b958e; }
-.app-shell .staff-reference .staff-role-edit-form .staff-feedback:empty { display: none; }
-.app-shell .staff-reference .staff-role-edit-form > button { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 42px; margin: 0; font-size: 16px; font-weight: 500; }
+.app-shell .staff-reference .menu-form-dialog:has(.staff-role-edit-form, .staff-role-create-form) { width: min(380px,calc(100vw - 32px)); max-height: calc(100dvh - 32px); padding: 22px; border-radius: 18px; overflow-y: auto; scrollbar-width: thin; }
+.app-shell .staff-reference .menu-form-dialog:has(.staff-role-edit-form, .staff-role-create-form) > header { margin-bottom: 14px; padding-bottom: 12px; }
+.app-shell .staff-reference .menu-form-dialog:has(.staff-role-edit-form, .staff-role-create-form) > header h2 { font-size: 20px; font-weight: 600; color: #111; }
+.app-shell .staff-reference :is(.staff-role-edit-form, .staff-role-create-form) { display: grid; gap: 14px; }
+.app-shell .staff-reference :is(.staff-role-edit-form, .staff-role-create-form) .staff-field-grid { display: grid; grid-template-columns: minmax(0,1fr); gap: 14px; }
+.app-shell .staff-reference :is(.staff-role-edit-form, .staff-role-create-form) .staff-field-grid label { display: grid; gap: 6px; }
+.app-shell .staff-reference :is(.staff-role-edit-form, .staff-role-create-form) .staff-field-grid label > span { font-size: 16px; font-weight: 500; color: #111; }
+.app-shell .staff-reference :is(.staff-role-edit-form, .staff-role-create-form) .staff-field-grid input { min-height: 40px; font-size: 14px; font-weight: 400; box-sizing: border-box; background: white; }
+.app-shell .staff-reference :is(.staff-role-edit-form, .staff-role-create-form) .staff-permission-groups { display: grid; gap: 14px; }
+.app-shell .staff-reference :is(.staff-role-edit-form, .staff-role-create-form) .staff-fieldset { min-width: 0; padding: 0; margin: 0; border: 0; }
+.app-shell .staff-reference :is(.staff-role-edit-form, .staff-role-create-form) .staff-fieldset legend { margin-bottom: 8px; font-size: 16px; font-weight: 500; color: #111; }
+.app-shell .staff-reference :is(.staff-role-edit-form, .staff-role-create-form) .staff-permission-grid { display: grid; grid-template-columns: minmax(0,1fr); gap: 8px; }
+.app-shell .staff-reference :is(.staff-role-edit-form, .staff-role-create-form) .staff-permission-option { display: flex; flex-direction: row; align-items: center; gap: 12px; min-height: 60px; padding: 10px 12px; border: 1px solid #e1e7e2; border-radius: 8px; background: white; }
+.app-shell .staff-reference :is(.staff-role-edit-form, .staff-role-create-form) .staff-permission-option:has(input:checked) { border-color: #75a38d; background: #eaf4ed; }
+.app-shell .staff-reference :is(.staff-role-edit-form, .staff-role-create-form) .staff-permission-option > input { width: 18px; height: 18px; min-height: 18px; margin: 0; flex: 0 0 18px; accent-color: #175440; }
+.app-shell .staff-reference :is(.staff-role-edit-form, .staff-role-create-form) .staff-permission-option > span { display: grid; gap: 3px; min-width: 0; }
+.app-shell .staff-reference :is(.staff-role-edit-form, .staff-role-create-form) .staff-permission-option strong { font-size: 14px; font-weight: 500; color: #111; }
+.app-shell .staff-reference :is(.staff-role-edit-form, .staff-role-create-form) .staff-permission-option small { font-size: 12px; font-weight: 400; line-height: 1.4; color: #8b958e; }
+.app-shell .staff-reference :is(.staff-role-edit-form, .staff-role-create-form) .staff-feedback:empty { display: none; }
+.app-shell .staff-reference :is(.staff-role-edit-form, .staff-role-create-form) > button { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 42px; margin: 0; font-size: 16px; font-weight: 500; }
 .app-shell .staff-reference .staff-role-confirm-dialog { width: min(400px,calc(100vw - 32px)); padding: 22px; border-radius: 16px; }
 .app-shell .staff-reference .staff-role-confirm-dialog .app-confirm-dialog-icon { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 8px; color: #ff2433; background: #ffe2e6; }
 .app-shell .staff-reference .staff-role-confirm-dialog.confirmation-success .app-confirm-dialog-icon { color: #175440; background: #dff0e6; }
@@ -258,15 +258,31 @@
 .app-shell .staff-reference .staff-role-actions > form > button { font-size: 16px; font-weight: 500; }
 .app-shell .staff-reference:has(.staff-roles-section:not([hidden])) { padding-top: 18px; }
 .app-shell .staff-reference .staff-roles-section { margin-top: 0; }
-.app-shell .staff-reference .menu-form-dialog:has(.staff-role-edit-form) { width: min(360px,calc(100vw - 32px)); padding: 18px; scrollbar-width: none; }
-.app-shell .staff-reference .menu-form-dialog:has(.staff-role-edit-form)::-webkit-scrollbar { display: none; width: 0; height: 0; }
-.app-shell .staff-reference .menu-form-dialog:has(.staff-role-edit-form) > header { margin-bottom: 10px; padding-bottom: 10px; }
+.app-shell .staff-reference .menu-form-dialog:has(.staff-role-edit-form, .staff-role-create-form) { width: min(360px,calc(100vw - 32px)); padding: 18px; scrollbar-width: none; }
+.app-shell .staff-reference .menu-form-dialog:has(.staff-role-edit-form, .staff-role-create-form)::-webkit-scrollbar { display: none; width: 0; height: 0; }
+.app-shell .staff-reference .menu-form-dialog:has(.staff-role-edit-form, .staff-role-create-form) > header { margin-bottom: 10px; padding-bottom: 10px; }
 .app-shell .staff-reference .staff-role-edit-form,
-.app-shell .staff-reference .staff-role-edit-form .staff-field-grid,
-.app-shell .staff-reference .staff-role-edit-form .staff-permission-groups { gap: 10px; }
-.app-shell .staff-reference .staff-role-edit-form .staff-field-grid input { min-height: 36px; padding: 7px 10px; }
-.app-shell .staff-reference .staff-role-edit-form .staff-fieldset legend { margin-bottom: 6px; }
-.app-shell .staff-reference .staff-role-edit-form .staff-permission-grid { gap: 6px; }
-.app-shell .staff-reference .staff-role-edit-form .staff-permission-option { min-height: 0; padding: 8px 10px; gap: 10px; }
-.app-shell .staff-reference .staff-role-edit-form .staff-permission-option > span { gap: 2px; }
-.app-shell .staff-reference .staff-role-edit-form .staff-permission-option small { line-height: 1.35; }
+.app-shell .staff-reference :is(.staff-role-edit-form, .staff-role-create-form) .staff-field-grid,
+.app-shell .staff-reference :is(.staff-role-edit-form, .staff-role-create-form) .staff-permission-groups { gap: 10px; }
+.app-shell .staff-reference :is(.staff-role-edit-form, .staff-role-create-form) .staff-field-grid input { min-height: 36px; padding: 7px 10px; }
+.app-shell .staff-reference :is(.staff-role-edit-form, .staff-role-create-form) .staff-fieldset legend { margin-bottom: 6px; }
+.app-shell .staff-reference :is(.staff-role-edit-form, .staff-role-create-form) .staff-permission-grid { gap: 6px; }
+.app-shell .staff-reference :is(.staff-role-edit-form, .staff-role-create-form) .staff-permission-option { min-height: 0; padding: 8px 10px; gap: 10px; }
+.app-shell .staff-reference :is(.staff-role-edit-form, .staff-role-create-form) .staff-permission-option > span { gap: 2px; }
+.app-shell .staff-reference :is(.staff-role-edit-form, .staff-role-create-form) .staff-permission-option small { line-height: 1.35; }
+.app-shell .staff-reference .staff-role-chip.tone-bar { color: #7d4a9f; background: #eddcf7; }
+.app-shell .staff-reference .staff-role-chip.tone-account { color: #a35e27; background: #f8e4ce; }
+.app-shell .staff-reference .staff-role-chip.tone-stock { color: #39764c; background: #dcefd8; }
+.app-shell .staff-reference .staff-role-chip.tone-service { color: #9c4776; background: #f6deeb; }
+.app-shell .staff-reference .staff-card-menu > .staff-card-details { width: max-content; min-width: 0; max-width: calc(100vw - 48px); padding: 6px; }
+.app-shell .staff-reference .staff-card-menu .staff-card-details > button,
+.app-shell .staff-reference .staff-card-details > .staff-account-status-form > button { min-height: 34px; white-space: nowrap; padding: 6px 8px; }
+.app-shell .staff-reference .staff-form .staff-scope-note { display: block; margin-top: 8px; font-size: 12px; font-weight: 400; }
+.app-shell .staff-reference .staff-role-create-form .staff-permission-option strong { font-weight: 500; }
+.app-shell .staff-reference .staff-role-create-form select { width: 100%; min-height: 40px; box-sizing: border-box; appearance: none; padding: 8px 40px 8px 12px; font-size: 14px; font-weight: 400; background: white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23111' stroke-width='1.5'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E") no-repeat right 16px center; }
+.app-shell .staff-reference .staff-permission-chips > button { display: inline-flex; min-height: 0; margin: 0; padding: 3px 7px; border: 0; background: #edf0ed; border-radius: 5px; color: #7f8a82; font-size: 12px; font-weight: 400; box-shadow: none; }
+.app-shell .staff-reference .menu-form-dialog:has(.role-permission-summary) { width: min(440px,calc(100vw - 32px)); max-height: calc(100dvh - 40px); overflow-y: auto; }
+.role-permission-summary { display: grid; gap: 10px; list-style: none; padding: 0; margin: 0; }
+.role-permission-summary li { display: grid; gap: 4px; padding: 10px; border-bottom: 1px solid #e5ebe6; }
+.role-permission-summary strong { font-size: 14px; font-weight: 500; }
+.role-permission-summary small { font-size: 12px; font-weight: 400; }

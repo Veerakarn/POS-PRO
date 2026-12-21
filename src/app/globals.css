@@ -2385,3 +2385,15 @@ body:has(dialog:modal) {
 .app-shell .readiness-reference small,
 .app-shell .readiness-reference .eyebrow,
 .app-shell .readiness-reference .printer-install-note { font-size: 12px; font-weight: 400; }
+.app-shell .branches-reference > .dashboard-header { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.app-shell .branches-reference > .dashboard-header > .branch-overview-title { display: flex; align-items: center; gap: 12px; margin-right: auto; }
+.app-shell .branches-reference .branch-overview-title h2 { margin: 0; font-size: 20px; font-weight: 600; }
+.app-shell .branches-reference .branch-overview-title span { padding: 4px 8px; border-radius: 5px; background: #e2eee6; color: #175440; font-size: 12px; font-weight: 400; }
+.app-shell .branches-reference > .dashboard-header > div:not(.branch-overview-title) { display: none; }
+.app-shell .branches-reference .branch-search { margin: 0; }
+.app-shell .branches-reference .branch-layout > .branch-panel > .panel-heading { display: none; }
+.app-shell .readiness-reference > .dashboard-header { max-width: 1000px; margin-left: auto; margin-right: auto; }
+.app-shell dialog.action-success-notice { width: min(360px,calc(100vw - 32px)); padding: 24px; border: 1px solid #e1e8e2; border-radius: 18px; background: white; text-align: center; color: #175440; box-shadow: 0 10px 35px #173b2430; }
+.app-shell dialog.action-success-notice::backdrop { background: #17372b66; }
+.app-shell dialog.action-success-notice > p { margin: 14px 0 20px; font-size: 14px; font-weight: 400; }
+.app-shell dialog.action-success-notice > button { display: inline-flex; justify-content: center; align-items: center; width: auto; min-width: 100px; min-height: 40px; margin: 0; padding: 8px 16px; font-size: 16px; font-weight: 500; color: white; background: #175440; border: 1px solid #175440; border-radius: 8px; }

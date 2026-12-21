@@ -14,7 +14,7 @@ function load(path, mocks) {
     compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022, jsx: ts.JsxEmit.ReactJSX },
   }).outputText;
   const exports = {};
-  vm.runInNewContext(source, { exports, require: (name) => name in mocks ? mocks[name] : require(name) });
+  vm.runInNewContext(source, { exports, require: (name) => name.endsWith(".css") ? {} : name in mocks ? mocks[name] : require(name) });
   return exports;
 }
 
@@ -64,6 +64,11 @@ function fixture(initialBranches = []) {
     .forEach(([key, value]) => form.set(key, value));
   function render(avatarData) {
     const { StaffManagement } = load("../src/components/staff-management.tsx", {
+      "@/components/success-notice": { SuccessNotice: () => null },
+      "@/components/menu-dialog": { MenuDialog: ({ children }) => React.createElement("section", null, children) },
+      "@/components/confirm-submit-button": { ConfirmSubmitButton: ({ children }) => React.createElement("button", null, children) },
+      "@/components/staff-icon": load("../src/components/staff-icon.tsx", {}),
+      "@/components/printer-icon": load("../src/components/printer-icon.tsx", {}),
       "@/app/settings/staff/actions": actions,
       "@/lib/permissions": permissions,
     });
@@ -93,14 +98,15 @@ test("staff cards display saved profile images", () => {
 });
 
 for (const avatar of [null, undefined, ""]) {
-  test(`staff cards retain initials without a profile image (${String(avatar)})`, () => {
-    assert.match(fixture().render(avatar), /class="staff-avatar"[^>]*>พ<\/div>/);
+  test(`staff cards use a centered user icon without a profile image (${String(avatar)})`, () => {
+    assert.match(fixture().render(avatar), /class="staff-avatar"[^>]*><svg/);
   });
 }
 
 test("staff page fetches and forwards each employee's avatar within the authorized organization", async () => {
   const avatar = "data:image/png;base64,iVBORw0KGgo=";
   const { default: Page } = load("../src/app/settings/staff/page.tsx", {
+    "@/lib/permissions": permissions,
     "next/navigation": { redirect: () => assert.fail("Unexpected redirect") },
     "next/server": { connection: async () => {} },
     "@/lib/auth": { requireOrganizationPermission: async (permission) => {
@@ -119,7 +125,7 @@ test("staff page fetches and forwards each employee's avatar within the authoriz
     "@/components/staff-management": { StaffManagement: "staff-fixture" },
   });
   const tree = await Page();
-  const staff = tree.props.children.props.children.find((child) => child.type === "staff-fixture").props.staff;
+  const staff = React.Children.toArray(tree.props.children.props.children).find((child) => child.type === "staff-fixture").props.staff;
   assert.equal(staff[0].avatarData, avatar);
   assert.equal(staff[1].avatarData, null);
 });

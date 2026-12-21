@@ -1,4 +1,5 @@
 "use client";
+import { SuccessNotice } from "@/components/success-notice";
 
 import { useActionState, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
@@ -66,7 +67,7 @@ function ProfileEditor({ account }: { account: Account }) {
       <label className="account-field">อีเมล<input value={account.email} readOnly type="email" /></label>
     </fieldset>
     {fileError || state.error ? <p className="form-error" role="alert">{fileError || state.error}</p> : null}
-    {state.success ? <p className="account-success" role="status">{state.success}</p> : null}
+    {state.success ? <SuccessNotice message={state.success} event={state} /> : null}
     <button type="submit" className="primary-button" disabled={pending || !!fileError}>{pending ? "กำลังบันทึก…" : "บันทึกโปรไฟล์"}</button>
   </form>;
 }

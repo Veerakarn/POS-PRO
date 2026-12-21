@@ -1,4 +1,5 @@
 "use client";
+import { SuccessNotice } from "@/components/success-notice";
 
 import { useActionState } from "react";
 
@@ -15,7 +16,7 @@ export function CategoryDeleteButton({ categoryId, categoryName, isActive }: { c
       <input name="categoryId" type="hidden" value={categoryId} />
       <input name="isActive" type="hidden" value={String(!isActive)} />
       {state.error ? <small className="category-status-message" role="alert">{state.error}</small> : null}
-      {state.success ? <small className="category-status-message success" role="status">{state.success}</small> : null}
+      {state.success ? <SuccessNotice message={state.success} event={state} /> : null}
       <ConfirmSubmitButton
         tone={isActive ? "danger" : "success"}
         aria-label={isActive ? `ลบหมวดหมู่ ${categoryName}` : `กู้คืนหมวดหมู่ ${categoryName}`}

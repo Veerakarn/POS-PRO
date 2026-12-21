@@ -42,13 +42,13 @@ export default async function BranchesPage({ searchParams }: { searchParams: Pro
 
   if (!organization) redirect("/setup");
   const query = (await searchParams).q?.trim().slice(0,100) ?? "";
-  const visibleBranches = organization.branches.filter(branch => `${branch.name} ${branch.code}`.toLocaleLowerCase().includes(query.toLocaleLowerCase()));
+  const visibleBranches = [...organization.branches].sort((a, b) => Number(b.isActive) - Number(a.isActive)).filter(branch => `${branch.name} ${branch.code}`.toLocaleLowerCase().includes(query.toLocaleLowerCase()));
   const primaryBranch = organization.branches[0];
 
   return (
     <AppShell branchName={primaryBranch?.name} organizationName={organization.name} userName={user.displayName}>
       <main className="branch-page branches-management-page branches-reference">
-        <header className="dashboard-header">
+        <header className="dashboard-header"><div className="branch-overview-title"><h2>สาขาทั้งหมด</h2><span>{organization.branches.length} สาขา</span></div>
           <div>
             <p className="eyebrow">สาขาทั้งหมด</p>
             <h1>จัดการสาขา</h1>
@@ -58,9 +58,7 @@ export default async function BranchesPage({ searchParams }: { searchParams: Pro
         </header>
         <section className="branch-layout">
           <article className="branch-panel">
-            <div className="panel-heading">
-              <div><p className="eyebrow">สาขาในระบบ</p><h2>{organization.branches.length} สาขา</h2></div>
-            </div>
+            
             <div className="branch-list">
               {visibleBranches.map((branch) => (
                 <article className={`branch-item${branch.isActive ? "" : " branch-disabled"}`} key={branch.id}>

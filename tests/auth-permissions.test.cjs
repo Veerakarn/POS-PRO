@@ -8,6 +8,11 @@ const {
 } = require("../src/lib/authorization.ts");
 const { missingRoleTemplates, resolveRolePermissions, roleTemplates } = require("../src/lib/permissions.ts");
 
+test("system owner uses explicitly saved permissions", () => {
+  assert.deepEqual(resolveRolePermissions("Owner", ["user.manage", "report.view"], true), ["report.view", "user.manage"]);
+  assert.equal(resolveRolePermissions("Owner", [], true).includes("user.manage"), true);
+});
+
 const assignment = (branchId, permissions, isActive = true) => ({
   branchId,
   role: { permissions, isActive },
