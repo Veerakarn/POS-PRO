@@ -46,7 +46,7 @@ function fixture({ authorized = true } = {}) {
   const actions = load("../src/app/settings/commerce/actions.ts", {
     "next/cache": { revalidatePath: (path) => calls.revalidated.push(path) },
     "@/lib/auth": { requirePermission: async (permission, branchId) => {
-      assert.equal(permission, "payment.manage");
+      assert.equal(permission, "payment.configure");
       assert.equal(branchId, "branch-test");
       if (!authorized) throw new Error("Forbidden");
       return { id: "user-test", organizationId: "shop-test" };
@@ -75,6 +75,9 @@ for (const taxpayerId of ["1233139748188", "0123456789012"]) {
     assert.ok(calls.revalidated.includes("/settings/tax"));
     const { TaxProfileForm } = load("../src/components/commerce-forms.tsx", {
       "@/app/settings/commerce/actions": actions,
+      "@/components/success-notice": { SuccessNotice: () => null },
+      "@/components/confirm-submit-button": { ConfirmSubmitButton: () => null },
+      "next/navigation": { useRouter: () => ({ refresh() {} }) },
     });
     const html = renderToStaticMarkup(React.createElement(TaxProfileForm, {
       branchId: "branch-test", defaults: { ...calls.saved[0], vatRatePercent: 7 },
