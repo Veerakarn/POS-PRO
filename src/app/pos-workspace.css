@@ -869,3 +869,15 @@
  .app-shell .pos-workspace.counter-reference .pos-actions .counter-open-table-icon { display: block; }
  .app-shell .pos-workspace.counter-reference .pos-service-link > span { position: absolute; top: -5px; right: -5px; min-width: 18px; height: 18px; padding: 0 4px; border-radius: 10px; background: #ef4444; color: white; font-size: 11px; line-height: 18px; text-align: center; }
 }
+.app-shell .pos-workspace.counter-reference .pos-order-panel > .pos-feedback {
+  display: block;
+  flex: 0 0 auto;
+  align-self: stretch;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 12px 16px;
+  border: 0;
+  border-radius: 0;
+  box-sizing: border-box;
+}
