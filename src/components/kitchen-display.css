@@ -156,7 +156,18 @@
   box-shadow: none;
   transform: none;
 }
-.kitchen-tracking-label-mobile {
+.app-shell .kitchen-reference .kitchen-tracking-button > b {
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+}
+.app-shell .kitchen-reference .kitchen-tracking-button > .kitchen-tracking-label-full {
+  display: inline;
+}
+.app-shell .kitchen-reference .kitchen-tracking-button > .kitchen-tracking-label-mobile {
   display: none;
 }
 @media (max-width: 640px) {
@@ -183,10 +194,10 @@
     height: 18px;
     flex-shrink: 0;
   }
-  .kitchen-tracking-label-full {
+  .app-shell .kitchen-reference .kitchen-tracking-button > .kitchen-tracking-label-full {
     display: none;
   }
-  .kitchen-tracking-label-mobile {
+  .app-shell .kitchen-reference .kitchen-tracking-button > .kitchen-tracking-label-mobile {
     display: inline;
   }
 }
