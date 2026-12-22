@@ -3,18 +3,19 @@ import { SuccessNotice } from "@/components/success-notice";
 
 import { useActionState } from "react";
 
-import { setMenuCategoryActive, type MenuState } from "@/app/settings/menu/actions";
+import { deleteMenuCategory, type MenuState } from "@/app/settings/menu/actions";
 import { ConfirmSubmitButton } from "@/components/confirm-submit-button";
 
 const initialState: MenuState = {};
 
 export function CategoryDeleteButton({ categoryId, categoryName, isActive }: { categoryId: string; categoryName: string; isActive: boolean }) {
-  const [state, formAction, isPending] = useActionState(setMenuCategoryActive, initialState);
+  const [state, formAction, isPending] = useActionState(deleteMenuCategory, initialState);
 
+  if (!isActive) return null;
   return (
     <form action={formAction} className="category-status-form">
       <input name="categoryId" type="hidden" value={categoryId} />
-      <input name="isActive" type="hidden" value={String(!isActive)} />
+
       {state.error ? <small className="category-status-message" role="alert">{state.error}</small> : null}
       {state.success ? <SuccessNotice message={state.success} event={state} /> : null}
       <ConfirmSubmitButton
@@ -22,7 +23,7 @@ export function CategoryDeleteButton({ categoryId, categoryName, isActive }: { c
         aria-label={isActive ? `ลบหมวดหมู่ ${categoryName}` : `กู้คืนหมวดหมู่ ${categoryName}`}
         className={isActive ? "danger-button compact category-delete-icon-button" : "secondary-button category-restore-button"}
         disabled={isPending}
-        message={isActive ? `ยืนยันลบหมวดหมู่ “${categoryName}” จากการใช้งานใช่หรือไม่? สามารถกู้คืนได้ภายหลัง` : `ยืนยันกู้คืนหมวดหมู่ “${categoryName}” ใช่หรือไม่?`}
+        message={isActive ? `ยืนยันลบหมวดหมู่ “${categoryName}” จากการใช้งานใช่หรือไม่? การลบนี้เป็นการลบถาวรและไม่สามารถกู้คืนได้` : `ยืนยันกู้คืนหมวดหมู่ “${categoryName}” ใช่หรือไม่?`}
         title={isActive ? `ลบหมวดหมู่ ${categoryName}` : `กู้คืนหมวดหมู่ ${categoryName}`}
         titleText={isActive ? "ยืนยันลบหมวดหมู่" : "ยืนยันกู้คืนหมวดหมู่"}
       >

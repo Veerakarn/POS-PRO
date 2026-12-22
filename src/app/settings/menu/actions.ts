@@ -78,46 +78,32 @@ export async function createMenuCategory(_: MenuState, formData: FormData): Prom
   }
 }
 
-export async function setMenuCategoryActive(_: MenuState, formData: FormData): Promise<MenuState> {
+export async function deleteMenuCategory(_: MenuState, formData: FormData): Promise<MenuState> {
   const user = await requireOrganizationPermission("menu.manage");
   const categoryId = readText(formData, "categoryId");
-  const isActiveValue = readText(formData, "isActive");
-  if (!/^[A-Za-z0-9_-]{1,64}$/.test(categoryId) || !["true", "false"].includes(isActiveValue)) {
-    return { error: "เลือกหมวดหมู่ที่ต้องการเปลี่ยนสถานะไม่ถูกต้อง" };
-  }
-
-  const isActive = isActiveValue === "true";
+  if (!/^[A-Za-z0-9_-]{1,64}$/.test(categoryId)) return { error: "เลือกหมวดหมู่ที่ต้องการลบไม่ถูกต้อง" };
   try {
     const result: MenuState = await db.$transaction(async (tx): Promise<MenuState> => {
       const category = await tx.menuCategory.findFirst({
         where: { id: categoryId, organizationId: user.organizationId },
-        select: { id: true, name: true, isActive: true },
+        select: { id: true, name: true, _count: { select: { menuItems: true } } },
       });
       if (!category) return { error: "ไม่พบหมวดหมู่นี้ในร้าน" };
-      if (category.isActive === isActive) return { success: isActive ? "หมวดหมู่นี้เปิดใช้งานอยู่แล้ว" : "หมวดหมู่นี้ถูกปิดใช้งานแล้ว" };
-
-      await tx.menuCategory.update({ where: { id: category.id }, data: { isActive } });
-      await tx.auditLog.create({
-        data: {
-          organizationId: user.organizationId,
-          actorId: user.id,
-          action: isActive ? "menu_category.restored" : "menu_category.archived",
-          entityType: "MenuCategory",
-          entityId: category.id,
-          before: { name: category.name, isActive: category.isActive },
-          after: { name: category.name, isActive },
-        },
-      });
-
-      return { success: isActive ? `กู้คืนหมวดหมู่ ${category.name} แล้ว` : `ลบหมวดหมู่ ${category.name} ออกจากการใช้งานแล้ว` };
+      if (category._count.menuItems) return { error: "หมวดหมู่นี้ยังมีเมนูหรือประวัติเมนูอ้างอิงอยู่ กรุณาย้ายเมนูไปหมวดหมู่อื่นก่อนลบ" };
+      await tx.menuCategory.delete({ where: { id: category.id } });
+      await tx.auditLog.create({ data: {
+        organizationId: user.organizationId, actorId: user.id,
+        action: "menu_category.deleted", entityType: "MenuCategory", entityId: category.id,
+        before: { name: category.name }, after: { deleted: true },
+      } });
+      return { success: `ลบหมวดหมู่ ${category.name} ถาวรแล้ว` };
     });
     if (result.success) refreshMenuPages();
     return result;
   } catch {
-    return { error: isActive ? "กู้คืนหมวดหมู่ไม่สำเร็จ กรุณาลองอีกครั้ง" : "ลบหมวดหมู่ไม่สำเร็จ กรุณาลองอีกครั้ง" };
+    return { error: "ลบหมวดหมู่ไม่สำเร็จ หมวดหมู่อาจยังมีเมนูอ้างอิงอยู่ กรุณาตรวจสอบแล้วลองอีกครั้ง" };
   }
 }
-
 export async function createMenuItem(_: MenuState, formData: FormData): Promise<MenuState> {
   const user = await requireOrganizationPermission("menu.manage");
   const categoryId = readText(formData, "categoryId");
