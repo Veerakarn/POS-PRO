@@ -146,3 +146,30 @@
   .app-shell .menu-reference .menu-card-name-price h3 { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; height: 42px; line-height: 21px; font-size: 14px; }
   .app-shell .menu-reference .menu-card-meta { margin-top: 6px; min-width: 0; }
 }
+
+@media (min-width: 641px) and (max-width: 1366px) and (any-pointer: coarse) {
+  .app-shell .sales-reference .report-filter.sales-filter {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .app-shell .sales-reference .sales-filter > label { grid-column: span 2; }
+  .app-shell .sales-reference .sales-filter > button {
+    grid-column: 5;
+    justify-self: end;
+  }
+  .app-shell .sales-reference .sales-filter > a {
+    grid-column: 6;
+    justify-self: end;
+  }
+  .app-shell .sales-reference .sales-filter > :is(button, a) {
+    width: 100%;
+    max-width: 112px;
+    min-width: 0;
+    height: 40px;
+    min-height: 40px;
+    padding: 7px 12px;
+    box-sizing: border-box;
+    font-size: 16px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+}
