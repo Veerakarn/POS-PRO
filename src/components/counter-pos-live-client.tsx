@@ -273,9 +273,11 @@ export function CounterPosLiveClient({
           <p className="pos-header-description">จัดการโต๊ะ รับออเดอร์ และชำระเงิน</p>
         </div>
         <div className="pos-actions">
-          {canManageServiceRequests ? <Link className="secondary-button pos-service-link" href="/requests"><PosIcon name="receipt" />คำขอจากโต๊ะ <span>{pendingServiceRequests}</span></Link> : null}
+          {canManageServiceRequests ? <Link className="secondary-button pos-service-link" href="/requests" aria-label={`คำขอจากโต๊ะ ${pendingServiceRequests} รายการ`} title="คำขอจากโต๊ะ"><PosIcon name="receipt" /><b className="counter-action-text">คำขอจากโต๊ะ</b> <span>{pendingServiceRequests}</span></Link> : null}
           <button
-            className="primary-button compact"
+            className="primary-button compact counter-open-table-action"
+            aria-label="เปิดโต๊ะ"
+            title="เปิดโต๊ะ"
             disabled={isPending || !tables.some((table) => table.status === "ว่าง")}
             onClick={() => {
               const nextTable = tables.find((table) => table.status === "ว่าง");
@@ -286,7 +288,7 @@ export function CounterPosLiveClient({
             }}
             type="button"
           >
-            + เปิดโต๊ะ
+            <svg className="counter-open-table-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg><span className="counter-action-text">เปิดโต๊ะ</span>
           </button>
         </div>
       </header>
