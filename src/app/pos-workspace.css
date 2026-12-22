@@ -881,3 +881,12 @@
   border-radius: 0;
   box-sizing: border-box;
 }
+.counter-reference .pos-order-panel > .counter-table-feedback-strip {
+  border-radius: 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+  clip-path: inset(0);
+}
+.counter-reference .billing-controls > .billing-feedback {
+  border-radius: 0;
+}

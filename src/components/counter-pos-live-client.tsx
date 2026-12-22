@@ -353,7 +353,7 @@ export function CounterPosLiveClient({
             <span className={`status-pill ${statusClass[selectedTable.status]}`}>{selectedTable.status}</span>
           </div>
 
-          {feedback ? <p className={`pos-feedback ${feedback.tone}`} style={{ borderRadius: 0, margin: 0, width: "100%", maxWidth: "none", alignSelf: "stretch", boxSizing: "border-box" }} role="status">{feedback.message}</p> : null}
+          {feedback ? <div className="counter-table-feedback-strip" style={{ display: "block", flex: "0 0 auto", borderRadius: 0, border: 0, margin: 0, padding: "12px 16px", width: "100%", maxWidth: "none", alignSelf: "stretch", boxSizing: "border-box", background: feedback.tone === "error" ? "#fde6e1" : "#e3f4e9", color: feedback.tone === "error" ? "#923c33" : "#205f41", boxShadow: "none", fontSize: 12, lineHeight: 1.5 }} role="status">{feedback.message}</div> : null}
 
           {!selectedTable.hasOpenSession ? (
             <div className="empty-order counter-vacant-state">
