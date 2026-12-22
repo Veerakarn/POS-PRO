@@ -187,3 +187,16 @@
     width: 112px;
   }
 }
+
+@media (min-width: 641px) and (max-width: 1366px) and (any-pointer: coarse) {
+  .ordering-page.customer-reference .customer-brand .eyebrow { font-weight: 600; }
+  .ordering-page.customer-reference .customer-brand h1,
+  .ordering-page.customer-reference .order-cart .cart-heading h2,
+  .ordering-page.customer-reference .order-cart > header h2 { font-weight: 500; }
+  .ordering-page.customer-reference .menu-copy h3 { font-size: 14px; }
+  .ordering-page.customer-reference .menu-copy p { font-size: 12px; font-weight: 400; }
+  .ordering-page.customer-reference .customer-cart-footer > .primary-button { font-weight: 500; }
+}
+@media (min-width: 641px) and (max-width: 1366px) and (any-pointer: coarse) {
+  .ordering-page.customer-reference .cart-heading h2 { font-weight: 500; }
+}
