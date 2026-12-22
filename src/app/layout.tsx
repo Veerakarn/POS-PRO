@@ -10,6 +10,7 @@ import "./workspace-shell.css";
 import "./ui-standards.css";
 import "./ipad-ui.css";
 import "../components/customer-ordering.css";
+import "./mobile-navigation.css";
 
 export const metadata: Metadata = {
   title: "POS@PRO",

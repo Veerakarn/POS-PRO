@@ -1,0 +1,144 @@
+.workspace-shell .sidebar-close {
+  display: none;
+}
+
+@media (max-width: 1000px) {
+  .workspace-shell.navigation-open .sidebar-close {
+    display: inline-grid;
+    place-items: center;
+    flex: 0 0 44px;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid #ffffff40;
+    border-radius: 10px;
+    background: #ffffff12;
+    color: white;
+    cursor: pointer;
+  }
+
+  .workspace-shell .sidebar-close:focus-visible {
+    outline: 2px solid #a4edb8;
+    outline-offset: 2px;
+  }
+
+  .workspace-shell.navigation-open .app-sidebar {
+    width: min(300px, calc(100vw - 44px));
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    box-sizing: border-box;
+  }
+
+  .workspace-shell.navigation-open .sidebar-heading {
+    padding: 14px 12px;
+    min-height: 76px;
+  }
+
+  .workspace-shell.navigation-open .sidebar-link,
+  .workspace-shell.navigation-open .sidebar-group-toggle {
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 600px) {
+  .workspace-shell .topbar {
+    top: max(8px, env(safe-area-inset-top, 0px));
+    min-height: 64px;
+    margin: 8px 8px 0;
+    padding: 6px 10px;
+    gap: 6px;
+    border-radius: 12px;
+    flex-wrap: wrap;
+    box-sizing: border-box;
+  }
+
+  .workspace-shell .topbar .workspace-header-brand,
+  .workspace-shell .topbar:has(.kitchen-topbar-tabs) .workspace-header-brand,
+  .workspace-shell .topbar:has(.staff-topbar-tabs) .workspace-header-brand {
+    display: flex;
+    flex: 1 1 0;
+    min-width: 0;
+    gap: 8px;
+  }
+
+  .workspace-shell .topbar .workspace-menu-toggle {
+    display: inline-flex !important;
+    flex: 0 0 44px;
+    width: 44px;
+    min-width: 44px;
+    height: 44px;
+    padding: 0;
+    color: #40564a;
+  }
+
+  .workspace-shell .topbar .topbar-restaurant-logo {
+    width: 38px;
+    height: 38px;
+    flex: 0 0 38px;
+    border-radius: 8px;
+  }
+
+  .workspace-shell .topbar .topbar-page-brand strong,
+  .workspace-shell .topbar .topbar-page-brand small {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .workspace-shell .topbar .topbar-page-brand strong {
+    font-size: 20px;
+    line-height: 1.2;
+  }
+
+  .workspace-shell .topbar .topbar-page-brand small {
+    font-size: 12px;
+    line-height: 1.4;
+  }
+
+  .workspace-shell .topbar .account-controls {
+    flex: 0 0 auto;
+    gap: 2px;
+  }
+
+  .workspace-shell .topbar .account-bell,
+  .workspace-shell .topbar .account-trigger {
+    width: 44px;
+    min-width: 44px;
+    height: 44px;
+    min-height: 44px;
+    padding: 0;
+    display: inline-grid;
+    place-items: center;
+  }
+
+  .workspace-shell .topbar .account-trigger-name,
+  .workspace-shell .topbar .account-trigger > svg,
+  .workspace-shell .topbar .account-control-divider {
+    display: none;
+  }
+
+  .workspace-shell .topbar .kitchen-topbar-tabs,
+  .workspace-shell .topbar .staff-topbar-tabs {
+    order: 3;
+    flex: 0 0 100%;
+    min-width: 0;
+    margin: 0;
+    overflow-x: auto;
+    border-top: 1px solid #e7ebe7;
+  }
+
+  .workspace-shell .topbar .kitchen-tabs,
+  .workspace-shell .topbar .staff-view-tabs {
+    width: max-content;
+    min-width: 100%;
+    gap: 4px;
+  }
+
+  .workspace-shell .topbar .kitchen-tabs button,
+  .workspace-shell .topbar .staff-view-tabs button {
+    min-height: 44px;
+    padding: 8px 10px;
+    white-space: nowrap;
+  }
+}

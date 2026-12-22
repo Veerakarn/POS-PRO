@@ -38,13 +38,17 @@ export function WorkspaceNavigation({ children }: { children: ReactNode }) {
   const [animateNavigation, setAnimateNavigation] = useState(false);
   const wasOpen = useRef(open);
   useEffect(() => {
-    if (wasOpen.current && !open) setClosing(true);
-    if (open) setClosing(false);
+    const justClosed = wasOpen.current && !open;
     wasOpen.current = open;
+    const update = window.requestAnimationFrame(() => {
+      if (justClosed) setClosing(true);
+      if (open) setClosing(false);
+    });
     if (!open) {
       const timer = window.setTimeout(() => setClosing(false), 280);
-      return () => window.clearTimeout(timer);
+      return () => { window.cancelAnimationFrame(update); window.clearTimeout(timer); };
     }
+    return () => window.cancelAnimationFrame(update);
   }, [open]);
   const setOpen = (value: boolean) => { setAnimateNavigation(true); if (!value) setClosing(true); setMenuOpen(value); };
   const frame = useRef<HTMLDivElement>(null);
@@ -72,11 +76,18 @@ export function WorkspaceNavigation({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (!open || desktop) return;
     function closeOnEscape(event: KeyboardEvent) {
-      if (event.key === "Escape") { setMenuOpen(false); frame.current?.querySelector<HTMLButtonElement>(".workspace-menu-toggle")?.focus(); }
+      if (event.key === "Escape" && !document.querySelector("dialog:modal")) { setMenuOpen(false); frame.current?.querySelector<HTMLButtonElement>(".workspace-menu-toggle")?.focus(); }
+      if (event.key === "Tab" && window.matchMedia("(max-width: 1000px)").matches) {
+        const controls = [...(frame.current?.querySelectorAll<HTMLElement>(".app-sidebar a, .app-sidebar button") ?? [])].filter((element) => !element.closest("[inert]") && element.getClientRects().length > 0);
+        const first = controls[0];
+        const last = controls[controls.length - 1];
+        if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last?.focus(); }
+        else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus(); }
+      }
     }
     document.addEventListener("keydown", closeOnEscape);
     return () => document.removeEventListener("keydown", closeOnEscape);
-  }, [open, desktop]);
+  }, [open, desktop, setMenuOpen]);
   useEffect(() => {
     const root = frame.current;
     if (!open || !root) return;
@@ -88,7 +99,7 @@ export function WorkspaceNavigation({ children }: { children: ReactNode }) {
       if (!content) return;
       content.inert = media.matches;
       document.body.style.overflow = media.matches ? "hidden" : previousOverflow;
-      if (media.matches) root?.querySelector<HTMLButtonElement>(".sidebar-group-toggle")?.focus();
+      if (media.matches) root?.querySelector<HTMLButtonElement>(".sidebar-close")?.focus();
     }
     updateOverlay();
     media.addEventListener("change", updateOverlay);
