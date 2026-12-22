@@ -264,7 +264,7 @@ export function CounterBillingControls({
       ) : null}
 
       {activeOperation === "merge" ? (
-        <CounterOperationDialog onClose={() => setActiveOperation(null)} title="รวมโต๊ะ">
+        <CounterOperationDialog className="counter-merge-table-dialog" onClose={() => setActiveOperation(null)} title="รวมโต๊ะ">
           <p className="pos-operation-dialog-description">ย้ายบิล ออเดอร์ และคำขอทั้งหมดจากโต๊ะนี้ไปรวมกับโต๊ะที่เปิดอยู่</p>
           {feedback ? <p className={`billing-feedback ${feedback.tone}`} role="status">{feedback.message}</p> : null}
           <div className="table-operation-row">
