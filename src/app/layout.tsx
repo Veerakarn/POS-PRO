@@ -8,6 +8,7 @@ import "./globals.css";
 import "./pos-workspace.css";
 import "./workspace-shell.css";
 import "./ui-standards.css";
+import "./ipad-ui.css";
 
 export const metadata: Metadata = {
   title: "POS@PRO",
