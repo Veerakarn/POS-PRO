@@ -8,6 +8,15 @@ export function ReportChart({ data, compact = false }: { data: { label: string; 
     if (!element.current) return;
     const root = am5.Root.new(element.current);
     const chart = root.container.children.push(xy.XYChart.new(root, { paddingLeft: 0, paddingRight: 30, paddingTop: 8, paddingBottom: 0, panX: false, panY: false }));
+    const host = element.current;
+    // Branding lives in the root tooltip layer, outside the XY chart's padding.
+    // Reserve a separate footer by reducing the chart itself, not its plot padding.
+    const reserveBrandingFooter = () => {
+      if (!compact) chart.set("height", Math.max(1, host.clientHeight - 40));
+    };
+    reserveBrandingFooter();
+    const sizeObserver = new ResizeObserver(reserveBrandingFooter);
+    sizeObserver.observe(host);
     if (compact) {
       const xr = xy.AxisRendererX.new(root, {}); xr.labels.template.set("forceHidden", true); xr.grid.template.set("forceHidden", true);
       const yr = xy.AxisRendererY.new(root, {}); yr.labels.template.set("forceHidden", true); yr.grid.template.set("forceHidden", true);
@@ -26,7 +35,7 @@ export function ReportChart({ data, compact = false }: { data: { label: string; 
       series.bullets.push(() => am5.Bullet.new(root, { locationX: 1, sprite: am5.Label.new(root, { text: "฿{valueX.formatNumber('#,###.00')}", populateText: true, centerY: am5.p50, fontSize: 11, fill: am5.color(0x000000), paddingLeft: 8 }) }));
       y.data.setAll(data); series.data.setAll(data);
     }
-    return () => root.dispose();
+    return () => { sizeObserver.disconnect(); root.dispose(); };
   }, [data, compact]);
-  return <div ref={element} className={compact ? "report-sparkline" : "report-amchart"} style={compact ? undefined : { height: Math.max(80, data.length * 32 + 20) }} role="img" aria-label={compact ? "แนวโน้มยอดขายสุทธิ" : "กราฟยอดขายสุทธิรายวัน"} />;
+  return <div ref={element} className={compact ? "report-sparkline" : "report-amchart"} style={compact ? undefined : { height: Math.max(112, data.length * 32 + 52) }} role="img" aria-label={compact ? "แนวโน้มยอดขายสุทธิ" : "กราฟยอดขายสุทธิรายวัน"} />;
 }
