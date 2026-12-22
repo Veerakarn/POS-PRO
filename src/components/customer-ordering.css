@@ -360,3 +360,15 @@
  .customer-reference .category-rail > .category-button { transition: none; }
  .customer-reference .menu-grid { animation: none; }
 }
+@media (min-width: 761px) {
+  .customer-reference { padding-bottom: 0; }
+  .customer-reference .catalog,
+  .customer-reference .customer-cart-panel {
+    border-bottom: 0;
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+  }
+  .customer-reference .customer-cart-footer {
+    padding-bottom: max(12px, env(safe-area-inset-bottom, 0px));
+  }
+}
