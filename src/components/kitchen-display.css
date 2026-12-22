@@ -156,3 +156,37 @@
   box-shadow: none;
   transform: none;
 }
+.kitchen-tracking-label-mobile {
+  display: none;
+}
+@media (max-width: 640px) {
+  .app-shell .kitchen-reference .kitchen-header {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+  }
+  .app-shell .kitchen-reference .kitchen-header > a.secondary-button,
+  .app-shell .kitchen-reference .kitchen-header > .kitchen-tracking-button {
+    width: auto;
+    min-width: 0;
+    min-height: 44px;
+    padding: 10px;
+    gap: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .app-shell .kitchen-reference .kitchen-header svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+  }
+  .kitchen-tracking-label-full {
+    display: none;
+  }
+  .kitchen-tracking-label-mobile {
+    display: inline;
+  }
+}
