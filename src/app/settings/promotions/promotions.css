@@ -187,3 +187,140 @@
   .app-shell .promotions-reference .promotion-ticket svg { width: 42px; height: 42px; }
   .app-shell .promotions-reference .promotion-item > div { padding: 14px 16px; }
 }
+
+.app-shell .promotions-reference .promotion-mobile-create {
+  display: none;
+}
+
+@media (max-width: 760px), (max-width: 1000px) and (pointer: coarse) {
+  .app-shell .promotions-reference {
+    width: 100%;
+    min-width: 0;
+    padding: 16px 12px 32px;
+  }
+
+  .app-shell .promotions-reference .promotion-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .app-shell .promotions-reference .promotion-metrics article {
+    padding: 12px;
+    border-radius: 12px;
+    min-width: 0;
+  }
+
+  .app-shell .promotions-reference .promotion-metrics article > div {
+    align-items: flex-start;
+    gap: 4px;
+  }
+
+  .app-shell .promotions-reference .promotion-metrics h2 {
+    font-size: 14px;
+    line-height: 1.4;
+  }
+
+  .app-shell .promotions-reference .promotion-kpi-icon {
+    width: 28px;
+    height: 28px;
+    flex: 0 0 28px;
+  }
+
+  .app-shell .promotions-reference .promotion-kpi-icon svg {
+    width: 17px;
+    height: 17px;
+  }
+
+  .app-shell .promotions-reference .promotion-metrics strong {
+    font-size: clamp(19px, 5.5vw, 26px);
+    margin-top: 8px;
+    line-height: 1.25;
+  }
+
+  .app-shell .promotions-reference .promotion-reference-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .app-shell .promotions-reference .promotion-reference-layout > .branch-create-card {
+    display: none;
+  }
+
+  .app-shell .promotions-reference .promotion-mobile-create {
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  .app-shell .promotions-reference .promotion-mobile-create > button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+  }
+
+  .app-shell .promotions-reference .promotion-list-panel {
+    min-width: 0;
+    padding: 14px 12px;
+    border-radius: 14px;
+  }
+
+  .app-shell .promotions-reference .promotion-list-panel > header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .app-shell .promotions-reference .promotion-list-panel > header h2 {
+    grid-column: 1 / -1;
+    margin: 0 0 2px;
+  }
+
+  .app-shell .promotions-reference .promotion-list-panel > header > input {
+    width: 100% !important;
+    min-width: 0;
+    min-height: 42px;
+  }
+
+  .app-shell .promotions-reference .promotion-list-panel > header > button {
+    min-height: 42px;
+    margin: 0;
+  }
+
+  .app-shell .promotions-reference .promotion-item {
+    min-width: 0;
+    margin-bottom: 10px;
+    min-height: 0;
+  }
+
+  .app-shell .promotions-reference .promotion-ticket {
+    flex: 0 0 46px;
+    border-radius: 9px 0 0 9px;
+  }
+
+  .app-shell .promotions-reference .promotion-ticket svg {
+    width: 28px;
+    height: 28px;
+  }
+
+  .app-shell .promotions-reference .promotion-item > div {
+    min-width: 0;
+    padding: 12px 26px 12px 10px;
+    border-radius: 0 9px 9px 0;
+    overflow-wrap: anywhere;
+  }
+
+  .app-shell .promotions-reference .promotion-item-menu > summary {
+    min-width: 28px;
+    min-height: 28px;
+    margin: 0;
+    text-align: center;
+  }
+
+  .app-shell .promotions-reference .promotion-item progress {
+    height: 7px;
+    margin: 6px 0;
+  }
+}

@@ -3,6 +3,7 @@ import { PromotionList } from "@/components/promotion-list";
 import { connection } from "next/server";
 import { AppShell } from "@/components/app-shell";
 import { PromoForm } from "@/components/commerce-forms";
+import { MenuDialog } from "@/components/menu-dialog";
 import { bangkokDateKey } from "@/lib/report-period";
 import { requireOrganizationPermission } from "@/lib/auth";
 import { db } from "@/lib/db";
@@ -41,6 +42,10 @@ export default async function PromotionsPage() {
         </span></div><strong>{metric.value}</strong>
       </article>)}
     </section>
-    <section className="promotion-reference-layout"><aside className="branch-create-card"><h2>สร้างโปรโมชั่น</h2><PromoForm /></aside><PromotionList now={new Date().getTime()} promos={promos.filter(p => !archivedIds.has(p.id)).map(p=>({ ...p, startsAt:p.startsAt?.toISOString() ?? null, endsAt:p.endsAt?.toISOString() ?? null, uses:p._count.redemptions }))} /></section>
+    <section className="promotion-reference-layout">
+      <div className="promotion-mobile-create"><MenuDialog title="สร้างโปรโมชั่น" primary trigger={<><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>สร้างโปรโมชั่น</>}><PromoForm /></MenuDialog></div>
+      <aside className="branch-create-card"><h2>สร้างโปรโมชั่น</h2><PromoForm /></aside>
+      <PromotionList now={new Date().getTime()} promos={promos.filter(p => !archivedIds.has(p.id)).map(p=>({ ...p, startsAt:p.startsAt?.toISOString() ?? null, endsAt:p.endsAt?.toISOString() ?? null, uses:p._count.redemptions }))} />
+    </section>
   </main></AppShell>;
 }
