@@ -12,7 +12,7 @@ const initial: InventoryState = {};
 export function InventoryRefreshButton() {
   const router = useRouter();
   const [pending, startTransition] = useTransition();
-  return <button className="secondary-button" type="button" disabled={pending} onClick={() => startTransition(() => router.refresh())}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M16 16h5v5" /><path d="M21 12a9 9 0 00-9-9 9.75 9.75 0 00-6.74 2.74L3 8" /><path d="M3 12a9 9 0 009 9 9.75 9.75 0 006.74-2.74L21 16" /><path d="M3 3v5h5" /></svg>{pending ? "กำลังอัปเดต…" : "อัปเดตยอดล่าสุด"}</button>;
+  return <button className="secondary-button" type="button" disabled={pending} onClick={() => startTransition(() => router.refresh())}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M16 16h5v5" /><path d="M21 12a9 9 0 00-9-9 9.75 9.75 0 00-6.74 2.74L3 8" /><path d="M3 12a9 9 0 009 9 9.75 9.75 0 006.74-2.74L21 16" /><path d="M3 3v5h5" /></svg><b className="inventory-action-label-full">{pending ? "กำลังอัปเดต…" : "อัปเดตยอดล่าสุด"}</b><b className="inventory-action-label-mobile">{pending ? "อัปเดต…" : "อัปเดตยอด"}</b></button>;
 }
 
 function Feedback({ state }: { state: InventoryState }) {
