@@ -228,3 +228,107 @@
   .customer-reference .menu-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .customer-reference .customer-hero { height: 150px; padding: 20px; }
 }
+
+/* Keep food photos and cart controls at predictable proportions on touch screens. */
+.customer-reference .food-illustration {
+  position: relative;
+  flex: none;
+  min-height: 0;
+  overflow: hidden;
+  aspect-ratio: 1.75;
+}
+.customer-reference .food-illustration .menu-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.customer-reference .order-cart { container-type: inline-size; }
+.customer-reference .cart-lines { padding-inline: 12px; }
+.customer-reference .cart-line {
+  grid-template-columns: 64px minmax(0, 1fr);
+  column-gap: 10px;
+  row-gap: 6px;
+  padding-block: 12px;
+  align-items: start;
+}
+.customer-reference .cart-line-image {
+  width: 64px;
+  height: 58px;
+  border-radius: 8px;
+  align-self: start;
+}
+.customer-reference .cart-line-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.customer-reference .cart-line-details { line-height: 1.4; }
+.customer-reference .cart-line-details .cart-edit-options {
+  display: inline-block;
+  font: inherit;
+  line-height: inherit;
+  text-decoration: none;
+}
+.customer-reference .cart-line-controls {
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px;
+}
+.customer-reference .cart-line-price { white-space: nowrap; font-size: 15px; }
+.customer-reference .cart-line .quantity-control {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 4px;
+}
+.customer-reference .cart-line .quantity-control button,
+.customer-reference .cart-popup .cart-line .quantity-control button {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 28px;
+  height: 28px;
+  min-width: 28px;
+  min-height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  font-size: 17px;
+  line-height: 1;
+}
+.customer-reference .cart-line .quantity-control span {
+  width: auto;
+  min-width: 14px;
+  margin: 0;
+  color: var(--customer-green);
+  font-size: 14px;
+  line-height: 1;
+  text-align: center;
+}
+.customer-reference .cart-line .quantity-control .cart-remove {
+  color: #d73642;
+  background: transparent;
+}
+.customer-reference .cart-remove svg { width: 18px; height: 18px; }
+.customer-reference .menu-footer button {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  line-height: 1;
+}
+@container (min-width: 300px) {
+  .customer-reference .cart-line { grid-template-columns: 76px minmax(0, 1fr); gap: 6px 12px; }
+  .customer-reference .cart-line-image { width: 76px; height: 68px; }
+  .customer-reference .cart-line .quantity-control button,
+  .customer-reference .cart-popup .cart-line .quantity-control button {
+    width: 34px;
+    height: 34px;
+    min-width: 34px;
+    min-height: 34px;
+  }
+}
