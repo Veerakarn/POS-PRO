@@ -68,8 +68,10 @@ function OrderingClientContent({
   const [reason, setReason] = useState("ขอเช็กบิล");
   const dialog = useRef<HTMLDialogElement>(null);
   const cartDialog = useRef<HTMLDialogElement>(null);
+  const removeDialog = useRef<HTMLDialogElement>(null);
   const returnToCart = useRef(false);
   const cartTitleId = useId();
+  const removeTitleId = useId();
   const titleId = useId();
   function openPopup(kind: typeof popup) { setOrderError(null); setPopup(kind); setPopupOpen(true); dialog.current?.showModal(); }
   function dismissPopup() {
@@ -80,6 +82,7 @@ function OrderingClientContent({
     }
   }
   const [cart, setCart] = useState<CartLine[]>([]);
+  const [pendingRemoval, setPendingRemoval] = useState<CartLine | null>(null);
   const [editingItem, setEditingItem] = useState<{ item: CatalogItem; line?: CartLine } | null>(null);
   const [cartRestored, setCartRestored] = useState(false);
   const restorationStarted = useRef(false);
@@ -249,10 +252,10 @@ function OrderingClientContent({
                   <div className="cart-line-controls">
                     <div className="cart-line-price">{formatBaht(line.priceSatang * line.quantity)}</div>
                     <div className="quantity-control">
-                      <button disabled={isSubmitting} aria-label={`ลด ${line.name}`} onClick={() => changeQuantity(line.lineKey, -1)} type="button">−</button>
+                      <button disabled={isSubmitting || line.quantity <= 1} aria-label={`ลด ${line.name}`} onClick={() => changeQuantity(line.lineKey, -1)} type="button">−</button>
                       <span>{line.quantity}</span>
                       <button disabled={isSubmitting} aria-label={`เพิ่ม ${line.name}`} onClick={() => changeQuantity(line.lineKey, 1)} type="button">+</button>
-                      <button className="cart-remove" disabled={isSubmitting} aria-label={`ลบ ${line.name}`} onClick={() => changeQuantity(line.lineKey, -line.quantity)} type="button"><CustomerIcon kind="trash" /></button>
+                      <button className="cart-remove" disabled={isSubmitting} aria-label={`ลบ ${line.name}`} onClick={() => { setPendingRemoval(line); removeDialog.current?.showModal(); }} type="button"><CustomerIcon kind="trash" /></button>
                     </div>
                   </div>
                 </div>
@@ -299,6 +302,18 @@ function OrderingClientContent({
       <dialog ref={cartDialog} className="customer-dialog cart-popup" aria-labelledby={cartTitleId} onCancel={(event) => { if (isSubmitting) event.preventDefault(); }}>
         <div className="cart-popup-heading"><h2 id={cartTitleId}>รายการในตะกร้า</h2><button type="button" className="cart-popup-close" aria-label="ปิดตะกร้า" disabled={isSubmitting} onClick={() => cartDialog.current?.close()}>×</button></div>
         {cartContents}
+      </dialog>
+      <dialog ref={removeDialog} className="customer-dialog cart-remove-dialog" aria-labelledby={removeTitleId} onClose={() => setPendingRemoval(null)}>
+        <h2 id={removeTitleId}>ยืนยันการยกเลิกรายการ?</h2>
+        <p>ต้องการลบ {pendingRemoval?.name} จำนวน {pendingRemoval?.quantity} ออกจากตะกร้าหรือไม่</p>
+        <div className="customer-dialog-actions">
+          <button className="secondary-button" type="button" onClick={() => removeDialog.current?.close()}>กลับ</button>
+          <button className="cart-confirm-remove" type="button" disabled={!pendingRemoval || isSubmitting} onClick={() => {
+            if (!pendingRemoval) return;
+            changeQuantity(pendingRemoval.lineKey, -pendingRemoval.quantity);
+            removeDialog.current?.close();
+          }}>ยืนยันการลบ</button>
+        </div>
       </dialog>
       {editingItem ? <OrderItemOptions name={editingItem.item.name} groups={editingItem.item.optionGroups} initialSelections={editingItem.line?.selections} initialNote={editingItem.line?.note} onClose={() => setEditingItem(null)} onSave={(selections, note) => saveItem(editingItem.item, selections, note, editingItem.line?.lineKey)} /> : null}
       <dialog onClose={() => setPopupOpen(false)} ref={dialog} className="customer-dialog" aria-labelledby={titleId} onCancel={(event) => { if (isSubmitting || isRequestingService) event.preventDefault(); else if (popup === "confirm") { event.preventDefault(); dismissPopup(); } }}>

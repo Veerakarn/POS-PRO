@@ -104,7 +104,7 @@
 
 .customer-reference .customer-cart-panel {
   grid-area: cart;
-  margin-top: 15px;
+  margin-top: 0;
   align-self: stretch;
   display: flex;
   flex-direction: column;
@@ -313,6 +313,17 @@
 .customer-reference .cart-line .quantity-control .cart-remove {
   color: #d73642;
   background: transparent;
+}
+.customer-reference .cart-line .quantity-control button:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+.customer-reference .cart-confirm-remove {
+  padding: 8px 14px;
+  border: 1px solid #ba2938;
+  border-radius: 7px;
+  background: #ba2938;
+  color: white;
 }
 .customer-reference .cart-remove svg { width: 18px; height: 18px; }
 .customer-reference .menu-footer button {
