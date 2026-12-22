@@ -858,3 +858,14 @@
   padding-bottom: 0 !important;
   box-shadow: none;
 }
+
+.counter-action-text { font: inherit; }
+.counter-open-table-icon { display: none; }
+@media (max-width: 640px) {
+ .app-shell .pos-workspace.counter-reference > .pos-header { align-items: flex-end; }
+ .app-shell .pos-workspace.counter-reference .pos-actions { display: flex; justify-content: flex-end; width: 100%; gap: 10px; margin-left: auto; }
+ .app-shell .pos-workspace.counter-reference .pos-actions > :is(a, button) { position: relative; flex: 0 0 44px; width: 44px; min-width: 44px; height: 44px; min-height: 44px; padding: 10px; box-sizing: border-box; }
+ .app-shell .pos-workspace.counter-reference .pos-actions .counter-action-text { display: none; }
+ .app-shell .pos-workspace.counter-reference .pos-actions .counter-open-table-icon { display: block; }
+ .app-shell .pos-workspace.counter-reference .pos-service-link > span { position: absolute; top: -5px; right: -5px; min-width: 18px; height: 18px; padding: 0 4px; border-radius: 10px; background: #ef4444; color: white; font-size: 11px; line-height: 18px; text-align: center; }
+}
