@@ -244,7 +244,7 @@ export function CounterBillingControls({
       ) : null}
 
       {activeOperation === "cancel" ? (
-        <CounterOperationDialog onClose={() => setActiveOperation(null)} title="ยกเลิกรายการอาหาร">
+        <CounterOperationDialog className="counter-cancel-items-dialog" onClose={() => setActiveOperation(null)} title="ยกเลิกรายการอาหาร">
           <p className="pos-operation-dialog-description">เลือกรายการที่ยังไม่ออกบิล แล้วระบุเหตุผลก่อนยกเลิก</p>
           {feedback ? <p className={`billing-feedback ${feedback.tone}`} role="status">{feedback.message}</p> : null}
           <div className="cancel-item-list">

@@ -821,3 +821,16 @@
 .app-shell .counter-add-reference .counter-add-cart-total,
 .app-shell .counter-add-reference .counter-add-cart-total > :is(span, strong) { font-size: var(--ui-font-body); }
 .app-shell .counter-add-reference .counter-cart-footer > .primary-button { font-size: var(--ui-font-label); font-weight: var(--ui-weight-medium); }
+
+@media (min-width: 1001px) and (pointer: fine) {
+  .app-shell .pos-operation-dialog.counter-cancel-items-dialog { width: min(620px, calc(100vw - 48px)) !important; max-width: 620px; }
+  .app-shell .counter-cancel-items-dialog .pos-operation-dialog-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .app-shell .counter-cancel-items-dialog .pos-operation-dialog-header h3 { margin: 0; font-size: 20px; font-weight: 500; }
+  .app-shell .counter-cancel-items-dialog .cancel-item-row { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 14px 0; }
+  .app-shell .counter-cancel-items-dialog .cancel-item-row > label { display: grid; width: 100%; min-width: 0; gap: 8px; }
+  .app-shell .counter-cancel-items-dialog .cancel-item-row > label > span { white-space: nowrap; font-size: 16px; font-weight: 500; }
+  .app-shell .counter-cancel-items-dialog .cancel-item-row input { width: 100%; min-width: 0; height: 42px; box-sizing: border-box; font-size: 14px; }
+  .app-shell .counter-cancel-items-dialog .cancel-reason-options { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; }
+  .app-shell .counter-cancel-items-dialog .cancel-reason-options > button { width: auto; min-height: 32px; padding: 5px 10px; }
+  .app-shell .counter-cancel-items-dialog .cancel-item-row > .danger-button { justify-self: end; width: auto; min-width: 140px; min-height: 38px; font-size: 14px; font-weight: 500; }
+}
