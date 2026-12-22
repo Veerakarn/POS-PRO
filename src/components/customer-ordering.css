@@ -343,3 +343,20 @@
     min-height: 34px;
   }
 }
+
+.customer-reference .category-rail { position: relative; isolation: isolate; }
+.customer-reference .category-rail > .customer-category-highlight { position: absolute; top: 0; left: 0; z-index: 0; pointer-events: none; border-radius: 7px; background: var(--customer-green); transition: transform 240ms ease, width 240ms ease, height 240ms ease; }
+.customer-reference .category-rail > .category-button { position: relative; z-index: 1; background: transparent; transition: color 180ms ease; }
+.customer-reference .category-rail > .category-button.selected { background: transparent; }
+.customer-reference .menu-grid { animation: customer-menu-change 200ms ease both; }
+@keyframes customer-menu-change { from { opacity: .4; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+.customer-reference .customer-success-dialog { width: min(380px, calc(100vw - 32px)); box-sizing: border-box; margin: auto; padding: 28px; border: 1px solid #dce7df; border-radius: 18px; background: white; text-align: center; color: #175440; }
+.customer-reference .customer-success-dialog::backdrop { background: #17372b66; }
+.customer-reference .customer-success-dialog > svg { display: block; margin: 0 auto 16px; }
+.customer-reference .customer-success-dialog h2 { font-size: 20px; font-weight: 500; line-height: 1.5; margin: 0 0 20px; }
+.customer-reference .customer-success-dialog > button { min-width: 110px; min-height: 42px; font-size: 16px; font-weight: 500; }
+@media (prefers-reduced-motion: reduce) {
+ .customer-reference .category-rail > .customer-category-highlight,
+ .customer-reference .category-rail > .category-button { transition: none; }
+ .customer-reference .menu-grid { animation: none; }
+}

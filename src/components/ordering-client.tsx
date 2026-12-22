@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useRef, useState, useTransition } from "react";
+import { useEffect, useId, useMemo, useRef, useState, useTransition } from "react";
 import Image from "next/image";
 
 import { requestQrService, submitQrOrder } from "@/app/q/actions";
@@ -87,6 +87,12 @@ function OrderingClientContent({
   const [cartRestored, setCartRestored] = useState(false);
   const restorationStarted = useRef(false);
   const [notice, setNotice] = useState<string | null>(null);
+  const successDialog = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    if (notice && !successDialog.current?.open) successDialog.current?.showModal();
+  }, [notice]);
+  const categoryRail = useRef<HTMLElement>(null);
+  const [categoryHighlight, setCategoryHighlight] = useState<{ left: number; top: number; width: number; height: number } | null>(null);
   const [orderError, setOrderError] = useState<string | null>(null);
   const [idempotencyKey, setIdempotencyKey] = useState(createIdempotencyKey);
   const [isSubmitting, startTransition] = useTransition();
@@ -96,7 +102,20 @@ function OrderingClientContent({
       accent: menuAccents[index % menuAccents.length],
       emoji: "🍽️",
     }));
-  const categories = ["ทั้งหมด", ...Array.from(new Set(menuItems.map((item) => item.category)))];
+  const categories = useMemo(() => ["ทั้งหมด", ...Array.from(new Set(menuItems.map((item) => item.category)))], [menuItems]);
+  useEffect(() => {
+    const rail = categoryRail.current;
+    if (!rail) return;
+    function measure() {
+      const active = rail!.querySelector<HTMLButtonElement>('button[aria-pressed="true"]');
+      if (active) setCategoryHighlight({ left: active.offsetLeft, top: active.offsetTop, width: active.offsetWidth, height: active.offsetHeight });
+    }
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(rail);
+    rail.querySelectorAll("button").forEach((button) => observer.observe(button));
+    return () => observer.disconnect();
+  }, [category, categories]);
 
   useEffect(() => {
     let cancelled = false;
@@ -197,7 +216,7 @@ function OrderingClientContent({
           setOrderError(result.error);
           return;
         }
-        setNotice(`ส่งรายการ #${result.orderNumber} ไปยังร้านแล้ว`);
+        setNotice("ส่งรายการอาหารเรียบร้อยแล้ว");
         setCart([]);
         dialog.current?.close();
         setIdempotencyKey(createIdempotencyKey());
@@ -273,13 +292,13 @@ function OrderingClientContent({
         <label className="customer-search"><CustomerIcon kind="search" /><input aria-label="ค้นหาเมนู" placeholder="ค้นหาชื่อเมนู..." value={search} onChange={(event) => setSearch(event.target.value)} /></label>
         <div className="customer-header-actions"><button className="secondary-button" onClick={() => openPopup("history")} type="button"><CustomerIcon kind="receipt" />ประวัติการสั่ง</button><button className="primary-button" onClick={() => openPopup("service")} type="button"><CustomerIcon kind="bell" />เรียกพนักงาน</button></div>
       </header>
-      {notice ? <p className="ordering-feedback success-notice" role="status">{notice}</p> : null}
+      <dialog ref={successDialog} className="customer-success-dialog" aria-label="ส่งรายการสำเร็จ" onClose={() => setNotice(null)}><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="m7 12 3 3 7-7" /></svg><h2>{notice}</h2><button className="primary-button" type="button" onClick={() => successDialog.current?.close()}>ตกลง</button></dialog>
       {orderError && !isPopupOpen ? <p className="ordering-feedback form-error" role="alert">{orderError}</p> : null}
       <div className="ordering-layout">
         <section className="customer-hero" aria-label="ยินดีต้อนรับ"><div><h2>ยินดีต้อนรับสู่ F.A.A</h2><p>สัมผัสบรรยากาศดีๆ และเมนูอร่อยได้แล้ววันนี้</p></div></section>
-        <nav className="category-rail" aria-label="หมวดหมู่อาหาร">{categories.map((name) => <button className={name === category ? "category-button selected" : "category-button"} key={name} onClick={() => setCategory(name)} aria-pressed={name === category} type="button">{name}</button>)}</nav>
+        <nav className="category-rail" aria-label="หมวดหมู่อาหาร" ref={categoryRail}>{categoryHighlight ? <span className="customer-category-highlight" aria-hidden="true" style={{ transform: `translate(${categoryHighlight.left}px, ${categoryHighlight.top}px)`, width: categoryHighlight.width, height: categoryHighlight.height }} /> : null}{categories.map((name) => <button className={name === category ? "category-button selected" : "category-button"} key={name} onClick={() => setCategory(name)} aria-pressed={name === category} type="button">{name}</button>)}</nav>
         <section className="catalog" aria-label="เมนูอาหาร"><div className="catalog-heading"><h2>{category}</h2><span className="customer-count">{visibleItems.length} รายการ</span></div>
-          {visibleItems.length ? <div className="menu-grid">{visibleItems.map((item) => <article className="menu-card" key={item.id}><div className={`food-illustration ${item.accent}`}>
+          {visibleItems.length ? <div className="menu-grid" key={category}>{visibleItems.map((item) => <article className="menu-card" key={item.id}><div className={`food-illustration ${item.accent}`}>
             {"imageUrl" in item && item.imageUrl ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img alt={item.name} className="menu-image" src={item.imageUrl} />
