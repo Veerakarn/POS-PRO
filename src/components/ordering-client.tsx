@@ -62,7 +62,8 @@ function OrderingClientContent({
   cartStorageKey,
 }: OrderingClientProps & { cartStorageKey: string | null }) {
   const [category, setCategory] = useState("ทั้งหมด");
-  const searchDialog = useRef<HTMLDialogElement>(null);
+  const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
+  const mobileSearchInput = useRef<HTMLInputElement>(null);
   const [isPopupOpen, setPopupOpen] = useState(false);
   const [search, setSearch] = useState("");
   const [popup, setPopup] = useState<"service" | "history" | "confirm">("service");
@@ -291,13 +292,14 @@ function OrderingClientContent({
       <header className="ordering-header">
         <div className="customer-brand"><span className="customer-logo"><Image src="/restaurant-logo.png" width={38} height={38} alt="" /></span><div><p className="eyebrow">{branchName || restaurantName || "ยินดีต้อนรับ"}</p><h1>{tableName ?? `โต๊ะ ${tableCode.toUpperCase()}`}</h1></div></div>
         <label className="customer-search"><CustomerIcon kind="search" /><input aria-label="ค้นหาเมนู" placeholder="ค้นหาชื่อเมนู..." value={search} onChange={(event) => setSearch(event.target.value)} /></label>
-        <div className="customer-header-actions"><button className="secondary-button mobile-search-trigger" aria-label="ค้นหาเมนู" type="button" onClick={() => searchDialog.current?.showModal()}><CustomerIcon kind="search" /></button><button className="secondary-button" aria-label="ประวัติการสั่งอาหาร" onClick={() => openPopup("history")} type="button"><CustomerIcon kind="receipt" /><span className="customer-history-text">ประวัติการสั่ง</span></button><button className="primary-button" onClick={() => openPopup("service")} type="button"><CustomerIcon kind="bell" />เรียกพนักงาน</button></div>
+        <div className="customer-header-actions"><button className="secondary-button mobile-search-trigger" aria-label="ค้นหาเมนู" type="button" aria-expanded={mobileSearchOpen} aria-controls="mobile-menu-search" onClick={() => { setMobileSearchOpen(!mobileSearchOpen); if (!mobileSearchOpen) requestAnimationFrame(() => mobileSearchInput.current?.focus()); }}><CustomerIcon kind="search" /></button><button className="secondary-button" aria-label="ประวัติการสั่งอาหาร" onClick={() => openPopup("history")} type="button"><CustomerIcon kind="receipt" /><span className="customer-history-text">ประวัติการสั่ง</span></button><button className="primary-button" onClick={() => openPopup("service")} type="button"><CustomerIcon kind="bell" />เรียกพนักงาน</button></div>
       </header>
       <dialog ref={successDialog} className="customer-success-dialog" aria-label="ส่งรายการสำเร็จ" onClose={() => setNotice(null)}><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="m7 12 3 3 7-7" /></svg><h2>{notice}</h2><button className="primary-button" type="button" onClick={() => successDialog.current?.close()}>ตกลง</button></dialog>
       {orderError && !isPopupOpen ? <p className="ordering-feedback form-error" role="alert">{orderError}</p> : null}
       <div className="ordering-layout">
         <section className="customer-hero" aria-label="ยินดีต้อนรับ"><div><h2>ยินดีต้อนรับสู่ F.A.A</h2><p>สัมผัสบรรยากาศดีๆ และเมนูอร่อยได้แล้ววันนี้</p></div></section>
         <nav className="category-rail" aria-label="หมวดหมู่อาหาร" ref={categoryRail}>{categoryHighlight ? <span className="customer-category-highlight" aria-hidden="true" style={{ transform: `translate(${categoryHighlight.left}px, ${categoryHighlight.top}px)`, width: categoryHighlight.width, height: categoryHighlight.height }} /> : null}{categories.map((name) => <button className={name === category ? "category-button selected" : "category-button"} key={name} onClick={() => setCategory(name)} aria-pressed={name === category} type="button">{name}</button>)}</nav>
+        <div id="mobile-menu-search" className={`customer-inline-search${mobileSearchOpen ? " is-open" : ""}`} inert={!mobileSearchOpen} aria-hidden={!mobileSearchOpen}><div><CustomerIcon kind="search" /><input ref={mobileSearchInput} type="search" placeholder="ค้นหาชื่อเมนู..." aria-label="ค้นหาเมนู" value={search} onChange={(event) => setSearch(event.target.value)} /><button type="button" aria-label="ปิดการค้นหา" onClick={() => setMobileSearchOpen(false)}>×</button></div></div>
         <section className="catalog" aria-label="เมนูอาหาร"><div className="catalog-heading"><h2>{category}</h2><span className="customer-count">{visibleItems.length} รายการ</span></div>
           {visibleItems.length ? <div className="menu-grid" key={category}>{visibleItems.map((item) => <article className="menu-card" key={item.id}><div className={`food-illustration ${item.accent}`}>
             {"imageUrl" in item && item.imageUrl ? (
@@ -319,7 +321,6 @@ function OrderingClientContent({
           
         </button>
       </div>
-      <dialog ref={searchDialog} className="customer-mobile-search-dialog" aria-label="ค้นหาเมนู"><form method="dialog"><CustomerIcon kind="search" /><input type="search" placeholder="ค้นหาชื่อเมนู..." aria-label="ค้นหาเมนู" value={search} onChange={(event) => setSearch(event.target.value)} autoFocus /><button type="submit" aria-label="ปิดการค้นหา">×</button></form></dialog>
       <dialog ref={cartDialog} className="customer-dialog cart-popup" aria-labelledby={cartTitleId} onCancel={(event) => { if (isSubmitting) event.preventDefault(); }}>
         <div className="cart-popup-heading"><h2 id={cartTitleId}>ดูรายการอาหาร</h2><button type="button" className="cart-popup-close" aria-label="ปิดตะกร้า" disabled={isSubmitting} onClick={() => cartDialog.current?.close()}>×</button></div>
         {cartContents}
