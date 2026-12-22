@@ -269,3 +269,42 @@
     margin: 0;
   }
 }
+@media (max-width: 640px) {
+  .app-shell .menu-reference .admin-menu-card > .menu-card-copy {
+    grid-template-rows: minmax(0, 1fr) 22px;
+    row-gap: 6px;
+    padding: 8px 10px;
+  }
+  .app-shell .menu-reference .menu-card-copy > .menu-card-price-actions {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .app-shell .menu-reference .menu-card-name-price > h3 {
+    height: auto;
+    max-height: 72px;
+    min-height: 0;
+  }
+  .app-shell .menu-reference .menu-card-copy > .menu-card-meta {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    align-self: center;
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 6px;
+    min-width: 0;
+    height: 22px;
+    transform: none;
+  }
+  .app-shell .menu-reference .menu-card-meta small,
+  .app-shell .menu-reference .menu-card-meta span {
+    font-size: 12px;
+    line-height: 18px;
+  }
+  .app-shell .menu-reference .menu-card-meta small { flex-shrink: 0; }
+  .app-shell .menu-reference .menu-card-meta span {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
