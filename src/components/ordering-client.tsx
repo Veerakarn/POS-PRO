@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState, useTransition } from "react";
+import Image from "next/image";
 
 import { requestQrService, submitQrOrder } from "@/app/q/actions";
 import { formatBaht } from "@/lib/demo-data";
@@ -67,12 +68,16 @@ function OrderingClientContent({
   const [reason, setReason] = useState("ขอเช็กบิล");
   const dialog = useRef<HTMLDialogElement>(null);
   const cartDialog = useRef<HTMLDialogElement>(null);
+  const returnToCart = useRef(false);
   const cartTitleId = useId();
   const titleId = useId();
   function openPopup(kind: typeof popup) { setOrderError(null); setPopup(kind); setPopupOpen(true); dialog.current?.showModal(); }
   function dismissPopup() {
     dialog.current?.close();
-    if (popup === "confirm") cartDialog.current?.showModal();
+    if (popup === "confirm" && returnToCart.current) {
+      returnToCart.current = false;
+      cartDialog.current?.showModal();
+    }
   }
   const [cart, setCart] = useState<CartLine[]>([]);
   const [editingItem, setEditingItem] = useState<{ item: CatalogItem; line?: CartLine } | null>(null);
@@ -224,10 +229,43 @@ function OrderingClientContent({
     });
   }
 
+  const cartContents = (
+        <div className="order-cart" aria-label="รายการอาหาร">
+          {cart.length ? (
+            <div className="cart-lines">
+              {cart.map((line) => (
+                <div className="cart-line" key={line.lineKey}>
+                  <div className="cart-line-image">
+                    {line.imageUrl ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img src={line.imageUrl} alt="" />
+                    ) : <CustomerIcon kind="food" />}
+                  </div>
+                  <div className="cart-line-details">
+                    <strong>{line.name}</strong>
+                    {line.optionGroups.map((group) => line.selections[group.name] ? <span key={group.name}>{group.name}: {line.selections[group.name]}</span> : null)}
+                    {line.note ? <span>หมายเหตุ: {line.note}</span> : null}
+                    <div className="cart-line-price">{formatBaht(line.priceSatang * line.quantity)}</div>
+                    <button className="cart-edit-options" disabled={isSubmitting} type="button" onClick={() => setEditingItem({ item: line, line })}>แก้ไขตัวเลือก / โน้ต</button>
+                  </div>
+                  <div className="quantity-control">
+                    <button disabled={isSubmitting} aria-label={`ลด ${line.name}`} onClick={() => changeQuantity(line.lineKey, -1)} type="button">−</button>
+                    <span>{line.quantity}</span>
+                    <button disabled={isSubmitting} aria-label={`เพิ่ม ${line.name}`} onClick={() => changeQuantity(line.lineKey, 1)} type="button">+</button>
+                    <button className="cart-remove" disabled={isSubmitting} aria-label={`ลบ ${line.name}`} onClick={() => changeQuantity(line.lineKey, -line.quantity)} type="button">×</button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          ) : <div className="empty-cart"><span className="customer-empty-icon"><CustomerIcon kind="receipt" /></span><strong>ยังไม่มีรายการอาหาร</strong><p>เลือกเมนูที่ต้องการ เพื่อเพิ่มลงในออเดอร์นี้</p></div>}
+          <footer className="customer-cart-footer"><div className="cart-total"><span>ยอดรวม</span><strong>{formatBaht(total)}</strong></div><button className="primary-button" disabled={!cart.length || isSubmitting} onClick={() => { returnToCart.current = !!cartDialog.current?.open; cartDialog.current?.close(); openPopup("confirm"); }} type="button">{isSubmitting ? "กำลังส่งรายการ…" : "ยืนยันสั่งอาหาร"}</button></footer>
+        </div>
+  );
+
   return (
     <main className="ordering-page customer-reference">
       <header className="ordering-header">
-        <div className="customer-brand"><span className="customer-logo">{(restaurantName || "F.A.A").slice(0, 3)}</span><div><p className="eyebrow">{branchName || restaurantName || "ยินดีต้อนรับ"}</p><h1>{tableName ?? `โต๊ะ ${tableCode.toUpperCase()}`}</h1></div></div>
+        <div className="customer-brand"><span className="customer-logo"><Image src="/restaurant-logo.png" width={38} height={38} alt="" /></span><div><p className="eyebrow">{branchName || restaurantName || "ยินดีต้อนรับ"}</p><h1>{tableName ?? `โต๊ะ ${tableCode.toUpperCase()}`}</h1></div></div>
         <label className="customer-search"><CustomerIcon kind="search" /><input aria-label="ค้นหาเมนู" placeholder="ค้นหาชื่อเมนู..." value={search} onChange={(event) => setSearch(event.target.value)} /></label>
         <div className="customer-header-actions"><button className="secondary-button" onClick={() => openPopup("history")} type="button"><CustomerIcon kind="receipt" />ประวัติการสั่ง</button><button className="primary-button" onClick={() => openPopup("service")} type="button"><CustomerIcon kind="bell" />เรียกพนักงาน</button></div>
       </header>
@@ -235,7 +273,7 @@ function OrderingClientContent({
       {orderError && !isPopupOpen ? <p className="ordering-feedback form-error" role="alert">{orderError}</p> : null}
       <section className="customer-hero" aria-label="ยินดีต้อนรับ"><div><h2>ยินดีต้อนรับสู่ {restaurantName || "F.A.A"}</h2><p>สัมผัสบรรยากาศดีๆ และเมนูอร่อยได้แล้ววันนี้</p></div></section>
       <div className="ordering-layout">
-        <aside className="category-rail" aria-label="หมวดหมู่อาหาร">{categories.map((name, index) => <button className={name === category ? "category-button selected" : "category-button"} key={name} onClick={() => setCategory(name)} type="button"><CustomerIcon kind={index === 0 ? "food" : name.includes("ดื่ม") ? "drink" : "tag"} />{name}</button>)}</aside>
+        <nav className="category-rail" aria-label="หมวดหมู่อาหาร">{categories.map((name) => <button className={name === category ? "category-button selected" : "category-button"} key={name} onClick={() => setCategory(name)} aria-pressed={name === category} type="button">{name}</button>)}</nav>
         <section className="catalog" aria-label="เมนูอาหาร"><div className="catalog-heading"><h2>{category}</h2><span className="customer-count">{visibleItems.length} รายการ</span></div>
           {visibleItems.length ? <div className="menu-grid">{visibleItems.map((item) => <article className="menu-card" key={item.id}><div className={`food-illustration ${item.accent}`}>
             {"imageUrl" in item && item.imageUrl ? (
@@ -244,6 +282,10 @@ function OrderingClientContent({
             ) : <span aria-hidden="true">{item.emoji}</span>}
             </div><div className="menu-copy"><h3>{item.name}</h3><p>{item.description || ""}</p></div><div className="menu-footer"><strong>{formatBaht(item.priceSatang)}</strong><button disabled={isSubmitting} aria-label={`เพิ่ม ${item.name}`} onClick={() => setEditingItem({ item })} type="button">+</button></div></article>)}</div> : <div className="empty-cart">ไม่พบเมนูที่ค้นหา</div>}
         </section>
+        <aside className="customer-cart-panel" aria-label="รายการอาหารในตะกร้า">
+          <div className="cart-heading"><h2>รายการอาหาร</h2><span className="customer-count">{itemCount} รายการ</span></div>
+          {cartContents}
+        </aside>
       </div>
       <div className="floating-cart-bar">
         <button type="button" className="floating-cart-button" onClick={() => cartDialog.current?.showModal()} aria-haspopup="dialog">
@@ -255,10 +297,7 @@ function OrderingClientContent({
       </div>
       <dialog ref={cartDialog} className="customer-dialog cart-popup" aria-labelledby={cartTitleId} onCancel={(event) => { if (isSubmitting) event.preventDefault(); }}>
         <div className="cart-popup-heading"><h2 id={cartTitleId}>รายการในตะกร้า</h2><button type="button" className="cart-popup-close" aria-label="ปิดตะกร้า" disabled={isSubmitting} onClick={() => cartDialog.current?.close()}>×</button></div>
-        <div className="order-cart" aria-label="รายการอาหาร">
-          {cart.length ? <div className="cart-lines">{cart.map((line) => <div className="cart-line" key={line.lineKey}><div><strong>{line.name}</strong><span>{formatBaht(line.priceSatang)}</span>{line.optionGroups.map((group) => line.selections[group.name] ? <span key={group.name}>{group.name}: {line.selections[group.name]}</span> : null)}{line.note ? <span>หมายเหตุ: {line.note}</span> : null}<button className="cart-edit-options" disabled={isSubmitting} type="button" onClick={() => setEditingItem({ item: line, line })}>แก้ไขตัวเลือก / โน้ต</button></div><div className="quantity-control"><button disabled={isSubmitting} aria-label={`ลด ${line.name}`} onClick={() => changeQuantity(line.lineKey, -1)} type="button">−</button><span>{line.quantity}</span><button disabled={isSubmitting} aria-label={`เพิ่ม ${line.name}`} onClick={() => changeQuantity(line.lineKey, 1)} type="button">+</button></div></div>)}</div> : <div className="empty-cart"><span className="customer-empty-icon"><CustomerIcon kind="receipt" /></span><strong>ยังไม่มีรายการอาหาร</strong><p>เลือกเมนูที่ต้องการ เพื่อเพิ่มลงในออเดอร์นี้</p></div>}
-          <footer className="customer-cart-footer"><div className="cart-total"><span>ยอดรวม</span><strong>{formatBaht(total)}</strong></div><button className="primary-button" disabled={!cart.length || isSubmitting} onClick={() => { cartDialog.current?.close(); openPopup("confirm"); }} type="button">{isSubmitting ? "กำลังส่งรายการ…" : "ยืนยันสั่งอาหาร"}</button></footer>
-        </div>
+        {cartContents}
       </dialog>
       {editingItem ? <OrderItemOptions name={editingItem.item.name} groups={editingItem.item.optionGroups} initialSelections={editingItem.line?.selections} initialNote={editingItem.line?.note} onClose={() => setEditingItem(null)} onSave={(selections, note) => saveItem(editingItem.item, selections, note, editingItem.line?.lineKey)} /> : null}
       <dialog onClose={() => setPopupOpen(false)} ref={dialog} className="customer-dialog" aria-labelledby={titleId} onCancel={(event) => { if (isSubmitting || isRequestingService) event.preventDefault(); else if (popup === "confirm") { event.preventDefault(); dismissPopup(); } }}>
