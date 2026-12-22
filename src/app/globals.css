@@ -2543,3 +2543,8 @@ body:has([role="dialog"][aria-modal="true"]) { overflow: hidden !important; over
 @media (max-width: 700px) {
   .app-shell .tax-settings-page .tax-branch-grid { grid-template-columns: minmax(0, 1fr); }
 }
+
+@media (max-width: 640px) {
+ .app-shell .audit-reference > .dashboard-header { align-items: flex-end; }
+ .app-shell .audit-reference > .dashboard-header > a { margin-left: auto; align-self: flex-end; }
+}
