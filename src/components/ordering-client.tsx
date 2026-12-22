@@ -242,17 +242,18 @@ function OrderingClientContent({
                     ) : <CustomerIcon kind="food" />}
                   </div>
                   <div className="cart-line-details">
-                    <strong>{line.name}</strong>
+                    <button className="cart-edit-options" disabled={isSubmitting} type="button" aria-label={`แก้ไขตัวเลือก ${line.name}`} onClick={() => setEditingItem({ item: line, line })}><strong>{line.name}</strong></button>
                     {line.optionGroups.map((group) => line.selections[group.name] ? <span key={group.name}>{group.name}: {line.selections[group.name]}</span> : null)}
                     {line.note ? <span>หมายเหตุ: {line.note}</span> : null}
-                    <div className="cart-line-price">{formatBaht(line.priceSatang * line.quantity)}</div>
-                    <button className="cart-edit-options" disabled={isSubmitting} type="button" onClick={() => setEditingItem({ item: line, line })}>แก้ไขตัวเลือก / โน้ต</button>
                   </div>
+                  <div className="cart-line-controls">
+                  <div className="cart-line-price">{formatBaht(line.priceSatang * line.quantity)}</div>
                   <div className="quantity-control">
                     <button disabled={isSubmitting} aria-label={`ลด ${line.name}`} onClick={() => changeQuantity(line.lineKey, -1)} type="button">−</button>
                     <span>{line.quantity}</span>
                     <button disabled={isSubmitting} aria-label={`เพิ่ม ${line.name}`} onClick={() => changeQuantity(line.lineKey, 1)} type="button">+</button>
                     <button className="cart-remove" disabled={isSubmitting} aria-label={`ลบ ${line.name}`} onClick={() => changeQuantity(line.lineKey, -line.quantity)} type="button">×</button>
+                  </div>
                   </div>
                 </div>
               ))}
@@ -271,8 +272,8 @@ function OrderingClientContent({
       </header>
       {notice ? <p className="ordering-feedback success-notice" role="status">{notice}</p> : null}
       {orderError && !isPopupOpen ? <p className="ordering-feedback form-error" role="alert">{orderError}</p> : null}
-      <section className="customer-hero" aria-label="ยินดีต้อนรับ"><div><h2>ยินดีต้อนรับสู่ {restaurantName || "F.A.A"}</h2><p>สัมผัสบรรยากาศดีๆ และเมนูอร่อยได้แล้ววันนี้</p></div></section>
       <div className="ordering-layout">
+        <section className="customer-hero" aria-label="ยินดีต้อนรับ"><div><h2>ยินดีต้อนรับสู่ {restaurantName || "F.A.A"}</h2><p>สัมผัสบรรยากาศดีๆ และเมนูอร่อยได้แล้ววันนี้</p></div></section>
         <nav className="category-rail" aria-label="หมวดหมู่อาหาร">{categories.map((name) => <button className={name === category ? "category-button selected" : "category-button"} key={name} onClick={() => setCategory(name)} aria-pressed={name === category} type="button">{name}</button>)}</nav>
         <section className="catalog" aria-label="เมนูอาหาร"><div className="catalog-heading"><h2>{category}</h2><span className="customer-count">{visibleItems.length} รายการ</span></div>
           {visibleItems.length ? <div className="menu-grid">{visibleItems.map((item) => <article className="menu-card" key={item.id}><div className={`food-illustration ${item.accent}`}>
