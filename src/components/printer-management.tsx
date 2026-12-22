@@ -2,6 +2,7 @@
 import { SuccessNotice } from "@/components/success-notice";
 
 import { useActionState, useEffect, useRef, useState, type ReactNode } from "react";
+import Link from "next/link";
 import { PrinterIcon } from "@/components/printer-icon";
 import { MenuDialog } from "@/components/menu-dialog";
 import { ConfirmSubmitButton } from "@/components/confirm-submit-button";
@@ -115,7 +116,7 @@ export function PrinterManagement({ agents, branchId, jobs, printers, routes, st
   const documentName = (type: string) => type === "ORDER_TICKET" ? "ใบสั่งอาหารไปครัว/บาร์" : type === "RECEIPT" ? "ใบเสร็จหลังรับชำระ" : type === "TABLE_QR" ? "QR สั่งอาหารประจำโต๊ะ" : "ทดสอบ";
   return <div className="printer-management">
     <section className="printer-section agents-section">
-      <div className="printer-section-heading"><h2>Print Agent</h2><MenuDialog title="สร้าง Print Agent" primary trigger={<><PrinterIcon kind="plus" />สร้าง Print Agent</>}><CreateAgentForm branchId={branchId} /></MenuDialog></div>
+      <div className="printer-section-heading"><h2>Print Agent</h2><Link className="secondary-button printer-mobile-stations" href="/settings/stations" aria-label="จัดการจุดผลิต" title="จัดการจุดผลิต"><PrinterIcon kind="external" /></Link><MenuDialog title="สร้าง Print Agent" primary trigger={<><PrinterIcon kind="plus" />สร้าง Print Agent</>}><CreateAgentForm branchId={branchId} /></MenuDialog></div>
       <div className="printer-card-list">{agents.length ? agents.map(agent => <article className={`printer-card agent-card ${agent.isActive ? "" : "is-inactive"}`} key={agent.id}>
         <header><span className={`printer-status ${agent.isActive ? "active" : "inactive"}`}>{agent.isActive ? "เปิดใช้งาน" : "ปิดใช้งาน"}</span><small>{agent.lastSeenAt ? `เชื่อมต่อล่าสุด ${formatTime(agent.lastSeenAt)}` : "รอติดตั้ง Agent"}{agent.version ? ` · v${agent.version}` : ""}</small></header>
         <h3>{agent.name}</h3>{agent.lastError ? <p className="printer-error">{agent.lastError}</p> : null}<AgentControls agent={agent} branchId={branchId} />

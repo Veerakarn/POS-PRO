@@ -367,3 +367,33 @@
     overflow-wrap: anywhere;
   }
 }
+.app-shell .printers-reference .printer-section-heading > .printer-mobile-stations { display: none; }
+@media (max-width: 640px) {
+  .app-shell .printers-reference > .dashboard-header > a[href="/settings/stations"] { display: none; }
+  .app-shell .printers-reference .printer-section-heading:has(.printer-mobile-stations) {
+    flex-wrap: nowrap;
+    gap: 8px;
+  }
+  .app-shell .printers-reference .printer-section-heading:has(.printer-mobile-stations) > h2 {
+    margin-right: auto;
+    font-size: 16px;
+  }
+  .app-shell .printers-reference .printer-section-heading > .printer-mobile-stations {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 44px;
+    width: 44px;
+    min-width: 44px;
+    height: 44px;
+    min-height: 44px;
+    padding: 10px;
+    box-sizing: border-box;
+  }
+  .app-shell .printers-reference .printer-section-heading:has(.printer-mobile-stations) > button {
+    width: auto;
+    padding: 8px 10px;
+    font-size: 14px;
+    white-space: nowrap;
+  }
+}

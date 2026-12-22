@@ -479,3 +479,48 @@
   }
   .app-shell .staff-reference .staff-roles-section > .staff-create-toolbar > button > .staff-add-role-trigger-label { display: none; }
 }
+@media (max-width: 640px) {
+  .app-shell .staff-reference .staff-section:not(.staff-roles-section) > .staff-section-heading {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    margin-left: 0;
+    margin-right: 0;
+    padding-left: 0;
+    align-self: flex-start;
+  }
+  .app-shell .staff-reference .staff-section:not(.staff-roles-section) > .staff-section-heading > .staff-list-title {
+    width: 100%;
+    min-height: 44px;
+    justify-content: flex-start;
+    margin-left: 0;
+    padding-left: 0;
+  }
+  .app-shell .staff-reference .staff-card > .staff-assignment-chips {
+    flex-direction: row;
+    justify-content: flex-end;
+    align-items: center;
+    align-self: start;
+    justify-self: end;
+  }
+}
+@media (max-width: 640px) {
+  .app-shell .staff-reference .staff-roles-section > .staff-section-heading {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    margin-left: 0;
+    margin-right: 0;
+    padding-left: 0;
+    align-self: flex-start;
+  }
+  .app-shell .staff-reference .staff-roles-section > .staff-section-heading > .staff-list-title {
+    width: 100%;
+    min-height: 44px;
+    justify-content: flex-start;
+    margin-left: 0;
+    padding-left: 0;
+  }
+}
