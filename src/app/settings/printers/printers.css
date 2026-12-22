@@ -269,3 +269,101 @@
 .app-shell .printers-reference .printer-job-table .printer-job-action > button { width: 96px; min-width: 96px; height: 38px; min-height: 38px; padding: 6px 10px; box-sizing: border-box; flex: 0 0 auto; }
 .app-shell .printers-reference .jobs-section { border: 1px solid #e2e8e3; border-radius: 16px; background: white; padding: 20px; box-shadow: none; }
 .app-shell .printers-reference .jobs-section .printer-job-table-wrap { border: 0; border-radius: 0; background: transparent; box-shadow: none; }
+
+/* Keep wide print tables from expanding the page and shrinking the mobile viewport. */
+.app-shell .printers-reference,
+.app-shell .printers-reference .printer-management,
+.app-shell .printers-reference .printer-section,
+.app-shell .printers-reference .printer-route-table-wrap,
+.app-shell .printers-reference .printer-job-table-wrap {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.app-shell .printers-reference .printer-management {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (max-width: 760px) {
+  .app-shell .printers-reference .printer-route-table,
+  .app-shell .printers-reference .printer-job-table {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    table-layout: auto;
+  }
+
+  .app-shell .printers-reference :is(.printer-route-table, .printer-job-table) thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .app-shell .printers-reference :is(.printer-route-table, .printer-job-table) tbody {
+    display: grid;
+    gap: 10px;
+  }
+
+  .app-shell .printers-reference :is(.printer-route-table, .printer-job-table) tbody tr {
+    display: block;
+    padding: 10px 12px;
+    border: 1px solid #e2e8e3;
+    border-radius: 12px;
+    background: white;
+  }
+
+  .app-shell .printers-reference :is(.printer-route-table, .printer-job-table) td {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 10px;
+    width: 100%;
+    min-width: 0;
+    padding: 8px 0;
+    border: 0;
+    overflow-wrap: anywhere;
+    text-align: left;
+  }
+
+  .app-shell .printers-reference :is(.printer-route-table, .printer-job-table) td[data-label]::before {
+    content: attr(data-label);
+    flex: 0 0 36%;
+    color: #657268;
+    font-size: var(--ui-font-caption);
+  }
+
+  .app-shell .printers-reference :is(.printer-route-table, .printer-job-table) td.printer-mobile-actions {
+    justify-content: flex-end;
+    padding-bottom: 0;
+  }
+
+  .app-shell .printers-reference .printer-table-label {
+    min-width: 0;
+    gap: 6px;
+  }
+
+  .app-shell .printers-reference .printer-table-icon {
+    width: 28px;
+    height: 28px;
+    flex: 0 0 28px;
+  }
+
+  .app-shell .printers-reference .printer-route-table-wrap,
+  .app-shell .printers-reference .jobs-section .printer-job-table-wrap {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    overflow: visible;
+  }
+
+  .app-shell .printers-reference .jobs-section {
+    padding: 14px;
+  }
+
+  .app-shell .printers-reference .printer-card {
+    overflow-wrap: anywhere;
+  }
+}

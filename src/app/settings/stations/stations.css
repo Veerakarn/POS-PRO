@@ -124,3 +124,145 @@
   .app-shell .stations-reference .station-route-form:not(.station-route-edit-form) > .form-success,
   .app-shell .stations-reference .station-route-form:not(.station-route-edit-form) > .form-error { grid-row: 4; }
 }
+
+/* Constrain the routing panel and its table to the mobile viewport. */
+.app-shell .stations-reference,
+.app-shell .stations-reference .station-settings-layout,
+.app-shell .stations-reference .station-settings-layout > .branch-panel,
+.app-shell .stations-reference .station-routing-panel,
+.app-shell .stations-reference .station-route-table-wrap {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+@media (max-width: 800px), (max-width: 1000px) and (pointer: coarse) {
+  html:has(.stations-reference) {
+    overflow-x: clip;
+  }
+
+  .app-shell .stations-reference {
+    width: 100%;
+    margin: 0;
+    padding: 16px 12px 32px;
+  }
+
+  .app-shell .stations-reference > .dashboard-header {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .app-shell .stations-reference > .dashboard-header .branch-switcher {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 8px;
+    overflow-x: auto;
+    margin: 0;
+  }
+
+  .app-shell .stations-reference > .dashboard-header .branch-switcher > a {
+    flex: 0 0 auto;
+  }
+
+  .app-shell .stations-reference > .dashboard-header > .station-header-actions {
+    margin-left: 0;
+    justify-content: flex-end;
+  }
+
+  .app-shell .stations-reference .station-list {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .app-shell .stations-reference .station-card {
+    min-height: 110px;
+    padding: 16px 36px 16px 82px;
+  }
+
+  .app-shell .stations-reference .station-card-icon {
+    width: 54px;
+    height: 54px;
+    top: 16px;
+    left: 14px;
+  }
+
+  .app-shell .stations-reference .station-card-icon svg {
+    width: 32px;
+    height: 32px;
+  }
+
+  .app-shell .stations-reference .station-card > p {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .app-shell .stations-reference .station-routing-panel {
+    margin-top: 16px;
+    padding: 16px 12px;
+  }
+
+  .app-shell .stations-reference .station-route-tools {
+    position: static;
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .app-shell .stations-reference .station-route-tools > label {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .app-shell .stations-reference .station-route-tools input {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .app-shell .stations-reference .station-route-tools > button {
+    flex: 0 0 auto;
+  }
+
+  .app-shell .stations-reference .station-route-form:not(.station-route-edit-form) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .app-shell .stations-reference .station-route-form:not(.station-route-edit-form) > :is(label:nth-of-type(1), label:nth-of-type(2), button, .form-success, .form-error) {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .app-shell .stations-reference .station-route-form > :is(label, button, select) {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .app-shell .stations-reference .station-route-table-wrap {
+    overflow-x: auto;
+  }
+
+  .app-shell .stations-reference .station-route-table {
+    min-width: 0;
+    table-layout: fixed;
+    margin-top: 0;
+  }
+
+  .app-shell .stations-reference .station-route-table th:nth-child(1) { width: 52%; }
+  .app-shell .stations-reference .station-route-table th:nth-child(2) { width: 26%; }
+  .app-shell .stations-reference .station-route-table th:nth-child(3) { width: 22%; }
+
+  .app-shell .stations-reference .station-route-table :is(th, td) {
+    padding: 8px 4px;
+    overflow-wrap: anywhere;
+  }
+
+  .app-shell .stations-reference .station-route-table .station-row-actions {
+    flex-wrap: wrap;
+    gap: 2px;
+  }
+}
