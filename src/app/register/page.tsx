@@ -5,12 +5,15 @@ import { connection } from "next/server";
 
 import { redirectAuthenticatedUser } from "@/app/auth-actions";
 import { InitialSetupForm } from "@/components/initial-setup-form";
+import { StandalonePageHeader } from "@/components/standalone-page-header";
 
 export default async function RegisterPage() {
   await connection();
   await redirectAuthenticatedUser();
 
   return (
+    <>
+    <StandalonePageHeader title="สร้างบัญชีและร้าน" homeHref="/login" />
     <main className="setup-page register-reference">
       <section className="setup-intro">
         <Link href="/" className="register-brand"><Image src="/restaurant-logo.png" alt="โลโก้ร้าน F.A.A" width={40} height={40} /><strong>F.A.A Fun And Alcohol</strong></Link>
@@ -36,5 +39,6 @@ export default async function RegisterPage() {
         <InitialSetupForm mode="register" />
       </section>
     </main>
+    </>
   );
 }

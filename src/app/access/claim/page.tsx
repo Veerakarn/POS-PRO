@@ -4,6 +4,7 @@ import { connection } from "next/server";
 
 import { redirectAuthenticatedUser } from "@/app/auth-actions";
 import { AccessForm } from "@/components/access-form";
+import { StandalonePageHeader } from "@/components/standalone-page-header";
 import { getAccessSetupStatus } from "@/lib/access-setup";
 
 export default async function ClaimOwnerAccessPage() {
@@ -14,6 +15,8 @@ export default async function ClaimOwnerAccessPage() {
   if (setupStatus === "setup") redirect("/register");
 
   return (
+    <>
+    <StandalonePageHeader title="เปิดใช้บัญชีเจ้าของ" homeHref="/login" />
     <main className="access-page">
       <section className="access-card">
         <p className="eyebrow">POS@PRO · Owner access</p>
@@ -33,5 +36,6 @@ export default async function ClaimOwnerAccessPage() {
         <Link className="access-link" href="/login">กลับไปเข้าสู่ระบบ</Link>
       </section>
     </main>
+    </>
   );
 }

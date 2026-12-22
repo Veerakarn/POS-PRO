@@ -3,6 +3,7 @@ import { connection } from "next/server";
 
 import { logout } from "@/app/auth-actions";
 import { ChangePinForm } from "@/components/change-pin-form";
+import { StandalonePageHeader } from "@/components/standalone-page-header";
 import { defaultLandingRoute, requireAuthenticatedUser } from "@/lib/auth";
 
 export default async function ChangePinPage() {
@@ -10,6 +11,8 @@ export default async function ChangePinPage() {
   const user = await requireAuthenticatedUser({ allowMustChangePin: true });
 
   return (
+    <>
+    <StandalonePageHeader title="เปลี่ยน PIN" />
     <main className="access-page">
       <section className="access-card">
         <p className="eyebrow">POS@PRO · ความปลอดภัย</p>
@@ -28,5 +31,6 @@ export default async function ChangePinPage() {
         </form>
       </section>
     </main>
+    </>
   );
 }

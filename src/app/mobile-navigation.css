@@ -2,6 +2,10 @@
   display: none;
 }
 
+.standalone-page-header {
+  display: none;
+}
+
 @media (max-width: 1000px) {
   .workspace-shell.navigation-open .sidebar-close {
     display: inline-grid;
@@ -40,7 +44,107 @@
   }
 }
 
-@media (max-width: 600px) {
+@media (max-width: 760px) {
+  .workspace-shell .topbar,
+  .standalone-page-header,
+  .customer-reference .ordering-header {
+    border: 1px solid #e7ebe7;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 3px 3px #243c2e19;
+    box-sizing: border-box;
+  }
+
+  .standalone-page-header {
+    position: sticky;
+    top: max(8px, env(safe-area-inset-top, 0px));
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    min-height: 64px;
+    margin: 8px 8px 0;
+    padding: 6px 14px;
+  }
+
+  .standalone-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    min-width: 0;
+  }
+
+  .standalone-brand img {
+    width: 38px;
+    height: 38px;
+    object-fit: cover;
+    border-radius: 8px;
+    flex: 0 0 38px;
+  }
+
+  .standalone-brand-copy {
+    display: flex;
+    flex-direction: column;
+    color: #175440;
+  }
+
+  .standalone-brand-copy strong {
+    font-size: 20px;
+    line-height: 1.2;
+  }
+
+  .standalone-brand-copy small {
+    font-size: 12px;
+    line-height: 1.4;
+    color: #121a15;
+  }
+
+  .standalone-page-header + :is(.access-page, .setup-page, .offline-page) {
+    min-height: calc(100dvh - 72px);
+  }
+
+  .login-page .login-brand,
+  .register-reference .register-brand {
+    display: none;
+  }
+
+  .customer-reference .ordering-header {
+    position: sticky;
+    top: max(8px, env(safe-area-inset-top, 0px));
+    z-index: 20;
+    min-height: 64px;
+    padding: 8px 10px;
+    gap: 8px;
+  }
+
+  .customer-reference .customer-brand {
+    flex: 1 1 100%;
+    min-width: 0;
+    gap: 8px;
+  }
+
+  .customer-reference .customer-brand h1 {
+    font-size: 20px;
+    color: #175440;
+    overflow-wrap: anywhere;
+  }
+
+  .customer-reference .customer-search {
+    order: 3;
+    flex: 1 1 100%;
+    max-width: none;
+  }
+
+  .customer-reference .customer-header-actions {
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-left: 0;
+  }
+
+  .customer-reference .customer-header-actions button {
+    min-height: 44px;
+  }
+
   .workspace-shell .topbar {
     top: max(8px, env(safe-area-inset-top, 0px));
     min-height: 64px;
