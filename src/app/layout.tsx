@@ -8,11 +8,8 @@ import "./globals.css";
 import "./pos-workspace.css";
 import "./workspace-shell.css";
 import "./ui-standards.css";
-<<<<<<< Updated upstream
 import "./ipad-ui.css";
-=======
 import "../components/customer-ordering.css";
->>>>>>> Stashed changes
 
 export const metadata: Metadata = {
   title: "POS@PRO",
