@@ -68,8 +68,10 @@ function OrderingClientContent({
   const [reason, setReason] = useState("ขอเช็กบิล");
   const dialog = useRef<HTMLDialogElement>(null);
   const cartDialog = useRef<HTMLDialogElement>(null);
+  const removeDialog = useRef<HTMLDialogElement>(null);
   const returnToCart = useRef(false);
   const cartTitleId = useId();
+  const removeTitleId = useId();
   const titleId = useId();
   function openPopup(kind: typeof popup) { setOrderError(null); setPopup(kind); setPopupOpen(true); dialog.current?.showModal(); }
   function dismissPopup() {
@@ -80,6 +82,7 @@ function OrderingClientContent({
     }
   }
   const [cart, setCart] = useState<CartLine[]>([]);
+  const [pendingRemoval, setPendingRemoval] = useState<CartLine | null>(null);
   const [editingItem, setEditingItem] = useState<{ item: CatalogItem; line?: CartLine } | null>(null);
   const [cartRestored, setCartRestored] = useState(false);
   const restorationStarted = useRef(false);
@@ -242,17 +245,18 @@ function OrderingClientContent({
                     ) : <CustomerIcon kind="food" />}
                   </div>
                   <div className="cart-line-details">
-                    <strong>{line.name}</strong>
+                    <button className="cart-edit-options" disabled={isSubmitting} type="button" aria-label={`แก้ไขตัวเลือก ${line.name}`} onClick={() => setEditingItem({ item: line, line })}><strong>{line.name}</strong></button>
                     {line.optionGroups.map((group) => line.selections[group.name] ? <span key={group.name}>{group.name}: {line.selections[group.name]}</span> : null)}
                     {line.note ? <span>หมายเหตุ: {line.note}</span> : null}
-                    <div className="cart-line-price">{formatBaht(line.priceSatang * line.quantity)}</div>
-                    <button className="cart-edit-options" disabled={isSubmitting} type="button" onClick={() => setEditingItem({ item: line, line })}>แก้ไขตัวเลือก / โน้ต</button>
                   </div>
-                  <div className="quantity-control">
-                    <button disabled={isSubmitting} aria-label={`ลด ${line.name}`} onClick={() => changeQuantity(line.lineKey, -1)} type="button">−</button>
-                    <span>{line.quantity}</span>
-                    <button disabled={isSubmitting} aria-label={`เพิ่ม ${line.name}`} onClick={() => changeQuantity(line.lineKey, 1)} type="button">+</button>
-                    <button className="cart-remove" disabled={isSubmitting} aria-label={`ลบ ${line.name}`} onClick={() => changeQuantity(line.lineKey, -line.quantity)} type="button">×</button>
+                  <div className="cart-line-controls">
+                    <div className="cart-line-price">{formatBaht(line.priceSatang * line.quantity)}</div>
+                    <div className="quantity-control">
+                      <button disabled={isSubmitting || line.quantity <= 1} aria-label={`ลด ${line.name}`} onClick={() => changeQuantity(line.lineKey, -1)} type="button">−</button>
+                      <span>{line.quantity}</span>
+                      <button disabled={isSubmitting} aria-label={`เพิ่ม ${line.name}`} onClick={() => changeQuantity(line.lineKey, 1)} type="button">+</button>
+                      <button className="cart-remove" disabled={isSubmitting} aria-label={`ลบ ${line.name}`} onClick={() => { setPendingRemoval(line); removeDialog.current?.showModal(); }} type="button"><CustomerIcon kind="trash" /></button>
+                    </div>
                   </div>
                 </div>
               ))}
@@ -271,8 +275,8 @@ function OrderingClientContent({
       </header>
       {notice ? <p className="ordering-feedback success-notice" role="status">{notice}</p> : null}
       {orderError && !isPopupOpen ? <p className="ordering-feedback form-error" role="alert">{orderError}</p> : null}
-      <section className="customer-hero" aria-label="ยินดีต้อนรับ"><div><h2>ยินดีต้อนรับสู่ F.A.A</h2><p>สัมผัสบรรยากาศดีๆ และเมนูอร่อยได้แล้ววันนี้</p></div></section>
       <div className="ordering-layout">
+        <section className="customer-hero" aria-label="ยินดีต้อนรับ"><div><h2>ยินดีต้อนรับสู่ F.A.A</h2><p>สัมผัสบรรยากาศดีๆ และเมนูอร่อยได้แล้ววันนี้</p></div></section>
         <nav className="category-rail" aria-label="หมวดหมู่อาหาร">{categories.map((name) => <button className={name === category ? "category-button selected" : "category-button"} key={name} onClick={() => setCategory(name)} aria-pressed={name === category} type="button">{name}</button>)}</nav>
         <section className="catalog" aria-label="เมนูอาหาร"><div className="catalog-heading"><h2>{category}</h2><span className="customer-count">{visibleItems.length} รายการ</span></div>
           {visibleItems.length ? <div className="menu-grid">{visibleItems.map((item) => <article className="menu-card" key={item.id}><div className={`food-illustration ${item.accent}`}>
@@ -299,6 +303,18 @@ function OrderingClientContent({
         <div className="cart-popup-heading"><h2 id={cartTitleId}>รายการในตะกร้า</h2><button type="button" className="cart-popup-close" aria-label="ปิดตะกร้า" disabled={isSubmitting} onClick={() => cartDialog.current?.close()}>×</button></div>
         {cartContents}
       </dialog>
+      <dialog ref={removeDialog} className="customer-dialog cart-remove-dialog" aria-labelledby={removeTitleId} onClose={() => setPendingRemoval(null)}>
+        <h2 id={removeTitleId}>ยืนยันการยกเลิกรายการ?</h2>
+        <p>ต้องการลบ {pendingRemoval?.name} จำนวน {pendingRemoval?.quantity} ออกจากตะกร้าหรือไม่</p>
+        <div className="customer-dialog-actions">
+          <button className="secondary-button" type="button" onClick={() => removeDialog.current?.close()}>กลับ</button>
+          <button className="cart-confirm-remove" type="button" disabled={!pendingRemoval || isSubmitting} onClick={() => {
+            if (!pendingRemoval) return;
+            changeQuantity(pendingRemoval.lineKey, -pendingRemoval.quantity);
+            removeDialog.current?.close();
+          }}>ยืนยันการลบ</button>
+        </div>
+      </dialog>
       {editingItem ? <OrderItemOptions name={editingItem.item.name} groups={editingItem.item.optionGroups} initialSelections={editingItem.line?.selections} initialNote={editingItem.line?.note} onClose={() => setEditingItem(null)} onSave={(selections, note) => saveItem(editingItem.item, selections, note, editingItem.line?.lineKey)} /> : null}
       <dialog onClose={() => setPopupOpen(false)} ref={dialog} className="customer-dialog" aria-labelledby={titleId} onCancel={(event) => { if (isSubmitting || isRequestingService) event.preventDefault(); else if (popup === "confirm") { event.preventDefault(); dismissPopup(); } }}>
         <button className="customer-dialog-close" type="button" aria-label="ปิดหน้าต่าง" disabled={isSubmitting || isRequestingService} onClick={dismissPopup}>×</button>
@@ -313,7 +329,7 @@ function OrderingClientContent({
   );
 }
 
-function CustomerIcon({ kind }: { kind: "search" | "receipt" | "bell" | "food" | "drink" | "tag" }) {
-  const paths = { search: "M21 21l-5-5 M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0", receipt: "M5 3l2 2 2-2 3 2 3-2 2 2 2-2v18l-2-2-2 2-3-2-3 2-2-2-2 2V3 M8 9h8 M8 13h8 M8 17h5", bell: "M4 17h16l-2-3V9a6 6 0 0 0-12 0v5l-2 3 M10 21h4 M12 1v2", food: "M4 3v7m4-7v7M4 7h4m-2 3v11M17 3v18m0-18c-5 4-5 9 0 9", drink: "M5 7h14l-2 14H7L5 7 M4 7h16 M13 7l2-5", tag: "M3 3h8l10 10-8 8L3 11V3 M7 7h.01" };
+function CustomerIcon({ kind }: { kind: "search" | "receipt" | "bell" | "food" | "drink" | "tag" | "trash" }) {
+  const paths = { search: "M21 21l-5-5 M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0", receipt: "M5 3l2 2 2-2 3 2 3-2 2 2 2-2v18l-2-2-2 2-3-2-3 2-2-2-2 2V3 M8 9h8 M8 13h8 M8 17h5", bell: "M4 17h16l-2-3V9a6 6 0 0 0-12 0v5l-2 3 M10 21h4 M12 1v2", food: "M4 3v7m4-7v7M4 7h4m-2 3v11M17 3v18m0-18c-5 4-5 9 0 9", drink: "M5 7h14l-2 14H7L5 7 M4 7h16 M13 7l2-5", tag: "M3 3h8l10 10-8 8L3 11V3 M7 7h.01", trash: "M3 6h18 M9 6V3h6v3 M6 6l1 15h10l1-15 M10 10v7 M14 10v7" };
   return <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={paths[kind]} /></svg>;
 }
