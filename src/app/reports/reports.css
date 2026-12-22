@@ -176,3 +176,42 @@
   display: block;
   margin: 0;
 }
+.app-shell .reports-reference .report-header-actions > a > .report-action-label {
+  font: inherit;
+}
+@media (max-width: 640px) {
+  .app-shell .reports-reference .report-header-actions {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    justify-content: flex-end;
+    align-items: center;
+    width: 100%;
+    gap: 8px;
+  }
+  .app-shell .reports-reference .report-header-actions > button {
+    width: auto;
+    min-height: 44px;
+    height: 44px;
+    padding: 8px 12px;
+    font-size: 14px;
+    font-weight: 500;
+    white-space: nowrap;
+    gap: 6px;
+  }
+  .app-shell .reports-reference .report-header-actions > a {
+    flex: 0 0 44px;
+    width: 44px;
+    min-width: 44px;
+    height: 44px;
+    min-height: 44px;
+    padding: 10px;
+  }
+  .app-shell .reports-reference .report-header-actions > a > .report-action-label {
+    display: none;
+  }
+  .app-shell .reports-reference .report-header-actions > :is(button, a) > svg {
+    width: 20px;
+    height: 20px;
+  }
+}

@@ -187,3 +187,36 @@
 .app-shell .sales-reference .sale-detail-status.voided .sale-status-symbol { background: transparent; color: #ef4444; border-radius: 0; }
 
 .app-shell .sales-reference .sale-detail-status.open .sale-status-symbol { background: transparent; color: #c77d13; border-radius: 0; }
+.app-shell .sales-reference .sales-history-actions > button > .sales-history-action-label { font: inherit; }
+@media (max-width: 640px) {
+  .app-shell .sales-reference .sales-list-heading {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .app-shell .sales-reference .sales-list-heading > h2 {
+    min-width: 0;
+    margin: 0;
+    font-size: 16px;
+  }
+  .app-shell .sales-reference .sales-history-actions {
+    display: flex;
+    flex: 0 0 auto;
+    flex-wrap: nowrap;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-left: auto;
+  }
+  .app-shell .sales-reference .sales-history-actions > button {
+    flex: 0 0 44px;
+    width: 44px;
+    min-width: 44px;
+    height: 44px;
+    min-height: 44px;
+    padding: 10px;
+  }
+  .app-shell .sales-reference .sales-history-actions > button > .sales-history-action-label { display: none; }
+}

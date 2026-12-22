@@ -62,7 +62,7 @@ export default async function TablesPage({
           <div className="tables-header-actions">
           <TableCreateDialog branch={{ id: selectedBranch.id, name: selectedBranch.name, code: selectedBranch.code }} />
           {userHasPermission(user.roleAssignments, "branch.manage") ? (
-            <Link className="secondary-button" href="/settings/branches"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><rect x="9" y="2" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="16" y="16" width="6" height="6" rx="1"/><path d="M12 8v4H5v4m7-4h7v4"/></svg>จัดการสาขา</Link>
+            <Link className="secondary-button" href="/settings/branches" aria-label="จัดการสาขา" title="จัดการสาขา"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><rect x="9" y="2" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="16" y="16" width="6" height="6" rx="1"/><path d="M12 8v4H5v4m7-4h7v4"/></svg><b className="tables-branch-label">จัดการสาขา</b></Link>
           ) : null}
           </div>
         </header>
@@ -83,7 +83,7 @@ export default async function TablesPage({
               <div><p className="eyebrow">โต๊ะในสาขา</p><h2>{selectedBranch.tables.filter((table) => table.isActive).length} โต๊ะที่ใช้งาน</h2></div>
             </div>
             {selectedBranch.tables.length ? <div className="table-list">{selectedBranch.tables.map((table) => <article className={table.isActive ? "printer-route-card table-management-item" : "printer-route-card table-management-item is-inactive"} key={table.id}><div><strong>{table.name}</strong><span>{table.code} · {table.capacity} ที่นั่ง{table.isActive ? "" : " · ปิดใช้งาน"}</span></div><div className="table-management-actions">{table.isActive ? <TableCreateDialog branch={{ id: selectedBranch.id, name: selectedBranch.name, code: selectedBranch.code }} table={table} /> : null}<TableDeleteButton isActive={table.isActive} tableId={table.id} tableName={table.name} /></div></article>)}</div> : <p className="empty-state">ยังไม่มีโต๊ะในสาขานี้ กดปุ่ม “สร้างโต๊ะใหม่” เพื่อเพิ่มโต๊ะ</p>}
-            <p className="configuration-notice">เปิดโต๊ะที่หน้า <Link href="/pos">เคาน์เตอร์</Link> เพื่อสร้าง QR ใหม่และส่งพิมพ์อัตโนมัติ</p>
+            <p className="configuration-notice"><span>เปิดโต๊ะที่เคาท์เตอร์เพื่อสร้าง QR ใหม่และส่งพิมพ์หน้าอัตโนมัติ</span></p>
           </article>
 </section>
       </main>

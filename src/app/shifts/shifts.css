@@ -194,3 +194,29 @@
   margin: 0;
   padding: 0;
 }
+.app-shell .shifts-reference .shift-counter-link > .shift-counter-label { font: inherit; }
+@media (max-width: 640px) {
+  .app-shell .shifts-reference .shift-toolbar {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .app-shell .shifts-reference .shift-toolbar > .branch-switcher {
+    flex: 1 1 0;
+    min-width: 0;
+    gap: 6px;
+  }
+  .app-shell .shifts-reference .shift-toolbar > a.shift-counter-link {
+    flex: 0 0 44px;
+    width: 44px;
+    min-width: 44px;
+    height: 44px;
+    min-height: 44px;
+    padding: 10px;
+    margin-left: auto;
+    box-sizing: border-box;
+  }
+  .app-shell .shifts-reference .shift-counter-link > .shift-counter-label { display: none; }
+}

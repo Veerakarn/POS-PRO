@@ -330,3 +330,152 @@
   margin: 0;
   min-height: 0;
 }
+.staff-add-trigger-label { font: inherit; }
+@media (max-width: 640px) {
+  .app-shell .staff-reference .staff-section:not(.staff-roles-section) > .staff-section-heading {
+    justify-content: flex-start;
+    min-height: 44px;
+    padding: 0 52px 0 0;
+    margin: 0 0 10px;
+    text-align: left;
+  }
+  .app-shell .staff-reference .staff-section:not(.staff-roles-section) .staff-list-title {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+  }
+  .app-shell .staff-reference .staff-section:not(.staff-roles-section) .staff-list-title h2 {
+    margin: 0;
+    font-size: 16px;
+    text-align: left;
+  }
+  .app-shell .staff-reference .staff-list-toolbar {
+    position: static;
+    display: block;
+    width: 100%;
+    margin: 0 0 16px;
+  }
+  .app-shell .staff-reference .staff-list-toolbar > .staff-search,
+  .app-shell .staff-reference .staff-list-toolbar .staff-search input {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+  .app-shell .staff-reference .staff-list-toolbar > button {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 44px;
+    min-width: 44px;
+    height: 44px;
+    min-height: 44px;
+    padding: 10px;
+    box-sizing: border-box;
+  }
+  .app-shell .staff-reference .staff-list-toolbar > button > .staff-add-trigger-label { display: none; }
+}
+@media (max-width: 640px) {
+  .app-shell .staff-reference .staff-card {
+    grid-template-columns: 44px minmax(0, 1fr) auto;
+    gap: 10px 10px;
+    align-items: start;
+  }
+  .app-shell .staff-reference .staff-card .staff-assignment-chips {
+    grid-column: 1 / 3;
+    grid-row: 1;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+  }
+  .app-shell .staff-reference .staff-card .staff-card-statuses {
+    grid-column: 3;
+    grid-row: 1;
+    align-items: flex-end;
+    margin: 0;
+    align-self: start;
+  }
+  .app-shell .staff-reference .staff-card .staff-card-statuses > .staff-status-badge {
+    white-space: nowrap;
+  }
+  .app-shell .staff-reference .staff-card .staff-avatar {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  .app-shell .staff-reference .staff-card .staff-card-identity {
+    grid-column: 2 / -1;
+    grid-row: 2;
+    min-width: 0;
+    padding-right: 28px;
+  }
+  .app-shell .staff-reference .staff-card .staff-branch-scopes {
+    grid-column: 2 / -1;
+    grid-row: 3;
+  }
+  .app-shell .staff-reference .staff-card .staff-card-menu {
+    position: relative;
+    top: auto;
+    right: auto;
+    grid-column: 3;
+    grid-row: 2;
+    justify-self: end;
+    align-self: start;
+    margin-top: 4px;
+  }
+}
+.staff-add-role-trigger-label { font: inherit; }
+@media (max-width: 640px) {
+  .app-shell .staff-reference .staff-roles-section > .staff-section-heading {
+    justify-content: flex-start;
+    min-height: 44px;
+    padding: 0 52px 0 0;
+    margin: 0 0 10px;
+    text-align: left;
+  }
+  .app-shell .staff-reference .staff-roles-section .staff-list-title {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 6px;
+    margin: 0;
+  }
+  .app-shell .staff-reference .staff-roles-section .staff-list-title h2 {
+    margin: 0;
+    font-size: 16px;
+    text-align: left;
+  }
+  .app-shell .staff-reference .staff-roles-section > .staff-create-toolbar {
+    position: static;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    margin: 0 0 16px;
+  }
+  .app-shell .staff-reference .staff-roles-section .staff-search,
+  .app-shell .staff-reference .staff-roles-section .staff-search input {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+  .app-shell .staff-reference .staff-roles-section > .staff-create-toolbar > button {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 44px;
+    min-width: 44px;
+    height: 44px;
+    min-height: 44px;
+    padding: 10px;
+    box-sizing: border-box;
+  }
+  .app-shell .staff-reference .staff-roles-section > .staff-create-toolbar > button > .staff-add-role-trigger-label { display: none; }
+}

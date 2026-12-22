@@ -48,3 +48,28 @@
   padding: 10px 20px;
   border-radius: 9px;
 }
+.app-shell .tables-reference .tables-header-actions > a > .tables-branch-label { font: inherit; }
+@media (max-width: 640px) {
+  .app-shell .tables-reference > .dashboard-header {
+    width: 100%;
+    align-items: flex-end;
+    justify-content: flex-end;
+  }
+  .app-shell .tables-reference .tables-header-actions {
+    width: 100%;
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    gap: 8px;
+  }
+  .app-shell .tables-reference .tables-header-actions > a {
+    flex: 0 0 44px;
+    width: 44px;
+    min-width: 44px;
+    height: 44px;
+    min-height: 44px;
+    padding: 10px;
+    justify-content: center;
+    box-sizing: border-box;
+  }
+  .app-shell .tables-reference .tables-header-actions > a > .tables-branch-label { display: none; }
+}

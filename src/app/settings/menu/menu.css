@@ -214,3 +214,14 @@
 .app-shell .menu-reference .category-edit-dialog .inline-form label > span {
   color: #000;
 }
+@media (max-width: 640px) {
+  .app-shell .menu-reference > .dashboard-header {
+    align-items: flex-end;
+    justify-content: flex-end;
+  }
+  .app-shell .menu-reference > .dashboard-header > button.primary-button {
+    margin-left: auto;
+    align-self: flex-end;
+    width: auto;
+  }
+}

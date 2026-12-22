@@ -2548,3 +2548,137 @@ body:has([role="dialog"][aria-modal="true"]) { overflow: hidden !important; over
  .app-shell .audit-reference > .dashboard-header { align-items: flex-end; }
  .app-shell .audit-reference > .dashboard-header > a { margin-left: auto; align-self: flex-end; }
 }
+@media (max-width: 640px) {
+  .app-shell .dashboard-reference .dashboard-header.dashboard-hero {
+    align-items: flex-end;
+  }
+  .app-shell .dashboard-reference .dashboard-header.dashboard-hero > .dashboard-branch-button {
+    margin-left: auto;
+    align-self: flex-end;
+  }
+}
+@media (max-width: 640px) {
+  .app-shell .audit-reference .audit-search-row {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+  .app-shell .audit-reference .audit-search-row > .audit-filter {
+    flex: 1 0 100%;
+    min-width: 0;
+    grid-template-columns: 1fr;
+  }
+}
+.membership-settings-trigger > .membership-settings-trigger-label { font: inherit; }
+@media (max-width: 640px) {
+  .app-shell .members-reference > .dashboard-header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 10px 8px;
+  }
+  .app-shell .members-reference > .dashboard-header > .member-branch-switcher {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    width: 100%;
+    margin: 0;
+  }
+  .app-shell .members-reference > .dashboard-header > .membership-settings-trigger {
+    grid-column: 1;
+    grid-row: 2;
+    justify-self: end;
+    width: 44px;
+    min-width: 44px;
+    height: 44px;
+    min-height: 44px;
+    padding: 10px;
+    box-sizing: border-box;
+  }
+  .app-shell .members-reference .membership-settings-trigger > .membership-settings-trigger-label { display: none; }
+  .app-shell .members-reference > .dashboard-header > button.primary-button {
+    grid-column: 2;
+    grid-row: 2;
+    justify-self: end;
+    width: auto;
+    min-height: 44px;
+    margin: 0;
+    white-space: nowrap;
+  }
+}
+@media (max-width: 640px) {
+  .app-shell .members-reference .member-list-panel > header {
+    width: 100%;
+    min-width: 0;
+  }
+  .app-shell .members-reference .member-list-panel > header > input {
+    flex: 1 0 100%;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+}
+@media (max-width: 640px) {
+  .app-shell .tax-settings-page.tax-editing .tax-page-toolbar > .dashboard-header {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: flex-end;
+    width: 100%;
+    gap: 8px;
+  }
+  .app-shell .tax-settings-page.tax-editing .tax-page-toolbar .dashboard-header > .secondary-button,
+  .app-shell .tax-settings-page.tax-editing #tax-save-action {
+    width: auto;
+    flex: 0 1 auto;
+    margin: 0;
+    white-space: nowrap;
+  }
+  .app-shell .tax-settings-page.tax-editing .tax-page-toolbar .dashboard-header > .secondary-button,
+  .app-shell .tax-settings-page.tax-editing #tax-save-action > .primary-button {
+    min-height: 44px;
+    padding: 8px 10px;
+    font-size: 14px;
+  }
+}
+@media (max-width: 640px) {
+  .app-shell .branches-reference > .dashboard-header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 10px 8px;
+  }
+  .app-shell .branches-reference > .dashboard-header > .branch-overview-title {
+    grid-column: 1;
+    grid-row: 1;
+    gap: 6px;
+    margin: 0;
+  }
+  .app-shell .branches-reference .branch-overview-title h2 { font-size: 16px; }
+  .app-shell .branches-reference > .dashboard-header > button.primary-button {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
+    width: auto;
+    margin: 0;
+    padding: 8px 10px;
+    font-size: 14px;
+    white-space: nowrap;
+  }
+  .app-shell .branches-reference > .dashboard-header > .branch-search {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    width: 100%;
+    min-width: 0;
+  }
+  .app-shell .branches-reference .branch-search > input { width: 100%; min-width: 0; box-sizing: border-box; }
+}
+@media (max-width: 640px) {
+  .app-shell .readiness-reference > .dashboard-header > .branch-switcher {
+    width: 100%;
+    justify-content: flex-start;
+    align-self: flex-start;
+    margin-left: 0;
+    margin-right: auto;
+    padding-left: 0;
+  }
+}
