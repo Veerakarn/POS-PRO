@@ -4,6 +4,7 @@ import { connection } from "next/server";
 
 import { redirectAuthenticatedUser } from "@/app/auth-actions";
 import { AccessForm } from "@/components/access-form";
+import { StandalonePageHeader } from "@/components/standalone-page-header";
 import { getAccessSetupStatus } from "@/lib/access-setup";
 
 export default async function LoginPage() {
@@ -12,6 +13,8 @@ export default async function LoginPage() {
   const setupStatus = await getAccessSetupStatus();
 
   return (
+    <>
+    <StandalonePageHeader title="เข้าสู่ระบบร้าน" homeHref="/" />
     <main className="access-page login-page">
       <div className="login-layout">
         <section aria-label="เกี่ยวกับ F.A.A Fun And Alcohol" className="login-story">
@@ -37,5 +40,6 @@ export default async function LoginPage() {
         </section>
       </div>
     </main>
+    </>
   );
 }

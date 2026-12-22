@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 
 import { redirectAuthenticatedUser } from "@/app/auth-actions";
 import { InitialSetupForm } from "@/components/initial-setup-form";
+import { StandalonePageHeader } from "@/components/standalone-page-header";
 import { getAccessSetupStatus } from "@/lib/access-setup";
 
 export default async function SetupPage() {
@@ -14,6 +15,8 @@ export default async function SetupPage() {
   if (setupStatus !== "setup") redirect(setupStatus === "claim" ? "/access/claim" : "/register");
 
   return (
+    <>
+    <StandalonePageHeader title="ตั้งค่าร้าน" homeHref="/login" />
     <main className="setup-page">
       <section className="setup-intro">
         <p className="eyebrow">POS@PRO · First-time setup</p>
@@ -35,5 +38,6 @@ export default async function SetupPage() {
         <Link className="access-link" href="/login">กลับไปเข้าสู่ระบบ</Link>
       </section>
     </main>
+    </>
   );
 }
