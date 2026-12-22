@@ -7,6 +7,29 @@
 }
 
 @media (max-width: 1000px) {
+  .app-shell.workspace-shell,
+  .app-shell.workspace-shell.navigation-open {
+    display: block;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .app-shell.workspace-shell > .app-shell-content {
+    display: block;
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+  }
+
+  .app-shell.workspace-shell > .app-shell-content > .topbar {
+    width: calc(100% - 28px);
+    max-width: none;
+    margin-left: 14px;
+    margin-right: 14px;
+    box-sizing: border-box;
+    align-self: stretch;
+  }
+
   .workspace-shell.navigation-open .sidebar-close {
     display: inline-grid;
     place-items: center;
@@ -45,6 +68,13 @@
 }
 
 @media (max-width: 760px) {
+  .app-shell.workspace-shell > .app-shell-content > .topbar {
+    width: calc(100% - 16px);
+    margin-left: 8px;
+    margin-right: 8px;
+    justify-content: flex-start;
+  }
+
   .workspace-shell .topbar,
   .standalone-page-header,
   .customer-reference .ordering-header {

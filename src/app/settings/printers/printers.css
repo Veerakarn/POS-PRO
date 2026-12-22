@@ -202,6 +202,57 @@
 .app-shell .printers-reference .printer-reprint-dialog .app-confirm-dialog-actions > .primary-button { background: #175440; border: 1px solid #175440; color: white; }
 .app-shell .printers-reference .agent-card .agent-toggle { font-size: var(--ui-font-body); }
 .app-shell .printers-reference .agent-card .agent-toggle { justify-content: center; gap: 8px; padding: 4px 8px; }
+
+@media (max-width: 760px) {
+  .app-shell .printers-reference {
+    width: 100%;
+    min-width: 0;
+    padding: 16px 12px;
+    box-sizing: border-box;
+  }
+
+  .app-shell .printers-reference > .dashboard-header {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .app-shell .printers-reference > .dashboard-header .branch-switcher {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 8px;
+    min-width: 0;
+    padding-bottom: 4px;
+  }
+
+  .app-shell .printers-reference > .dashboard-header .branch-switcher > a {
+    flex: 0 0 auto;
+  }
+
+  .app-shell .printers-reference > .dashboard-header > a {
+    align-self: flex-start;
+    margin-left: 0;
+  }
+
+  .app-shell .printers-reference .printer-section-heading {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    text-align: left;
+  }
+
+  .app-shell .printers-reference .printer-card-list,
+  .app-shell .printers-reference .devices-section .printer-card-list {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+}
 .app-shell .printers-reference .agent-card h3,
 .app-shell .printers-reference .device-card h3 { font-weight: var(--ui-weight-semibold); }
 .app-shell .printers-reference .printer-device-paper svg { width: 18px; height: 18px; flex: 0 0 18px; }
