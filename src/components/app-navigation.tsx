@@ -32,6 +32,9 @@ export function AppNavigation({
           <img className="sidebar-restaurant-logo" src="/restaurant-logo.png" alt="โลโก้ร้าน F.A.A" />
           <span className="brand-copy"><strong>F.A.A</strong><small>Fun And Alcohol</small></span>
         </Link>
+        <button className="sidebar-close" type="button" aria-label="ปิดเมนูหลัก" onClick={() => setIsOpen(false)}>
+          <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><path d="m6 6 12 12M18 6 6 18" /></svg>
+        </button>
       </div>
       <nav aria-label="เมนูหลัก" className="sidebar-nav" id="app-sidebar-nav">
         {groups.map((group) => {
