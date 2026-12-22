@@ -238,6 +238,7 @@
   .app-shell .promotions-reference .menu-form-dialog .promo-editor-form label {
     display: grid;
     align-content: start;
+    grid-template-columns: minmax(0, 1fr);
     gap: 5px;
     min-width: 0;
     margin: 0;
@@ -267,6 +268,8 @@
     -webkit-appearance: none;
     appearance: none;
     text-align: left;
+    padding-inline: 6px;
+    overflow: hidden;
   }
 
   .app-shell .promotions-reference .menu-form-dialog .promo-editor-form input[type="date"]::-webkit-date-and-time-value {
@@ -285,13 +288,8 @@
   }
 }
 
-@media (max-width: 520px) {
-  .app-shell .promotions-reference .menu-form-dialog .promo-editor-form {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 10px;
-  }
-
-  .app-shell .promotions-reference .menu-form-dialog .promo-editor-form label {
+@media (max-width: 360px) {
+  .app-shell .promotions-reference .menu-form-dialog .promo-editor-form label:has(input[type="date"]) {
     grid-column: 1 / -1;
   }
 }
