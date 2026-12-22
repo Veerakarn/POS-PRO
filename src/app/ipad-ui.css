@@ -173,3 +173,17 @@
     white-space: nowrap;
   }
 }
+
+@media (min-width: 641px) and (max-width: 1366px) and (any-pointer: coarse) {
+  .app-shell .sales-reference .sales-filter > button {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    width: 112px;
+    margin-right: 120px;
+  }
+  .app-shell .sales-reference .sales-filter > a {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    width: 112px;
+  }
+}
