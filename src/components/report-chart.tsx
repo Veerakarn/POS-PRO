@@ -7,7 +7,7 @@ export function ReportChart({ data, compact = false }: { data: { label: string; 
   useEffect(() => {
     if (!element.current) return;
     const root = am5.Root.new(element.current);
-    const chart = root.container.children.push(xy.XYChart.new(root, { paddingLeft: 0, paddingRight: 30, paddingTop: 8, paddingBottom: 0, panX: false, panY: false }));
+    const chart = root.container.children.push(xy.XYChart.new(root, { paddingLeft: 0, paddingRight: 30, paddingTop: 8, paddingBottom: compact ? 0 : 32, panX: false, panY: false }));
     if (compact) {
       const xr = xy.AxisRendererX.new(root, {}); xr.labels.template.set("forceHidden", true); xr.grid.template.set("forceHidden", true);
       const yr = xy.AxisRendererY.new(root, {}); yr.labels.template.set("forceHidden", true); yr.grid.template.set("forceHidden", true);
@@ -28,5 +28,5 @@ export function ReportChart({ data, compact = false }: { data: { label: string; 
     }
     return () => root.dispose();
   }, [data, compact]);
-  return <div ref={element} className={compact ? "report-sparkline" : "report-amchart"} style={compact ? undefined : { height: Math.max(80, data.length * 32 + 20) }} role="img" aria-label={compact ? "แนวโน้มยอดขายสุทธิ" : "กราฟยอดขายสุทธิรายวัน"} />;
+  return <div ref={element} className={compact ? "report-sparkline" : "report-amchart"} style={compact ? undefined : { height: Math.max(112, data.length * 32 + 52) }} role="img" aria-label={compact ? "แนวโน้มยอดขายสุทธิ" : "กราฟยอดขายสุทธิรายวัน"} />;
 }
